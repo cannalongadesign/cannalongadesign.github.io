@@ -1556,7 +1556,7 @@
       const id=a.getAttribute('href').slice(1); const el=target(id); if(!el) return;
       e.preventDefault();
       window.scrollTo({top:y(el), behavior:reduce?'auto':'smooth'});
-      history.pushState(null,'','#'+id);
+      /* no pushState: Umami counts every URL change as a new page view, and a jump inside the page is not one */
     });
     window.addEventListener('load',()=>{ const id=location.hash.slice(1); const el=id&&target(id); if(el) window.scrollTo({top:y(el)}); });
   })();
