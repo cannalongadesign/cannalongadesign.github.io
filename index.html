@@ -1019,20 +1019,31 @@
     /* in Portuguese the flagged phrase starts with "a": keep it with its words, not alone at a line end */
     html[lang="pt-BR"] .hero-d h1 .mk{white-space:nowrap;}
   }
-  /* Phone hero: the first screen, used. Name and a larger claim at the top; the numbers and the two
-     actions at the bottom, with air between the groups instead of one stack pressed together. */
+  /* Phone hero: the first screen, used. Name, a larger claim and the numbers at the top; the two
+     actions pinned near the bottom, the way an app places its main actions. */
   @media (max-width:600px){
     .hero-d{min-height:100svh; display:flex; flex-direction:column; padding:112px 0 28px;}
     .hero-d > .wrap{flex:1; display:flex; flex-direction:column; width:100%;}
-    .hero-d .hero-copy{flex:1; display:flex; flex-direction:column; justify-content:center;}
+    .hero-d .hero-copy{flex:1; display:flex; flex-direction:column;}
     .hero-d .who{margin-bottom:28px;}
     .hero-d h1{font-size:clamp(44px,13.2vw,60px); line-height:.95; margin-bottom:40px;}
-    .hero-d .hero-foot{gap:28px; padding-top:6px;}
+    /* like an app: the actions sit at the bottom of the first screen, the free space goes above them */
+    .hero-d .hero-foot{flex:1; flex-wrap:nowrap; gap:44px; padding-top:6px;}
+    .hero-d .hero-actions{margin-top:auto;}
     .hero-d .stats{gap:0;}
     .hero-d a.stat{padding:14px 0; border-bottom:1px solid var(--line);}
     .hero-d a.stat:last-child{border-bottom:none; padding:14px 0 0 !important;}   /* an older rule zeroed its top padding */
     .hero-d .hero-actions{gap:12px;}
+  }  /* short phones: the same layout a little tighter, so both actions still show on the first screen */
+  @media (max-width:600px) and (max-height:780px){
+    .hero-d{padding-top:104px; padding-bottom:20px;}
+    .hero-d .who{margin-bottom:20px;}
+    .hero-d h1{font-size:clamp(40px,12vw,54px); margin-bottom:28px;}
+    .hero-d a.stat{padding:11px 0;}
+    .hero-d a.stat:last-child{padding:11px 0 0 !important;}
+    .hero-d .hero-foot{gap:28px;}
   }
+
 
   /* the numbers sit on the buttons' optical center: their box is centered, but the bold number on top and the
      empty line space under the label made the block read a few pixels high */
