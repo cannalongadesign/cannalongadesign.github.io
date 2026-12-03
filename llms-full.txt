@@ -94,11 +94,11 @@ AI
 
 LIAM drafts clinical records, and the Safe Site Detector gives a verdict that states only what was verified.
 
-Read the Detector case AI challenge champion
+Read the Detector case
 
 ### In my process
 
-qa-design is an AI skill I built that does my design QA. It was one of 4 champions out of 353 prototypes.
+qa-design is an AI skill I built that does my design QA. It was one of 4 champions out of 353 prototypes in the company’s AI challenge.
 
 Read the full note
 
