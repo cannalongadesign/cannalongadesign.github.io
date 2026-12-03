@@ -834,7 +834,7 @@
     "@id": "https://cannalongadesign.github.io/#website"
    },
    "inLanguage": "en",
-   "dateModified": "2026-11-24",
+   "dateModified": "2026-12-03",
    "image": "https://cannalongadesign.github.io/assets/card-liam.webp",
    "about": {
     "@type": "SoftwareApplication",
@@ -950,9 +950,9 @@
     <p data-i18n="l.hard.2">The number worth moving was documentation time per session, because of what sits on the other side of it: a therapist&rsquo;s day has a fixed number of hours, and every hour spent reconstructing a session is an hour not spent in one. That caps how many sessions a therapist can carry, which caps how fast the company can grow the care it delivers. So documentation load limits capacity. It is also a retention risk, since unpaid evening paperwork wears clinicians down over time.</p>
     <p data-i18n="l.hard.3">An AI feature in a clinical context fails on governance long before it fails on usability. Before I designed a screen, the team had to agree who signs the record, what the clinical record needed to contain, and how long a session recording is retained. Faster notes that said less would have moved the metric and damaged the product, so the clinical lead held a veto: a time saving bought with thinner records counted as a failure, not a win.</p>
 
-    <span class="stage-label" id="s02"><b>02</b> &middot; <span data-i18n="l.ix.2">Decision: LIAM proposes, the clinician decides</span></span>
+    <span class="stage-label same" id="s02"><b>02</b> &middot; <span data-i18n="l.ix.2">Decision: LIAM proposes, the clinician decides</span></span>
     <div class="decision">
-      <div class="decision-head"><span class="dn">1</span><h3 data-i18n="l.d1.title">LIAM proposes. The clinician decides.</h3></div>
+      <div class="decision-head"><span class="dn">1</span><h3 data-i18n="l.d1.title">LIAM drafts and the clinician decides</h3></div>
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="l.dk.problem">Problem</span><p class="dv" data-i18n="l.d1.problem">If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical record with no clear author is a liability, not a convenience.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="l.dk.decision">Decision</span><p class="dv" data-i18n="l.d1.decision">LIAM drafts every required field as a suggestion. A therapist reads, corrects, and submits. Nothing reaches the record unread.</p></div>
@@ -984,7 +984,7 @@
   </div>
 
   <div class="col reveal">
-    <span class="stage-label" id="s04"><b>04</b> &middot; <span data-i18n="l.ix.4">What shipped</span></span>
+    <span class="stage-label same" id="s04"><b>04</b> &middot; <span data-i18n="l.ix.4">What shipped</span></span>
     <h2 data-i18n="l.h2.shipped">What shipped</h2>
     <p data-i18n="l.shipped.intro">Three pieces carried the two decisions above into a working product.</p>
 
@@ -1000,7 +1000,7 @@
   </figure>
 
   <div class="col reveal">
-    <h3 class="card-h" data-i18n="l.ship2.h">The draft: a form the therapist edits, not writes</h3>
+    <h3 class="card-h" data-i18n="l.ship2.h">The draft, a form the therapist edits instead of writing</h3>
     <p data-i18n="l.payoff.p1">This is what the two hours collapse into. LIAM turns the audio into a first draft of every required field (health check-in, reinforcers used, challenges observed, session summary, clinical discussion points) each pre-filled and clearly marked as a suggestion, with a one-click copy into the real field. The therapist&rsquo;s job changes from writing the report to editing one: read, correct what&rsquo;s off, keep what&rsquo;s right, submit. Nothing submits itself; the &ldquo;Save&rdquo; action stays with the therapist.</p>
   </div>
 
@@ -1024,7 +1024,7 @@
   </figure>
 
   <div class="col reveal">
-    <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="l.ix.5">Impact</span></span>
+    <span class="stage-label same" id="s05"><b>05</b> &middot; <span data-i18n="l.ix.5">Impact</span></span>
     <h2 data-i18n="l.h2.impact">Impact</h2>
     <div class="metrics-strip">
       <div class="m"><div class="num">Up to 2h</div><div class="label" data-i18n="l.m0">Writing the record from memory after a full day, per session, before LIAM (self-reported)</div></div>
@@ -1034,7 +1034,7 @@
     <p class="note" data-i18n="l.note"><strong>How it was measured, and what the number leaves out:</strong> the two hours are the upper end of the therapists&rsquo; own self-reported time to write a session report from memory before LIAM, not the typical session; the 25 minutes are their review-and-submit time with LIAM&rsquo;s draft in place, read by the team one quarter after rollout. I had left Genial Care by then: I designed and shipped LIAM, and the 25-minute figure is what the clinical team reported back. It is not a like-for-like total: narrating during the session adds a few minutes that the 25 does not include, and the population is the clinical team on staff, so this is a before-and-after with everyone, not a sample. The clinical lead&rsquo;s verdict after launch was that record quality improved rather than merely held: a record written minutes after the session carries detail that one written from memory at 9pm does not.</p>
     <p class="pull" data-i18n="l.arg.p">The pressure on an AI feature is always to make it do more. The constraint I held was that LIAM proposes and never submits, even when the draft is good enough that signing it unread would be tempting. It cost us the most impressive version of the demo. It&rsquo;s the reason the clinical side allowed the feature to exist at all.</p>
 
-    <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="l.ix.6">What I&rsquo;d do differently</span></span>
+    <span class="stage-label same" id="s06"><b>06</b> &middot; <span data-i18n="l.ix.6">What I&rsquo;d do differently</span></span>
     <h2 data-i18n="l.h2.dif">What I&rsquo;d do differently</h2>
     <p data-i18n="l.dif.p">I would have brought the clinical lead into the interface decisions, not only the review of the output: several trust states would have been simpler if the person who owns the clinical standard had been in the room while they were being drawn. And I under-designed the moment a therapist corrects a specific field. The feedback prompt asks about LIAM&rsquo;s suggestions in general, but editing a field never asks what was wrong with it, so the most precise signal in the whole feature goes unrecorded.</p>
 
@@ -1189,7 +1189,7 @@
         'l.hard.2':`The number worth moving was documentation time per session, because of what sits on the other side of it: a therapist&rsquo;s day has a fixed number of hours, and every hour spent reconstructing a session is an hour not spent in one. That caps how many sessions a therapist can carry, which caps how fast the company can grow the care it delivers. So documentation load limits capacity. It is also a retention risk, since unpaid evening paperwork wears clinicians down over time.`,
         'l.hard.3':`An AI feature in a clinical context fails on governance long before it fails on usability. Before I designed a screen, the team had to agree who signs the record, what the clinical record needed to contain, and how long a session recording is retained. Faster notes that said less would have moved the metric and damaged the product, so the clinical lead held a veto: a time saving bought with thinner records counted as a failure, not a win.`,
         'l.dk.problem':'Problem', 'l.dk.decision':'Decision', 'l.dk.why':'Why', 'l.dk.evidence':`What it caught`, 'l.dk.result':'Result',
-        'l.d1.title':`LIAM proposes. The clinician decides.`,
+        'l.d1.title':`LIAM drafts and the clinician decides`,
         'l.d1.problem':`If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical record with no clear author is a liability, not a convenience.`,
         'l.d1.decision':`LIAM drafts every required field as a suggestion. A therapist reads, corrects, and submits. Nothing reaches the record unread.`,
         'l.d1.why':`The real design question was what happens the first time it&rsquo;s confidently wrong. That produced four interface rules: every field is a suggestion copied in by hand, never pre-submitted; the source recording stays attached so a therapist can check a line against what was actually said; nothing reaches the record without a person reading it; and an in-flow prompt asks whether the suggestions are still good, so quality drift shows up as a falling answer rate instead of a habit that quietly dies.`,
@@ -1206,7 +1206,7 @@
         'l.recording.p':`The intervention screen, with its programs, targets, and progress per skill, is where a therapist already spends the session. A single mic control sits in the corner of that exact screen, not in a separate &ldquo;documentation&rdquo; tool. Only the therapist is recorded: they narrate what they are doing and how the child responds. The child is never the input. Once recorded, the note surfaces as a waveform with an explicit send action, so the therapist can confirm the capture before moving on. And when an upload fails (clinics have bad Wi-Fi), the interface says so directly, &ldquo;your voice note wasn&rsquo;t sent,&rdquo; with an obvious retry, instead of a spinner that quietly gives up.`,
         'l.cap1':`The intervention screen the therapist is already working in: recording starts from a single control here.`,
         'l.uploads.pull':'Silent failure is worse than an ugly one, especially in a tool handling clinical documentation.',
-        'l.ship2.h':`The draft: a form the therapist edits, not writes`,
+        'l.ship2.h':`The draft, a form the therapist edits instead of writing`,
         'l.payoff.p1':`This is what the two hours collapse into. LIAM turns the audio into a first draft of every required field (health check-in, reinforcers used, challenges observed, session summary, clinical discussion points) each pre-filled and clearly marked as a suggestion, with a one-click copy into the real field. The therapist&rsquo;s job changes from writing the report to editing one: read, correct what&rsquo;s off, keep what&rsquo;s right, submit. Nothing submits itself; the &ldquo;Save&rdquo; action stays with the therapist.`,
         'l.cap4':`The session-note form: every field carries a LIAM-drafted suggestion the therapist reviews and copies in, never submitted on their behalf.`,
         'l.ship3.h':`A feedback loop that keeps trust visible`,
@@ -1267,7 +1267,7 @@
         'l.hard.2':`O número que valia a pena mover era o tempo de documentação por sessão, pelo que está do outro lado: o dia de uma terapeuta tem um número fixo de horas, e cada hora reconstruindo uma sessão é uma hora que não foi em sessão. Isso limita quantas sessões cada terapeuta consegue carregar, o que limita a velocidade com que a empresa consegue crescer o cuidado que entrega. Ou seja, a carga de documentação limita capacidade. Também é um risco de retenção, já que papelada não paga à noite desgasta as clínicas com o tempo.`,
         'l.hard.3':`Uma feature de IA em contexto clínico falha em governança muito antes de falhar em usabilidade. Antes de desenhar uma tela, o time precisava concordar quem assina o registro, o que o registro clínico precisava conter, e por quanto tempo a gravação de uma sessão fica retida. Notas mais rápidas que diziam menos moveriam a métrica e estragariam o produto, então a liderança clínica tinha veto: economia de tempo comprada com registro mais raso contava como fracasso, não como ganho.`,
         'l.dk.problem':'Problema', 'l.dk.decision':'Decisão', 'l.dk.why':'Por quê', 'l.dk.evidence':`O que a rodada pegou`, 'l.dk.result':'Resultado',
-        'l.d1.title':`O LIAM propõe. A clínica decide.`,
+        'l.d1.title':`O LIAM rascunha e a clínica decide`,
         'l.d1.problem':`Se o LIAM rascunha e envia sozinho, a autoria se embaça, e um registro clínico errado sem autor definido é um passivo, não uma conveniência.`,
         'l.d1.decision':`O LIAM rascunha cada campo obrigatório como sugestão. A terapeuta lê, corrige e envia. Nada chega ao registro sem leitura.`,
         'l.d1.why':`A pergunta de design de verdade era o que acontece na primeira vez que ele erra com confiança. Disso saíram quatro regras de interface: cada campo é sugestão copiada à mão, nunca pré-enviada; a gravação de origem fica anexada para o terapeuta conferir uma linha contra o que foi dito; nada chega ao registro sem alguém ler; e um prompt no fluxo pergunta se as sugestões continuam boas, para a degradação aparecer como queda na taxa de resposta em vez de um hábito que morre em silêncio.`,
@@ -1284,7 +1284,7 @@
         'l.recording.p':`A tela de intervenção, com seus programas, metas e progresso por habilidade, é onde o terapeuta já passa a sessão. Um único controle de microfone fica no canto dessa tela exata, não numa ferramenta separada de &ldquo;documentação&rdquo;. Só o terapeuta é gravado: ele narra o que está fazendo e como a criança responde. A criança nunca é a entrada. Depois de gravada, a nota aparece como onda sonora com uma ação explícita de enviar, para o terapeuta confirmar a captura antes de seguir. E quando um upload falha (clínica tem Wi-Fi ruim), a interface diz isso diretamente, &ldquo;sua nota de voz não foi enviada,&rdquo; com um retry óbvio, em vez de um spinner que desiste em silêncio.`,
         'l.cap1':'A tela de intervenção onde o terapeuta já está trabalhando: a gravação começa por um único controle aqui.',
         'l.uploads.pull':'Falha silenciosa é pior que falha feia, especialmente numa ferramenta que lida com documentação clínica.',
-        'l.ship2.h':`O rascunho: um formulário que o terapeuta edita, não escreve`,
+        'l.ship2.h':`O rascunho, um formulário que o terapeuta edita em vez de escrever`,
         'l.payoff.p1':`É nisso que as duas horas colapsam. O LIAM transforma o áudio num primeiro rascunho de cada campo obrigatório (check-in de saúde, reforçadores usados, desafios observados, resumo da sessão, pontos de discussão clínica) cada um pré-preenchido e claramente marcado como sugestão, com cópia de um clique para o campo real. O trabalho do terapeuta muda de escrever o relatório para editar um: ler, corrigir o que está errado, manter o que está certo, enviar. Nada se envia sozinho; a ação de &ldquo;Salvar&rdquo; fica com o terapeuta.`,
         'l.cap4':'O formulário de nota de sessão: todo campo carrega uma sugestão rascunhada pelo LIAM que o terapeuta revisa e copia, nunca enviada em nome dele.',
         'l.ship3.h':`Um loop de feedback que mantém a confiança visível`,

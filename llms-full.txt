@@ -94,15 +94,19 @@ AI
 
 LIAM drafts clinical records, and the Safe Site Detector gives a verdict that states only what was verified.
 
+Read the Detector case AI challenge champion
+
 ### In my process
 
 qa-design is an AI skill I built that does my design QA. It was one of 4 champions out of 353 prototypes.
 
-AI challenge champion
+Read the full note
 
 ### For AI readers
 
 Pages structured so that the AI assistants people now ask before they buy quote them correctly. This site is built that way too.
+
+See how this site is built
 
 What people say
 
@@ -234,7 +238,7 @@ I joined Genial Care, an ABA therapy platform for autism care, as its first Seni
 
 **01** · Why it was hard
 
-## The bottleneck wasn’t the app. It was scheduling.
+## The real bottleneck was scheduling
 
 **Good content, almost no opens.** The app was full of good material about autism care and almost nobody opened it. Underneath, the actual work (building every family’s weekly therapy schedule, dozens of therapists and time slots) was happening by hand. Nothing was centralized; every reschedule was a phone call.
 
@@ -248,7 +252,7 @@ I joined Genial Care, an ABA therapy platform for autism care, as its first Seni
 
 1
 
-### Give families a reason to act, not just read
+### Give families something to do in the app
 
 Problem
 
@@ -276,7 +280,7 @@ Families used it immediately, and cancellations started arriving through the app
 
 2
 
-### The funnel said what changed. Interviews said why.
+### Use interviews to explain what the funnel showed
 
 Problem
 
@@ -454,7 +458,7 @@ An AI feature in a clinical context fails on governance long before it fails on 
 
 **02** · Decision: LIAM proposes, the clinician decides 1
 
-### LIAM proposes. The clinician decides.
+### LIAM drafts and the clinician decides
 
 Problem
 
@@ -518,7 +522,7 @@ The intervention screen, with its programs, targets, and progress per skill, is 
 
 The intervention screen the therapist is already working in: recording starts from a single control here.
 
-### The draft: a form the therapist edits, not writes
+### The draft, a form the therapist edits instead of writing
 
 This is what the two hours collapse into. LIAM turns the audio into a first draft of every required field (health check-in, reinforcers used, challenges observed, session summary, clinical discussion points) each pre-filled and clearly marked as a suggestion, with a one-click copy into the real field. The therapist’s job changes from writing the report to editing one: read, correct what’s off, keep what’s right, submit. Nothing submits itself; the “Save” action stays with the therapist.
 
@@ -648,7 +652,7 @@ I spent time with store operators asking where an order actually stops and what 
 
 **02** · Decision: three roles, not one primary user 1
 
-### One platform, three homes, one order
+### One platform with a home for each of the three roles
 
 Problem
 
@@ -728,7 +732,7 @@ Whoever answers a customer call needs the whole story in seconds: the SLA countd
 
 The order page, for the moment a delivery turns into a phone call.
 
-### The exceptions are the product
+### Designing for the exceptions
 
 In logistics, the exceptions decide whether an operator trusts the screen or works around it. Each of these four replaced something that used to be a phone call.
 
@@ -752,7 +756,7 @@ Four of the 15 statuses in the shipped platform: the ones that replaced the most
 
 **05** · Rollout, store by store
 
-## The release wasn’t a date. It was a sequence
+## We released it store by store
 
 The flagship store went first, alone, watched daily until a full week passed without a new corner case. Then waves of about twenty stores every two weeks, close enough that problems were watched instead of reported. Three months of rollout and daily hypercare, then occasional tickets.
 
@@ -760,7 +764,7 @@ Each wave surfaced cases the first version didn’t handle, and each became a st
 
 **06** · Impact
 
-## The operation didn’t slow down. Even as the load went up
+## The operation didn’t slow down as the load went up
 
 Three months after rollout, the platform was running the two-hour promise across 80+ stores on more volume than the operation had ever handled. Operators stopped keeping parallel spreadsheets, and a failed delivery went from invisible to a status with a next step.
 
@@ -902,7 +906,7 @@ Changing the meaning of “success” across three products became one edit. Add
 
 **03** · Decision: governance is part of the deliverable 2
 
-### A library without governance is just a folder
+### Ship governance together with the library
 
 Problem
 

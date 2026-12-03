@@ -857,7 +857,7 @@
     "@id": "https://cannalongadesign.github.io/#website"
    },
    "inLanguage": "en",
-   "dateModified": "2026-11-24",
+   "dateModified": "2026-12-03",
    "image": "https://cannalongadesign.github.io/assets/card-kruzer.webp",
    "about": {
     "@type": "SoftwareApplication",
@@ -974,7 +974,7 @@
   <div class="col reveal">
     <span class="stage-label" id="s02"><b>02</b> &middot; <span data-i18n="k.ix.2">Decision: three roles, not one primary user</span></span>
     <div class="decision">
-      <div class="decision-head"><span class="dn">1</span><h3 data-i18n="k.d1.title">One platform, three homes, one order</h3></div>
+      <div class="decision-head"><span class="dn">1</span><h3 data-i18n="k.d1.title">One platform with a home for each of the three roles</h3></div>
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="k.dk.problem">Problem</span><p class="dv" data-i18n="k.d1.problem">&ldquo;Design it for the store operator and the rest will adapt&rdquo; was a perfectly reasonable default. Most fulfillment tools pick one job and make the other two adapt to it.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="k.dk.decision">Decision</span><p class="dv" data-i18n="k.d1.decision">Design for three jobs at once. A store sees its own queue, the distribution center sees every store plus where the day is going wrong, the driver gets one unambiguous stop. Same order, same statuses, same colors, different first screen.</p></div>
@@ -985,7 +985,7 @@
   </div>
 
   <div class="col reveal">
-    <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="k.ix.3">The store board</span></span>
+    <span class="stage-label same" id="s03"><b>03</b> &middot; <span data-i18n="k.ix.3">The store board</span></span>
     <h2 data-i18n="k.d2.title">The store board, shaped by the first delivery round</h2>
     <p data-i18n="k.d2.decision">After the first round of deliveries, store operators came back with two requests. &ldquo;I need to see the invoice number on the card, fast, to move my process along&rdquo;: the fiscal invoice was what they looked up most, so it moved onto the card. &ldquo;I need the most-late orders at the top, shouting on the screen, so I know what to prioritize&rdquo;: lateness became the sort order and the loudest thing on the card, with time in status in red at the top, the remaining SLA on the pill and the carrier logo last.</p>
   </div>
@@ -1010,7 +1010,7 @@
   </figure>
 
   <div class="col reveal">
-    <span class="stage-label" id="s04"><b>04</b> &middot; <span data-i18n="k.ix.4">What shipped: the screens</span></span>
+    <span class="stage-label same" id="s04"><b>04</b> &middot; <span data-i18n="k.ix.4">What shipped: the screens</span></span>
     <h2 data-i18n="k.h2.shipped">What shipped: the screens</h2>
     <p data-i18n="k.shipped.intro">Below, the store and distribution-center homes and the exceptions they share. The driver&rsquo;s side is one stop at a time, and I walk through it on a call.</p>
     <h3 class="card-h" data-i18n="k.h2.s05">The distribution center: every store, and the numbers that say where the day is going wrong</h3>
@@ -1059,7 +1059,7 @@
   </figure>
 
   <div class="col reveal">
-    <h3 class="card-h" data-i18n="k.h2.s05d">The exceptions are the product</h3>
+    <h3 class="card-h" data-i18n="k.h2.s05d">Designing for the exceptions</h3>
     <p data-i18n="k.s05.p5">In logistics, the exceptions decide whether an operator trusts the screen or works around it. Each of these four replaced something that used to be a phone call.</p>
   </div>
 
@@ -1086,15 +1086,15 @@
   </figure>
 
   <div class="col reveal">
-    <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="k.ix.5">Rollout, store by store</span></span>
-    <h2 data-i18n="k.h2.s06">The release wasn’t a date. It was a sequence</h2>
+    <span class="stage-label same" id="s05"><b>05</b> &middot; <span data-i18n="k.ix.5">Rollout, store by store</span></span>
+    <h2 data-i18n="k.h2.s06">We released it store by store</h2>
     <p data-i18n="k.s06.p1">The flagship store went first, alone, watched daily until a full week passed without a new corner case. Then waves of about twenty stores every two weeks, close enough that problems were watched instead of reported. Three months of rollout and daily hypercare, then occasional tickets.</p>
     <p data-i18n="k.s06.p2">Each wave surfaced cases the first version didn&rsquo;t handle, and each became a state or a rule. &ldquo;Returning to store&rdquo; is the one I&rsquo;d point to. When a driver couldn&rsquo;t deliver, the operator had to cancel the ride in the Uber app, request a new one to bring the package back and track the driver in the app by hand. We built that return into the platform: when a delivery fails, the trip back is created automatically and the operator follows it on the panel.</p>
   </div>
 
   <div class="col reveal">
     <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="k.ix.6">Impact</span></span>
-    <h2 data-i18n="k.h2.s07">The operation didn&rsquo;t slow down. Even as the load went up</h2>
+    <h2 data-i18n="k.h2.s07">The operation didn’t slow down as the load went up</h2>
     <p data-i18n="k.s07.p1">Three months after rollout, the platform was running the two-hour promise across 80+ stores on more volume than the operation had ever handled. Operators stopped keeping parallel spreadsheets, and a failed delivery went from invisible to a status with a next step.</p>
     <div class="metrics-strip">
       <div class="m"><div class="num">80+ stores</div><div class="label" data-i18n="k.m0">Rolled out in waves over three months, running the two-hour promise on top of Fast Shop&rsquo;s existing 22,000+ SKU catalog</div></div>
@@ -1274,7 +1274,7 @@
         'k.hard.3':`I spent time with store operators asking where an order actually stops and what happens when a delivery fails. The honest answer was a manual loop: cancel the ride in the courier app, request a new one, track the driver by hand. Two things couldn&rsquo;t change: the carrier integrations and the fiscal documents every order carries.`,
         'k.tk.s01':`The win wasn&rsquo;t a rate. It was that a failed delivery finally had a name and a next step.`,
         'k.dk.problem':'Problem', 'k.dk.decision':'Decision', 'k.dk.why':'Why', 'k.dk.argument':`What won the argument`, 'k.dk.evidence':`What it caught`, 'k.dk.result':'Result',
-        'k.d1.title':`One platform, three homes, one order`,
+        'k.d1.title':`One platform with a home for each of the three roles`,
         'k.d1.problem':`&ldquo;Design it for the store operator and the rest will adapt&rdquo; was a perfectly reasonable default. Most fulfillment tools pick one job and make the other two adapt to it.`,
         'k.d1.decision':`Design for three jobs at once. A store sees its own queue, the distribution center sees every store plus where the day is going wrong, the driver gets one unambiguous stop. Same order, same statuses, same colors, different first screen.`,
         'k.d1.why':`The store needs to clear the queue before the courier arrives, the distribution center needs to route around what&rsquo;s about to breach, and the driver needs one clear next stop. Holding all three decided what goes first on a card and what earns an alert.`,
@@ -1316,7 +1316,7 @@
         'k.an4.3':`History as a timeline, newest first, each step with a plain-language line an operator can read aloud on the phone.`,
         'k.an4.4':`Comments with attachments on the order itself, so a screenshot of the customer’s message travels with the delivery.`,
         'k.an4.c':`The order page, for the moment a delivery turns into a phone call.`,
-        'k.h2.s05d':`The exceptions are the product`,
+        'k.h2.s05d':`Designing for the exceptions`,
         'k.s05.p5':`In logistics, the exceptions decide whether an operator trusts the screen or works around it. Each of these four replaced something that used to be a phone call.`,
         'k.st1.h':`The driver took the package and the ride never started`,
         'k.st1.p':`Who has it, what car, a plain sentence saying the ride hasn&rsquo;t begun, and tracking one click away. Used to be a call to the carrier.`,
@@ -1327,11 +1327,11 @@
         'k.st4.h':`Someone still needs a spreadsheet`,
         'k.st4.p':`Exports stayed, with one guardrail: with nothing selected, the dialog says all 104 orders are about to be exported. Parallel spreadsheets falling out of use became our adoption signal.`,
         'k.states.c':`Four of the 15 statuses in the shipped platform: the ones that replaced the most phone calls.`,
-        'k.h2.s06':`The release wasn’t a date. It was a sequence`,
+        'k.h2.s06':`We released it store by store`,
         'k.s06.p1':`The flagship store went first, alone, watched daily until a full week passed without a new corner case. Then waves of about twenty stores every two weeks, close enough that problems were watched instead of reported. Three months of rollout and daily hypercare, then occasional tickets.`,
         'k.s06.p2':`Each wave surfaced cases the first version didn&rsquo;t handle, and each became a state or a rule. &ldquo;Returning to store&rdquo; is the one I&rsquo;d point to. When a driver couldn&rsquo;t deliver, the operator had to cancel the ride in the Uber app, request a new one to bring the package back and track the driver in the app by hand. We built that return into the platform: when a delivery fails, the trip back is created automatically and the operator follows it on the panel.`,
         'k.tk.s06':`The difference between an operator trusting the screen and working around it is usually one unhandled case.`,
-        'k.h2.s07':`The operation didn&rsquo;t slow down. Even as the load went up`,
+        'k.h2.s07':`The operation didn’t slow down as the load went up`,
         'k.s07.p1':`Three months after rollout, the platform was running the two-hour promise across 80+ stores on more volume than the operation had ever handled. Operators stopped keeping parallel spreadsheets, and a failed delivery went from invisible to a status with a next step.`,
         'k.m0':`Rolled out in waves over three months, running the two-hour promise on top of Fast Shop&rsquo;s existing 22,000+ SKU catalog`,
         'k.m1':`Time to detect an at-risk order: before, whenever someone happened to notice; after, the moment it enters &ldquo;Late&rdquo;`,
@@ -1392,7 +1392,7 @@
         'k.hard.3':`Passei um tempo com operadores de loja perguntando onde um pedido de fato para e o que acontece quando uma entrega falha. A resposta honesta era um ciclo manual: cancelar a corrida no app de entregas, pedir outra, acompanhar o motorista na mão. Duas coisas não podiam mudar: as integrações com transportadoras e os documentos fiscais de cada pedido.`,
         'k.tk.s01':`O ganho não foi uma taxa. Foi uma entrega falha finalmente ter nome e próximo passo.`,
         'k.dk.problem':'Problema', 'k.dk.decision':'Decisão', 'k.dk.why':'Por quê', 'k.dk.argument':`O que venceu a discussão`, 'k.dk.evidence':`O que a rodada pegou`, 'k.dk.result':'Resultado',
-        'k.d1.title':`Uma plataforma, três casas, um pedido`,
+        'k.d1.title':`Uma plataforma com uma home para cada um dos três papéis`,
         'k.d1.problem':`&ldquo;Desenha para o operador da loja e o resto se adapta&rdquo; era um padrão perfeitamente razoável. A maioria das ferramentas de fulfillment escolhe um trabalho e obriga os outros dois a se adaptar.`,
         'k.d1.decision':`Desenhar para três trabalhos ao mesmo tempo. A loja vê a própria fila, o centro de distribuição vê todas as lojas mais onde o dia está dando errado, o motorista recebe uma única parada sem ambiguidade. Mesmo pedido, mesmos status, mesmas cores, primeira tela diferente.`,
         'k.d1.why':`A loja precisa limpar a fila antes de o entregador chegar, o centro de distribuição precisa desviar do que está prestes a estourar, e o motorista precisa de um próximo destino claro. Segurar os três decidiu o que vem primeiro no card e o que merece um alerta.`,
@@ -1434,7 +1434,7 @@
         'k.an4.3':`Histórico como linha do tempo, o mais recente primeiro, cada passo com uma frase simples que o operador consegue ler em voz alta no telefone.`,
         'k.an4.4':`Comentários com anexos no próprio pedido, para o print da mensagem do cliente viajar junto com a entrega.`,
         'k.an4.c':`A página do pedido, para o momento em que uma entrega vira um telefonema.`,
-        'k.h2.s05d':`As exceções são o produto`,
+        'k.h2.s05d':`Desenhando para as exceções`,
         'k.s05.p5':`Em logística, são as exceções que decidem se o operador confia na tela ou trabalha por fora dela. Cada um destes quatro substituiu algo que antes era um telefonema.`,
         'k.st1.h':`O motorista pegou o pacote e a corrida nunca começou`,
         'k.st1.p':`Quem está com o pedido, qual carro, uma frase simples dizendo que a corrida não começou, e o rastreio a um clique. Antes era uma ligação para a transportadora.`,
@@ -1445,11 +1445,11 @@
         'k.st4.h':`Alguém ainda precisa de uma planilha`,
         'k.st4.p':`As exportações ficaram, com um guardrail: sem nada selecionado, o diálogo avisa que os 104 pedidos vão ser exportados. As planilhas paralelas caindo em desuso viraram nosso sinal de adoção.`,
         'k.states.c':`Quatro dos 15 status da plataforma entregue: os que mais substituíram telefonemas.`,
-        'k.h2.s06':`O lançamento não foi uma data. Foi uma sequência`,
+        'k.h2.s06':`Lançamos loja por loja`,
         'k.s06.p1':`A loja principal foi primeiro, sozinha, acompanhada todo dia até passar uma semana inteira sem um caso novo. Depois, ondas de cerca de vinte lojas a cada duas semanas, perto o bastante para os problemas serem vistos em vez de reportados. Três meses de rollout e acompanhamento diário, depois chamados ocasionais.`,
         'k.s06.p2':`Cada onda revelou casos que a primeira versão não tratava, e cada um virou um estado ou uma regra. &ldquo;Retornando à loja&rdquo; é o que eu apontaria. Quando o entregador não conseguia entregar, o operador precisava cancelar a corrida no app da Uber, pedir outra para o pacote voltar e acompanhar o motorista no app, na mão. Construímos esse retorno dentro da plataforma: quando uma entrega falha, a volta é criada automaticamente e o operador acompanha no painel.`,
         'k.tk.s06':`A diferença entre um operador confiar na tela e trabalhar por fora dela costuma ser um caso não tratado.`,
-        'k.h2.s07':`A operação não desacelerou. Mesmo com a carga subindo`,
+        'k.h2.s07':`A operação não desacelerou com a carga subindo`,
         'k.s07.p1':`Três meses depois do rollout, a plataforma rodava a promessa de duas horas em 80+ lojas, com mais volume do que a operação já tinha lidado. Os operadores pararam de manter planilhas paralelas, e uma entrega falha deixou de ser invisível para virar um status com próximo passo.`,
         'k.m0':`Lançado em ondas ao longo de três meses, rodando a promessa de duas horas sobre o catálogo de 22.000+ SKUs da Fast Shop`,
         'k.m1':`Tempo para detectar um pedido em risco: antes, quando alguém percebia; depois, no instante em que ele entra em &ldquo;Atrasado&rdquo;`,

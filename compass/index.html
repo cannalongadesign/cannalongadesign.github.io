@@ -857,7 +857,7 @@
     "@id": "https://cannalongadesign.github.io/#website"
    },
    "inLanguage": "en",
-   "dateModified": "2026-11-24",
+   "dateModified": "2026-12-03",
    "image": "https://cannalongadesign.github.io/assets/card-compass.webp",
    "about": {
     "@type": "CreativeWork",
@@ -969,7 +969,7 @@
   </div>
 
   <div class="col reveal">
-    <span class="stage-label" id="s02"><b>02</b> &middot; <span data-i18n="c.ix.2">Decision: only the semantic layer ships</span></span>
+    <span class="stage-label same" id="s02"><b>02</b> &middot; <span data-i18n="c.ix.2">Decision: only the semantic layer ships</span></span>
     <div class="decision">
       <div class="decision-head"><span class="dn">1</span><h3 data-i18n="c.d1.title">Only the semantic layer is allowed in a design file</h3></div>
       <div class="decision-body">
@@ -984,7 +984,7 @@
   <div class="col reveal">
     <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="c.ix.3">Decision: governance is part of the deliverable</span></span>
     <div class="decision">
-      <div class="decision-head"><span class="dn">2</span><h3 data-i18n="c.d2.title">A library without governance is just a folder</h3></div>
+      <div class="decision-head"><span class="dn">2</span><h3 data-i18n="c.d2.title">Ship governance together with the library</h3></div>
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="c.dk.problem">Problem</span><p class="dv" data-i18n="c.d2.problem">The part teams skip is the part that decides whether the system is alive in a year. A component nobody owns rots; a library with no rule against &ldquo;just one more variant&rdquo; drifts back into a folder.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="c.dk.decision">Decision</span><p class="dv" data-i18n="c.d2.decision">Ship rules with the files, not after them: a new component has to prove it appears in at least two products, a change to a semantic token goes through review because it moves everything downstream, and anything deprecated gets a removal date instead of sitting there forever. Documentation counts as part of the component: a &ldquo;use this when&rdquo; that doesn&rsquo;t exist is a component that will be misused.</p></div>
@@ -1236,7 +1236,7 @@
         'c.d1.decision':`Split three layers. Primitive: raw values like <em>blue-500</em>, <em>space-4</em>, referenced but never designed with directly. Semantic: what a value means (<em>action-primary</em>, <em>status-success</em>), the only layer a designer or engineer touches. Component: rare, purpose-built overrides.`,
         'c.d1.why':`Asking &ldquo;what breaks if we rebrand, or add dark mode&rdquo; early is what forced the token layer to exist before the components. A system that can&rsquo;t survive a color change was never a system.`,
         'c.d1.result':`Changing the meaning of &ldquo;success&rdquo; across three products became one edit. Adding a density mode became a token set. A new designer can read a file and understand why a color is there.`,
-        'c.d2.title':`A library without governance is just a folder`,
+        'c.d2.title':`Ship governance together with the library`,
         'c.d2.problem':`The part teams skip is the part that decides whether the system is alive in a year. A component nobody owns rots; a library with no rule against &ldquo;just one more variant&rdquo; drifts back into a folder.`,
         'c.d2.decision':`Ship rules with the files, not after them: a new component has to prove it appears in at least two products, a change to a semantic token goes through review because it moves everything downstream, and anything deprecated gets a removal date instead of sitting there forever. Documentation counts as part of the component: a &ldquo;use this when&rdquo; that doesn&rsquo;t exist is a component that will be misused.`,
         'c.d2.why':`I asked engineers what they were actually missing when a spec arrived, and the answers shaped the documentation more than any design-system article did.`,
@@ -1320,7 +1320,7 @@
         'c.d1.decision':`Separar três camadas. Primitiva: valores brutos como <em>blue-500</em>, <em>space-4</em>, referenciados mas nunca usados diretamente no design. Semântica: o que um valor significa (<em>action-primary</em>, <em>status-success</em>), a única camada que designer ou engenheiro toca. Componente: overrides raros, com propósito.`,
         'c.d1.why':`Perguntar &ldquo;o que quebra se a gente mudar a marca, ou adicionar dark mode&rdquo; cedo é o que obrigou a camada de tokens a existir antes dos componentes. Um sistema que não sobrevive a uma troca de cor nunca foi um sistema.`,
         'c.d1.result':`Mudar o significado de &ldquo;sucesso&rdquo; nos três produtos virou uma edição. Adicionar um modo de densidade virou um conjunto de tokens. Um designer novo consegue ler um arquivo e entender por que aquela cor está ali.`,
-        'c.d2.title':`Biblioteca sem governança é só uma pasta`,
+        'c.d2.title':`Entregar a governança junto com a biblioteca`,
         'c.d2.problem':`A parte que os times pulam é a que decide se o sistema estará vivo daqui a um ano. Um componente sem dono apodrece; uma biblioteca sem regra contra &ldquo;só mais uma variante&rdquo; volta a ser uma pasta.`,
         'c.d2.decision':`Entregar regras junto com os arquivos, não depois: um componente novo precisa provar que aparece em pelo menos dois produtos, uma mudança em token semântico passa por revisão porque move tudo abaixo dela, e o que é descontinuado ganha data de remoção em vez de ficar ali para sempre. Documentação conta como parte do componente: um &ldquo;use quando&rdquo; que não existe é um componente que vai ser mal usado.`,
         'c.d2.why':`Perguntei aos engenheiros o que realmente faltava quando uma especificação chegava, e as respostas moldaram a documentação mais do que qualquer artigo sobre design system.`,

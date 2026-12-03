@@ -50,10 +50,10 @@ mark.hl,.quote strong{
 
 /* ---------- the corner arrow ----------
    Every clickable card carries the same ↗ in a circle. On hover it turns acid, everywhere:
-   case cards on the home, the AI tiles and the callouts inside the cases. */
-a.card .card-media::after,a.callout::after,.ai-tile::after{transition:opacity .2s ease, transform .2s ease, background-color .2s ease, color .2s ease;}
-a.card:hover .card-media::after,a.callout:hover::after,.ai-tile:hover::after,
-a.card:focus-visible .card-media::after,a.callout:focus-visible::after,.ai-tile:focus-visible::after{
+   case cards on the home and the callouts inside the cases. */
+a.card .card-media::after,a.callout::after{transition:opacity .2s ease, transform .2s ease, background-color .2s ease, color .2s ease;}
+a.card:hover .card-media::after,a.callout:hover::after,
+a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
   opacity:1; background-color:var(--acid); color:var(--ink);
 }
 
@@ -97,7 +97,7 @@ a.card:focus-visible .card-media::after,a.callout:focus-visible::after,.ai-tile:
 /* Pick & Pack: the corner arrow sits on the monitor, so it gets a solid ground */
 a.card .card-media.coral::after{opacity:1; background:var(--paper);}
 /* on touch screens the corner arrow is a hover hint with nothing to hover; it also slid under the back-to-top button */
-@media (max-width:820px){ a.card .card-media::after,.ai-tile::after{display:none;} }
+@media (max-width:820px){ a.card .card-media::after{display:none;} }
 /* nothing may push the page wider than the screen */
 html,body{overflow-x:clip;}
 .card-media{contain:paint;}
@@ -125,3 +125,14 @@ html,body{overflow-x:clip;}
 .card-media.ink::after{content:''; position:absolute; inset:0; z-index:1; border:1px solid #cbc7bc; border-radius:inherit; pointer-events:none;}
 /* printing never waits for a block to scroll in */
 @media print{ .reveal,.js .reveal{opacity:1 !important; transform:none !important;} }
+
+/* ---------- case and AI pages: small print like the home ----------
+   DM Sans, sentence case, no numbers. Numbers stay only where order is real (steps, pins on a screen). */
+:is(.article-hero,.article-body) :is(.kicker,.updated,.meta-item .k,.tldr .k,.tldr dt,.index .k,.decision-row .dk,.receipts b,.compare .k,.ai-card .k,.award,.cat),
+.flow figcaption{font-family:inherit; font-size:13.5px; font-weight:500; letter-spacing:-.005em; text-transform:none;}
+.article-body .index li a::before{content:none;}
+.article-body .decision-head .dn{display:none;}
+.article-body .stage-label b{display:none;}
+.article-body .stage-label span{font-size:15px; font-weight:500; letter-spacing:-.01em; text-transform:none; line-height:1.4;}
+.article-body .stage-label.same span{display:none;}   /* the heading right below already says it */
+@media (max-width:1099px){ .article-body .case-intro > .index{width:100%;} }   /* auto margins in a flex column shrank it to its text */
