@@ -893,6 +893,90 @@
 }
 </script>
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants (llms.txt)">
+<style>
+/* ===== SPIKE v2: section openers in the cover's language (throwaway) ===== */
+/* the section's own heading sits on the panel: one title, no repeats */
+.chapter{position:relative; overflow:hidden; border-radius:18px; margin:var(--sp-9) 0 var(--sp-5); padding:clamp(24px,3.4vw,36px);
+  min-height:150px; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; background:#14140f; color:#f7f6f1;}
+.chapter::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/luz-compass.jpg) right center / cover no-repeat;}
+.chapter.flip::before{transform:scaleY(-1);}
+.chapter > *{position:relative; z-index:1;}
+.chapter .ck{font-size:13.5px; font-weight:500; color:rgba(247,246,241,.72);}
+.article-body .chapter h2{margin:0 !important; color:#f7f6f1; max-width:20ch; text-wrap:balance;}
+.stage-label:has(+ .chapter){height:0; margin:0; padding:0; border:0; overflow:hidden;}   /* stays in place: the index reads where each section starts */
+@media (max-width:700px){ .chapter{min-height:132px;} .chapter::before{background-size:auto 100%; background-position:74% center;} }
+/* phones: where am I, and a way to jump */
+.where{position:fixed; left:12px; right:12px; top:84px; z-index:95; display:none; align-items:center; gap:10px; padding:6px 6px 6px 16px;
+  background:rgba(238,235,228,.94); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:100px;
+  transform:translateY(-8px); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;}
+.where.on{opacity:1; transform:none; pointer-events:auto;}
+.where.bare{left:auto; padding-left:6px;} .where.bare .now{display:none;}
+.where .now{flex:1; min-width:0; font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.where button{flex:none; min-height:36px; padding:0 14px; border:0; border-radius:100px; background:var(--ink); color:#f7f6f1; font:inherit; font-size:13px; font-weight:700; cursor:pointer;}
+.where-list{position:fixed; left:12px; right:12px; top:136px; z-index:96; display:none; padding:8px; background:#f7f6f1; border:1px solid var(--line); border-radius:18px; box-shadow:0 12px 32px rgba(20,20,15,.14);}
+.where-list.open{display:block;}
+.where-list a{display:block; padding:12px; border-radius:10px; font-size:15px; color:var(--ink);}
+.where-list a.cur{background:var(--paper-2); font-weight:700;}
+@media (max-width:820px){ .where{display:flex;} }
+@media (prefers-reduced-motion:reduce){ .where{transition:none;} }
+</style>
+<style>
+/* ===== SPIKE v3: one system ===== */
+/* rhythm: every section opens the same way, at the same distance */
+.article-body .chapter{margin:var(--sp-9) 0 var(--sp-5); min-height:136px;}
+.article-body .stage-label{height:0; margin:0; padding:0; border:0; overflow:hidden;}
+/* one surface: paper-2, filled, no outline, the same corner everywhere */
+.article-body .tldr{background:var(--paper-2) !important; border:0 !important; border-radius:18px;}
+.article-body .decision{margin:0 0 var(--sp-6); border:0; border-radius:18px; background:var(--paper-2); padding:0;}
+.article-body .decision-row{border-color:rgba(20,20,15,.1);}
+.article-body .decision-row:last-child{border-bottom:0;}
+.article-body .shot .frame,.article-body .shot .stage{border:0 !important; border-radius:18px;}
+.article-body .note{border-radius:18px; margin:var(--sp-5) 0;}
+/* one running text: the decision rows read like the rest of the case */
+.article-body .decision-row .dv{font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink-2);}
+.article-body .decision-row .dk{color:var(--ink); font-weight:700;}
+/* below the panels, one smaller heading level */
+.article-body .col > h2:not(.chapter h2), .article-body h3{font-size:clamp(20px,2.2vw,24px); line-height:1.2; letter-spacing:-.03em; margin:var(--sp-6) 0 var(--sp-3);}
+.article-body .chapter + p{margin-top:0;}
+.article-body .shot{margin-top:var(--sp-5); margin-bottom:var(--sp-6);}
+</style>
+<style>
+/* ===== SPIKE v4: the case's own cover banner (throwaway) ===== */
+/* tag, title and subtitle inside one dark cover with the case light; the facts stay on paper below */
+.article-hero{padding-top:112px !important;}
+.hero-banner{position:relative; overflow:hidden; border-radius:18px; background:#14140f; color:#f7f6f1;
+  min-height:clamp(340px,30vw,440px); padding:clamp(28px,4.4vw,56px); display:flex; flex-direction:column; justify-content:center;
+  margin-bottom:var(--sp-6);}
+.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/hero-compass.jpg) right center / cover no-repeat;}
+.hero-banner > *{position:relative; z-index:1;}
+.hero-banner .kicker{background:transparent; color:rgba(247,246,241,.72); padding:0; border-radius:0; margin-bottom:0;
+  font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
+.hero-banner .kicker-row{margin-bottom:14px;}
+.article-hero .hero-banner h1{color:#f7f6f1; max-width:17ch; margin-bottom:var(--sp-4);}
+.article-hero .hero-banner .dek{color:rgba(247,246,241,.78); max-width:46ch; margin-bottom:0;}
+@media (max-width:700px){
+  .article-hero{padding-top:92px !important;}
+  /* phones: same space above and below the text; the light comes in from the right, dimmed behind the words */
+  .hero-banner{min-height:0; padding:28px 22px; justify-content:center;}
+  .hero-banner::before{background-size:cover; background-position:78% center;}
+  .hero-banner::after{content:''; position:absolute; inset:0; z-index:0; background:linear-gradient(90deg,rgba(20,20,15,.92) 0%,rgba(20,20,15,.7) 55%,rgba(20,20,15,.15) 100%);}
+  .article-hero .hero-banner h1{font-size:clamp(30px,8.4vw,38px);}
+}
+</style>
+<style>
+/* SPIKE v5: each case has its own light shape; on phones keep the light's side in view and dim only behind the words */
+@media (max-width:700px){
+  .hero-banner::before{background-position:100% center;}
+  /* Compass: the halo is wide, so on phones it sits partly past the right edge, clear of the title */
+  .hero-banner::before{background-size:auto 100%; background-position:calc(100% + 90px) center;}
+  .hero-banner::after{background:linear-gradient(90deg,rgba(20,20,15,.92) 0%,rgba(20,20,15,.82) 50%,rgba(20,20,15,.45) 80%,rgba(20,20,15,.1) 100%);}
+}
+</style>
+<style>
+/* v36 refine: the opening ends closer to the reading */
+.article-hero{padding-bottom:32px !important;}
+.article-body{padding-top:0 !important;}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
 </head>
 <body>
@@ -918,9 +1002,11 @@
 <p class="print-url">https://cannalongadesign.github.io/compass/</p>
 <header class="article-hero">
   <div class="col">
-    <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Case study · Design Systems · Enterprise platform</span></div>
+    <div class="hero-banner">
+    <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Design Systems · Enterprise platform</span></div>
     <h1 data-i18n="hero.h1">Compass: from one-off screens to a system three teams could build on</h1>
     <p class="dek" data-i18n="hero.dek">Before Compass, every screen at Kruzer was rebuilt from zero and nothing quite agreed with anything else. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.</p>
+    </div>
     <div class="meta-row">
       <div class="meta-item"><div class="k" data-i18n="meta.role">Role</div><div class="v" data-i18n="meta.v.role">Senior Product Designer</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.team">Team</div><div class="v" data-i18n="meta.team.v">PM · Eng teams · Design</div></div>
@@ -961,7 +1047,7 @@
     <p class="lead" data-i18n="c.lead">Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop’s fulfillment operation. It started as a way to stop rebuilding the same status pill for the third time, and ended up as the layer that let three products stay coherent while the platform scaled to 80+ stores.</p>
 
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="c.ix.1">Why it was hard</span></span>
-    <h2 data-i18n="c.h2.before">Before: everything took longer than it should</h2>
+    <div class="chapter"><div class="ck" data-i18n="c.ix.1">Why it was hard</div><h2 data-i18n="c.h2.before">Before: everything took longer than it should</h2></div>
     <p data-i18n="c.before.p1">There was no shared foundation. Every new screen started from an empty frame, so the same components were redrawn over and over with small differences nobody had decided on: the primary button was one shade of blue in the queue and another in the order detail. Design took longer because nothing could be reused, engineering took longer because every handoff described a slightly new component, and review cycles took longer because most comments were about inconsistencies, not whether the solution was right.</p>
     <p data-i18n="c.before.p2">No one funds tidiness, so the pointer I argued for was delivery speed: how long a change takes to get from decision to production, across three products on the same platform. That framing can be proven wrong (if cycle time didn&rsquo;t move, Compass was an expensive preference), and tying it to a number engineering already tracked meant I was accountable to their measurement, not my own.</p>
     <p data-i18n="c.before.p3">A design system that designers love and engineers route around is a failed one, so the founding conversation was with the people who would consume it: who owns a component once it exists, what a handoff needs to contain to stop being re-negotiated, and who is allowed to say no to a new variant. Settling those before the library had anything in it was the only moment that conversation was cheap.</p>
@@ -970,8 +1056,8 @@
 
   <div class="col reveal">
     <span class="stage-label same" id="s02"><b>02</b> &middot; <span data-i18n="c.ix.2">Decision: only the semantic layer ships</span></span>
-    <div class="decision">
-      <div class="decision-head"><span class="dn">1</span><h3 data-i18n="c.d1.title">Only the semantic layer is allowed in a design file</h3></div>
+    <div class="chapter flip"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="c.d1.title">Only the semantic layer is allowed in a design file</h2></div><div class="decision">
+      
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="c.dk.problem">Problem</span><p class="dv" data-i18n="c.d1.problem">Naming tokens after what they look like (<em>blue-500</em>) tells you nothing about when to use them. People guess, and the guessing is where inconsistency comes back in.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="c.dk.decision">Decision</span><p class="dv" data-i18n="c.d1.decision">Split three layers. Primitive: raw values like <em>blue-500</em>, <em>space-4</em>, referenced but never designed with directly. Semantic: what a value means (<em>action-primary</em>, <em>status-success</em>), the only layer a designer or engineer touches. Component: rare, purpose-built overrides.</p></div>
@@ -983,8 +1069,8 @@
 
   <div class="col reveal">
     <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="c.ix.3">Decision: governance is part of the deliverable</span></span>
-    <div class="decision">
-      <div class="decision-head"><span class="dn">2</span><h3 data-i18n="c.d2.title">Ship governance together with the library</h3></div>
+    <div class="chapter"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="c.d2.title">Ship governance together with the library</h2></div><div class="decision">
+      
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="c.dk.problem">Problem</span><p class="dv" data-i18n="c.d2.problem">The part teams skip is the part that decides whether the system is alive in a year. A component nobody owns rots; a library with no rule against &ldquo;just one more variant&rdquo; drifts back into a folder.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="c.dk.decision">Decision</span><p class="dv" data-i18n="c.d2.decision">Ship rules with the files, not after them: a new component has to prove it appears in at least two products, a change to a semantic token goes through review because it moves everything downstream, and anything deprecated gets a removal date instead of sitting there forever. Documentation counts as part of the component: a &ldquo;use this when&rdquo; that doesn&rsquo;t exist is a component that will be misused.</p></div>
@@ -996,7 +1082,7 @@
 
   <div class="col reveal">
     <span class="stage-label" id="s04"><b>04</b> &middot; <span data-i18n="c.ix.4">What shipped</span></span>
-    <h2 data-i18n="c.h2.job">The user here is the team, and the job is confidence</h2>
+    <div class="chapter flip"><div class="ck" data-i18n="c.ix.4">What shipped</div><h2 data-i18n="c.h2.job">The user here is the team, and the job is confidence</h2></div>
     <p data-i18n="c.job.p1">Compass has no end user. Its users are designers and engineers, and what they need from it is the ability to make a decision once and not argue it again. Framed that way, the measure of success stops being how many components exist and becomes how few decisions each screen requires.</p>
   </div>
 
@@ -1056,12 +1142,7 @@
     <p class="dsp-caption" data-i18n="c.dsp.caption">A live slice of Compass. Every component here reads from the same three tokens, so changing one keeps the whole set coherent.</p>
   </div>
 
-  <figure class="shot wide reveal" style="view-transition-name:shot-compass">
-    <div class="frame" tabindex="0" role="region" aria-labelledby="cap-tokens"><img decoding="async" src="/assets/compass-tokens.webp" alt="Compass semantic token tables: each token named for its meaning, with the primitive value it resolves to" loading="lazy" width="1200" height="292"></div>
-    <figcaption class="caption" id="cap-tokens" data-i18n="c.fig.tokens">The semantic layer, and the only one published to design files. <code>$typography.h1.medium</code> carries intent; <code>60px</code> carries appearance. A designer who reaches for the second one is guessing, and the guessing is where inconsistency comes back in.</figcaption>
-    <span class="hint" data-i18n="c.hint">Drag to see the whole page</span>
-  </figure>
-
+  
   <div class="col reveal">
     <p data-i18n="c.build.p1">The component engineering questioned hardest was the data table. These products carry huge volumes of data, so advanced filters and user-customizable columns were a constant challenge, and the first versions didn&rsquo;t serve every product. Getting to the right model took benchmarking against mature data-heavy products and testing several component variants until one worked for all three.</p>
     <p data-i18n="c.build.p3">Composition is where the atom-and-molecule distinction stops being vocabulary. A select is not one component; it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting the composition right is what made a new select variant cost minutes instead of an afternoon.</p>
@@ -1075,7 +1156,7 @@
 
   <div class="col reveal">
     <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="c.ix.5">Impact</span></span>
-    <h2 data-i18n="c.h2.results">What it changed</h2>
+    <div class="chapter"><div class="ck" data-i18n="c.ix.5">Impact</div><h2 data-i18n="c.h2.results">What it changed</h2></div>
     <p data-i18n="c.test.p2">There’s no usability test for a design system, and no funnel: the evidence came from three places instead. The audit gave a hard before: around twenty blues, seven paddings and four button heights live in production, counted rather than estimated. Pick &amp; Pack was the first consumer, proving the system against a real product before anyone else adopted it. And Jira, which the team already used to track demand, gave the after: the same class of work, measured before and after adoption. A metric I invent to prove my own project is worth roughly nothing in a review; a metric engineering already trusts is much harder to wave away.</p>
     <p data-i18n="c.results.p">The clearest signal came from the tracker: once teams were building from Compass instead of from scratch, Jira throughput on design demands rose by about 40%, and review comments shifted from spacing and color to whether the flow was right. What that number can’t prove, and I’d say so before anyone asked: ticket throughput is confounded (the team also grew and the sprint cadence changed once), so the 40% is the delta engineering leads read from their own board over the same class of work, the best number available, not a controlled one. The review-comment shift is the softer signal, and honestly the one I trust more, because nobody can game what a colleague chooses to argue about.</p>
 
@@ -1088,7 +1169,7 @@
     <p class="note" data-i18n="c.note"><strong>How it was measured:</strong> both numbers come from the Jira board engineering already used to track demand, comparing the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall rather than a report I can still pull. The measurement had to belong to someone other than me, or it would have been marketing; the confounds above are named on purpose.</p>
 
     <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="c.ix.6">What I’d do differently</span></span>
-    <h2 data-i18n="c.dif.h">Lead with the harder number</h2>
+    <div class="chapter flip"><div class="ck" data-i18n="c.ix.6">What I’d do differently</div><h2 data-i18n="c.dif.h">Lead with the harder number</h2></div>
     <p data-i18n="c.dif.p">I would have led with a different number. Throughput was the easy metric to reach for; cycle time, roughly 4.2 days down to 2.5, is the harder one to argue with, and I only went looking for it after 40% was already the headline.</p>
 
     <h3 class="sub" data-i18n="c.h2.defend">What I’d defend in a design review</h3>
@@ -1250,7 +1331,7 @@
         'c.tl.did':`Built the system from scratch: an audit with real counts, a three-layer semantic token scale where only the middle layer is allowed in design files, then migration and governance rules.`,
         'c.tl.out':`Design-ticket cycle time dropped from <b>4.2 to 2.5 days</b>, measured in the Jira the engineering team already used.`,
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
-        'hero.kicker':'Case study · Design Systems · Enterprise platform',
+        'sp.dec':`Decision`, 'hero.kicker':'Design Systems · Enterprise platform',
         'hero.h1':'Compass: from one-off screens to a system three teams could build on',
         'hero.dek':`Before Compass, every screen at Kruzer was rebuilt from zero and nothing quite agreed with anything else. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.team.v':'PM · Eng teams · Design',
@@ -1334,7 +1415,7 @@
         'c.tl.did':`Construí o sistema do zero: uma auditoria com contagem real, uma escala semântica de tokens em três camadas onde só a do meio é permitida em arquivo de design, depois migração e regras de governança.`,
         'c.tl.out':`O tempo de ciclo de um ticket de design caiu de <b>4,2 para 2,5 dias</b>, medido no Jira que o time de engenharia já usava.`,
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
-        'hero.kicker':'Case study · Design Systems · Plataforma empresarial',
+        'sp.dec':`Decisão`, 'hero.kicker':'Design Systems · Plataforma empresarial',
         'hero.h1':'Compass: de telas avulsas a um sistema que três times conseguiam usar',
         'hero.dek':`Antes do Compass, cada tela da Kruzer era refeita do zero e nada conversava direito com nada. Construir o sistema, e a escala semântica de tokens por baixo dele, reduziu o tempo de ciclo de um ticket de design de 4,2 para 2,5 dias, medido no Jira.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.team.v':'PM · Times de engenharia · Design',
@@ -1444,6 +1525,29 @@
     const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const a=map.get(e.target); if(a) a.classList.add('active'); } });},{rootMargin:'-20% 0px -70% 0px'});
     map.forEach((a,el)=>{ if(el) io.observe(el); });
   })();
+</script>
+<div class="where" aria-hidden="true"><span class="now"></span><button type="button" aria-expanded="false" aria-controls="whereList"></button></div>
+<nav class="where-list" id="whereList"></nav>
+<script>
+/* SPIKE v2: phone bar */
+(function(){
+  const pt=()=>document.documentElement.lang.startsWith('pt'), IX=()=>pt()?'Neste case':'In this case';
+  const bar=document.querySelector('.where'), now=bar.querySelector('.now'), btn=bar.querySelector('button'), list=document.getElementById('whereList');
+  const links=[...document.querySelectorAll('.index ol a')], marks=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const fill=()=>{ list.innerHTML=''; links.forEach(a=>{ const c=document.createElement('a'); c.href=a.getAttribute('href'); c.textContent=a.textContent; list.appendChild(c); }); btn.textContent=IX(); list.setAttribute('aria-label',IX()); };
+  const close=()=>{ list.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+  btn.addEventListener('click',()=>{ const o=!list.classList.contains('open'); list.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); });
+  list.addEventListener('click',e=>{ if(e.target.closest('a')) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  const intro=document.querySelector('.case-intro');
+  const update=()=>{ const line=innerHeight*.35; let i=-1; marks.forEach((m,k)=>{ if(m && m.getBoundingClientRect().top<line) i=k; });
+    const show=!!intro && intro.getBoundingClientRect().bottom<0; bar.classList.toggle('on',show); bar.setAttribute('aria-hidden',String(!show)); if(!show) close();
+    /* while a section's panel is on screen it already names the section: the bar keeps only the index button */
+    const panelOn=[...document.querySelectorAll('.chapter')].some(c=>{ const b=c.getBoundingClientRect(); return b.bottom>90 && b.top<innerHeight; });
+    now.textContent=(i>=0 && !panelOn)?links[i].textContent:''; bar.classList.toggle('bare',!now.textContent); [...list.children].forEach((a,k)=>a.classList.toggle('cur',k===i)); };
+  fill(); addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+  document.addEventListener('langchange',()=>{ fill(); update(); });
+})();
 </script>
 </body>
 </html>

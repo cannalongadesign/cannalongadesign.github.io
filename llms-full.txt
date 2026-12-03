@@ -178,7 +178,7 @@ LinkedIn
 
 URL: https://cannalongadesign.github.io/genial/
 
-Case study · Healthcare · Product Growth
+Healthcare · Product Growth
 
 # Turning a forgotten app into the tool 62% of families open every day
 
@@ -236,7 +236,7 @@ Product strategy 0→1 Consumer healthcare Growth
 
 I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer, brought in to build the Atípico design system from scratch, improve the family-facing app, and stand up the clinical panel therapists use to run sessions (the same panel LIAM would later live inside). This case is about the app half of that mandate.
 
-**01** · Why it was hard
+**01** · Why it was hard Why it was hard
 
 ## The real bottleneck was scheduling
 
@@ -246,11 +246,9 @@ I joined Genial Care, an ABA therapy platform for autism care, as its first Seni
 
 **No safe base to A/B test.** Genial Care served families in the hundreds, not millions: too small to split traffic without each experiment costing weeks it didn’t have.
 
-**02** · Decision: scope the MVP
+**02** · Decision: scope the MVP Decision
 
 ## Scope the MVP around two actions, not a redesign
-
-1
 
 ### Give families something to do in the app
 
@@ -274,11 +272,9 @@ Result
 
 Families used it immediately, and cancellations started arriving through the app instead of by phone within a few months. Proved the actual lever: give families a reason to act, not just read.
 
-**03** · Decision: skip the A/B test
+**03** · Decision: skip the A/B test Decision
 
 ## Read behavior against a weekly curve, not an A/B test
-
-2
 
 ### Use interviews to explain what the funnel showed
 
@@ -302,17 +298,13 @@ Result
 
 The funnel showed which releases moved daily use; the interviews explained why. Families came back for the schedule, and every release after the MVP was chosen against that.
 
-**04** · What shipped
+**04** · What shipped What shipped
 
 ## What shipped, once the mechanism was proven
 
 Each addition earned its place the same way: does this give someone a reason to come back, measured before the next bet started.
 
 ### Sessions + cancel: the MVP
-
-[Image: Genial Care app home screen with upcoming sessions, and session detail showing therapists and the child’s evolution note]
-
-The result of that first MVP: upcoming sessions and a therapist’s note on the home screen, with cancellation now handled in-app instead of by phone.
 
 ### The PEI, translated
 
@@ -334,6 +326,8 @@ Genial Junto: support for the moments between sessions, with the response-time e
 
 **05** · Impact
 
+## Impact
+
 Each addition shipped narrow, then was measured before the next one started. The weekly active-user chart below is the honest version of that story, release markers and all: it is a staircase with visible dips, where each step up follows a release.
 
 [Image: Weekly average daily-active-user chart for the Genial Care app, rising from 8.59% in June 2023 to 62.3% in July 2024, with release markers along the timeline]
@@ -354,7 +348,7 @@ Discovery, prototype and build for the first release
 
 **How it was measured:** the share of families on the platform opening the app on a given day, tracked in Metabase and read as a weekly average across the 13 months from the June 2023 baseline to July 2024. The chart above is the raw weekly series (its axis labels are in Portuguese: Semana is week, Meta is the target line). Two things it does not show, stated on purpose. The first is that the base moved underneath the rate: around 30 families when I joined, around 500 when I left. The share climbed while the denominator grew roughly sixteen times, which makes the rise harder to achieve, not easier, but it does mean the 8.59% baseline sits on a much smaller base than the 62.3%. The second is that the operations-hours saving, the other pointer, was never instrumented; the operations lead’s recollection is that rescheduling work went from about six hours to one, and I present it as that. One guardrail we agreed before launch: a cancellation rate above roughly 10% would have meant the change made things worse. I don’t have the closed-out reading.
 
-**06** · What I’d do differently
+**06** · What I’d do differently What I’d do differently
 
 ## Act on the evidence sooner
 
@@ -384,7 +378,7 @@ Read the Pick & Pack case
 
 URL: https://cannalongadesign.github.io/liam/
 
-Case study · Healthcare · AI Design
+Healthcare · AI Design
 
 # LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review
 
@@ -410,7 +404,7 @@ Outcome
 
 Up to 2h → 25min per session
 
-In this case 7 min read
+In this case 5 min read
 
 - Why it was hard
 
@@ -436,29 +430,23 @@ Designed an AI assistant that lives inside the session screen: the therapist nar
 
 Outcome:
 
-Documentation went from **up to 2 hours to a 25-minute review** per session, as reported by the clinical team a quarter after rollout, with an in-product feedback loop so quality drift shows up in usage instead of months later.
+Documentation went from **up to 2 hours to a 25-minute review** per session, as reported by the clinical team a quarter after rollout.
 
 AI product design Human-in-the-loop Healthcare Trust & safety
 
-[Image: LIAM running on a tablet: the intervention screen a therapist works in during a session]
+Every session at Genial Care generates a clinical record. Therapists were writing it from memory, hours later, at the end of a full day of sessions. LIAM’s job was to move that work into the moment the session happens.
 
-LIAM lives inside the screen therapists already use during a session, on the tablet they already have in their hand. Screens show illustrative data.
-
-Every session at Genial Care generates a clinical record: what was targeted, what the child did, what changed. Therapists were writing that record from memory, after the fact, on top of a full day of sessions, which is exactly the kind of task that gets rushed, delayed, or thinned out under pressure. LIAM’s job was to move the record-keeping into the moment it actually happens, instead of the moment there’s finally time for it.
-
-**01** · Why it was hard
+**01** · Why it was hard Why it was hard
 
 ## Two hours of reconstruction, and the constraint underneath it
 
-The paperwork happened at the wrong time. A therapist finishes a session, moves to the next child, and writes the record hours later from memory, losing the specific detail from minute twelve that the record exists to capture, on top of a full day of sessions.
+The number worth moving was documentation time per session: every hour spent reconstructing a session is an hour not spent in one, which caps how many sessions a therapist can carry. Unpaid evening paperwork is also a retention risk.
 
-The number worth moving was documentation time per session, because of what sits on the other side of it: a therapist’s day has a fixed number of hours, and every hour spent reconstructing a session is an hour not spent in one. That caps how many sessions a therapist can carry, which caps how fast the company can grow the care it delivers. So documentation load limits capacity. It is also a retention risk, since unpaid evening paperwork wears clinicians down over time.
+In a clinical context an AI feature fails on governance before usability. Before any screen, the team agreed who signs the record, what it must contain and how long a recording is kept. The clinical lead held a veto: a time saving bought with thinner records counted as a failure.
 
-An AI feature in a clinical context fails on governance long before it fails on usability. Before I designed a screen, the team had to agree who signs the record, what the clinical record needed to contain, and how long a session recording is retained. Faster notes that said less would have moved the metric and damaged the product, so the clinical lead held a veto: a time saving bought with thinner records counted as a failure, not a win.
+**02** · Decision: LIAM proposes, the clinician decides Decision
 
-**02** · Decision: LIAM proposes, the clinician decides 1
-
-### LIAM drafts and the clinician decides
+## LIAM drafts and the clinician decides
 
 Problem
 
@@ -466,15 +454,11 @@ If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical re
 
 Decision
 
-LIAM drafts every required field as a suggestion. A therapist reads, corrects, and submits. Nothing reaches the record unread.
+LIAM drafts every required field as a suggestion the therapist copies in by hand, with the recording attached to check any line. Nothing reaches the record unread, and nothing submits itself.
 
-Why
+Evidence
 
-The real design question was what happens the first time it’s confidently wrong. That produced four interface rules: every field is a suggestion copied in by hand, never pre-submitted; the source recording stays attached so a therapist can check a line against what was actually said; nothing reaches the record without a person reading it; and an in-flow prompt asks whether the suggestions are still good, so quality drift shows up as a falling answer rate instead of a habit that quietly dies.
-
-What it caught
-
-Before touching the recording flow, we mapped the existing clinical panel section by section on a wall, to argue concretely about where a voice note belongs inside a workspace therapists already use, instead of assuming it needed a place of its own.
+Before touching the recording flow, we mapped the existing clinical panel on a wall to decide where a voice note belongs inside the workspace therapists already use.
 
 Result
 
@@ -482,61 +466,55 @@ The interaction model held through launch: LIAM proposes, the clinician decides,
 
 [Image: A wall covered in paper notes mapping the existing clinical panel: every section of the therapist’s workspace laid out so the team could decide where a voice note belongs inside it]
 
-Mapping the clinical panel as it existed, section by section, so we could argue about where an audio note belongs inside a workspace therapists already use, instead of assuming it needed a new place of its own. Photo from the project.
+Mapping the existing clinical panel, section by section, to find where a voice note belongs. Photo from the project.
 
-**03** · Decision: how I read trust 2
+**03** · Decision: how I read trust Decision
 
-### Put the trust signal inside the flow
+## Put the trust signal inside the flow
 
 Problem
 
-On the family app, behavior showed up in a weekly funnel. Here the population is the ~80 therapists on staff, the event happens a handful of times a day, and the real risk (a therapist quietly losing trust in a draft) never shows up in a funnel at all.
+The population is the ~80 therapists on staff, and the real risk, a therapist quietly losing trust in a draft, never shows up in a funnel.
 
 Decision
 
-Put a lightweight prompt in the flow itself, asking whether LIAM’s suggestions are still good, so suggestion quality could be read from real usage after launch.
+A lightweight prompt in the flow asks whether LIAM’s suggestions are still good, so quality can be read from real usage after launch.
 
-Why
+Evidence
 
-What a therapist needs from an AI here is to keep what just happened while it’s still accurate. That made trust the thing actually at risk, more than writing quality, and a funnel can’t see a therapist who quietly stops trusting a draft but keeps clicking.
-
-What it caught
-
-Therapists tested the first version and the response was positive, with one consistent problem: LIAM transcribed the narration literally, so some passages read as fragments that didn’t make sense in a clinical record. We added a step that restructures the narration into cohesive sentences that fit the context of the session before it reaches the form, so therapists stopped rewriting the wording by hand.
+In the first test, LIAM transcribed the narration literally and some passages read as fragments. We added a step that rewrites the narration into cohesive sentences before it reaches the form, and therapists stopped rewriting it by hand.
 
 Result
 
 The prompt shipped with LIAM. I left Genial Care before there was a quarter of data to read, so I don’t claim what it showed.
 
-**04** · What shipped
+**04** · What shipped What shipped
 
-## What shipped
-
-Three pieces carried the two decisions above into a working product.
+## Three pieces carried the two decisions above into a working product.
 
 ### Recording, inside the work already happening
 
-The intervention screen, with its programs, targets, and progress per skill, is where a therapist already spends the session. A single mic control sits in the corner of that exact screen, not in a separate “documentation” tool. Only the therapist is recorded: they narrate what they are doing and how the child responds. The child is never the input. Once recorded, the note surfaces as a waveform with an explicit send action, so the therapist can confirm the capture before moving on. And when an upload fails (clinics have bad Wi-Fi), the interface says so directly, “your voice note wasn’t sent,” with an obvious retry, instead of a spinner that quietly gives up.
+A single mic control sits in the corner of the intervention screen where the therapist already spends the session. Only the therapist is recorded, narrating what they do and how the child responds; the child is never the input. If an upload fails, the screen says “your voice note wasn’t sent” and offers a retry.
 
 [Image: LIAM intervention screen with progress-tracking targets and an idle voice-recording control in the corner]
 
-The intervention screen the therapist is already working in: recording starts from a single control here.
+The intervention screen: recording starts from a single control.
 
 ### The draft, a form the therapist edits instead of writing
 
-This is what the two hours collapse into. LIAM turns the audio into a first draft of every required field (health check-in, reinforcers used, challenges observed, session summary, clinical discussion points) each pre-filled and clearly marked as a suggestion, with a one-click copy into the real field. The therapist’s job changes from writing the report to editing one: read, correct what’s off, keep what’s right, submit. Nothing submits itself; the “Save” action stays with the therapist.
+LIAM turns the audio into a first draft of every required field (health check-in, reinforcers, challenges, session summary, discussion points), each marked as a suggestion with a one-click copy. The therapist’s job changes from writing the report to editing it, and “Save” stays with them.
 
 [Image: LIAM session note form with each field pre-filled with an AI-drafted suggestion and a copy action]
 
-The session-note form: every field carries a LIAM-drafted suggestion the therapist reviews and copies in, never submitted on their behalf.
+Every field carries a suggestion the therapist reviews and copies in.
 
 ### A feedback loop that keeps trust visible
 
-An AI feature that quietly gets worse, or quietly gets better, teaches people to stop trusting it either way. A lightweight prompt sits directly in the flow: are you happy with LIAM’s suggestions right now, yes or no, with room to say why, so drift in suggestion quality surfaces from real usage instead of a support ticket or a churned habit months later. The decision underneath all three pieces is the same: an AI feature earns trust through visible mechanics.
+A yes-or-no prompt in the flow asks whether LIAM’s suggestions are good right now, with room to say why, so quality drift shows up in usage instead of months later.
 
 [Image: LIAM feedback modal asking whether the therapist likes the suggestions LIAM is generating, with a comment field]
 
-A direct feedback loop on the suggestions themselves: the mechanism that lets LIAM’s output quality stay visible instead of assumed.
+Feedback on the suggestions themselves, so quality stays visible.
 
 **05** · Impact
 
@@ -554,19 +532,17 @@ Reviewing and submitting LIAM’s draft, per session, after
 
 Therapists on the clinical team: the before-and-after covers all of them, not a sample
 
-**How it was measured, and what the number leaves out:** the two hours are the upper end of the therapists’ own self-reported time to write a session report from memory before LIAM, not the typical session; the 25 minutes are their review-and-submit time with LIAM’s draft in place, read by the team one quarter after rollout. I had left Genial Care by then: I designed and shipped LIAM, and the 25-minute figure is what the clinical team reported back. It is not a like-for-like total: narrating during the session adds a few minutes that the 25 does not include, and the population is the clinical team on staff, so this is a before-and-after with everyone, not a sample. The clinical lead’s verdict after launch was that record quality improved rather than merely held: a record written minutes after the session carries detail that one written from memory at 9pm does not.
+**How it was measured:** the two hours are the upper end of the therapists’ self-reported time to write a report from memory before LIAM, not the typical session. The 25 minutes are their review-and-submit time with LIAM’s draft, read by the clinical team a quarter after rollout, after I had left. Narrating during the session adds a few minutes the 25 does not include. The clinical lead’s verdict was that record quality improved.
 
-The pressure on an AI feature is always to make it do more. The constraint I held was that LIAM proposes and never submits, even when the draft is good enough that signing it unread would be tempting. It cost us the most impressive version of the demo. It’s the reason the clinical side allowed the feature to exist at all.
+The pressure on an AI feature is to make it do more. I held that LIAM proposes and never submits, even when signing a draft unread would be tempting. It cost us the most impressive demo, and it is why the clinical side let the feature exist.
 
 **06** · What I’d do differently
 
 ## What I’d do differently
 
-I would have brought the clinical lead into the interface decisions, not only the review of the output: several trust states would have been simpler if the person who owns the clinical standard had been in the room while they were being drawn. And I under-designed the moment a therapist corrects a specific field. The feedback prompt asks about LIAM’s suggestions in general, but editing a field never asks what was wrong with it, so the most precise signal in the whole feature goes unrecorded.
+I would bring the clinical lead into the interface decisions, not only the review of the output. And I under-designed the moment a therapist corrects a field: editing never asks what was wrong, so the most precise signal in the feature goes unrecorded.
 
-## Where this sits in the bigger picture
-
-LIAM shipped after the family-facing app had already gone from 8% to 62% daily use. Once families were actually engaging, the constraint moved to the other side of the platform: the therapists producing the content families were now relying on. Same instinct, different audience: find where a person is spending effort on something that isn’t the actual work, and compress it into a decision they can make quickly.
+LIAM came after the family app went from 8% to 62% daily use. With families engaged, the constraint moved to the therapists producing what they read.
 
 ## Questions this page doesn’t answer?
 
@@ -582,7 +558,7 @@ Read the Pick & Pack case
 
 URL: https://cannalongadesign.github.io/pick-and-pack/
 
-Case study · Enterprise logistics · B2B
+Enterprise logistics · B2B
 
 # Pick & Pack: one order, three people, one screen each
 
@@ -640,7 +616,7 @@ The two-hour promise held across 80+ stores on more volume than the operation ha
 
 Enterprise SaaS 0→1 platform Logistics Systems design
 
-**01** · Why it was hard
+**01** · Why it was hard Why it was hard
 
 ## Two hours, promised before anyone in a store knows the order exists
 
@@ -650,9 +626,9 @@ The number worth moving was time-to-detect: how long it takes an operator to fin
 
 I spent time with store operators asking where an order actually stops and what happens when a delivery fails. The honest answer was a manual loop: cancel the ride in the courier app, request a new one, track the driver by hand. Two things couldn’t change: the carrier integrations and the fiscal documents every order carries.
 
-**02** · Decision: three roles, not one primary user 1
+**02** · Decision: three roles, not one primary user Decision
 
-### One platform with a home for each of the three roles
+## One platform with a home for each of the three roles
 
 Problem
 
@@ -670,7 +646,7 @@ Result
 
 One platform shipped with a different home per role, and no store, distribution center or driver had to translate someone else’s workflow into their own.
 
-**03** · The store board
+**03** · The store board The store board
 
 ## The store board, shaped by the first delivery round
 
@@ -754,7 +730,7 @@ In logistics, the exceptions decide whether an operator trusts the screen or wor
 
 Four of the 15 statuses in the shipped platform: the ones that replaced the most phone calls.
 
-**05** · Rollout, store by store
+**05** · Rollout, store by store Rollout, store by store
 
 ## We released it store by store
 
@@ -762,7 +738,7 @@ The flagship store went first, alone, watched daily until a full week passed wit
 
 Each wave surfaced cases the first version didn’t handle, and each became a state or a rule. “Returning to store” is the one I’d point to. When a driver couldn’t deliver, the operator had to cancel the ride in the Uber app, request a new one to bring the package back and track the driver in the app by hand. We built that return into the platform: when a delivery fails, the trip back is created automatically and the operator follows it on the panel.
 
-**06** · Impact
+**06** · Impact Impact
 
 ## The operation didn’t slow down as the load went up
 
@@ -782,7 +758,7 @@ Statuses in the shipped taxonomy, four of them exceptions that replaced phone ca
 
 **How it was measured:** the operation never produced an on-time figure before the platform, so there is no verified baseline, and I don’t present an estimate as one. Causality isn’t proven either: Fast Shop changed processes in the same months. The staged rollout, stores on the platform next to stores not yet on it, is the closest thing to a control.
 
-**07** · What I’d do differently
+**07** · What I’d do differently What I’d do differently
 
 ## I shipped the first card without asking what operators look up first
 
@@ -814,7 +790,7 @@ See all cases
 
 URL: https://cannalongadesign.github.io/compass/
 
-Case study · Design Systems · Enterprise platform
+Design Systems · Enterprise platform
 
 # Compass: from one-off screens to a system three teams could build on
 
@@ -872,7 +848,7 @@ Design systems Design tokens Platform design Governance
 
 Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop’s fulfillment operation. It started as a way to stop rebuilding the same status pill for the third time, and ended up as the layer that let three products stay coherent while the platform scaled to 80+ stores.
 
-**01** · Why it was hard
+**01** · Why it was hard Why it was hard
 
 ## Before: everything took longer than it should
 
@@ -884,9 +860,9 @@ A design system that designers love and engineers route around is a failed one, 
 
 “Consistency” is not a business case. Delivery speed is, and it can be proven wrong.
 
-**02** · Decision: only the semantic layer ships 1
+**02** · Decision: only the semantic layer ships Decision
 
-### Only the semantic layer is allowed in a design file
+## Only the semantic layer is allowed in a design file
 
 Problem
 
@@ -904,9 +880,9 @@ Result
 
 Changing the meaning of “success” across three products became one edit. Adding a density mode became a token set. A new designer can read a file and understand why a color is there.
 
-**03** · Decision: governance is part of the deliverable 2
+**03** · Decision: governance is part of the deliverable Decision
 
-### Ship governance together with the library
+## Ship governance together with the library
 
 Problem
 
@@ -924,7 +900,7 @@ Result
 
 Componentization is where the rules stop being a document and start being enforced. A button is one component with variants for hierarchy, size, state and icon, spaced by token, not by hand: an engineer opening it receives a rule.
 
-**04** · What shipped
+**04** · What shipped What shipped
 
 ## The user here is the team, and the job is confidence
 
@@ -948,12 +924,6 @@ Failed delivery · needs a next step
 
 A live slice of Compass. Every component here reads from the same three tokens, so changing one keeps the whole set coherent.
 
-[Image: Compass semantic token tables: each token named for its meaning, with the primitive value it resolves to]
-
-The semantic layer, and the only one published to design files. $typography.h1.medium carries intent; 60px carries appearance. A designer who reaches for the second one is guessing, and the guessing is where inconsistency comes back in.
-
-Drag to see the whole page
-
 The component engineering questioned hardest was the data table. These products carry huge volumes of data, so advanced filters and user-customizable columns were a constant challenge, and the first versions didn’t serve every product. Getting to the right model took benchmarking against mature data-heavy products and testing several component variants until one worked for all three.
 
 Composition is where the atom-and-molecule distinction stops being vocabulary. A select is not one component; it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting the composition right is what made a new select variant cost minutes instead of an afternoon.
@@ -964,7 +934,7 @@ Molecules: the select composed from smaller pieces: field, label, tooltip, chip,
 
 Drag to see the whole page
 
-**05** · Impact
+**05** · Impact Impact
 
 ## What it changed
 
@@ -990,7 +960,7 @@ Near-identical blues counted live in production before the audit, the baseline t
 
 **How it was measured:** both numbers come from the Jira board engineering already used to track demand, comparing the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall rather than a report I can still pull. The measurement had to belong to someone other than me, or it would have been marketing; the confounds above are named on purpose.
 
-**06** · What I’d do differently
+**06** · What I’d do differently What I’d do differently
 
 ## Lead with the harder number
 
@@ -1014,7 +984,7 @@ Read the Pick & Pack case
 
 URL: https://cannalongadesign.github.io/safe-site-detector/
 
-Case study · Consumer trust · AI product
+Consumer trust · AI product
 
 # Safe Site Detector: from more data to a decision people can act on
 
@@ -1040,11 +1010,9 @@ Outcome
 
 Decision rate 45.1% → 72.4% · 99.9% lower monthly cost
 
-In this case 9 min read
+In this case 6 min read
 
 - Why it was hard
-
-- An experiment in six weeks
 
 - Decision: test comprehension
 
@@ -1060,87 +1028,65 @@ The short version
 
 Problem:
 
-The partner behind the site detector would start charging per query. The detector had no way to show whether it helped anyone decide, and a yes-or-no verdict about a company is a heavy claim to make on a public page.
+The partner behind the site detector would start charging per query, and the detector had no way to show whether it helped anyone decide. A verdict about a company is also a heavy claim to make on a public page.
 
 What I did:
 
-Owned data discovery and design end to end: an AI-first experiment live in about six weeks, a comprehension test inside the product, a V2 whose verdict is built on protection shields and worded to state only what was verified, and a staged rollout to 100% of users, three months from first conversation to full launch.
+Led data discovery and design: an AI-first experiment live in about six weeks, a comprehension test inside the product, and a V2 whose verdict is built on shields and worded to state only what was verified. Three months from first conversation to 100% of users.
 
 Outcome:
 
-The share of people who said the detector helped them decide went from **45.1% to 72.4%**, and in the comprehension test the refined version was read correctly by **74% of people, against 29%**. The rebuild also made the monthly cost 99.9% lower than the partner’s projection. V2 is live for everyone on Reclame AQUI’s own engine.
+People who said the detector helped them decide went from **45.1% to 72.4%**. In the comprehension test the refined version was read correctly by **74% of people, against 29%**. Monthly cost is 99.9% lower than the partner’s projection.
 
 AI product design Trust & safety In-product research LLM-ready content
-
-[Image: Safe Site Detector home page on a desktop monitor: paste a link and check whether a site is trustworthy]
-
-The detector’s public home page. Everything below is told through the process and illustrations, not internal screens.
 
 **Try the detector live**
 
 It’s public and free: paste any store’s address and see the shields.
 
-Open the detector → **01** · Why it was hard
+Open the detector → **01** · Why it was hard Why it was hard
 
 ## A trust product that had to be rebuilt without losing trust
 
-Reclame AQUI is where Brazilian shoppers check a company’s reputation before buying, the closest local equivalent to Trustpilot. Its site detector tells people whether a store’s website looks safe. It ran on a partner’s engine, and when the partnership ended the partner would start charging per query.
+Reclame AQUI is where Brazilian shoppers check a company’s reputation before buying. Its site detector tells people whether a store’s website looks safe. It ran on a partner’s engine that would soon charge per query, and calling a company’s site unreliable is a strong public statement.
 
-Speed was one constraint. The other was the nature of the answer. A detector that labels a company’s site as unreliable is making a strong public statement about that company, and the old product had no measure of whether its answers helped anyone decide.
+I held every decision to four points:
 
-So I framed the work the way the business needed it, and held every decision below to it:
+- **Outcome** Retire the partner’s detector before its per-query price took effect.
 
-- **Outcome** Retire the partner’s detector before its per-query price took effect. That was the main pain, and the deadline.
+- **Job to be done** “Is this site a scam, before I pay?” Everything on the screen had to serve that answer.
 
-- **Job to be done** “Is this site a scam or not, before I pay?” The screen had one job, and everything on it had to serve that answer.
+- **Who it had to work for** Dona Neide, an older woman in a small town in Acre, deep in Brazil’s interior. If it was clear for her, it was clear for everyone.
 
-- **Who it had to work for** Dona Neide, an older woman in a small town in Acre, deep in Brazil’s interior, checking whether the store selling the skirt she wants is safe. If it was simple and clear for her, it was simple and clear for everyone.
+- **Opportunity** Use the forced rebuild to clear accessibility, design system and technical debt.
 
-- **Opportunity** The rebuild was forced by cost, so we used it to clear the debt the page carried: accessibility, a visual identity that did not follow the design system, and technical debt along the way.
+### Live in about six weeks, measured from the start
 
-**02** · An experiment in six weeks
-
-## Live in about six weeks, measured from the start
-
-To move fast, engineering built the first version AI-first: a crawler collects public signals about the site and the company behind it, and a model writes the analysis from four of them:
-
-- **Site security** the technical security of the site itself.
-
-- **Phishing alerts** whether the address appears in phishing alerts.
-
-- **Company** public information about who runs it.
-
-- **Domain** domain data, such as how long it has existed.
-
-Before launch, I ran a short design critique to cut cognitive load and scroll. The experiment then replaced the partner’s detector for about a month, with the decision metric Reclame AQUI uses across its products attached: a question inside the product that asks whether the information helped the person decide whether to buy. For the first time the detector had a success metric, and a baseline: a **45.1% decision rate**.
+Engineering built the first version AI-first: a crawler gathers public signals (site security, phishing alerts, company data and domain age) and a model writes the analysis. It replaced the partner’s detector for about a month with Reclame AQUI’s decision question attached, which gave the detector its first baseline: a **45.1% decision rate**.
 
 ### More data, harder decisions
 
-The experiment collected far more information than before, but it never said what it concluded. Every signal was left for the user to interpret, so a tool built to help people decide handed the decision back to them. The design problem became helping people understand the conclusion quickly, and why the system reached it.
+The experiment showed far more data but never said what it concluded, so a tool built to help people decide handed the decision back to them.
 
-**03** · Decision: test comprehension 1
+**03** · Decision: test comprehension Decision
 
-### Test whether people read the result correctly
+## Test whether people read the result correctly
 
 Problem
 
-The easy question was “how do we lay this out?” A preference test would have picked the nicest screen and said nothing about whether people understood it.
+A preference test would have picked the nicest screen and said nothing about whether people understood it.
 
 Decision
 
-I reframed the work around the user’s job on this screen and tested performance: does the person read the verdict correctly, and act in line with it? In Useberry, each person saw one version: the experiment, or a refined version I designed from the critique. Getting the verdict right, acting on it and effort decided the winner.
+Test performance instead: does the person read the verdict correctly and act on it? In Useberry, each person saw one version, the experiment or a refined version I designed from the critique.
 
-Why
+Evidence
 
-A heatmap of the previous page showed attention almost entirely on the link field and the analyze button, and a benchmark of public tools like ScamAdviser and ScamDoc showed how others structure a safety result. Both showed where people look. Neither showed whether they understood what they saw, which is what a trust product depends on.
-
-What it caught
-
-Faced with a site that was safe, 46% of people using the experiment chose “be careful” and 25% “I don’t know”. Its extra data was making a safe site look doubtful.
+Facing a safe site, 46% of people using the experiment chose “be careful” and 25% “I don’t know”. The extra data was making a safe site look doubtful.
 
 Result
 
-The refined version was read correctly by 74% of people, against 29% for the experiment, and it became the base for V2.
+The refined version was read correctly by 74% of people, against 29% for the experiment, and became the base for V2.
 
 74% vs 29%
 
@@ -1158,7 +1104,7 @@ Would avoid buying from it
 
 ### What the interviews added
 
-People who finished the test could volunteer for an interview. The script never put screens side by side, so it measured the screen rather than my explanation of it. Four findings:
+Volunteers from the test were interviewed, without screens side by side, so we measured the screen and not my explanation. Four findings:
 
 - **Reputation decides; the shields support it.** The analysis matters most where a company has no reputation yet.
 
@@ -1168,27 +1114,23 @@ People who finished the test could volunteer for an interview. The script never 
 
 - **Shield colors confused people.** They expected a traffic light.
 
-Findings went back into critiques, and a MaxDiff ranked which questions about a company deserve space on the page. Each finding became a direction for V2: the verdict before the detail, the site being analyzed at the top, a seal that explains itself, and traffic-light colors.
+A MaxDiff then ranked which questions about a company deserve space. Each finding became a V2 direction: the verdict before the detail, the site at the top, a seal that explains itself and traffic-light colors.
 
-**04** · Decision: a verdict built on evidence 2
+**04** · Decision: a verdict built on evidence Decision
 
-### A clear verdict, worded to state only what was verified
+## A clear verdict, worded to state only what was verified
 
 Problem
 
-Shoppers need a clear answer, but a wrong claim about a company can harm a legitimate business and give it grounds to sue. Showing raw data avoids the claim and leaves all the interpretation to the user.
+Shoppers need a clear answer, but a wrong claim about a company can harm a legitimate business and give it grounds to sue.
 
 Decision
 
-Every analysis ends in a verdict, from 0 to 5 shields, and each shield shows the signal behind it. The copy states as fact only what the analysis can prove: a site is called a scam only when we confirm it is stealing people’s data. Everything else is described as what we found, so the message lands without claiming more than the evidence supports.
-
-Why
-
-The shields make the verdict easy to read and easy to check: people see the conclusion and the reason for it in seconds, and the company can see exactly which signal shaped the result. Every word was reviewed with that legal weight in mind.
+Every analysis ends in a verdict from 0 to 5 shields, each showing the signal behind it. The copy states as fact only what can be proven: a site is called a scam only when we confirm it is stealing people’s data. Everything else is described as what we found.
 
 Result
 
-V2 kept the depth of the analysis and gave people a verdict they can act on, with every statement on the screen backed by what was verified.
+A verdict people can act on in seconds, and that the company can check signal by signal.
 
 Before: every signal, no conclusion
 
@@ -1222,17 +1164,17 @@ Abstract wireframes of the idea, not the product screens.
 
 **Trustworthy** 5/5
 
-Every analysis lands on one of six levels, from 0 to 5 shields, each with its own report: what was checked, which shield the site didn’t pass, and what to do next. While the analysis runs, the screen shows each source being checked. When a site can’t be reached, an error says so and offers a retry.
+Each level has its own report: what was checked, which shield the site didn’t pass and what to do next. While the analysis runs, the screen shows each source being checked.
 
-**05** · Designing for AI readers
+**05** · Designing for AI readers Designing for AI readers
 
 ## A second reader: the AI answering for the shopper
 
-More and more people ask an AI assistant whether a store is trustworthy before they open any website. Engineering structured the detector’s data with JSON-LD, and I revised the interface to support it. Models favor question-and-answer content, so the page now opens with the question people actually ask, whether the site is trustworthy, and answers four short ones first: is it trustworthy, does the company exist, what is its reputation, does it have the seal.
+More people now ask an AI assistant whether a store is trustworthy before they open any website. Engineering structured the data with JSON-LD, and I reshaped the page so it opens with the question people ask and answers four short ones first: is it trustworthy, does the company exist, what is its reputation, does it have the seal.
 
-Across 30 companies, citations in Google AI Overview rose 138%, measured in Search Console. The same screen now serves two readers: the person deciding on a purchase, and the assistant answering on their behalf.
+Across 30 companies, citations in Google AI Overview rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.
 
-**06** · Impact
+**06** · Impact Impact
 
 ## Cheaper, live, and easier to decide with
 
@@ -1254,7 +1196,7 @@ Across 30 companies, citations in Google AI Overview rose 138%, measured in Sear
 
 From first conversation to full launch in three months. An illustration of the process, not the product.
 
-V2, the version that came out of the research, went live in stages: 20% of users, then 50%, then 100% in September 2026. At each step we watched for errors and user reports and adjusted before widening, so a wrong answer about a company would reach as few people as possible. It now runs for everyone on Reclame AQUI’s own engine.
+V2 went live in stages: 20% of users, then 50%, then 100% in September 2026. At each step we checked errors and user reports before widening, so a wrong answer about a company would reach as few people as possible.
 
 45.1% → 72.4%
 
@@ -1270,31 +1212,21 @@ Monthly cost Partner’s projection In-house V2 -99.9%
 
 Decision rate 45.1% (experiment) 72.4% +27.3 pp
 
-Three things changed:
-
-- **It answers the question people came with.** The verdict comes first, and the shields explain it.
-
-- **It is fair to the company being analyzed.** The verdict states only what the analysis can prove, and each shield shows the signal behind it.
-
-- **It can be measured.** The decision metric gives the team a running read on whether the detector helps people decide, which the old product never had.
-
-The feedback loop is still running. Since reaching 100%, the back-end rules and the way the AI behaves have evolved considerably. When a corner case appears, we investigate whether the cause is ours or a configuration in that company’s own Reclame AQUI profile that is affecting the detector’s answer, and fix it at the right end.
+The loop is still running: when a corner case appears, we check whether the cause is ours or the company’s own Reclame AQUI profile, and fix it at the right end.
 
 **How it was measured:** the 99.9% compares the partner’s per-query price applied to our volume, not an invoice we paid, with V2’s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overview citations in Search Console for the 30 companies in the experiment.
 
-**07** · What I’d do differently
+**07** · What I’d do differently What I’d do differently
 
 ## Hold the screen to its job, and align earlier
 
-Most of what I would change is about focus and alignment, not the screen itself.
+- **Hold every version to the job from day one.** The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered “is this a scam?”.
 
-- **Hold every version to the job from day one.** The crawler could gather far more than the screen needed, and even the refined versions kept wanting to show more. It took several design rounds to cut back to what answered “is this a scam?”. I would make the job the filter for every piece of information from the first sketch, to keep cognitive load low from the start.
+- **Bring every decision level, and the neighboring teams, in at the start.** A direction approved at one level could meet new context at the next and come back for rework.
 
-- **Bring every decision level, and the neighboring teams, in at the start.** Decisions passed through several levels, and a direction approved at one could meet new context at the next and come back for rework. The detector also touches journeys other teams own, from B2C to B2B to the logged-in area. I would put the people who shape the decision together earlier, so context arrives before the design, not after it.
+- **Ask the three-sided question first.** Is it good for Reclame AQUI, for the company analyzed and for the shopper? If one is left unprotected, the idea needs rethinking.
 
-- **Ask the three-sided question first.** Every decision has to be good for Reclame AQUI, for the company being analyzed and for the consumer. If one of the three is left unprotected, the idea usually needs rethinking, and asking it at the start avoids rework later.
-
-I would also look at the data companies send about themselves before designing the answer: a detector is only as good as what goes into it. It was my first time designing inside a market leader of this size, where many teams and decision levels shape one journey. Learning to work across those layers, and to adapt when the context changed, is what I take into the next project.
+I would also look at the data companies send about themselves earlier: a detector is only as good as what goes into it.
 
 ### The team, and what was mine
 

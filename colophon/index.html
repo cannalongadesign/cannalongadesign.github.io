@@ -888,6 +888,45 @@
 }
 </script>
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants (llms.txt)">
+<style>/* ===== SPIKE v36 pages: own cover art ===== */
+/* the page's art is a band across the top of the cover; the text sits under it (cases have light from the side instead) */
+.article-hero{padding-top:112px !important;}
+.hero-banner{--band:clamp(112px,13vw,170px); position:relative; overflow:hidden; border-radius:18px; background:#14140f; color:#f7f6f1;
+  padding:calc(var(--band) + clamp(24px,3.4vw,44px)) clamp(28px,4.4vw,56px) clamp(28px,4.4vw,52px); margin-bottom:var(--sp-6);}
+.hero-banner::before{content:''; position:absolute; left:0; right:0; top:0; height:var(--band); z-index:0; background:url(/assets/v36/band-ribbon.jpg) center / cover no-repeat;}
+.hero-banner > *{position:relative; z-index:1;}
+.hero-banner .kicker-row{margin-bottom:14px; display:flex; gap:16px; align-items:baseline; justify-content:space-between;}
+.hero-banner .kicker{background:transparent; color:rgba(247,246,241,.66); padding:0; border:0; border-radius:0; margin:0; font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
+.hero-banner .updated{color:rgba(247,246,241,.66); font-size:13.5px; margin:0;}
+.article-hero .hero-banner h1{color:#f7f6f1; max-width:22ch; margin-bottom:var(--sp-4);}
+.article-hero .hero-banner .dek{color:rgba(247,246,241,.8); max-width:60ch; margin-bottom:0;}
+.hero-banner .award{background:transparent !important; border:0 !important; padding:0 !important; margin:var(--sp-4) 0 0 !important; color:rgba(247,246,241,.8) !important; box-shadow:none !important;}
+.hero-banner .award svg{color:#d9f24b;}
+@media (max-width:700px){
+  .article-hero{padding-top:92px !important;}
+  .hero-banner{--band:104px; padding:calc(var(--band) + 22px) 22px 26px;}
+  .article-hero .hero-banner h1{font-size:clamp(30px,8.4vw,38px);}
+}
+@media print{ .hero-banner{background:none !important; padding:0 !important; border-radius:0 !important; color:inherit !important;} .hero-banner::before{display:none !important;} .hero-banner h1,.hero-banner .dek{color:inherit !important;} }
+</style>
+<style>
+/* v36 refine: title higher, one even step from the cover to the reading */
+.article-hero{padding-top:100px !important; padding-bottom:0 !important;}
+.hero-banner{--band:clamp(96px,10vw,140px) !important;}
+.article-hero .hero-banner{margin-bottom:40px !important;}
+.article-body{padding-top:0 !important;}
+.article-body > .col > .chapter:first-child{margin-top:0 !important;}
+@media (max-width:700px){ .article-hero{padding-top:88px !important;} .hero-banner{--band:96px !important;} .article-hero .hero-banner{margin-bottom:28px !important;} }
+</style>
+<style>
+/* v36 fix: the band takes the image's own proportions, so the wave is always whole (never cropped) */
+.hero-banner{padding-top:calc(14.5833% + clamp(22px,3vw,40px)) !important;}
+.hero-banner::before{height:auto !important; aspect-ratio:2400/350; background:url(/assets/v36/wide-ribbon.jpg) center / 100% 100% no-repeat !important;}
+@media (max-width:700px){
+  .hero-banner{padding-top:calc(26.667% + 20px) !important;}
+  .hero-banner::before{aspect-ratio:2400/640; background-image:url(/assets/v36/band-ribbon.jpg) !important;}
+}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
 </head>
 <body>
@@ -913,9 +952,11 @@
 <p class="print-url">https://cannalongadesign.github.io/colophon/</p>
 <header class="article-hero">
   <div class="col">
+    <div class="hero-banner">
     <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Behind the site</span></div>
     <h1 data-i18n="hero.h1">Built to be read by people, and by the AI tools they ask</h1>
     <p class="dek" data-i18n="hero.dek">More and more recruiters ask an AI assistant about a candidate before they open a portfolio. This site is set up so that, when they do, the answer is correct and points back here.</p>
+    </div>
   </div>
 </header>
 

@@ -843,6 +843,88 @@
 }
 </script>
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants (llms.txt)">
+<style>
+/* ===== SPIKE v2: section openers in the cover's language (throwaway) ===== */
+/* the section's own heading sits on the panel: one title, no repeats */
+.chapter{position:relative; overflow:hidden; border-radius:18px; margin:var(--sp-9) 0 var(--sp-5); padding:clamp(24px,3.4vw,36px);
+  min-height:150px; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; background:#14140f; color:#f7f6f1;}
+.chapter::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/luz-genial.jpg) right center / cover no-repeat;}
+.chapter.flip::before{transform:scaleY(-1);}
+.chapter > *{position:relative; z-index:1;}
+.chapter .ck{font-size:13.5px; font-weight:500; color:rgba(247,246,241,.72);}
+.article-body .chapter h2{margin:0 !important; color:#f7f6f1; max-width:20ch; text-wrap:balance;}
+.stage-label:has(+ .chapter){height:0; margin:0; padding:0; border:0; overflow:hidden;}   /* stays in place: the index reads where each section starts */
+@media (max-width:700px){ .chapter{min-height:132px;} .chapter::before{background-size:auto 100%; background-position:74% center;} }
+/* phones: where am I, and a way to jump */
+.where{position:fixed; left:12px; right:12px; top:84px; z-index:95; display:none; align-items:center; gap:10px; padding:6px 6px 6px 16px;
+  background:rgba(238,235,228,.94); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:100px;
+  transform:translateY(-8px); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;}
+.where.on{opacity:1; transform:none; pointer-events:auto;}
+.where.bare{left:auto; padding-left:6px;} .where.bare .now{display:none;}
+.where .now{flex:1; min-width:0; font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.where button{flex:none; min-height:36px; padding:0 14px; border:0; border-radius:100px; background:var(--ink); color:#f7f6f1; font:inherit; font-size:13px; font-weight:700; cursor:pointer;}
+.where-list{position:fixed; left:12px; right:12px; top:136px; z-index:96; display:none; padding:8px; background:#f7f6f1; border:1px solid var(--line); border-radius:18px; box-shadow:0 12px 32px rgba(20,20,15,.14);}
+.where-list.open{display:block;}
+.where-list a{display:block; padding:12px; border-radius:10px; font-size:15px; color:var(--ink);}
+.where-list a.cur{background:var(--paper-2); font-weight:700;}
+@media (max-width:820px){ .where{display:flex;} }
+@media (prefers-reduced-motion:reduce){ .where{transition:none;} }
+</style>
+<style>
+/* ===== SPIKE v3: one system ===== */
+/* rhythm: every section opens the same way, at the same distance */
+.article-body .chapter{margin:var(--sp-9) 0 var(--sp-5); min-height:136px;}
+.article-body .stage-label{height:0; margin:0; padding:0; border:0; overflow:hidden;}
+/* one surface: paper-2, filled, no outline, the same corner everywhere */
+.article-body .tldr{background:var(--paper-2) !important; border:0 !important; border-radius:18px;}
+.article-body .decision{margin:0 0 var(--sp-6); border:0; border-radius:18px; background:var(--paper-2); padding:0;}
+.article-body .decision-row{border-color:rgba(20,20,15,.1);}
+.article-body .decision-row:last-child{border-bottom:0;}
+.article-body .shot .frame,.article-body .shot .stage{border:0 !important; border-radius:18px;}
+.article-body .note{border-radius:18px; margin:var(--sp-5) 0;}
+/* one running text: the decision rows read like the rest of the case */
+.article-body .decision-row .dv{font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink-2);}
+.article-body .decision-row .dk{color:var(--ink); font-weight:700;}
+/* below the panels, one smaller heading level */
+.article-body .col > h2:not(.chapter h2), .article-body h3{font-size:clamp(20px,2.2vw,24px); line-height:1.2; letter-spacing:-.03em; margin:var(--sp-6) 0 var(--sp-3);}
+.article-body .chapter + p{margin-top:0;}
+.article-body .shot{margin-top:var(--sp-5); margin-bottom:var(--sp-6);}
+</style>
+<style>
+/* ===== SPIKE v4: the case's own cover banner (throwaway) ===== */
+/* tag, title and subtitle inside one dark cover with the case light; the facts stay on paper below */
+.article-hero{padding-top:112px !important;}
+.hero-banner{position:relative; overflow:hidden; border-radius:18px; background:#14140f; color:#f7f6f1;
+  min-height:clamp(340px,30vw,440px); padding:clamp(28px,4.4vw,56px); display:flex; flex-direction:column; justify-content:center;
+  margin-bottom:var(--sp-6);}
+.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/hero-genial.jpg) right center / cover no-repeat;}
+.hero-banner > *{position:relative; z-index:1;}
+.hero-banner .kicker{background:transparent; color:rgba(247,246,241,.72); padding:0; border-radius:0; margin-bottom:0;
+  font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
+.hero-banner .kicker-row{margin-bottom:14px;}
+.article-hero .hero-banner h1{color:#f7f6f1; max-width:17ch; margin-bottom:var(--sp-4);}
+.article-hero .hero-banner .dek{color:rgba(247,246,241,.78); max-width:46ch; margin-bottom:0;}
+@media (max-width:700px){
+  .article-hero{padding-top:92px !important;}
+  /* phones: same space above and below the text; the light comes in from the right, dimmed behind the words */
+  .hero-banner{min-height:0; padding:28px 22px; justify-content:center;}
+  .hero-banner::before{background-size:cover; background-position:78% center;}
+  .hero-banner::after{content:''; position:absolute; inset:0; z-index:0; background:linear-gradient(90deg,rgba(20,20,15,.92) 0%,rgba(20,20,15,.7) 55%,rgba(20,20,15,.15) 100%);}
+  .article-hero .hero-banner h1{font-size:clamp(30px,8.4vw,38px);}
+}
+</style>
+<style>
+/* SPIKE v5: each case has its own light shape; on phones keep the light's side in view and dim only behind the words */
+@media (max-width:700px){
+  .hero-banner::before{background-position:100% center;}
+  .hero-banner::after{background:linear-gradient(90deg,rgba(20,20,15,.92) 0%,rgba(20,20,15,.82) 50%,rgba(20,20,15,.45) 80%,rgba(20,20,15,.1) 100%);}
+}
+</style>
+<style>
+/* v36 refine: the opening ends closer to the reading */
+.article-hero{padding-bottom:32px !important;}
+.article-body{padding-top:0 !important;}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
 </head>
 <body>
@@ -868,9 +950,11 @@
 <p class="print-url">https://cannalongadesign.github.io/genial/</p>
 <header class="article-hero">
   <div class="col">
-    <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Case study · Healthcare · Product Growth</span></div>
+    <div class="hero-banner">
+    <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Healthcare · Product Growth</span></div>
     <h1 data-i18n="hero.h1">Turning a forgotten app into the tool 62% of families open every day</h1>
     <p class="dek" data-i18n="hero.dek">The Genial Care family app went from an 8% daily-active rate to 62% in 13 months by fixing a scheduling bottleneck that was overloading operations, then letting usage decide what came next.</p>
+    </div>
     <div class="meta-row">
       <div class="meta-item"><div class="k" data-i18n="meta.role">Role</div><div class="v" data-i18n="meta.v.role">Senior Product Designer</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.team">Team</div><div class="v" data-i18n="meta.v.team">PM · Ops lead · Eng squad · Clinical</div></div>
@@ -911,7 +995,7 @@
     <p class="lead" data-i18n="g.lead1">I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer, brought in to build the Atípico design system from scratch, improve the family-facing app, and stand up the clinical panel therapists use to run sessions (the same panel LIAM would later live inside). This case is about the app half of that mandate.</p>
 
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="g.ix.1">Why it was hard</span></span>
-    <h2 data-i18n="g.h2.bottleneck">The real bottleneck was scheduling</h2>
+    <div class="chapter"><div class="ck" data-i18n="g.ix.1">Why it was hard</div><h2 data-i18n="g.h2.bottleneck">The real bottleneck was scheduling</h2></div>
     <p data-i18n="g.hard.1"><strong>Good content, almost no opens.</strong> The app was full of good material about autism care and almost nobody opened it. Underneath, the actual work (building every family&rsquo;s weekly therapy schedule, dozens of therapists and time slots) was happening by hand. Nothing was centralized; every reschedule was a phone call.</p>
     <p data-i18n="g.hard.2"><strong>Growth was capped by operations capacity.</strong> Every hour the operations team spent rescheduling by phone was an hour not spent onboarding the next family. Daily use was the metric everyone watched. Operations capacity was the actual ceiling.</p>
     <p data-i18n="g.hard.3"><strong>No safe base to A/B test.</strong> Genial Care served families in the hundreds, not millions: too small to split traffic without each experiment costing weeks it didn&rsquo;t have.</p>
@@ -919,9 +1003,10 @@
 
   <div class="col reveal">
     <span class="stage-label same" id="s02"><b>02</b> &middot; <span data-i18n="g.ix.2">Decision: scope the MVP</span></span>
-    <h2 data-i18n="g.h2.d1">Scope the MVP around two actions, not a redesign</h2>
+    <div class="chapter flip"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="g.h2.d1">Scope the MVP around two actions, not a redesign</h2></div>
+    <h3 data-i18n="g.d1.title">Give families something to do in the app</h3>
     <div class="decision">
-      <div class="decision-head"><span class="dn">1</span><h3 data-i18n="g.d1.title">Give families something to do in the app</h3></div>
+      
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="g.dk.problem">Problem</span><p class="dv" data-i18n="g.d1.problem">A full redesign was the obvious ask. Defending three weeks of mapping the operations team&rsquo;s week (with nothing visible shipping) was hard.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="g.dk.decision">Decision</span><p class="dv" data-i18n="g.d1.decision">I scoped the first release around exactly two actions: showing each child&rsquo;s upcoming sessions, and letting a family cancel one themselves instead of calling. Shipped in one month, discovery to build.</p></div>
@@ -934,9 +1019,10 @@
 
   <div class="col reveal">
     <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="g.ix.3">Decision: skip the A/B test</span></span>
-    <h2 data-i18n="g.h2.d2">Read behavior against a weekly curve, not an A/B test</h2>
+    <div class="chapter"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="g.h2.d2">Read behavior against a weekly curve, not an A/B test</h2></div>
+    <h3 data-i18n="g.d2.title">Use interviews to explain what the funnel showed</h3>
     <div class="decision">
-      <div class="decision-head"><span class="dn">2</span><h3 data-i18n="g.d2.title">Use interviews to explain what the funnel showed</h3></div>
+      
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="g.dk.problem">Problem</span><p class="dv" data-i18n="g.d2.problem">The textbook answer is to split traffic and A/B test each release.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="g.dk.decision">Decision</span><p class="dv" data-i18n="g.d2.decision">I didn&rsquo;t. Every release became its own before/after against a weekly funnel-and-curve instead: who came in, what they opened, where they stopped.</p></div>
@@ -949,18 +1035,12 @@
 
   <div class="col reveal">
     <span class="stage-label same" id="s04"><b>04</b> &middot; <span data-i18n="g.ix.4">What shipped</span></span>
-    <h2 data-i18n="g.h2.shipped">What shipped, once the mechanism was proven</h2>
+    <div class="chapter flip"><div class="ck" data-i18n="g.ix.4">What shipped</div><h2 data-i18n="g.h2.shipped">What shipped, once the mechanism was proven</h2></div>
     <p data-i18n="g.shipped.intro">Each addition earned its place the same way: does this give someone a reason to come back, measured before the next bet started.</p>
   </div>
 
   <div class="col reveal"><h3 class="sub" data-i18n="g.ship1.h">Sessions + cancel: the MVP</h3></div>
-  <figure class="shot shot-phone reveal" style="view-transition-name:shot-genial">
-    <div class="phone-row">
-      <img loading="lazy" decoding="async" src="/assets/genial-sessions.webp" alt="Genial Care app home screen with upcoming sessions, and session detail showing therapists and the child’s evolution note" width="1500" height="1944">
-    </div>
-    <figcaption class="caption" data-i18n="g.cap1">The result of that first MVP: upcoming sessions and a therapist’s note on the home screen, with cancellation now handled in-app instead of by phone.</figcaption>
-  </figure>
-
+  
   <div class="col reveal">
     <h3 class="sub" data-i18n="g.ship2.h">The PEI, translated</h3>
     <p data-i18n="g.longterm.p1">Sessions answer &ldquo;what happened this week.&rdquo; They don&rsquo;t answer &ldquo;is my child actually progressing?&rdquo; The PEI, the individualized education plan, already existed as a clinical document families couldn&rsquo;t see. I brought it into the app as a plain-language list of skills in progress, each with a start date. Not a new capability: an existing document moved to where a family could see their child inside it.</p>
@@ -988,6 +1068,7 @@
 
   <div class="col reveal">
     <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="g.ix.5">Impact</span></span>
+    <div class="chapter"><h2 data-i18n="g.ix.5">Impact</h2></div>
     <p data-i18n="g.curve.p1">Each addition shipped narrow, then was measured before the next one started. The weekly active-user chart below is the honest version of that story, release markers and all: it is a staircase with visible dips, where each step up follows a release.</p>
   </div>
 
@@ -1014,7 +1095,7 @@
 
   <div class="col reveal">
     <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="g.ix.6">What I&rsquo;d do differently</span></span>
-    <h2 data-i18n="g.h2.dif">Act on the evidence sooner</h2>
+    <div class="chapter flip"><div class="ck" data-i18n="g.ix.6">What I&rsquo;d do differently</div><h2 data-i18n="g.h2.dif">Act on the evidence sooner</h2></div>
     <p data-i18n="g.dif.p">I spent longer than I should have trying to make the content section work before accepting that content was not the problem. The evidence for that was available weeks before I acted on it.</p>
 
     <p class="note" data-i18n="g.instrument.p1">Different project, different instrument. <a href="/#method">How I chose the instrument on each project &rarr;</a></p>
@@ -1254,7 +1335,7 @@
         'g.tl.did':`Found the real bottleneck in scheduling, shipped a one-month MVP that let families see and cancel sessions, then ran a continuous loop of small bets read against a weekly behavior curve.`,
         'g.tl.out':`Daily active families went from <b>8.59% to 62.3%</b> in 13 months, in a staircase that tracks releases rather than one redesign spike.`,
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
-        'hero.kicker':'Case study · Healthcare · Product Growth',
+        'sp.dec':`Decision`, 'hero.kicker':'Healthcare · Product Growth',
         'hero.h1':'Turning a forgotten app into the tool 62% of families open every day',
         'hero.dek':`The Genial Care family app went from an 8% daily-active rate to 62% in 13 months by fixing a scheduling bottleneck that was overloading operations, then letting usage decide what came next.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.company':'Company', 'meta.timeline':'Timeline', 'meta.outcome':'Outcome',
@@ -1406,7 +1487,7 @@
         'g.tl.did':`Achei o gargalo real na agenda, entreguei um MVP de um mês que deixou as famílias verem e cancelarem sessões, e rodei um ciclo contínuo de apostas pequenas lidas contra uma curva semanal de comportamento.`,
         'g.tl.out':`As famílias ativas por dia foram de <b>8,59% para 62,3%</b> em 13 meses, numa escada que acompanha os releases em vez de um pico de redesenho.`,
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
-        'hero.kicker':'Case study · Saúde · Crescimento de Produto',
+        'sp.dec':`Decisão`, 'hero.kicker':'Saúde · Crescimento de Produto',
         'hero.h1':'Transformando um app esquecido na ferramenta que 62% das famílias abrem todo dia',
         'hero.dek':`O app das famílias na Genial Care foi de 8% de uso diário para 62% em 13 meses corrigindo um gargalo de agendamento que sobrecarregava a operação, e deixando o uso real decidir o próximo passo.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.company':'Empresa', 'meta.timeline':'Período', 'meta.outcome':'Resultado',
@@ -1561,6 +1642,29 @@
     const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const a=map.get(e.target); if(a) a.classList.add('active'); } });},{rootMargin:'-20% 0px -70% 0px'});
     map.forEach((a,el)=>{ if(el) io.observe(el); });
   })();
+</script>
+<div class="where" aria-hidden="true"><span class="now"></span><button type="button" aria-expanded="false" aria-controls="whereList"></button></div>
+<nav class="where-list" id="whereList"></nav>
+<script>
+/* SPIKE v2: phone bar */
+(function(){
+  const pt=()=>document.documentElement.lang.startsWith('pt'), IX=()=>pt()?'Neste case':'In this case';
+  const bar=document.querySelector('.where'), now=bar.querySelector('.now'), btn=bar.querySelector('button'), list=document.getElementById('whereList');
+  const links=[...document.querySelectorAll('.index ol a')], marks=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const fill=()=>{ list.innerHTML=''; links.forEach(a=>{ const c=document.createElement('a'); c.href=a.getAttribute('href'); c.textContent=a.textContent; list.appendChild(c); }); btn.textContent=IX(); list.setAttribute('aria-label',IX()); };
+  const close=()=>{ list.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+  btn.addEventListener('click',()=>{ const o=!list.classList.contains('open'); list.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); });
+  list.addEventListener('click',e=>{ if(e.target.closest('a')) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  const intro=document.querySelector('.case-intro');
+  const update=()=>{ const line=innerHeight*.35; let i=-1; marks.forEach((m,k)=>{ if(m && m.getBoundingClientRect().top<line) i=k; });
+    const show=!!intro && intro.getBoundingClientRect().bottom<0; bar.classList.toggle('on',show); bar.setAttribute('aria-hidden',String(!show)); if(!show) close();
+    /* while a section's panel is on screen it already names the section: the bar keeps only the index button */
+    const panelOn=[...document.querySelectorAll('.chapter')].some(c=>{ const b=c.getBoundingClientRect(); return b.bottom>90 && b.top<innerHeight; });
+    now.textContent=(i>=0 && !panelOn)?links[i].textContent:''; bar.classList.toggle('bare',!now.textContent); [...list.children].forEach((a,k)=>a.classList.toggle('cur',k===i)); };
+  fill(); addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+  document.addEventListener('langchange',()=>{ fill(); update(); });
+})();
 </script>
 </body>
 </html>

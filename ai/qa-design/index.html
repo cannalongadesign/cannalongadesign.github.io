@@ -973,6 +973,54 @@
 }
 </script>
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants (llms.txt)">
+<style>/* ===== SPIKE v36 pages: own cover art ===== */
+/* the page's art is a band across the top of the cover; the text sits under it (cases have light from the side instead) */
+.article-hero{padding-top:112px !important;}
+.hero-banner{--band:clamp(112px,13vw,170px); position:relative; overflow:hidden; border-radius:18px; background:#14140f; color:#f7f6f1;
+  padding:calc(var(--band) + clamp(24px,3.4vw,44px)) clamp(28px,4.4vw,56px) clamp(28px,4.4vw,52px); margin-bottom:var(--sp-6);}
+.hero-banner::before{content:''; position:absolute; left:0; right:0; top:0; height:var(--band); z-index:0; background:url(/assets/v36/band-ripple.jpg) center / cover no-repeat;}
+.hero-banner > *{position:relative; z-index:1;}
+.hero-banner .kicker-row{margin-bottom:14px; display:flex; gap:16px; align-items:baseline; justify-content:space-between;}
+.hero-banner .kicker{background:transparent; color:rgba(247,246,241,.66); padding:0; border:0; border-radius:0; margin:0; font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
+.hero-banner .updated{color:rgba(247,246,241,.66); font-size:13.5px; margin:0;}
+.article-hero .hero-banner h1{color:#f7f6f1; max-width:22ch; margin-bottom:var(--sp-4);}
+.article-hero .hero-banner .dek{color:rgba(247,246,241,.8); max-width:60ch; margin-bottom:0;}
+.hero-banner .award{background:transparent !important; border:0 !important; padding:0 !important; margin:var(--sp-4) 0 0 !important; color:rgba(247,246,241,.8) !important; box-shadow:none !important;}
+.hero-banner .award svg{color:#d9f24b;}
+@media (max-width:700px){
+  .article-hero{padding-top:92px !important;}
+  .hero-banner{--band:104px; padding:calc(var(--band) + 22px) 22px 26px;}
+  .article-hero .hero-banner h1{font-size:clamp(30px,8.4vw,38px);}
+}
+@media print{ .hero-banner{background:none !important; padding:0 !important; border-radius:0 !important; color:inherit !important;} .hero-banner::before{display:none !important;} .hero-banner h1,.hero-banner .dek{color:inherit !important;} }
+
+.chapter{position:relative; overflow:hidden; border-radius:18px; margin:var(--sp-9) 0 var(--sp-5); padding:clamp(24px,3.4vw,36px);
+  min-height:136px; display:flex; flex-direction:column; justify-content:flex-end; background:#14140f; color:#f7f6f1;}
+.chapter::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/band-ripple.jpg) center / cover no-repeat; opacity:.55;}
+.chapter::after{content:''; position:absolute; inset:0; z-index:0; background:linear-gradient(0deg,rgba(20,20,15,.9) 0%,rgba(20,20,15,.2) 70%);}
+.chapter.flip::before{transform:scaleX(-1);}
+.chapter > *{position:relative; z-index:1;}
+.article-body .chapter h2{margin:0 !important; color:#f7f6f1; max-width:22ch; text-wrap:balance;}
+.article-body .chapter + p{margin-top:0;}
+</style>
+<style>
+/* v36 refine: title higher, one even step from the cover to the reading */
+.article-hero{padding-top:100px !important; padding-bottom:0 !important;}
+.hero-banner{--band:clamp(96px,10vw,140px) !important;}
+.article-hero .hero-banner{margin-bottom:40px !important;}
+.article-body{padding-top:0 !important;}
+.article-body > .col > .chapter:first-child{margin-top:0 !important;}
+@media (max-width:700px){ .article-hero{padding-top:88px !important;} .hero-banner{--band:96px !important;} .article-hero .hero-banner{margin-bottom:28px !important;} }
+</style>
+<style>
+/* v36 fix: the band takes the image's own proportions, so the wave is always whole (never cropped) */
+.hero-banner{padding-top:calc(14.5833% + clamp(22px,3vw,40px)) !important;}
+.hero-banner::before{height:auto !important; aspect-ratio:2400/350; background:url(/assets/v36/wide-ripple.jpg) center / 100% 100% no-repeat !important;}
+@media (max-width:700px){
+  .hero-banner{padding-top:calc(26.667% + 20px) !important;}
+  .hero-banner::before{aspect-ratio:2400/640; background-image:url(/assets/v36/band-ripple.jpg) !important;}
+}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
 </head>
 <body>
@@ -998,10 +1046,12 @@
 <p class="print-url">https://cannalongadesign.github.io/ai/qa-design/</p>
 <header class="article-hero">
   <div class="col">
+    <div class="hero-banner">
     <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Note · AI in my process · 2026</span><span class="updated" data-i18n="ix.time">6 min read</span></div>
     <h1 data-i18n="hero.h1">I was about to become the bottleneck, so I built an AI skill to do my design QA</h1>
     <p class="dek" data-i18n="hero.dek">My team ships fast experiments with nine developers and one product designer: me. To keep quality without slowing anyone down, I built a Claude skill that reviews each build against the design, writes the fixes for the developer and opens the ticket. It was one of four champions out of 353 prototypes in Reclame AQUI’s company-wide AI challenge.</p>
     <p class="award"><svg class="tr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M8 20h8M9.5 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="n.award">One of 4 champions out of 353 prototypes · Company-wide AI challenge · Reclame AQUI · 2026</span></p>
+    </div>
   </div>
 </header>
 
@@ -1013,10 +1063,10 @@
     <p data-i18n="n.1.3">So I started pushing a different question: what is the minimum quality an experiment needs to teach us anything? I brought examples of what wasn’t working, and the product trio agreed that I would review every experiment before it shipped.</p>
     <p data-i18n="n.1.4">The tech lead raised the obvious problem straight away: with nine developers and my own work, I would become the bottleneck, which is the opposite of what fast experimentation is for. He was right. That became my project.</p>
 
-    <h2 data-i18n="n.h.2">The challenge: one employee, one project</h2>
+    <div class="chapter flip"><h2 data-i18n="n.h.2">The challenge: one employee, one project</h2></div>
     <p data-i18n="n.2.1">At the same time, Reclame AQUI challenged its 500+ employees to each build one AI project around a real pain in their day-to-day, with mentoring sessions on how to scope a good project and guidance from information security on data access. Projects that touched company data had to follow security’s rules. Mine didn’t need any: the pain was in the design process itself.</p>
 
-    <h2 data-i18n="n.h.3">What I built</h2>
+    <div class="chapter"><h2 data-i18n="n.h.3">What I built</h2></div>
     <p data-i18n="n.3.1"><code>qa-design</code>, a Claude skill that does the design QA I used to do by hand, and then the work that comes after it. The first version worked on day one: it compared the two links and wrote a report. Over the next three days it grew into the full loop, one question at a time. What if it also wrote the fixes? What if it opened the ticket too?</p>
     <p data-i18n="n.3.2"><strong>What it knows.</strong> I gave it a library to reason with: our internal design practices, the rules of our experimentation method, our design system and tokens, the heuristics and hierarchy checks I ran manually, and reference books such as Marty Cagan’s work and Teresa Torres’s <em>Continuous Discovery Habits</em>. That’s what lets it judge whether something will work, not just whether it matches.</p>
     <p data-i18n="n.3.3"><strong>What it receives.</strong> Two links: the Figma file and the staging build.</p>
@@ -1039,12 +1089,12 @@
     </ol>
     <figcaption data-i18n="fl.cap">The qa-design loop, from two links to a closed task.</figcaption>
     </figure>
-    <h2 data-i18n="n.h.4">Getting it right</h2>
+    <div class="chapter flip"><h2 data-i18n="n.h.4">Getting it right</h2></div>
     <p data-i18n="n.4.1">The first real run was on a developer’s experiment built from my Figma file. The skill found more than 30 inconsistencies: components rebuilt instead of reused, tokens off the design system, spacing and type that had drifted. Running the fix file resolved all of them in one go except one, and that one was a design decision that needed my call, not a fix.</p>
     <p data-i18n="n.4.2">I then ran it on three or four more experiments, with two developers. Each time it caught at least ten issues on the first pass, and the fix file cleared them. The design-decisions section came from those rounds: the skill was most useful when it knew where its judgment ended and mine began.</p>
     <p data-i18n="n.4.3">The fix file doesn’t skip people, either. The developer reviews it before applying, checks nothing breaks and pushes to staging, and I take one last look before production. So far, none of the fixes has broken anything.</p>
 
-    <h2 data-i18n="n.h.5">What changed</h2>
+    <div class="chapter"><h2 data-i18n="n.h.5">What changed</h2></div>
     <p data-i18n="n.5.1">The review every experiment had to pass stayed in place, without the queue the tech lead warned about. Developers no longer stop to send me a build and wait: the skill produces the report and the fix file, and the developer opens the task and resolves it. That removes two delays at once: the time a build waits for design, and the time a developer spends working out what to fix. Every review is also recorded in Jira, so the team can see how adjustments flow, not just guess.</p>
     <p data-i18n="n.5.2">The bigger change was autonomy. The skill doesn’t have to run on my machine: any developer can run it on their own machine, against their own build, without asking me to run it. When the result was shared in the team channel, the developers’ reaction was exactly that: it unblocked them from waiting for design to decide whether a delivery needed changes.</p>
     <p data-i18n="n.5.3">The project went to a jury with full documentation of the problem, how the skill works and how it was tested. The challenge received 353 prototypes. The jury approved 115, highlighted 15 and picked four champions, and <code>qa-design</code> was one of them, the only one built by a product designer.</p>
@@ -1106,11 +1156,11 @@
       <p class="note" data-i18n="fn.src"><strong>Source:</strong> internal announcement of results. <code>qa-design</code> was the only champion built by a product designer.</p>
     </figure>
 
-    <h2 data-i18n="n.h.6">What’s next</h2>
+    <div class="chapter flip"><h2 data-i18n="n.h.6">What’s next</h2></div>
     <p data-i18n="n.6.1">After the result was shared in the company’s design channel, other designers asked how the skill works, because every team has the same problem. The plan now is to share it across the design team and turn it into part of how we run experiments, not a tool that belongs to one squad.</p>
     <p data-i18n="n.6.2">It also connects to a question the whole company is still answering: what is the minimum viable quality for an experiment? With AI on both ends, the answer gets cheaper to reach. A designer can build a credible prototype quickly with Claude and Figma Make, and once a developer builds it, <code>qa-design</code> checks the delivery against that prototype side by side. AI speeds up making the design, and AI checks that what ships matches it, so moving fast stops costing us the quality an experiment needs.</p>
 
-    <h2 data-i18n="n.h.7">What I learned</h2>
+    <div class="chapter"><h2 data-i18n="n.h.7">What I learned</h2></div>
     <p data-i18n="n.7.1">The interesting part wasn’t the comparison; tools can diff pixels. It was everything around it: writing my judgment down well enough for a model to apply it, deciding what the skill should never decide on its own, and making the output something a developer could act on in one step. Designing a tool for my own team turned out to be the same job as designing for anyone else: find where people lose time on something that isn’t the real work, and turn it into a decision they can make quickly.</p>
   </div>
 </article>
