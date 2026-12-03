@@ -120,7 +120,8 @@ html,body{overflow-x:clip;}
 /* case index: the section's rule lands just under the nav, so the heading is right there to read */
 .stage-label{scroll-margin-top:96px;}
 
-/* Matri: light phone screens run to the edge of a dark picture and met the light page; a dark frame keeps the card's shape */
-.card-media.ink .card-shot{inset:3px; width:calc(100% - 6px); height:calc(100% - 6px); border-radius:16px;}
+/* Matri: light phone screens run to the edge of a dark picture and met the light page; a gray hairline keeps the card's shape */
+.card-media.ink .card-shot{scale:1.04;}   /* past the file's own rounded corners */
+.card-media.ink::after{content:''; position:absolute; inset:0; z-index:1; border:1px solid #cbc7bc; border-radius:inherit; pointer-events:none;}
 /* printing never waits for a block to scroll in */
 @media print{ .reveal,.js .reveal{opacity:1 !important; transform:none !important;} }

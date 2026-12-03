@@ -24,9 +24,7 @@ Consumer trust, healthcare, logistics and fintech. Different products, the same 
 
 [Image: Safe Site Detector home page on a desktop monitor: paste a link and check whether a site is trustworthy]
 
-45.1% → 72.4% Said the detector helped them decide self-reported · in-product question
-
-Reclame AQUI · Consumer trust
+Consumer trust 45.1% → 72.4% Said the detector helped them decide self-reported · in-product question
 
 ### Safe Site Detector
 
@@ -34,9 +32,7 @@ An in-house AI detector that replaced an outside partner at 99.9% lower cost, te
 
 [Image: Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note]
 
-8.6% → 62.3% Families opening the app daily measured · Metabase
-
-Genial Care · Consumer healthcare
+Consumer healthcare 8.6% → 62.3% Families opening the app daily measured · Metabase
 
 ### Genial App
 
@@ -44,9 +40,7 @@ Found the scheduling bottleneck first. A one-month MVP, then a year of small bet
 
 [Image: LIAM running on a tablet held in one hand: the intervention screen a therapist works in during a session]
 
-Up to 2h → 25min Documentation per session reported by the clinical team
-
-Genial Care · Clinical AI
+Clinical AI Up to 2h → 25min Documentation per session reported by the clinical team
 
 ### LIAM
 
@@ -54,9 +48,7 @@ Drafts the clinical record from the therapist’s narration. Never signs it.
 
 [Image: Pick & Pack order queue on a desktop monitor: every order with status, carrier and waiting time]
 
-80+ Stores live counted · staged rollout
-
-Kruzer, for Fast Shop · Enterprise logistics
+Enterprise logistics 80+ Stores live counted · staged rollout
 
 ### Pick & Pack
 
@@ -66,9 +58,7 @@ Also shipped
 
 [Image: Compass design system documentation on a desktop monitor: the color palette page with primitive and semantic tokens]
 
-4.2d → 2.5d Design-ticket cycle time measured · Jira
-
-Kruzer · Design system
+Design system 4.2d → 2.5d Design-ticket cycle time measured · Jira
 
 ### Compass
 
@@ -76,9 +66,7 @@ Twenty blues in production to one semantic token layer, with governance.
 
 [Image: Matri Bank app screens on nine phones: account home with the credit card, Pix area, statement, Pix limits, support and the welcome screen]
 
-18% → 63% Credit-journey completion reported by the client
-
-Shock Tecnologia · Fintech
+Fintech 18% → 63% Credit-journey completion reported by the client
 
 ### Matri Bank
 
