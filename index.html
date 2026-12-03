@@ -474,6 +474,7 @@
   /* ================= HOW I DECIDE ================= */
   .method-grid{display:grid; grid-template-columns:1fr 1.2fr; gap:var(--s6); align-items:start;}
   .method-grid .sec-head{margin-bottom:0;}
+  #method h2 .mk{white-space:nowrap;}
   .instruments{list-style:none; border-top:1px solid var(--line);}
   .instruments li{display:grid; grid-template-columns:120px 1fr; gap:var(--s3); padding:18px 0; border-bottom:1px solid var(--line);}
   .instruments .k{font-weight:900; letter-spacing:-0.03em; font-size:16px;}
@@ -880,8 +881,7 @@
   .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0;}
 
   /* labels: mono, one step larger, numbered where they open a section */
-  .label{font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.08em;}
-  .label[data-num]::before{content:attr(data-num) " · "; color:var(--ink);}
+  .label{font-size:15px; font-weight:500; letter-spacing:-.01em; text-transform:none;}
   .label-row{display:flex; align-items:baseline; justify-content:space-between; gap:6px var(--s2); flex-wrap:wrap;}
   .updated{font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--ink-2);}
 
@@ -913,25 +913,20 @@
   #ai{padding-top:var(--s5);}
   @media (max-width:820px){ .ai-panel{padding:var(--s5) var(--s3) var(--s4);} }
   /* three tiles, each one a way in: the whole tile is the link, with the same corner arrow as the case cards */
-  .ai-tiles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s2);}
-  .ai-tile{position:relative; display:flex; flex-direction:column; gap:8px; background:var(--paper); border-radius:14px;
-    padding:var(--s3); color:var(--ink); transition:transform .2s ease;}
-  .ai-tile::after{content:'\2197'; position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%;
-    background:var(--paper-2); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;
-    opacity:.6; transition:opacity .2s ease, transform .2s ease, background-color .2s ease;}
-  .ai-tile:hover{transform:translateY(-2px);}
-  .ai-tile:hover::after{opacity:1; background:var(--acid); transform:translate(2px,-2px);}
+  .ai-tiles{border-top:1px solid var(--line);}
+  .ai-tile{position:relative; display:grid; grid-template-columns:200px minmax(0,1fr) auto; gap:6px var(--s3); align-items:baseline;
+    padding:20px 56px 20px 0; border-bottom:1px solid var(--line); color:var(--ink);}
+  .ai-tile:last-child{border-bottom:none;}
+  .ai-tile::after{content:'\2197'; position:absolute; top:50%; right:0; margin-top:-16px; width:32px; height:32px; border-radius:50%;
+    background:var(--paper); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;}
+  .ai-tile:hover::after{background:var(--acid);}
   .ai-tile:hover h3{text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px;}
-  .ai-tile .n{align-self:flex-start; width:28px; height:28px; border-radius:50%; background:var(--acid); display:grid; place-items:center;
-    font-family:var(--mono); font-size:11.5px; font-weight:500; color:var(--ink); margin:2px 0 6px;}
   .ai-tile h3{font-size:18px; font-weight:700; letter-spacing:-0.03em; line-height:1.25;}
-  .ai-tile p{font-size:15px; line-height:1.5; color:var(--ink-2);}
+  .ai-tile p{font-size:15px; line-height:1.5; color:var(--ink-2); max-width:62ch;}
   .ai-tile code{font-family:var(--mono); font-size:.9em; color:var(--ink); white-space:nowrap;}
-  /* the award: same shape as the category tags; it closes the tile on desktop and leads it on a phone */
-  .ai-tile .tag{align-self:flex-start; margin-top:auto; display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:500;
+  .ai-tile .tag{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:500;
     line-height:1; color:var(--ink); padding:5px 10px 5px 8px; border:1px solid var(--line-2); border-radius:100px; white-space:nowrap;}
   .ai-tile .tag svg{flex:none;}
-  @media (prefers-reduced-motion:reduce){ .ai-tile,.ai-tile::after{transition:none;} .ai-tile:hover{transform:none;} }
 
   /* contact: the address is the action, copying it is part of the same control */
   .mail-split{display:inline-flex; align-items:stretch; border-radius:100px; background:var(--acid);}
@@ -955,10 +950,7 @@
     .copy-btn.done .i-done{animation:pop .3s cubic-bezier(.2,.7,.2,1);}
   }
 
-  @media (max-width:820px){ .ai-tiles{grid-template-columns:1fr;} .ai-tile .n{margin-bottom:0;}
-    /* the award shares the number's line on phones, so the three cards keep one rhythm */
-    .ai-tile .tag{position:absolute; left:calc(var(--s3) + 38px); top:calc(var(--s3) + 16px); transform:translateY(-50%); margin:0;} }
-  @media (max-width:350px){ .ai-tile .n{order:-2;} .ai-tile .tag{position:static; order:-1; transform:none; margin:0 0 4px;} }   /* too narrow for one line in Portuguese */
+  @media (max-width:820px){ .ai-tile{grid-template-columns:1fr; padding:18px 0;} .ai-tile .tag{justify-self:start; margin-top:6px;} }
 
   @media (max-width:640px){
     .hero-d{padding:124px 0 var(--s3);}
@@ -1319,9 +1311,9 @@
 <section id="work" class="section">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="label-row"><span class="label" data-num="01" data-i18n="work.label">Selected work</span></div>
+      <div class="label-row"><span class="label" data-i18n="work.label">Selected work</span></div>
       <h2 data-i18n="work.h2">Six products where a confusing screen had a real cost.</h2>
-      <p data-i18n="work.p">Consumer trust, healthcare, logistics and fintech. Different products, the same starting point: what the person needs to decide on that screen, and which number shows whether they could.</p>
+      <p data-i18n="work.p">Consumer trust, healthcare, logistics and fintech. In all of them I started from the same question: what does the person need to decide on this screen, and which number shows whether they could?</p>
     </div>
 
     <div class="grid">
@@ -1358,7 +1350,7 @@
         </div>
         <div class="card-cap">
           <h3>Genial App</h3>
-          <p class="card-sum"><span data-i18n="card.genial.sum">Found the scheduling bottleneck first. A one-month MVP, then a year of small bets.</span></p>
+          <p class="card-sum"><span data-i18n="card.genial.sum">Started from the scheduling bottleneck, with a one-month MVP followed by a year of small bets.</span></p>
         </div>
       </a>
 
@@ -1376,7 +1368,7 @@
         </div>
         <div class="card-cap">
           <h3>LIAM</h3>
-          <p class="card-sum"><span data-i18n="card.liam.sum">Drafts the clinical record from the therapist’s narration. Never signs it.</span></p>
+          <p class="card-sum"><span data-i18n="card.liam.sum">Drafts the clinical record from the therapist’s narration, for the therapist to review and sign.</span></p>
         </div>
       </a>
 
@@ -1394,7 +1386,7 @@
         </div>
         <div class="card-cap">
           <h3>Pick &amp; Pack</h3>
-          <p class="card-sum"><span data-i18n="card.kruzer.sum">One order, three people, one screen each. Designed around the exceptions.</span></p>
+          <p class="card-sum"><span data-i18n="card.kruzer.sum">Each order passes through three people, and each one has a screen designed around the exceptions.</span></p>
         </div>
       </a>
     </div>
@@ -1417,7 +1409,7 @@
         </div>
         <div class="card-cap">
           <h3>Compass</h3>
-          <p class="card-sum"><span data-i18n="card.compass.sum">Twenty blues in production to one semantic token layer, with governance.</span></p>
+          <p class="card-sum"><span data-i18n="card.compass.sum">Took twenty blues in production down to one semantic token layer, with governance.</span></p>
         </div>
       </a>
 
@@ -1447,12 +1439,12 @@
   <div class="wrap">
     <div class="method-grid reveal">
       <div class="sec-head">
-        <span class="label" data-num="02" data-i18n="method.label">How I decide</span>
-        <h2 data-i18n="method.h2">Taste proposes. <mark class="mk on">Evidence</mark> decides.</h2>
-        <p data-i18n="method.p">I don’t ship a decision on taste alone. For each product I pick the simplest evidence that could prove me wrong, and it is a different one every time.</p>
+        <span class="label" data-i18n="method.label">How I decide</span>
+        <h2 data-i18n="method.h2">I don’t ship a decision on <mark class="mk on">taste alone.</mark></h2>
+        <p data-i18n="method.p">For each product I pick the simplest evidence that could prove me wrong, and it is a different one every time.</p>
       </div>
       <ul class="instruments">
-        <li><span class="k" data-i18n="method.ssd.k">Safe Site Detector</span><span class="v" data-i18n="method.ssd">Reclame AQUI&rsquo;s tool that tells people whether an online store is safe to buy from. Liking the screen wasn&rsquo;t the point, understanding it was, so I tested comprehension: each person saw one version and judged a safe site. The refined version was read correctly by 74% of people, against 29%, and became V2.</span></li>
+        <li><span class="k" data-i18n="method.ssd.k">Safe Site Detector</span><span class="v" data-i18n="method.ssd">Reclame AQUI&rsquo;s tool that tells people whether an online store is safe to buy from. I needed to know whether people understood the screen, so I tested comprehension: each person saw one version and judged a safe site. The refined version was read correctly by 74% of people, against 29%, and became V2.</span></li>
         <li><span class="k">Genial App</span><span class="v" data-i18n="method.1">The app families use to follow their child’s autism therapy. With a few hundred families, an A/B test would have been slow to teach us anything, so I tracked weekly usage and marked each release on the curve.</span></li>
         <li><span class="k">LIAM</span><span class="v" data-i18n="method.2">An AI assistant that drafts the clinical record from the therapist’s narration. With about 80 therapists, I tested the first version with them directly, and what it showed was that the drafts had to be readable. After launch, a question inside the flow tells us whether they still trust the suggestions.</span></li>
         <li><span class="k">Pick &amp; Pack</span><span class="v" data-i18n="method.3">The platform store, distribution-center and delivery teams use to fulfill Fast Shop’s two-hour orders. You can’t split traffic in a warehouse, so one store went first and we compared it with the stores still on the old process.</span></li>
@@ -1465,14 +1457,13 @@
   <div class="wrap">
     <div class="ai-panel">
       <div class="sec-head reveal">
-        <span class="label" data-num="03" data-i18n="ai.label">How I work with AI</span>
-        <h2 data-i18n="ai.h2">AI on both sides of the screen.</h2>
-        <p data-i18n="ai.p">In the products I design, in how I design them, and in how they are read by the AI assistants people now ask before they buy.</p>
+        <span class="label" data-i18n="ai.label">AI</span>
+        <h2 data-i18n="ai.h2">Where AI comes into my work.</h2>
       </div>
       <div class="ai-tiles">
-        <a class="ai-tile" href="/safe-site-detector/"><span class="n" aria-hidden="true">01</span><h3 data-i18n="ai.m1.h">In the product</h3><p data-i18n="ai.m1.p">LIAM drafts clinical records; the Safe Site Detector gives a verdict that states only what was verified.</p></a>
-        <a class="ai-tile" href="/ai/qa-design/"><span class="n" aria-hidden="true">02</span><h3 data-i18n="ai.m2.h">In my process</h3><p data-i18n="ai.m2.p"><code>qa-design</code>, an AI skill that does my design QA. One of 4 champions out of 353 prototypes.</p><span class="tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M8 20h8M9.5 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai.m2.tag">AI challenge champion</span></span></a>
-        <a class="ai-tile" href="/colophon/"><span class="n" aria-hidden="true">03</span><h3 data-i18n="ai.m3.h">For AI readers</h3><p data-i18n="ai.m3.p">Pages structured so AI assistants quote them correctly, including this site.</p></a>
+        <a class="ai-tile" href="/safe-site-detector/"><h3 data-i18n="ai.m1.h">In the product</h3><p data-i18n="ai.m1.p">LIAM drafts clinical records, and the Safe Site Detector gives a verdict that states only what was verified.</p></a>
+        <a class="ai-tile" href="/ai/qa-design/"><h3 data-i18n="ai.m2.h">In my process</h3><p data-i18n="ai.m2.p"><code>qa-design</code> is an AI skill I built that does my design QA. It was one of 4 champions out of 353 prototypes.</p><span class="tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M8 20h8M9.5 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ai.m2.tag">AI challenge champion</span></span></a>
+        <a class="ai-tile" href="/colophon/"><h3 data-i18n="ai.m3.h">For AI readers</h3><p data-i18n="ai.m3.p">Pages structured so that the AI assistants people now ask before they buy quote them correctly. This site is built that way too.</p></a>
       </div>
     </div>
   </div>
@@ -1481,7 +1472,7 @@
 <section id="words" class="section">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="label" data-num="04" data-i18n="tst.label">What people say</span>
+      <span class="label" data-i18n="tst.label">What people say</span>
       <h2 data-i18n="tst.h2">Words from people I’ve built with.</h2>
     </div>
     <div class="quotes reveal">
@@ -1509,7 +1500,7 @@
         <p class="about-loc" data-i18n="about.location">Based in Greater Boston, MA</p>
       </div>
       <div class="about-text">
-        <span class="label" style="margin-bottom:18px" data-num="05" data-i18n="about.label">About</span>
+        <span class="label" style="margin-bottom:18px" data-i18n="about.label">About</span>
         <p data-i18n="about.p1">10+ years in technology, 8 of them in UX, UI and product design. I started in enterprise support, moved into front-end development, and found in design the work I wanted to do for life. I began with interface, then went deeper into usability to understand the people using it. From there I moved into product, to understand how those screens earn their place in the business at the end of the month and which number they move. Two postgraduate specializations later, the path has been more and more metrics, strategy and business.</p>
         <p data-i18n="about.p2">I have been <mark class="hl">the first or only designer</mark> more often than not: first Senior Product Designer at Genial Care, later leading design across two teams; sole designer for four products at Kruzer; now at Reclame AQUI, a consumer-trust platform more than 30 million people visit every month.</p>
         <p data-i18n="about.p3">In 2026, an AI skill I built for my team’s design QA was one of four champions out of 353 prototypes in the company’s AI challenge.</p>
@@ -1528,7 +1519,7 @@
 
 <section class="closing" id="contact">
   <div class="wrap">
-    <span class="label" data-num="06" data-i18n="contact.label">Get in touch</span>
+    <span class="label" data-i18n="contact.label">Get in touch</span>
     <h2 data-i18n="contact.h2">Let’s talk.</h2>
     <div class="closing-actions">
       <div class="mail-split">
@@ -1723,7 +1714,7 @@
         'stat.ssd.sr':`45.1% to 72.4%:`, 'stat.genial.sr':`8.6% to 62.3%:`, 'stat.liam.sr':`Up to 2 hours to 25 minutes:`,
         'stat.ssd.src':`Safe Site Detector`,
         'card.ssd.met':`45.1% &rarr; 72.4%`, 'card.genial.met':`8.6% &rarr; 62.3%`,
-        'ai.label':`How I work with AI`, 'ai.h2':`AI on both sides of the screen.`, 'nav.ai':`AI`, 'card.matri.ev':`reported by the client`, 'card.matri.call':`Details on a call`, 'card.ssd.ev':`self-reported · in-product question`, 'card.genial.ev':`measured · Metabase`, 'card.liam.ev':`reported by the clinical team`, 'card.kruzer.ev':`counted · staged rollout`, 'card.compass.ev':`measured · Jira`, 'ai.m2.tag':`AI challenge champion`, 'ai.p':`In the products I design, in how I design them, and in how they are read by the AI assistants people now ask before they buy.`, 'ai.m1.h':`In the product`, 'ai.m1.p':`LIAM drafts clinical records; the Safe Site Detector gives a verdict that states only what was verified.`, 'ai.m2.h':`In my process`, 'ai.m2.p':`<code>qa-design</code>, an AI skill that does my design QA. One of 4 champions out of 353 prototypes.`, 'ai.m3.h':`For AI readers`, 'ai.m3.p':`Pages structured so AI assistants quote them correctly, including this site.`, 'about.p3':`In 2026, an AI skill I built for my team’s design QA was one of four champions out of 353 prototypes in the company’s AI challenge.`,
+        'ai.label':`AI`, 'ai.h2':`Where AI comes into my work.`, 'nav.ai':`AI`, 'card.matri.ev':`reported by the client`, 'card.matri.call':`Details on a call`, 'card.ssd.ev':`self-reported · in-product question`, 'card.genial.ev':`measured · Metabase`, 'card.liam.ev':`reported by the clinical team`, 'card.kruzer.ev':`counted · staged rollout`, 'card.compass.ev':`measured · Jira`, 'ai.m2.tag':`AI challenge champion`, 'ai.m1.h':`In the product`, 'ai.m1.p':`LIAM drafts clinical records, and the Safe Site Detector gives a verdict that states only what was verified.`, 'ai.m2.h':`In my process`, 'ai.m2.p':`<code>qa-design</code> is an AI skill I built that does my design QA. It was one of 4 champions out of 353 prototypes.`, 'ai.m3.h':`For AI readers`, 'ai.m3.p':`Pages structured so that the AI assistants people now ask before they buy quote them correctly. This site is built that way too.`, 'about.p3':`In 2026, an AI skill I built for my team’s design QA was one of four champions out of 353 prototypes in the company’s AI challenge.`,
         'contact.call':`Book a 30-min call`, 'contact.copy':`Copy`, 'contact.copied':`Copied`, 'contact.copy.aria':`Copy email address`, 'contact.copied.sr':`Email address copied`,
         'stat.genial.label':`Families opening the app daily, as the base grew to ~500 · Genial Care`,
         'stat.liam.label':`Documentation per session, from up to 2h · LIAM`,
@@ -1731,31 +1722,31 @@
         'stat.pp.n':'stores',
         'stat.pp.label':`Rolled out on growing volume, 2-hour promise · Pick &amp; Pack`,
         'work.label':'Selected work', 'work.h2':`Six products where a confusing screen had a real cost.`,
-        'work.p':`Consumer trust, healthcare, logistics and fintech. Different products, the same starting point: what the person needs to decide on that screen, and which number shows whether they could.`,
+        'work.p':`Consumer trust, healthcare, logistics and fintech. In all of them I started from the same question: what does the person need to decide on this screen, and which number shows whether they could?`,
         'card.ssd.cat':`Consumer trust`,
         'card.ssd.sum':`An in-house AI detector that replaced an outside partner at 99.9% lower cost, tested for comprehension.`,
         'card.ssd.metname':`Said the detector helped them decide`,
         'card.liam.cat':`Clinical AI`,
-        'card.liam.sum':`Drafts the clinical record from the therapist’s narration. Never signs it.`,
+        'card.liam.sum':`Drafts the clinical record from the therapist’s narration, for the therapist to review and sign.`,
         'stat.liam.from':`Up to 2h`, 'card.liam.met':`Up to 2h &rarr; 25min`,
         
         'card.liam.metname':'Documentation per session',
         'card.kruzer.cat':`Enterprise logistics`,
-        'card.kruzer.sum':`One order, three people, one screen each. Designed around the exceptions.`,
+        'card.kruzer.sum':`Each order passes through three people, and each one has a screen designed around the exceptions.`,
         'card.kruzer.metname':`Stores live`, 'card.kruzer.met':`80+`,
         'card.genial.cat':`Consumer healthcare`,
-        'card.genial.sum':`Found the scheduling bottleneck first. A one-month MVP, then a year of small bets.`,
+        'card.genial.sum':`Started from the scheduling bottleneck, with a one-month MVP followed by a year of small bets.`,
         'card.genial.metname':'Families opening the app daily',
         'card.compass.cat':`Design system`,
-        'card.compass.sum':`Twenty blues in production to one semantic token layer, with governance.`,
+        'card.compass.sum':`Took twenty blues in production down to one semantic token layer, with governance.`,
         'card.compass.metname':'Design-ticket cycle time', 'card.compass.met':'4.2d &rarr; 2.5d',
         'more.label':'Also shipped',
         'card.matri.cat':`Fintech`,
         'card.matri.sum':`Redesigned the credit journey for a regulated product.`,
         'card.matri.metname':'Credit-journey completion',
-        'method.label':'How I decide', 'method.h2':`Taste proposes. <mark class="mk on">Evidence</mark> decides.`,
-        'method.p':`I don’t ship a decision on taste alone. For each product I pick the simplest evidence that could prove me wrong, and it is a different one every time.`,
-        'method.ssd.k':`Safe Site Detector`, 'method.ssd':`Reclame AQUI&rsquo;s tool that tells people whether an online store is safe to buy from. Liking the screen wasn&rsquo;t the point, understanding it was, so I tested comprehension: each person saw one version and judged a safe site. The refined version was read correctly by 74% of people, against 29%, and became V2.`,
+        'method.label':'How I decide', 'method.h2':`I don’t ship a decision on <mark class="mk on">taste alone.</mark>`,
+        'method.p':`For each product I pick the simplest evidence that could prove me wrong, and it is a different one every time.`,
+        'method.ssd.k':`Safe Site Detector`, 'method.ssd':`Reclame AQUI&rsquo;s tool that tells people whether an online store is safe to buy from. I needed to know whether people understood the screen, so I tested comprehension: each person saw one version and judged a safe site. The refined version was read correctly by 74% of people, against 29%, and became V2.`,
         'method.1':`The app families use to follow their child’s autism therapy. With a few hundred families, an A/B test would have been slow to teach us anything, so I tracked weekly usage and marked each release on the curve.`,
         'method.2':`An AI assistant that drafts the clinical record from the therapist’s narration. With about 80 therapists, I tested the first version with them directly, and what it showed was that the drafts had to be readable. After launch, a question inside the flow tells us whether they still trust the suggestions.`,
         'method.3':`The platform store, distribution-center and delivery teams use to fulfill Fast Shop’s two-hour orders. You can’t split traffic in a warehouse, so one store went first and we compared it with the stores still on the old process.`,
@@ -1792,7 +1783,7 @@
         'stat.ssd.sr':`De 45,1% para 72,4%:`, 'stat.genial.sr':`De 8,6% para 62,3%:`, 'stat.liam.sr':`De até 2 horas para 25 minutos:`,
         'stat.ssd.src':`Detector de Site Confiável`,
         'card.ssd.met':`45,1% &rarr; 72,4%`, 'card.genial.met':`8,6% &rarr; 62,3%`,
-        'ai.label':`Como trabalho com IA`, 'ai.h2':`IA dos dois lados da tela.`, 'nav.ai':`IA`, 'card.matri.ev':`informado pelo cliente`, 'card.matri.call':`Detalhes numa conversa`, 'card.ssd.ev':`autodeclarado · pergunta no produto`, 'card.genial.ev':`medido · Metabase`, 'card.liam.ev':`reportado pelo time clínico`, 'card.kruzer.ev':`contado · rollout em ondas`, 'card.compass.ev':`medido · Jira`, 'ai.m2.tag':`Campeão do desafio de IA`, 'ai.p':`Nos produtos que desenho, no jeito como desenho e em como eles são lidos pelos assistentes de IA que as pessoas consultam antes de comprar.`, 'ai.m1.h':`No produto`, 'ai.m1.p':`O LIAM rascunha registros clínicos; o Detector dá um veredito que afirma só o que foi verificado.`, 'ai.m2.h':`No meu processo`, 'ai.m2.p':`<code>qa-design</code>, uma skill de IA que faz meu design QA. Uma das 4 campeãs entre 353 protótipos.`, 'ai.m3.h':`Para leitores de IA`, 'ai.m3.p':`Páginas estruturadas para assistentes de IA citarem corretamente, incluindo este site.`, 'about.p3':`Em 2026, uma skill de IA que criei para o design QA do meu time foi uma das quatro campeãs entre 353 protótipos no desafio de IA da empresa.`,
+        'ai.label':`IA`, 'ai.h2':`Onde a IA entra no meu trabalho.`, 'nav.ai':`IA`, 'card.matri.ev':`informado pelo cliente`, 'card.matri.call':`Detalhes numa conversa`, 'card.ssd.ev':`autodeclarado · pergunta no produto`, 'card.genial.ev':`medido · Metabase`, 'card.liam.ev':`reportado pelo time clínico`, 'card.kruzer.ev':`contado · rollout em ondas`, 'card.compass.ev':`medido · Jira`, 'ai.m2.tag':`Campeão do desafio de IA`, 'ai.m1.h':`No produto`, 'ai.m1.p':`O LIAM rascunha registros clínicos, e o Detector dá um veredito que afirma só o que foi verificado.`, 'ai.m2.h':`No meu processo`, 'ai.m2.p':`<code>qa-design</code> é uma skill de IA que criei e que faz meu design QA. Foi uma das 4 campeãs entre 353 protótipos.`, 'ai.m3.h':`Para leitores de IA`, 'ai.m3.p':`Páginas estruturadas para que os assistentes de IA que as pessoas consultam antes de comprar citem certo. Este site também é feito assim.`, 'about.p3':`Em 2026, uma skill de IA que criei para o design QA do meu time foi uma das quatro campeãs entre 353 protótipos no desafio de IA da empresa.`,
         'contact.call':`Agendar uma call de 30 min`, 'contact.copy':`Copiar`, 'contact.copied':`Copiado`, 'contact.copy.aria':`Copiar endereço de email`, 'contact.copied.sr':`Endereço de email copiado`,
         'stat.genial.label':`Famílias abrindo o app por dia, com a base crescendo para ~500 · Genial Care`,
         'stat.liam.label':`Documentação por sessão, de até 2h · LIAM`,
@@ -1800,31 +1791,31 @@
         'stat.pp.n':'lojas',
         'stat.pp.label':`Lançado com o volume crescendo, promessa de 2 horas · Pick &amp; Pack`,
         'work.label':'Projetos selecionados', 'work.h2':`Seis produtos em que uma tela confusa tinha um custo real.`,
-        'work.p':`Confiança do consumidor, saúde, logística e fintech. Produtos diferentes, o mesmo ponto de partida: entender o que a pessoa precisa decidir naquela tela e qual número mostra se ela conseguiu.`,
+        'work.p':`Confiança do consumidor, saúde, logística e fintech. Em todos comecei pela mesma pergunta: o que a pessoa precisa decidir nesta tela e qual número mostra se ela conseguiu?`,
         'card.ssd.cat':`Confiança do consumidor`,
         'card.ssd.sum':`Um detector de IA próprio que substituiu um parceiro externo com custo 99,9% menor, testado pelo entendimento.`,
         'card.ssd.metname':`Disseram que o detector ajudou a decidir`,
         'card.liam.cat':`IA clínica`,
-        'card.liam.sum':`Rascunha o registro clínico a partir da narração do terapeuta. Nunca assina por ele.`,
+        'card.liam.sum':`Rascunha o registro clínico a partir da narração do terapeuta, que revisa e assina.`,
         'stat.liam.from':`Até 2h`, 'card.liam.met':`Até 2h &rarr; 25min`,
         
         'card.liam.metname':'Documentação por sessão',
         'card.kruzer.cat':`Logística empresarial`,
-        'card.kruzer.sum':`Um pedido, três pessoas, uma tela para cada. Desenhado a partir das exceções.`,
+        'card.kruzer.sum':`Cada pedido passa por três pessoas, e cada uma tem uma tela desenhada a partir das exceções.`,
         'card.kruzer.metname':`Lojas no ar`, 'card.kruzer.met':`80+`,
         'card.genial.cat':`Saúde para famílias`,
-        'card.genial.sum':`Encontrou primeiro o gargalo da agenda. Um MVP de um mês, depois um ano de apostas pequenas.`,
+        'card.genial.sum':`Partiu do gargalo da agenda, com um MVP de um mês seguido de um ano de apostas pequenas.`,
         'card.genial.metname':'Famílias abrindo o app por dia',
         'card.compass.cat':`Design system`,
-        'card.compass.sum':`De vinte azuis em produção para uma camada de tokens semânticos, com governança.`,
+        'card.compass.sum':`Reduziu vinte azuis em produção a uma camada de tokens semânticos, com governança.`,
         'card.compass.metname':'Tempo de ciclo de ticket de design', 'card.compass.met':'4,2d &rarr; 2,5d',
         'more.label':'Também entreguei',
         'card.matri.cat':`Fintech`,
         'card.matri.sum':`Redesenhei a jornada de crédito de um produto regulado.`,
         'card.matri.metname':'Conclusão da jornada de crédito',
-        'method.label':'Como decido', 'method.h2':`O gosto propõe. A <mark class="mk on">evidência</mark> decide.`,
-        'method.p':`Não coloco uma decisão no ar só pelo meu gosto. Para cada produto escolho a evidência mais simples que ainda consegue me provar errado, e ela muda a cada vez.`,
-        'method.ssd.k':`Detector de Site Confiável`, 'method.ssd':`A ferramenta do Reclame AQUI que diz se uma loja online é segura para comprar. O que importava não era gostar da tela, era entender, então testei compreensão: cada pessoa viu uma versão e avaliou um site seguro. A versão refinada foi lida corretamente por 74% das pessoas, contra 29%, e virou a V2.`,
+        'method.label':'Como decido', 'method.h2':`Não coloco uma decisão no ar <mark class="mk on">só pelo meu gosto.</mark>`,
+        'method.p':`Para cada produto escolho a evidência mais simples que ainda consegue me provar errado, e ela muda a cada vez.`,
+        'method.ssd.k':`Detector de Site Confiável`, 'method.ssd':`A ferramenta do Reclame AQUI que diz se uma loja online é segura para comprar. Eu precisava saber se as pessoas entendiam a tela, então testei compreensão: cada pessoa viu uma versão e avaliou um site seguro. A versão refinada foi lida corretamente por 74% das pessoas, contra 29%, e virou a V2.`,
         'method.1':`O app que as famílias usam para acompanhar a terapia de autismo do filho. Com poucas centenas de famílias, um teste A/B demoraria para ensinar alguma coisa, então acompanhei o uso semanal e marquei cada release na curva.`,
         'method.2':`Um assistente de IA que rascunha o registro clínico a partir da narração do terapeuta. Com cerca de 80 terapeutas, testei a primeira versão direto com eles, e o que apareceu foi que o rascunho precisava ser legível. Depois do lançamento, uma pergunta dentro do fluxo mostra se eles continuam confiando nas sugestões.`,
         'method.3':`A plataforma que loja, centro de distribuição e entrega usam para cumprir os pedidos de duas horas da Fast Shop. Não dá para dividir tráfego em um armazém, então uma loja foi primeiro e comparamos com as lojas que ainda estavam no processo antigo.`,

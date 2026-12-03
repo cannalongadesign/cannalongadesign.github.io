@@ -20,7 +20,7 @@ Selected work
 
 ## Six products where a confusing screen had a real cost.
 
-Consumer trust, healthcare, logistics and fintech. Different products, the same starting point: what the person needs to decide on that screen, and which number shows whether they could.
+Consumer trust, healthcare, logistics and fintech. In all of them I started from the same question: what does the person need to decide on this screen, and which number shows whether they could?
 
 [Image: Safe Site Detector home page on a desktop monitor: paste a link and check whether a site is trustworthy]
 
@@ -36,7 +36,7 @@ Consumer healthcare 8.6% → 62.3% Families opening the app daily measured · Me
 
 ### Genial App
 
-Found the scheduling bottleneck first. A one-month MVP, then a year of small bets.
+Started from the scheduling bottleneck, with a one-month MVP followed by a year of small bets.
 
 [Image: LIAM running on a tablet held in one hand: the intervention screen a therapist works in during a session]
 
@@ -44,7 +44,7 @@ Clinical AI Up to 2h → 25min Documentation per session reported by the clinica
 
 ### LIAM
 
-Drafts the clinical record from the therapist’s narration. Never signs it.
+Drafts the clinical record from the therapist’s narration, for the therapist to review and sign.
 
 [Image: Pick & Pack order queue on a desktop monitor: every order with status, carrier and waiting time]
 
@@ -52,7 +52,7 @@ Enterprise logistics 80+ Stores live counted · staged rollout
 
 ### Pick & Pack
 
-One order, three people, one screen each. Designed around the exceptions.
+Each order passes through three people, and each one has a screen designed around the exceptions.
 
 Also shipped
 
@@ -62,7 +62,7 @@ Design system 4.2d → 2.5d Design-ticket cycle time measured · Jira
 
 ### Compass
 
-Twenty blues in production to one semantic token layer, with governance.
+Took twenty blues in production down to one semantic token layer, with governance.
 
 [Image: Matri Bank app screens on nine phones: account home with the credit card, Pix area, statement, Pix limits, support and the welcome screen]
 
@@ -74,11 +74,11 @@ Redesigned the credit journey for a regulated product.
 
 How I decide
 
-## Taste proposes. Evidence decides.
+## I don’t ship a decision on taste alone.
 
-I don’t ship a decision on taste alone. For each product I pick the simplest evidence that could prove me wrong, and it is a different one every time.
+For each product I pick the simplest evidence that could prove me wrong, and it is a different one every time.
 
-- Safe Site Detector Reclame AQUI’s tool that tells people whether an online store is safe to buy from. Liking the screen wasn’t the point, understanding it was, so I tested comprehension: each person saw one version and judged a safe site. The refined version was read correctly by 74% of people, against 29%, and became V2.
+- Safe Site Detector Reclame AQUI’s tool that tells people whether an online store is safe to buy from. I needed to know whether people understood the screen, so I tested comprehension: each person saw one version and judged a safe site. The refined version was read correctly by 74% of people, against 29%, and became V2.
 
 - Genial App The app families use to follow their child’s autism therapy. With a few hundred families, an A/B test would have been slow to teach us anything, so I tracked weekly usage and marked each release on the curve.
 
@@ -86,25 +86,23 @@ I don’t ship a decision on taste alone. For each product I pick the simplest e
 
 - Pick & Pack The platform store, distribution-center and delivery teams use to fulfill Fast Shop’s two-hour orders. You can’t split traffic in a warehouse, so one store went first and we compared it with the stores still on the old process.
 
-How I work with AI
+AI
 
-## AI on both sides of the screen.
-
-In the products I design, in how I design them, and in how they are read by the AI assistants people now ask before they buy.
+## Where AI comes into my work.
 
 ### In the product
 
-LIAM drafts clinical records; the Safe Site Detector gives a verdict that states only what was verified.
+LIAM drafts clinical records, and the Safe Site Detector gives a verdict that states only what was verified.
 
 ### In my process
 
-qa-design, an AI skill that does my design QA. One of 4 champions out of 353 prototypes.
+qa-design is an AI skill I built that does my design QA. It was one of 4 champions out of 353 prototypes.
 
 AI challenge champion
 
 ### For AI readers
 
-Pages structured so AI assistants quote them correctly, including this site.
+Pages structured so that the AI assistants people now ask before they buy quote them correctly. This site is built that way too.
 
 What people say
 
