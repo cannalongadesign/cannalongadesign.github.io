@@ -136,3 +136,6 @@ html,body{overflow-x:clip;}
 .article-body .stage-label span{font-size:15px; font-weight:500; letter-spacing:-.01em; text-transform:none; line-height:1.4;}
 .article-body .stage-label.same span{display:none;}   /* the heading right below already says it */
 @media (max-width:1099px){ .article-body .case-intro > .index{width:100%;} }   /* auto margins in a flex column shrank it to its text */
+/* the marker in running text: always there on these pages, and it draws when its block comes in */
+.js .article-body mark.hl{background-size:100% .38em;}
+@media (prefers-reduced-motion:no-preference){ .js .article-body .reveal.in mark.hl{animation:hl-draw 1s cubic-bezier(.2,.7,.2,1) .45s both;} }

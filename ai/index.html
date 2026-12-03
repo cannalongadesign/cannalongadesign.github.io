@@ -905,8 +905,6 @@
   /* /ai/: one decision card per product, the same component the cases use */
   .ai-dec .decision-head{justify-content:flex-start; flex-wrap:wrap; gap:8px 12px;}
   .ai-dec .decision-head .cat{font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; color:var(--ink-2); margin-left:auto;}
-  .ai-dec .decision-head .tag{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:500; line-height:1; color:var(--ink);
-    padding:5px 10px 5px 8px; border:1px solid var(--line-strong); border-radius:100px; white-space:nowrap; background:var(--paper);}
   .ai-dec .decision-row .dv strong{font-weight:700;}
   .ai-dec .decision-foot{padding:16px 20px; border-top:1px solid var(--line);}
   .ai-dec .decision-foot a{font-size:14px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:4px;
@@ -1014,7 +1012,7 @@
 
 <article class="article-body">
   <div class="col">
-    <div class="decision ai-dec" id="p1">
+    <div class="decision ai-dec reveal" id="p1">
       <div class="decision-head"><span class="dn">1</span><h3>Safe Site Detector</h3><span class="cat" data-i18n="d1.cat">Consumer trust</span></div>
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="d.k.does">What the AI does</span><p class="dv" data-i18n="d1.does">A crawler collects public signals about a store and the company behind it, and a model writes the analysis. Engineering built it AI-first, so the first version was live in about six weeks.</p></div>
@@ -1023,7 +1021,7 @@
       </div>
       <div class="decision-foot"><a href="/safe-site-detector/"><span data-i18n="d.go.case">Read the full case</span> <span aria-hidden="true">&rarr;</span></a></div>
     </div>
-    <div class="decision ai-dec" id="p2">
+    <div class="decision ai-dec reveal" id="p2">
       <div class="decision-head"><span class="dn">2</span><h3>LIAM</h3><span class="cat" data-i18n="d2.cat">Clinical AI</span></div>
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="d.k.does">What the AI does</span><p class="dv" data-i18n="d2.does">The therapist narrates the session as it happens, and LIAM turns the audio into a first draft of every required field of the clinical record, rewritten into sentences that read like a record, not a transcript.</p></div>
@@ -1032,16 +1030,16 @@
       </div>
       <div class="decision-foot"><a href="/liam/"><span data-i18n="d.go.case">Read the full case</span> <span aria-hidden="true">&rarr;</span></a></div>
     </div>
-    <div class="decision ai-dec" id="p3">
-      <div class="decision-head"><span class="dn">3</span><h3>qa-design</h3><span class="tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M8 20h8M9.5 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="d3.tag">AI challenge champion</span></span><span class="cat" data-i18n="d3.cat">My design process</span></div>
+    <div class="decision ai-dec reveal" id="p3">
+      <div class="decision-head"><span class="dn">3</span><h3>qa-design</h3><span class="cat" data-i18n="d3.cat">My design process</span></div>
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="d.k.does">What the AI does</span><p class="dv" data-i18n="d3.does">A Claude skill that reviews each build against the Figma file, writes a fix file the developer runs in their own Claude or Cursor, and opens the Jira task.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="d.k.person">Where a person decides</span><p class="dv" data-i18n="d3.person">When something can’t be resolved from the design alone, the skill asks me instead of guessing. The developer reviews every fix before applying it, and I take a last look before production.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="d.k.changed">What changed</span><p class="dv" data-i18n="d3.changed">The review every experiment needed stayed in place, without the queue. The first real run found <strong>30+ inconsistencies</strong>, all fixed in one go except one design decision. One of <strong>4 champions out of 353 prototypes</strong> in the company’s AI challenge.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="d.k.changed">What changed</span><p class="dv" data-i18n="d3.changed">The review every experiment needed stayed in place, without the queue. The first real run found <strong>30+ inconsistencies</strong>, all fixed in one go except one design decision. qa-design was <mark class="hl">one of 4 champions out of 353 prototypes</mark> in the company’s AI challenge.</p></div>
       </div>
       <div class="decision-foot"><a href="/ai/qa-design/"><span data-i18n="d.go.note">Read the full note</span> <span aria-hidden="true">&rarr;</span></a></div>
     </div>
-    <div class="decision ai-dec" id="p4">
+    <div class="decision ai-dec reveal" id="p4">
       <div class="decision-head"><span class="dn">4</span><h3 data-i18n="d4.h">This site</h3><span class="cat" data-i18n="d4.cat">For AI readers</span></div>
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="d.k.does">What the AI does</span><p class="dv" data-i18n="d4.does">I built it with Claude Code: plain HTML, CSS and a little JavaScript, no framework. People increasingly ask an AI assistant before they open a website, so it is written for that second reader too.</p></div>
@@ -1208,8 +1206,7 @@
         'd3.cat':`My design process`,
         'd3.does':`A Claude skill that reviews each build against the Figma file, writes a fix file the developer runs in their own Claude or Cursor, and opens the Jira task.`,
         'd3.person':`When something can’t be resolved from the design alone, the skill asks me instead of guessing. The developer reviews every fix before applying it, and I take a last look before production.`,
-        'd3.changed':`The review every experiment needed stayed in place, without the queue. The first real run found <strong>30+ inconsistencies</strong>, all fixed in one go except one design decision. One of <strong>4 champions out of 353 prototypes</strong> in the company’s AI challenge.`,
-        'd3.tag':`AI challenge champion`,
+        'd3.changed':`The review every experiment needed stayed in place, without the queue. The first real run found <strong>30+ inconsistencies</strong>, all fixed in one go except one design decision. qa-design was <mark class="hl">one of 4 champions out of 353 prototypes</mark> in the company’s AI challenge.`,
         'd4.h':`This site`,
         'd4.cat':`For AI readers`,
         'd4.does':`I built it with Claude Code: plain HTML, CSS and a little JavaScript, no framework. People increasingly ask an AI assistant before they open a website, so it is written for that second reader too.`,
@@ -1272,8 +1269,7 @@
         'd3.cat':`Meu processo de design`,
         'd3.does':`Uma skill no Claude que revisa cada build contra o arquivo do Figma, escreve um arquivo de correção que o dev roda no Claude ou no Cursor dele e abre a task no Jira.`,
         'd3.person':`Quando algo não dá para resolver só pelo design, a skill me pergunta em vez de chutar. O dev revisa cada correção antes de aplicar, e eu dou uma última olhada antes de ir para produção.`,
-        'd3.changed':`A revisão que todo experimento precisava continuou, sem a fila. O primeiro teste real encontrou <strong>mais de 30 inconsistências</strong>, todas resolvidas de uma vez, menos uma decisão de design. Uma das <strong>4 campeãs entre 353 protótipos</strong> do desafio de IA da empresa.`,
-        'd3.tag':`Campeão do desafio de IA`,
+        'd3.changed':`A revisão que todo experimento precisava continuou, sem a fila. O primeiro teste real encontrou <strong>mais de 30 inconsistências</strong>, todas resolvidas de uma vez, menos uma decisão de design. A qa-design foi <mark class="hl">uma das 4 campeãs entre 353 protótipos</mark> no desafio de IA da empresa.`,
         'd4.h':`Este site`,
         'd4.cat':`Para leitores de IA`,
         'd4.does':`Construí com o Claude Code: HTML, CSS e um pouco de JavaScript, sem framework. Cada vez mais as pessoas perguntam a um assistente de IA antes de abrir um site, então ele foi escrito também para esse segundo leitor.`,
