@@ -19,13 +19,13 @@
 <meta property="og:description" content="Product design for systems where the wrong screen is expensive. Consumer trust, clinical AI, consumer healthcare, enterprise logistics and fintech. Based in Greater Boston, MA.">
 <meta property="og:url" content="https://cannalongadesign.github.io/">
 <link rel="canonical" href="https://cannalongadesign.github.io/">
-<meta property="og:image" content="https://cannalongadesign.github.io/assets/og-cannalonga-v2.jpg">
+<meta property="og:image" content="https://cannalongadesign.github.io/assets/og-cannalonga-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guilherme Cannalonga · Senior Product Designer">
 <meta name="twitter:description" content="Product design for systems where the wrong screen is expensive. Based in Greater Boston, MA.">
-<meta name="twitter:image" content="https://cannalongadesign.github.io/assets/og-cannalonga-v2.jpg">
+<meta name="twitter:image" content="https://cannalongadesign.github.io/assets/og-cannalonga-v3.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1060,35 +1060,31 @@
     .js nav:not(.solid) .nav-pill a,.js nav:not(.solid) .pill-sep{display:none;}
     .js nav.solid .nav-mark{display:none;}
     .js nav.solid .nav-pill{margin-top:0;}
-    .hero-d{min-height:100svh; display:flex; flex-direction:column; padding:100px 0 28px;}
+    /* The first screen ends on the two actions, on every phone. --x is the height above a small phone's
+       560px; type and spacing grow with it instead of switching at a breakpoint, and svh does not change
+       while the browser bar collapses, so nothing jumps on scroll. */
+    .hero-d{--x:calc(100svh - 560px); min-height:100svh; display:flex; flex-direction:column;
+      padding:clamp(66px, calc(66px + var(--x) * .155), 100px) 0 4px;}
     html:not(.js) .hero-d{padding-top:128px;}
     .hero-d > .wrap{flex:1; display:flex; flex-direction:column; width:100%;}
     .hero-d .hero-copy{flex:1; display:flex; flex-direction:column;}
-    .hero-d h1{font-size:clamp(44px,13.4vw,60px); line-height:.95; margin-bottom:24px;}
-    .hero-d .who{order:1; gap:10px; margin-bottom:28px;}
+    .hero-d h1{font-size:min(13.4vw, clamp(38px, calc(38px + var(--x) * .15), 60px)); line-height:.95; margin-bottom:clamp(14px, calc(14px + var(--x) * .045), 24px);}
+    .hero-d .who{order:1; gap:10px; margin-bottom:clamp(12px, calc(12px + var(--x) * .073), 28px);}
     .hero-d .who img{width:36px; height:36px;}
     .hero-d .who strong{font-size:14.5px;}
     .hero-d .who span{font-size:12.5px;}
     .hero-d .who .loc{display:none;}
-    .hero-d .hero-foot{order:2; flex:1; flex-wrap:nowrap; gap:44px; padding-top:0; border-top:none;}   /* lines only between the numbers: the first one follows the name */
+    .hero-d .hero-foot{order:2; flex:1; flex-wrap:nowrap; gap:14px; padding-top:0; border-top:none;}   /* lines only between the numbers: the first one follows the name */
     .hero-d .stats{gap:0;}
-    .hero-d a.stat{padding:14px 0; border-bottom:1px solid var(--line);}
+    .hero-d{--sp:clamp(7px, calc(7px + var(--x) * .032), 14px);}
+    .hero-d a.stat{padding:var(--sp) 0; border-bottom:1px solid var(--line);}
     .hero-d a.stat .l{text-wrap:balance;}
     /* every label on one line from 360px up, in both languages: the type follows the room it has */
     .hero-d a.stat{column-gap:12px;}
     .hero-d a.stat .l{max-width:none; letter-spacing:-.015em; font-size:clamp(11px, calc((100vw - 156px) / 18.7), 12.5px);}
-    .hero-d a.stat:last-child{border-bottom:none; padding:14px 0 0 !important;}   /* an older rule zeroed its top padding */
+    .hero-d a.stat:last-child{border-bottom:none; padding:var(--sp) 0 0 !important;}   /* an older rule zeroed its top padding */
     .hero-d .hero-actions{margin-top:auto; gap:2px;}
     .hero-d .hero-actions .btn-line{border:none; min-height:44px; padding-top:10px; padding-bottom:10px; text-decoration:underline; text-underline-offset:4px;}
-  }
-  /* short phones: the same layout a little tighter, so both actions still show on the first screen */
-  @media (max-width:600px) and (max-height:780px){
-    .hero-d{padding-top:84px; padding-bottom:16px;}
-    .hero-d .who{margin-bottom:20px;}
-    .hero-d h1{margin-bottom:20px;}
-    .hero-d a.stat{padding:11px 0;}
-    .hero-d a.stat:last-child{padding:11px 0 0 !important;}
-    .hero-d .hero-foot{gap:24px;}
   }
 
   /* the numbers sit on the buttons' optical center: their box is centered, but the bold number on top and the
