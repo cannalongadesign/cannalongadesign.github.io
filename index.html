@@ -750,6 +750,7 @@
   .hero-d .who .loc{display:inline; font-size:inherit;}
   /* availability lives with the portrait in About: it is a fact about the person, not part of the claim */
   .about-grid .avail{margin:16px 0 0;}
+  .about-grid .about-loc{margin:14px 0 0; font-size:13.5px; line-height:1.4; color:var(--ink-2);}   /* caption: the phone hero leaves the city out */
   .hero-d h1{font-size:clamp(44px,7.3vw,104px); line-height:.92; letter-spacing:-0.055em; margin-bottom:var(--s5); text-wrap:balance;}
   .hero-d .hero-foot{display:flex; align-items:center; justify-content:space-between; gap:var(--s4); flex-wrap:wrap; padding-top:var(--s3); border-top:1px solid var(--line);}
   .hero-d .stats{display:flex; gap:var(--s4); border-top:none;}
@@ -1476,6 +1477,7 @@
     <div class="about-grid reveal">
       <div>
         <div class="about-photo"><img decoding="async" src="/assets/about-portrait.webp" alt="Guilherme Cannalonga" loading="lazy" width="780" height="892"></div>
+        <p class="about-loc" data-i18n="about.location">Based in Greater Boston, MA</p>
       </div>
       <div class="about-text">
         <span class="label" style="margin-bottom:18px" data-num="05" data-i18n="about.label">About</span>
@@ -1735,7 +1737,7 @@
         'tst.2.role':'Product Manager · Genial Care',
         'tst.3.quote':`Working with Guilherme was incredible. He has an exceptional ability to <strong>translate user pain into effective solutions</strong>, backing the team with concrete deliverables at every step.`,
         'tst.3.role':'Developer · Modal, client project at 7COMm',
-        'about.location':'Greater Boston, Massachusetts', 'about.label':'About',
+        'about.location':'Based in Greater Boston, MA', 'about.label':'About',
         'about.p1':`10+ years in technology, 8 of them in UX, UI and product design. I started in enterprise support, moved into front-end development, and found in design the work I wanted to do for life. I began with interface, then went deeper into usability to understand the people using it. From there I moved into product, to understand how those screens earn their place in the business at the end of the month and which number they move. Two postgraduate specializations later, the path has been more and more metrics, strategy and business.`,
         'about.p2':`I have been <mark class="hl">the first or only designer</mark> more often than not: first Senior Product Designer at Genial Care, later leading design across two teams; sole designer for four products at Kruzer; now at Reclame AQUI, a consumer-trust platform more than 30 million people visit every month.`,
         'tl.1':`Senior Product Designer · Reclame AQUI · consumer trust and purchase decisions, Brazil&rsquo;s closest equivalent to Trustpilot`,
@@ -1804,7 +1806,7 @@
         'tst.2.role':'Product Manager · Genial Care',
         'tst.3.quote':`Trabalhar com o Guilherme foi incrível. Ele tem uma habilidade excepcional de <strong>traduzir a dor do usuário em soluções eficazes</strong>, sustentando o time com entregas concretas em cada etapa.`,
         'tst.3.role':'Desenvolvedor · Modal, projeto de cliente na 7COMm',
-        'about.location':'Greater Boston, Massachusetts', 'about.label':'Sobre',
+        'about.location':'Moro na Grande Boston, MA', 'about.label':'Sobre',
         'about.p1':`Mais de 10 anos em tecnologia, 8 deles em UX, UI e product design. Comecei no suporte a sistemas corporativos, passei pelo front-end e encontrei no design o trabalho que eu queria para a vida. Comecei pela interface e fui para a usabilidade, para entender quem usa. Daí fui para produto, para entender como aquelas telas fazem sentido para a empresa no fim do mês e qual ponteiro elas mexem. Duas pós-graduações depois, o caminho tem sido cada vez mais métricas, estratégia e negócio.`,
         'about.p2':`Fui <mark class="hl">o primeiro ou o único designer</mark> mais vezes do que não: primeiro Senior Product Designer da Genial Care, depois liderando design em dois times; designer único de quatro produtos na Kruzer; agora no Reclame AQUI, uma plataforma de confiança do consumidor que mais de 30 milhões de pessoas acessam todos os meses.`,
         'tl.1':`Senior Product Designer · Reclame AQUI · confiança e decisão de compra do consumidor`,
