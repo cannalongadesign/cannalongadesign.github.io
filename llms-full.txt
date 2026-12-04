@@ -1,6 +1,6 @@
 # Guilherme Cannalonga · Portfolio (full text)
 
-Source: https://cannalongadesign.github.io/ · Last updated: 2026-12-03
+Source: https://cannalongadesign.github.io/ · Last updated: 2026-12-04
 
 **Guilherme Cannalonga** Senior Product Designer · Greater Boston, MA
 
@@ -180,9 +180,11 @@ URL: https://cannalongadesign.github.io/genial/
 
 Healthcare · Product Growth
 
-# Turning a forgotten app into the tool 62% of families open every day
+# Turning a content app into the tool 62% of families open every day
 
 The Genial Care family app went from an 8% daily-active rate to 62% in 13 months by fixing a scheduling bottleneck that was overloading operations, then letting usage decide what came next.
+
+[Image: Genial App on two phones: upcoming sessions on the home screen and the details of one session]
 
 Role
 
@@ -204,7 +206,7 @@ Outcome
 
 8% → 62% DAU
 
-In this case 6 min read
+In this case 5 min read
 
 - Why it was hard
 
@@ -222,7 +224,7 @@ The short version
 
 Problem:
 
-A content app almost nobody opened, on top of an operations team building every family’s weekly schedule by hand.
+A content app families liked but rarely opened, on top of an operations team building every family’s weekly schedule by hand.
 
 What I did:
 
@@ -234,17 +236,15 @@ Daily active families went from **8.59% to 62.3%** in 13 months, in a staircase 
 
 Product strategy 0→1 Consumer healthcare Growth
 
-I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer, brought in to build the Atípico design system from scratch, improve the family-facing app, and stand up the clinical panel therapists use to run sessions (the same panel LIAM would later live inside). This case is about the app half of that mandate.
+I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer: the Atípico design system, the family app and the clinical panel therapists use, where LIAM would later live. This case is the family app.
 
 **01** · Why it was hard Why it was hard
 
 ## The real bottleneck was scheduling
 
-**Good content, almost no opens.** The app was full of good material about autism care and almost nobody opened it. Underneath, the actual work (building every family’s weekly therapy schedule, dozens of therapists and time slots) was happening by hand. Nothing was centralized; every reschedule was a phone call.
+**A handover, and a new problem.** When I joined, the family app was the work of Genial Care’s first designer, from the founding team and later head of design: a parent-training content app made when the company served fewer than ten families. It did that job well, but families had little reason to open it every day. I took the baton from there. As Genial grew, the pain moved: every family’s weekly therapy schedule was built by hand, and every reschedule was a phone call.
 
-**Growth was capped by operations capacity.** Every hour the operations team spent rescheduling by phone was an hour not spent onboarding the next family. Daily use was the metric everyone watched. Operations capacity was the actual ceiling.
-
-**No safe base to A/B test.** Genial Care served families in the hundreds, not millions: too small to split traffic without each experiment costing weeks it didn’t have.
+**Growth was capped by operations.** Every hour spent rescheduling by phone was an hour not spent onboarding the next family. Daily use was the metric everyone watched; operations capacity was the real ceiling.
 
 **02** · Decision: scope the MVP Decision
 
@@ -252,25 +252,29 @@ I joined Genial Care, an ABA therapy platform for autism care, as its first Seni
 
 ### Give families something to do in the app
 
-Problem
+Not chosen
 
-A full redesign was the obvious ask. Defending three weeks of mapping the operations team’s week (with nothing visible shipping) was hard.
+A full redesign was the obvious ask. But nobody opens a healthcare app to read about autism: they open it to find out what happens with their child on Thursday.
 
 Decision
 
-I scoped the first release around exactly two actions: showing each child’s upcoming sessions, and letting a family cancel one themselves instead of calling. Shipped in one month, discovery to build.
+Scope the first release around two actions: see each child’s upcoming sessions, and cancel one without calling. Shipped in one month, discovery to build.
 
-Why
+Evidence
 
-Those two actions were driving most of the manual back-and-forth between families and operations. Nobody opens a healthcare app to read about autism: they open it to find out what happens with their child on Thursday.
-
-What won the argument
-
-A map of the operations team’s week. Once the team could see the hours a single reschedule cost, nobody wanted to talk about the content grid anymore.
+A map of the operations team’s week. Once the team saw the hours a single reschedule cost, nobody wanted to talk about the content grid anymore.
 
 Result
 
-Families used it immediately, and cancellations started arriving through the app instead of by phone within a few months. Proved the actual lever: give families a reason to act, not just read.
+Families used it immediately, and within a few months cancellations arrived through the app instead of by phone. The lever was giving families a reason to act, not just read.
+
+[Image: The first version of the family app: a home made of parent-training content, videos and an audio story]
+
+[Image: The home after the MVP: the child’s next session at the top, content below]
+
+Content only Sessions first
+
+The app I inherited, a parent-training content app from the founding team, and the home after the MVP I led: the next session first, content below. The cleaner look came later, with the Atípico design system. Screens show illustrative data.
 
 **03** · Decision: skip the A/B test Decision
 
@@ -278,21 +282,17 @@ Families used it immediately, and cancellations started arriving through the app
 
 ### Use interviews to explain what the funnel showed
 
-Problem
+Not chosen
 
-The textbook answer is to split traffic and A/B test each release.
+The textbook answer is an A/B test per release. With families in the hundreds, splitting the base would double a wait that already took weeks.
 
 Decision
 
-I didn’t. Every release became its own before/after against a weekly funnel-and-curve instead: who came in, what they opened, where they stopped.
+Read every release as its own before and after against a weekly funnel and curve: who came in, what they opened, where they stopped.
 
-Why
+Evidence
 
-At this scale, splitting the base in half doubles the wait for a result that already needs weeks. That’s not worth it on a product whose whole advantage was learning fast.
-
-What it caught
-
-What the interviews kept returning to was rescheduling. Booking and rebooking was hard, calendars kept falling out of sync, and sometimes a therapist traveled to a session a parent had tried to cancel at the last minute, because the cancellation never reached them in time. That made canceling a scheduling-sync problem first.
+Interviews kept returning to rescheduling: calendars fell out of sync, and a therapist sometimes traveled to a session a parent had tried to cancel at the last minute. Canceling was a scheduling-sync problem first.
 
 Result
 
@@ -302,33 +302,37 @@ The funnel showed which releases moved daily use; the interviews explained why. 
 
 ## What shipped, once the mechanism was proven
 
-Each addition earned its place the same way: does this give someone a reason to come back, measured before the next bet started.
+Once sessions worked, the app stopped being something to read and became where a family manages its journey at Genial. The PEI came next, then Genial Junto, each picked from research and usage and shipped first as a small MVP. In parallel, the Atípico design system gained new components and the app a cleaner look. Each addition earned its place the same way: does it give someone a reason to come back, measured before the next bet started.
 
 ### Sessions + cancel: the MVP
 
+1/5 The next session, on the home screen Session details, with cancel one tap away A heads-up on the cancellation policy Pick a reason, and say more if you want Back on the home: cancelled by the caregiver
+
+The MVP’s second action. Cancelling used to be a phone call that operations handled by hand; now a caregiver does it in the app, from the home screen to the confirmation. Screens show illustrative data.
+
 ### The PEI, translated
 
-Sessions answer “what happened this week.” They don’t answer “is my child actually progressing?” The PEI, the individualized education plan, already existed as a clinical document families couldn’t see. I brought it into the app as a plain-language list of skills in progress, each with a start date. Not a new capability: an existing document moved to where a family could see their child inside it.
+Sessions answer “what happened this week,” not “is my child progressing?” The PEI, the individualized education plan, already existed as a clinical document families couldn’t see. I brought it into the app as a plain-language list of skills in progress, each with a start date.
 
 [Image: Genial Care app, PEI screen showing the child’s individualized plan and the specific skills being worked on in sessions]
 
-The PEI, translated from clinical document into something a parent can read: concrete skills, in plain language, with dates. Illustrative data.
+The PEI in plain language: concrete skills, with dates. Illustrative data.
 
 ### Genial Junto: support between sessions
 
 The hardest moments don’t happen during a session. They happen at 8pm on a Tuesday when a child bites someone and a parent has no idea what to do. Genial Junto opened a chat run by the therapists themselves for exactly that.
 
-The decision I’d defend here: a visible response-time badge. An open-ended “we’ll get back to you” invites obsessive checking and erodes trust. Stating “up to 2 business days” up front sets the expectation once, honestly, and lets the parent put the phone down.
+The decision I’d defend: a visible response-time badge. “Up to 2 business days,” stated up front, sets the expectation once and lets the parent put the phone down, instead of checking again and again.
 
 [Image: Genial Junto support request flow and a conversation with a Genial advisor about a challenging behavior situation]
 
-Genial Junto: support for the moments between sessions, with the response-time expectation stated before the parent writes anything.
+Genial Junto: support between sessions, with the response time stated before the parent writes.
 
 **05** · Impact
 
 ## Impact
 
-Each addition shipped narrow, then was measured before the next one started. The weekly active-user chart below is the honest version of that story, release markers and all: it is a staircase with visible dips, where each step up follows a release.
+Each addition shipped narrow and was measured before the next one started. The chart below shows it, release markers and all: a staircase with visible dips, each step up following a release.
 
 [Image: Weekly average daily-active-user chart for the Genial Care app, rising from 8.59% in June 2023 to 62.3% in July 2024, with release markers along the timeline]
 
@@ -346,7 +350,7 @@ Families opening the app on a given day, July 2024, weekly average
 
 Discovery, prototype and build for the first release
 
-**How it was measured:** the share of families on the platform opening the app on a given day, tracked in Metabase and read as a weekly average across the 13 months from the June 2023 baseline to July 2024. The chart above is the raw weekly series (its axis labels are in Portuguese: Semana is week, Meta is the target line). Two things it does not show, stated on purpose. The first is that the base moved underneath the rate: around 30 families when I joined, around 500 when I left. The share climbed while the denominator grew roughly sixteen times, which makes the rise harder to achieve, not easier, but it does mean the 8.59% baseline sits on a much smaller base than the 62.3%. The second is that the operations-hours saving, the other pointer, was never instrumented; the operations lead’s recollection is that rescheduling work went from about six hours to one, and I present it as that. One guardrail we agreed before launch: a cancellation rate above roughly 10% would have meant the change made things worse. I don’t have the closed-out reading.
+**How it was measured:** the share of families opening the app on a given day, tracked in Metabase and read as a weekly average from June 2023 to July 2024 (the chart’s labels are in Portuguese: Semana is week, Meta is the target). The base grew underneath the rate, from around 30 families to around 500, roughly sixteen times. That makes the rise harder, not easier, but the 8.59% sits on a much smaller base than the 62.3%. The operations saving was never instrumented: the operations lead recalls rescheduling going from about six hours to one. We agreed on a guardrail before launch, a cancellation rate above roughly 10%, and I don’t have its closed-out reading.
 
 **06** · What I’d do differently What I’d do differently
 
@@ -358,11 +362,11 @@ Different project, different instrument. How I chose the instrument on each proj
 
 ## What came next
 
-Once families were opening the app daily, the constraint moved to the other side of the platform: the therapists. Their bottleneck was documentation: up to two hours after every session, reconstructing what happened from memory for mandatory clinical reports. That became the next project, LIAM.
+With families opening the app daily, the constraint moved to the therapists: up to two hours after every session reconstructing it from memory for clinical reports. That became LIAM.
 
 ### LIAM: AI clinical documentation
 
-An assistant that lets therapists narrate a session out loud as it happens, then drafts the required report fields for review. Session documentation went from up to 2 hours to about 25 minutes, as reported by the clinical team after rollout.
+Therapists narrate the session as it happens and LIAM drafts the report fields for review. Documentation went from up to 2 hours to about 25 minutes, as reported by the clinical team.
 
 Read the case →
 
@@ -383,6 +387,8 @@ Healthcare · AI Design
 # LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review
 
 Therapists at Genial Care were losing up to two hours after every session reconstructing it from memory for mandatory clinical reports. LIAM lets them narrate instead, and hands back a draft they review and sign.
+
+[Image: The clinical panel on a tablet, with a LIAM suggestion beside the session details]
 
 Role
 
@@ -448,7 +454,7 @@ In a clinical context an AI feature fails on governance before usability. Before
 
 ## LIAM drafts and the clinician decides
 
-Problem
+Not chosen
 
 If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical record with no clear author is a liability, not a convenience.
 
@@ -564,6 +570,8 @@ Enterprise logistics · B2B
 
 Fast Shop sells two-hour delivery, and the process behind that promise ran on phone calls and spreadsheets. I designed the platform that replaced them for the store, the distribution center and the driver at once, with the exceptions treated as first-class screens.
 
+[Image: Pick & Pack store board: the order queue in columns by status, with late orders flagged]
+
 Role
 
 Sole product designer
@@ -584,7 +592,7 @@ Scope
 
 80+ stores · 22,000+ SKUs · web
 
-In this case 7 min read
+In this case 6 min read
 
 - Why it was hard
 
@@ -620,51 +628,47 @@ Enterprise SaaS 0→1 platform Logistics Systems design
 
 ## Two hours, promised before anyone in a store knows the order exists
 
-Fast Shop runs 80+ stores, 22,000+ SKUs and around 2,500 orders a day. Checkout sells delivery in two hours before anyone in a store has seen the order, and before Pick & Pack that promise ran on phone calls, a courier app and spreadsheets. The operation couldn’t even produce an on-time figure.
+Fast Shop runs 80+ stores, 22,000+ SKUs and around 2,500 orders a day. Checkout sells two-hour delivery before any store has seen the order, and before Pick & Pack that promise ran on phone calls, a courier app and spreadsheets. There wasn’t even an on-time figure.
 
-The number worth moving was time-to-detect: how long it takes an operator to find out an order is in trouble. Before the platform, that was whenever someone happened to notice or chased them about it, and an SLA is only met if exceptions surface early enough to fix.
+The number worth moving was time-to-detect: how long until an operator knows an order is in trouble. Before, that was whenever someone happened to notice.
 
-I spent time with store operators asking where an order actually stops and what happens when a delivery fails. The honest answer was a manual loop: cancel the ride in the courier app, request a new one, track the driver by hand. Two things couldn’t change: the carrier integrations and the fiscal documents every order carries.
+Store operators described what happened when a delivery failed: cancel the ride in the courier app, request a new one, track the driver by hand. Two things couldn’t change: the carrier integrations and the fiscal documents every order carries.
 
 **02** · Decision: three roles, not one primary user Decision
 
 ## One platform with a home for each of the three roles
 
-Problem
+Not chosen
 
-“Design it for the store operator and the rest will adapt” was a perfectly reasonable default. Most fulfillment tools pick one job and make the other two adapt to it.
+Most fulfillment tools design for one job, usually the store operator, and make the other two adapt to it.
 
 Decision
 
 Design for three jobs at once. A store sees its own queue, the distribution center sees every store plus where the day is going wrong, the driver gets one unambiguous stop. Same order, same statuses, same colors, different first screen.
 
-Why
-
-The store needs to clear the queue before the courier arrives, the distribution center needs to route around what’s about to breach, and the driver needs one clear next stop. Holding all three decided what goes first on a card and what earns an alert.
-
 Result
 
-One platform shipped with a different home per role, and no store, distribution center or driver had to translate someone else’s workflow into their own.
+One platform with a different home per role: no store, distribution center or driver had to translate someone else’s workflow.
 
 **03** · The store board The store board
 
 ## The store board, shaped by the first delivery round
 
-After the first round of deliveries, store operators came back with two requests. “I need to see the invoice number on the card, fast, to move my process along”: the fiscal invoice was what they looked up most, so it moved onto the card. “I need the most-late orders at the top, shouting on the screen, so I know what to prioritize”: lateness became the sort order and the loudest thing on the card, with time in status in red at the top, the remaining SLA on the pill and the carrier logo last.
+After the first delivery round, operators asked for two things: the fiscal invoice number on the card, because it was what they looked up most, and the most-late orders at the top. Lateness became the sort order and the loudest thing on the card.
 
 [Image: Pick & Pack store board: four columns (order received, picking, ready for pickup, in transit) with order cards showing late flags, status pills with the remaining SLA, and the carrier logo]
 
 1 2 3 4 5
 
-- **1** “Late in this status” is the first thing on the card, in red, because it is the first question an operator asks.
+- **1** “Late in this status” comes first, in red: it is the operator’s first question.
 
 - **2** Two pills, two questions: what is happening to the order, and how much of the promise is left (UltraFast · 1h).
 
-- **3** The carrier logo sits last. You only need it once you have decided to act.
+- **3** The carrier logo sits last: you only need it once you act.
 
 - **4** Columns follow the store’s own steps: received, picking, ready for pickup, in transit.
 
-- **5** Click & Collect orders live on the same board with their own pill (“Retira”), so a store never runs two tools.
+- **5** Click & Collect lives on the same board with its own pill (“Retira”), so a store never runs two tools.
 
 The store board as shipped. Screens show illustrative data.
 
@@ -672,11 +676,9 @@ The store board as shipped. Screens show illustrative data.
 
 ## What shipped: the screens
 
-Below, the store and distribution-center homes and the exceptions they share. The driver’s side is one stop at a time, and I walk through it on a call.
+The store and distribution-center homes, and the exceptions they share. The driver’s side is one stop at a time; I walk through it on a call.
 
-### The distribution center: every store, and the numbers that say where the day is going wrong
-
-The distribution center sees every store at once, so its first screen is four counters (late, invoicing, transport, proof pending), each one a filter. Several operators work the same queue here, so every card shows who owns it.
+### The distribution center: every store at once
 
 [Image: Pick & Pack distribution-center board with counters for late, invoicing, transport and proof-of-delivery problems across the top, cards showing who each order is allocated to, and a menu to unallocate or allocate to another user]
 
@@ -686,7 +688,7 @@ The distribution center sees every store at once, so its first screen is four co
 
 - **2** Allocation on the card: take an order off someone or hand it over in two clicks.
 
-- **3** “Allocated to” on every card, so “is anyone on this?” stops being a shout across the floor.
+- **3** “Allocated to” on every card ends the shout across the floor.
 
 - **4** Someone else’s card fades back: visible, not grabbable.
 
@@ -694,7 +696,7 @@ The distribution-center board: the store’s cards plus ownership.
 
 ### The same queue as a table, when the question changes
 
-Every hour the distribution center asks which of 104 orders has waited longest, a question a board can’t answer. So the same queue toggles into a sortable table, with time in queue as its own column.
+Every hour the distribution center asks which of 104 orders has waited longest, so the same queue toggles into a sortable table.
 
 [Image: Pick & Pack distribution-center table view: one row per order with a severity dot, store, modality, stage, status pill, carrier, creation time and time in queue, sortable by any column]
 
@@ -702,7 +704,7 @@ The same queue as a sortable table, for “what has waited longest.”
 
 ### When an order becomes a phone call
 
-Whoever answers a customer call needs the whole story in seconds: the SLA countdown first, the history in order, and comments with attachments on the order itself instead of in someone’s head.
+Whoever answers a customer call gets the whole story in seconds: the SLA countdown first, then the history and the comments on the order itself.
 
 [Image: Pick & Pack order detail page: SLA countdown in red, time in current status flagged as late, customer and delivery data, order summary with products, a status history timeline and a comment thread with an attachment]
 
@@ -710,23 +712,23 @@ The order page, for the moment a delivery turns into a phone call.
 
 ### Designing for the exceptions
 
-In logistics, the exceptions decide whether an operator trusts the screen or works around it. Each of these four replaced something that used to be a phone call.
+In logistics, the exceptions decide whether operators trust the screen. Each of these four replaced a phone call.
 
 [Image: Modal for an order ready for pickup, flagged late: driver name, ID and plate, and a state saying the ride has not started with a tracking link]
 
-**The driver took the package and the ride never started** Who has it, what car, a plain sentence saying the ride hasn’t begun, and tracking one click away. Used to be a call to the carrier.
+**The driver took the package and the ride never started** Who has it, which car, a plain line saying the ride hasn’t started, and tracking one click away.
 
 [Image: Modal for a delivered order awaiting proof of delivery: a file upload area accepting images and documents, an uploaded screenshot, and a Complete order button]
 
-**Delivered, but not closed until there is proof** An order closes when a photo or signature is attached, not when the driver says so. That is why “proof pending” is a counter on the distribution-center home.
+**Delivered, but not closed until there is proof** An order closes when a photo or signature is attached, not when the driver says so.
 
 [Image: Modal for a click-and-collect order awaiting pickup: a QR code the customer scans to open a form with their data and a signature before taking the order]
 
-**Someone is at the counter to collect** A QR code opens a form with the buyer’s data and signature, so the right person gets the product and the store keeps the record without a printer.
+**Someone is at the counter to collect** A QR code opens a form with the buyer’s data and signature, so the store keeps the record without a printer.
 
 [Image: Export dialog for an order report with a warning that no orders were selected so all 104 will be exported, a name field and a Generating button]
 
-**Someone still needs a spreadsheet** Exports stayed, with one guardrail: with nothing selected, the dialog says all 104 orders are about to be exported. Parallel spreadsheets falling out of use became our adoption signal.
+**Someone still needs a spreadsheet** Exports stayed, with a warning that all 104 orders will go out when nothing is selected. Parallel spreadsheets falling out of use became our adoption signal.
 
 Four of the 15 statuses in the shipped platform: the ones that replaced the most phone calls.
 
@@ -734,15 +736,13 @@ Four of the 15 statuses in the shipped platform: the ones that replaced the most
 
 ## We released it store by store
 
-The flagship store went first, alone, watched daily until a full week passed without a new corner case. Then waves of about twenty stores every two weeks, close enough that problems were watched instead of reported. Three months of rollout and daily hypercare, then occasional tickets.
+The flagship store went first, alone, until a full week passed without a new corner case. Then waves of about twenty stores every two weeks: three months of rollout with daily hypercare.
 
-Each wave surfaced cases the first version didn’t handle, and each became a state or a rule. “Returning to store” is the one I’d point to. When a driver couldn’t deliver, the operator had to cancel the ride in the Uber app, request a new one to bring the package back and track the driver in the app by hand. We built that return into the platform: when a delivery fails, the trip back is created automatically and the operator follows it on the panel.
+Each wave surfaced cases that became a state or a rule. The clearest is “returning to store”: when a delivery failed, operators canceled the Uber ride, requested a new one and tracked the driver by hand. Now the trip back is created automatically and followed on the panel.
 
 **06** · Impact Impact
 
 ## The operation didn’t slow down as the load went up
-
-Three months after rollout, the platform was running the two-hour promise across 80+ stores on more volume than the operation had ever handled. Operators stopped keeping parallel spreadsheets, and a failed delivery went from invisible to a status with a next step.
 
 80+ stores
 
@@ -762,7 +762,7 @@ Statuses in the shipped taxonomy, four of them exceptions that replaced phone ca
 
 ## I shipped the first card without asking what operators look up first
 
-The two changes that made the store board work, the invoice number on the card and the most-late orders on top, came from operators after the first delivery round. An afternoon watching a store counter before shipping would have surfaced both. I would also have captured time-to-detect from the first release, so this page could show a measured before-and-after.
+Both changes that made the store board work came from operators after the first round. An afternoon at a store counter before shipping would have surfaced them. I would also have measured time-to-detect from the first release, to show a measured before-and-after.
 
 ### My role
 
@@ -770,7 +770,7 @@ The only designer on the platform, Sep 2024 to Feb 2026, across Pick & Pack, Com
 
 ### The team, and what was mine
 
-A product manager owned the roadmap and OKRs with Fast Shop, Fast Shop’s operations leads were the domain experts, and one engineering team per product built it with me through every wave. Mine: three roles instead of a primary user, the store board and card, the table toggle, the four exception states and “returning to store.”
+A product manager owned the roadmap and OKRs with Fast Shop, its operations leads were the domain experts, and one engineering team per product built it with me. Mine: three roles instead of a primary user, the store board and card, the table toggle, the four exception states and “returning to store.”
 
 ### Compass: the system underneath
 
@@ -796,6 +796,8 @@ Design Systems · Enterprise platform
 
 Before Compass, every screen at Kruzer was rebuilt from zero and nothing quite agreed with anything else. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.
 
+[Image: Compass documentation: the color page with the blue scale and contrast ratings]
+
 Role
 
 Senior Product Designer
@@ -816,7 +818,7 @@ Outcome
 
 4.2d → 2.5d cycle time, measured in Jira
 
-In this case 7 min read
+In this case 5 min read
 
 - Why it was hard
 
@@ -846,17 +848,17 @@ Design-ticket cycle time dropped from **4.2 to 2.5 days**, measured in the Jira 
 
 Design systems Design tokens Platform design Governance
 
-Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop’s fulfillment operation. It started as a way to stop rebuilding the same status pill for the third time, and ended up as the layer that let three products stay coherent while the platform scaled to 80+ stores.
+Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop’s fulfillment. It started as a way to stop rebuilding the same status pill, and became the layer that kept three products coherent while the platform scaled to 80+ stores.
 
 **01** · Why it was hard Why it was hard
 
 ## Before: everything took longer than it should
 
-There was no shared foundation. Every new screen started from an empty frame, so the same components were redrawn over and over with small differences nobody had decided on: the primary button was one shade of blue in the queue and another in the order detail. Design took longer because nothing could be reused, engineering took longer because every handoff described a slightly new component, and review cycles took longer because most comments were about inconsistencies, not whether the solution was right.
+There was no shared foundation. Every screen started from an empty frame, so the same components were redrawn with small differences nobody had decided on: the primary button was one blue in the queue and another in the order detail. Design, handoffs and reviews all took longer, and most review comments were about inconsistencies instead of whether the solution was right.
 
-No one funds tidiness, so the pointer I argued for was delivery speed: how long a change takes to get from decision to production, across three products on the same platform. That framing can be proven wrong (if cycle time didn’t move, Compass was an expensive preference), and tying it to a number engineering already tracked meant I was accountable to their measurement, not my own.
+No one funds tidiness, so I argued for delivery speed: how long a change takes from decision to production. It can be proven wrong, and tying it to a number engineering already tracked made me accountable to their measurement, not my own.
 
-A design system that designers love and engineers route around is a failed one, so the founding conversation was with the people who would consume it: who owns a component once it exists, what a handoff needs to contain to stop being re-negotiated, and who is allowed to say no to a new variant. Settling those before the library had anything in it was the only moment that conversation was cheap.
+A system designers love and engineers route around has failed, so the first conversation was with the people who would use it: who owns a component, what a handoff must contain, and who can say no to a new variant.
 
 “Consistency” is not a business case. Delivery speed is, and it can be proven wrong.
 
@@ -864,17 +866,13 @@ A design system that designers love and engineers route around is a failed one, 
 
 ## Only the semantic layer is allowed in a design file
 
-Problem
+Not chosen
 
 Naming tokens after what they look like (blue-500) tells you nothing about when to use them. People guess, and the guessing is where inconsistency comes back in.
 
 Decision
 
 Split three layers. Primitive: raw values like blue-500, space-4, referenced but never designed with directly. Semantic: what a value means (action-primary, status-success), the only layer a designer or engineer touches. Component: rare, purpose-built overrides.
-
-Why
-
-Asking “what breaks if we rebrand, or add dark mode” early is what forced the token layer to exist before the components. A system that can’t survive a color change was never a system.
 
 Result
 
@@ -890,21 +888,25 @@ The part teams skip is the part that decides whether the system is alive in a ye
 
 Decision
 
-Ship rules with the files, not after them: a new component has to prove it appears in at least two products, a change to a semantic token goes through review because it moves everything downstream, and anything deprecated gets a removal date instead of sitting there forever. Documentation counts as part of the component: a “use this when” that doesn’t exist is a component that will be misused.
+Ship rules with the files: a new component must prove it appears in at least two products, a change to a semantic token goes through review, and anything deprecated gets a removal date. A missing “use this when” counts as a missing part of the component.
 
-Why
+Evidence
 
-I asked engineers what they were actually missing when a spec arrived, and the answers shaped the documentation more than any design-system article did.
+I asked engineers what they were missing when a spec arrived, and their answers shaped the documentation.
 
 Result
 
-Componentization is where the rules stop being a document and start being enforced. A button is one component with variants for hierarchy, size, state and icon, spaced by token, not by hand: an engineer opening it receives a rule.
+The rules became components: a button is one component with variants for hierarchy, size, state and icon, spaced by token, so an engineer opening it receives a rule.
+
+[Image: Compass buttons: primary and secondary buttons with their states and icon-only variants, all from one component]
+
+The button as one component: hierarchy, state and icon as variants, spaced by token.
 
 **04** · What shipped What shipped
 
 ## The user here is the team, and the job is confidence
 
-Compass has no end user. Its users are designers and engineers, and what they need from it is the ability to make a decision once and not argue it again. Framed that way, the measure of success stops being how many components exist and becomes how few decisions each screen requires.
+Compass has no end user. Its users are designers and engineers, and what they need is to make a decision once and not argue it again. Success is how few decisions each screen requires, not how many components exist.
 
 Compass · token playground
 
@@ -924,13 +926,13 @@ Failed delivery · needs a next step
 
 A live slice of Compass. Every component here reads from the same three tokens, so changing one keeps the whole set coherent.
 
-The component engineering questioned hardest was the data table. These products carry huge volumes of data, so advanced filters and user-customizable columns were a constant challenge, and the first versions didn’t serve every product. Getting to the right model took benchmarking against mature data-heavy products and testing several component variants until one worked for all three.
+The data table was the component engineering questioned hardest: huge volumes, advanced filters and customizable columns. It took benchmarking mature data-heavy products and several variants until one worked for all three products.
 
-Composition is where the atom-and-molecule distinction stops being vocabulary. A select is not one component; it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting the composition right is what made a new select variant cost minutes instead of an afternoon.
+A select is not one component: it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting that composition right made a new variant cost minutes instead of an afternoon.
 
 [Image: The Compass select documentation: multi-select variants composed from field, label, tooltip, chips, list and error state]
 
-Molecules: the select composed from smaller pieces: field, label, tooltip, chip, list, error. Composing instead of redrawing is what makes a new variant cost minutes.
+Molecules: the select composed from field, label, tooltip, chip, list and error.
 
 Drag to see the whole page
 
@@ -938,9 +940,9 @@ Drag to see the whole page
 
 ## What it changed
 
-There’s no usability test for a design system, and no funnel: the evidence came from three places instead. The audit gave a hard before: around twenty blues, seven paddings and four button heights live in production, counted rather than estimated. Pick & Pack was the first consumer, proving the system against a real product before anyone else adopted it. And Jira, which the team already used to track demand, gave the after: the same class of work, measured before and after adoption. A metric I invent to prove my own project is worth roughly nothing in a review; a metric engineering already trusts is much harder to wave away.
+A design system has no funnel, so the evidence came from three places. The audit gave the before: around twenty blues, seven paddings and four button heights live in production, counted, not estimated. Pick & Pack was the first consumer, proving it on a real product. And Jira, which the team already used, gave the after on the same class of work.
 
-The clearest signal came from the tracker: once teams were building from Compass instead of from scratch, Jira throughput on design demands rose by about 40%, and review comments shifted from spacing and color to whether the flow was right. What that number can’t prove, and I’d say so before anyone asked: ticket throughput is confounded (the team also grew and the sprint cadence changed once), so the 40% is the delta engineering leads read from their own board over the same class of work, the best number available, not a controlled one. The review-comment shift is the softer signal, and honestly the one I trust more, because nobody can game what a colleague chooses to argue about.
+Once teams built from Compass, Jira throughput on design demands rose by about 40%, and review comments moved from spacing and color to whether the flow was right. The 40% is confounded: the team also grew and the sprint cadence changed once. The shift in review comments is the softer signal, and the one I trust more.
 
 4.2d → 2.5d
 
@@ -958,7 +960,7 @@ Products on one shared foundation
 
 Near-identical blues counted live in production before the audit, the baseline that turned a feeling into a number
 
-**How it was measured:** both numbers come from the Jira board engineering already used to track demand, comparing the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall rather than a report I can still pull. The measurement had to belong to someone other than me, or it would have been marketing; the confounds above are named on purpose.
+**How it was measured:** both numbers come from engineering’s own Jira board, on the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall, not a report I can still pull.
 
 **06** · What I’d do differently What I’d do differently
 
@@ -968,9 +970,9 @@ I would have led with a different number. Throughput was the easy metric to reac
 
 ### What I’d defend in a design review
 
-The decision I would defend hardest is refusing to let the component layer grow. Every one-off override was a signal that the semantic layer had a gap, and fixing the gap is slower in the moment and cheaper for everyone after. I also count governance as part of the deliverable: a system nobody owns drifts back to where it started.
+I would defend refusing to let the component layer grow. Every one-off override showed a gap in the semantic layer, and closing the gap is slower now and cheaper for everyone after.
 
-The argument I had to win was with engineering, because a system is adopted by people who didn’t ask for it, and this one was about taking something away: only the semantic layer would be published, meaning giving up a naming convention they were comfortable with. What made it land was the audit: twenty near-identical blues live in production is not an opinion, and it moved the conversation from taste to cost in one meeting.
+The argument I had to win was with engineering: publishing only the semantic layer meant giving up a naming convention they liked. The audit settled it: twenty near-identical blues in production is not an opinion, and it moved the talk from taste to cost in one meeting.
 
 ## Questions this page doesn’t answer?
 
@@ -989,6 +991,8 @@ Consumer trust · AI product
 # Safe Site Detector: from more data to a decision people can act on
 
 Reclame AQUI’s site detector had to be rebuilt in-house, fast. I led design for the AI-powered replacement and reframed it around one question: does the person understand the result well enough to decide whether to buy?
+
+[Image: Safe Site Detector on a desktop screen: the address field and a phone showing a site verdict with five shields]
 
 Role
 
@@ -1072,7 +1076,7 @@ The experiment showed far more data but never said what it concluded, so a tool 
 
 ## Test whether people read the result correctly
 
-Problem
+Not chosen
 
 A preference test would have picked the nicest screen and said nothing about whether people understood it.
 
@@ -1082,7 +1086,7 @@ Test performance instead: does the person read the verdict correctly and act on 
 
 Evidence
 
-Facing a safe site, 46% of people using the experiment chose “be careful” and 25% “I don’t know”. The extra data was making a safe site look doubtful.
+Facing a safe site, 46% of people using the experiment chose “be careful” and 25% “I don’t know.” The extra data was making a safe site look doubtful.
 
 Result
 
@@ -1101,6 +1105,14 @@ Would buy from that safe site
 Would avoid buying from it
 
 **How to read it:** 55 answers from 450 visits, so the gap is large and directional, not a population number.
+
+[Image: The experiment: a long page of signals and data that never states a conclusion]
+
+[Image: V2 for a risky site: the page opens with the verdict, High risk, 1 of 5 shields, and below it each shield with its result and what was found]
+
+Experiment **29%** V2 **74%**
+
+Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. In the comprehension test, the refined version behind V2 was read correctly by 74% of people, against 29%.
 
 ### What the interviews added
 
@@ -1132,11 +1144,9 @@ Result
 
 A verdict people can act on in seconds, and that the company can check signal by signal.
 
-Before: every signal, no conclusion
+0/5 Signs of imitation High risk Low trust Partial trust Probably trustworthy Trustworthy
 
-After: the verdict first, evidence below
-
-Abstract wireframes of the idea, not the product screens.
+Each level has its own report: what was checked, which shield the site didn’t pass and what to do next. While the analysis runs, the screen shows each source being checked.
 
 ### Five shields
 
@@ -1150,29 +1160,13 @@ Abstract wireframes of the idea, not the product screens.
 
 - **Reputation and seal** the company’s reputation on Reclame AQUI and its verification seal.
 
-### Six levels, one report each
-
-**Signs of imitation** 0/5
-
-**High risk** 1/5
-
-**Low trust** 2/5
-
-**Partial trust** 3/5
-
-**Probably trustworthy** 4/5
-
-**Trustworthy** 5/5
-
-Each level has its own report: what was checked, which shield the site didn’t pass and what to do next. While the analysis runs, the screen shows each source being checked.
-
 **05** · Designing for AI readers Designing for AI readers
 
 ## A second reader: the AI answering for the shopper
 
 More people now ask an AI assistant whether a store is trustworthy before they open any website. Engineering structured the data with JSON-LD, and I reshaped the page so it opens with the question people ask and answers four short ones first: is it trustworthy, does the company exist, what is its reputation, does it have the seal.
 
-Across 30 companies, citations in Google AI Overview rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.
+Across 30 companies, citations in Google AI Overviews rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.
 
 **06** · Impact Impact
 
@@ -1214,13 +1208,13 @@ Decision rate 45.1% (experiment) 72.4% +27.3 pp
 
 The loop is still running: when a corner case appears, we check whether the cause is ours or the company’s own Reclame AQUI profile, and fix it at the right end.
 
-**How it was measured:** the 99.9% compares the partner’s per-query price applied to our volume, not an invoice we paid, with V2’s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overview citations in Search Console for the 30 companies in the experiment.
+**How it was measured:** the 99.9% compares the partner’s per-query price applied to our volume, not an invoice we paid, with V2’s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overviews citations in Search Console for the 30 companies in the experiment.
 
 **07** · What I’d do differently What I’d do differently
 
 ## Hold the screen to its job, and align earlier
 
-- **Hold every version to the job from day one.** The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered “is this a scam?”.
+- **Hold every version to the job from day one.** The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered “is this a scam?”
 
 - **Bring every decision level, and the neighboring teams, in at the start.** A direction approved at one level could meet new context at the next and come back for rework.
 
@@ -1246,7 +1240,7 @@ Try the detector live
 
 URL: https://cannalongadesign.github.io/ai/qa-design/
 
-Note · AI in my process · 2026 6 min read
+Note · AI in my process · 2026 4 min read
 
 # I was about to become the bottleneck, so I built an AI skill to do my design QA
 
@@ -1256,23 +1250,23 @@ One of 4 champions out of 353 prototypes · Company-wide AI challenge · Reclame
 
 ## The tension: speed or quality
 
-My team owns the largest share of Reclame AQUI’s consumer-facing product: the home page, complaint reading and most of what a shopper touches. It is also the biggest team in the company, with around nine developers and one product designer.
+My team owns most of Reclame AQUI’s consumer product: the home page, complaint reading and most of what a shopper touches. It is the company’s biggest team, with around nine developers and one product designer.
 
-We work with an experimentation method that links every experiment to a key result, a thesis and a hypothesis. Each developer takes a hypothesis, builds an experiment, ships it to production and switches it off quickly if it doesn’t work. Speed is the point. But it started producing a lot of noise. The ideas were often good, and the execution wasn’t. When people don’t understand what they’re supposed to do on a screen, the experiment doesn’t test the hypothesis; it tests the confusion. We were at risk of killing good ideas because of bad execution.
+We run fast experiments: each developer takes a hypothesis, ships an experiment and switches it off if it doesn’t work. But the execution often let the idea down. When people don’t understand a screen, the experiment tests the confusion, not the hypothesis, and we risked killing good ideas with bad execution.
 
-So I started pushing a different question: what is the minimum quality an experiment needs to teach us anything? I brought examples of what wasn’t working, and the product trio agreed that I would review every experiment before it shipped.
+I asked what minimum quality an experiment needs to teach us anything, and the product trio agreed I would review every experiment before it shipped.
 
-The tech lead raised the obvious problem straight away: with nine developers and my own work, I would become the bottleneck, which is the opposite of what fast experimentation is for. He was right. That became my project.
+The tech lead saw the problem straight away: with nine developers and my own work, I would become the bottleneck. He was right, and that became my project.
 
 ## The challenge: one employee, one project
 
-At the same time, Reclame AQUI challenged its 500+ employees to each build one AI project around a real pain in their day-to-day, with mentoring sessions on how to scope a good project and guidance from information security on data access. Projects that touched company data had to follow security’s rules. Mine didn’t need any: the pain was in the design process itself.
+At the same time, Reclame AQUI challenged its 500+ employees to each build one AI project around a real pain in their work, with mentoring and information-security rules for projects that touched company data. Mine touched none: the pain was the design process itself.
 
 ## What I built
 
-qa-design, a Claude skill that does the design QA I used to do by hand, and then the work that comes after it. The first version worked on day one: it compared the two links and wrote a report. Over the next three days it grew into the full loop, one question at a time. What if it also wrote the fixes? What if it opened the ticket too?
+qa-design is a Claude skill that does the design QA I used to do by hand, and the work that comes after it. On day one it compared two links and wrote a report; over the next three days it grew into the full loop: writing the fixes, then opening the ticket.
 
-**What it knows.** I gave it a library to reason with: our internal design practices, the rules of our experimentation method, our design system and tokens, the heuristics and hierarchy checks I ran manually, and reference books such as Marty Cagan’s work and Teresa Torres’s Continuous Discovery Habits. That’s what lets it judge whether something will work, not just whether it matches.
+**What it knows.** Our design practices, the rules of our experimentation method, the design system and tokens, the heuristics I used to check by hand, and references such as Marty Cagan and Teresa Torres’s Continuous Discovery Habits. That lets it judge whether something will work, not just whether it matches.
 
 **What it receives.** Two links: the Figma file and the staging build.
 
@@ -1282,11 +1276,11 @@ qa-design, a Claude skill that does the design QA I used to do by hand, and then
 
 - Builds a **visual report** for the developer: the staging screenshot next to the original design, with each problem marked and an instruction for the fix.
 
-- Writes a **fix file**: a markdown file with every correction, ready for the developer to run in their own Claude or Cursor. They don’t have to read the report and fix things one by one; they run the file.
+- Writes a **fix file**: a Markdown file with every correction that the developer runs in their own Claude or Cursor, instead of fixing items one by one.
 
-- Keeps a **design decisions** section. When something can’t be resolved from the design alone, the skill asks me instead of guessing. I decide, drop it, or add the missing context. It also suggests improvements when it spots a decision that was never made.
+- Keeps a **design decisions** section: when something can’t be resolved from the design alone, it asks me instead of guessing, and it flags decisions that were never made.
 
-- **Logs the work in Jira**: it closes my design task, opens an adjustment task for the right developer, attaches the report and the fix file and tags them. The developer runs the fix and closes the task, so the whole loop is recorded.
+- **Logs it in Jira**: closes my design task and opens an adjustment task for the right developer, with the report and the fix file attached.
 
 - Figma + staging
 
@@ -1304,31 +1298,31 @@ The qa-design loop, from two links to a closed task.
 
 ## Getting it right
 
-The first real run was on a developer’s experiment built from my Figma file. The skill found more than 30 inconsistencies: components rebuilt instead of reused, tokens off the design system, spacing and type that had drifted. Running the fix file resolved all of them in one go except one, and that one was a design decision that needed my call, not a fix.
+On the first real run, on an experiment built from my Figma file, it found more than 30 inconsistencies: rebuilt components, tokens off the design system, drifted spacing and type. The fix file resolved all of them except one, which was a design decision for me to make.
 
-I then ran it on three or four more experiments, with two developers. Each time it caught at least ten issues on the first pass, and the fix file cleared them. The design-decisions section came from those rounds: the skill was most useful when it knew where its judgment ended and mine began.
+On three or four more experiments with two developers, it caught at least ten issues on each first pass. The design-decisions section came from those rounds.
 
-The fix file doesn’t skip people, either. The developer reviews it before applying, checks nothing breaks and pushes to staging, and I take one last look before production. So far, none of the fixes has broken anything.
+The developer still reviews each fix before applying it, and I take a last look before production. So far, no fix has broken anything.
 
 ## What changed
 
-The review every experiment had to pass stayed in place, without the queue the tech lead warned about. Developers no longer stop to send me a build and wait: the skill produces the report and the fix file, and the developer opens the task and resolves it. That removes two delays at once: the time a build waits for design, and the time a developer spends working out what to fix. Every review is also recorded in Jira, so the team can see how adjustments flow, not just guess.
+The review stayed, without the queue. Developers no longer send me a build and wait: the skill produces the report and the fix file, which removes two delays at once, the build waiting for design and the developer working out what to fix. Every review is logged in Jira.
 
-The bigger change was autonomy. The skill doesn’t have to run on my machine: any developer can run it on their own machine, against their own build, without asking me to run it. When the result was shared in the team channel, the developers’ reaction was exactly that: it unblocked them from waiting for design to decide whether a delivery needed changes.
+The bigger change was autonomy: any developer runs it on their own build, without asking me. That is what the team reacted to when the result was shared.
 
-The project went to a jury with full documentation of the problem, how the skill works and how it was tested. The challenge received 353 prototypes. The jury approved 115, highlighted 15 and picked four champions, and qa-design was one of them, the only one built by a product designer.
+The project went to a jury with full documentation. The challenge received 353 prototypes; the jury approved 115, highlighted 15 and picked four champions. qa-design was one of them, the only one built by a product designer.
 
 **Source:** internal announcement of results. qa-design was the only champion built by a product designer.
 
 ## What’s next
 
-After the result was shared in the company’s design channel, other designers asked how the skill works, because every team has the same problem. The plan now is to share it across the design team and turn it into part of how we run experiments, not a tool that belongs to one squad.
+After the result reached the company’s design channel, other designers asked how it works. The plan is to share it across the design team as part of how we run experiments.
 
-It also connects to a question the whole company is still answering: what is the minimum viable quality for an experiment? With AI on both ends, the answer gets cheaper to reach. A designer can build a credible prototype quickly with Claude and Figma Make, and once a developer builds it, qa-design checks the delivery against that prototype side by side. AI speeds up making the design, and AI checks that what ships matches it, so moving fast stops costing us the quality an experiment needs.
+It also helps with a question the company is still answering: the minimum viable quality of an experiment. A designer can prototype quickly with Claude and Figma Make, and qa-design checks the build against that prototype, so moving fast stops costing quality.
 
-## What I learned
+### What I learned
 
-The interesting part wasn’t the comparison; tools can diff pixels. It was everything around it: writing my judgment down well enough for a model to apply it, deciding what the skill should never decide on its own, and making the output something a developer could act on in one step. Designing a tool for my own team turned out to be the same job as designing for anyone else: find where people lose time on something that isn’t the real work, and turn it into a decision they can make quickly.
+The comparison was the easy part; tools can diff pixels. The work was writing my judgment down well enough for a model to apply it, deciding what it should never decide alone, and making the output something a developer acts on in one step.
 
 ## Questions this page doesn’t answer?
 

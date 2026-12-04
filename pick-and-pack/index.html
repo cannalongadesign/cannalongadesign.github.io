@@ -952,7 +952,7 @@
 .hero-banner{position:relative; overflow:hidden; border-radius:18px; background:#14140f; color:#f7f6f1;
   min-height:clamp(340px,30vw,440px); padding:clamp(28px,4.4vw,56px); display:flex; flex-direction:column; justify-content:center;
   margin-bottom:var(--sp-6);}
-.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/hero-pp.jpg) right center / cover no-repeat;}
+.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v37/hero-pp.jpg) right center / cover no-repeat;}
 .hero-banner > *{position:relative; z-index:1;}
 .hero-banner .kicker{background:transparent; color:rgba(247,246,241,.72); padding:0; border-radius:0; margin-bottom:0;
   font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
@@ -981,6 +981,46 @@
 .article-body{padding-top:0 !important;}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
+<style>
+/* v37: the product inside the cover, so every case opens on a high-fidelity screen */
+.hero-banner{display:grid !important; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); align-items:center; column-gap:clamp(20px,3vw,44px);}
+.hb-text{min-width:0;}
+.article-hero .hero-banner .hb-text h1{font-size:clamp(36px,3.5vw,50px); max-width:none;}
+.hb-shot{margin:0; display:flex; justify-content:center; align-items:center; min-width:0;}
+.hb-shot img{display:block; width:auto; height:auto; max-width:100%; max-height:clamp(250px,28vw,380px); filter:drop-shadow(0 18px 36px rgba(0,0,0,.45));}
+@media (max-width:700px){
+  .hero-banner{grid-template-columns:1fr; row-gap:22px;}
+  .article-hero .hero-banner .hb-text h1{font-size:clamp(30px,8.4vw,38px);}
+  .hb-shot img{max-height:230px;}
+}
+@media print{ .hb-shot{display:none;} }
+</style>
+<style>
+/* v37 round 2: a drawn monitor (crisp at any density) holding the flat product screen */
+.hb-monitor{flex-direction:column; align-items:stretch; width:100%; max-width:440px; margin-inline:auto;}
+.mon{background:#0b0b0a; border-radius:12px; padding:9px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.09), 0 0 0 1px #2b2b28, 0 30px 60px -14px rgba(0,0,0,.7);}
+.mon-screen{position:relative; aspect-ratio:16/10; border-radius:4px; overflow:hidden; background:#fff;}
+.hb-monitor .mon-screen img{display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:top center; filter:none;}
+.mon-screen::after{content:''; position:absolute; inset:0; background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%); pointer-events:none;}
+.mon-neck{width:17%; height:clamp(28px,3.4vw,44px); margin:0 auto; background:linear-gradient(90deg,#6f6f6b 0%,#b9b9b5 20%,#e4e4e1 50%,#b4b4b0 80%,#6c6c68 100%); clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);}
+.mon-foot{width:40%; height:7px; margin:0 auto; border-radius:2px 2px 6px 6px; background:linear-gradient(90deg,#80807c,#e2e2df 50%,#80807c); box-shadow:0 12px 20px -6px rgba(0,0,0,.65);}
+@media (max-width:700px){ .hb-monitor{max-width:300px;} .mon{padding:6px; border-radius:9px;} }
+/* section panels: the light sits in a different place on each one, never louder than the heading */
+.chapter.pv2::before{transform:scaleY(-1);}
+.chapter.pv1::before,.chapter.pv3::before,.chapter.pv4::before{transform:none;}
+.chapter.pv3::before{transform:scale(1.7); transform-origin:100% 0%; opacity:.85;}
+.chapter.pv4::before{transform:scaleY(-1) scale(1.6); transform-origin:100% 50%; opacity:.85;}
+.chapter.pv5::before{transform:scale(1.25); transform-origin:100% 50%; opacity:.7;}
+/* phones: no second bar; a back-to-top button instead */
+.where,.where-list{display:none !important;}
+.to-top{display:none;}
+@media (max-width:700px){
+  .to-top{display:grid; place-items:center; position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:96; width:48px; height:48px; border-radius:50%; border:0; background:#14140f; color:#f7f6f1; box-shadow:0 0 0 1px rgba(247,246,241,.18), 0 10px 24px rgba(20,20,15,.3); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s ease, transform .25s ease; cursor:pointer;}
+  .to-top.on{opacity:1; transform:none; pointer-events:auto;}
+  .to-top:focus-visible{outline:3px solid #d9f24b; outline-offset:3px;}
+}
+@media (prefers-reduced-motion:reduce){ .to-top{transition:none;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1006,9 +1046,12 @@
 <header class="article-hero">
   <div class="col">
     <div class="hero-banner">
+    <div class="hb-text">
     <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Enterprise logistics · B2B</span></div>
     <h1 data-i18n="hero.h1">Pick &amp; Pack: one order, three people, one screen each</h1>
     <p class="dek" data-i18n="hero.dek">Fast Shop sells two-hour delivery, and the process behind that promise ran on phone calls and spreadsheets. I designed the platform that replaced them for the store, the distribution center and the driver at once, with the exceptions treated as first-class screens.</p>
+    </div>
+    <figure class="hb-shot hb-monitor"><div class="mon"><div class="mon-screen"><img src="/assets/v37/screen-pp.webp" width="1800" height="1125" alt="Pick &amp; Pack store board: the order queue in columns by status, with late orders flagged" fetchpriority="high" decoding="async"></div></div><div class="mon-neck" aria-hidden="true"></div><div class="mon-foot" aria-hidden="true"></div></figure>
     </div>
     <div class="meta-row">
       <div class="meta-item"><div class="k" data-i18n="meta.role">Role</div><div class="v" data-i18n="meta.v.role">Sole product designer</div></div>
@@ -1023,7 +1066,7 @@
 <article class="article-body">
   <div class="case-intro">
   <div class="index reveal">
-    <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">7 min read</span></span>
+    <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">6 min read</span></span>
     <ol>
       <li><a href="#s01" data-i18n="k.ix.1">Why it was hard</a></li>
       <li><a href="#s02" data-i18n="k.ix.2">Decision: three roles, not one primary user</a></li>
@@ -1049,29 +1092,29 @@
 
   <div class="col reveal">
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="k.ix.1">Why it was hard</span></span>
-    <div class="chapter"><div class="ck" data-i18n="k.ix.1">Why it was hard</div><h2 data-i18n="k.h2.hard">Two hours, promised before anyone in a store knows the order exists</h2></div>
-    <p data-i18n="k.hard.1">Fast Shop runs 80+ stores, 22,000+ SKUs and around 2,500 orders a day. Checkout sells delivery in two hours before anyone in a store has seen the order, and before Pick &amp; Pack that promise ran on phone calls, a courier app and spreadsheets. The operation couldn&rsquo;t even produce an on-time figure.</p>
-    <p data-i18n="k.hard.2">The number worth moving was time-to-detect: how long it takes an operator to find out an order is in trouble. Before the platform, that was whenever someone happened to notice or chased them about it, and an SLA is only met if exceptions surface early enough to fix.</p>
-    <p data-i18n="k.hard.3">I spent time with store operators asking where an order actually stops and what happens when a delivery fails. The honest answer was a manual loop: cancel the ride in the courier app, request a new one, track the driver by hand. Two things couldn&rsquo;t change: the carrier integrations and the fiscal documents every order carries.</p>
+    <div class="chapter pv1"><div class="ck" data-i18n="k.ix.1">Why it was hard</div><h2 data-i18n="k.h2.hard">Two hours, promised before anyone in a store knows the order exists</h2></div>
+    <p data-i18n="k.hard.1">Fast Shop runs 80+ stores, 22,000+ SKUs and around 2,500 orders a day. Checkout sells two-hour delivery before any store has seen the order, and before Pick &amp; Pack that promise ran on phone calls, a courier app and spreadsheets. There wasn&rsquo;t even an on-time figure.</p>
+    <p data-i18n="k.hard.2">The number worth moving was time-to-detect: how long until an operator knows an order is in trouble. Before, that was whenever someone happened to notice.</p>
+    <p data-i18n="k.hard.3">Store operators described what happened when a delivery failed: cancel the ride in the courier app, request a new one, track the driver by hand. Two things couldn&rsquo;t change: the carrier integrations and the fiscal documents every order carries.</p>
   </div>
 
   <div class="col reveal">
     <span class="stage-label" id="s02"><b>02</b> &middot; <span data-i18n="k.ix.2">Decision: three roles, not one primary user</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="k.d1.title">One platform with a home for each of the three roles</h2></div><div class="decision">
+    <div class="chapter flip pv3"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="k.d1.title">One platform with a home for each of the three roles</h2></div><div class="decision">
       
       <div class="decision-body">
-        <div class="decision-row"><span class="dk" data-i18n="k.dk.problem">Problem</span><p class="dv" data-i18n="k.d1.problem">&ldquo;Design it for the store operator and the rest will adapt&rdquo; was a perfectly reasonable default. Most fulfillment tools pick one job and make the other two adapt to it.</p></div>
+        <div class="decision-row"><span class="dk dk-not" data-i18n="k.dk.not">Not chosen</span><p class="dv" data-i18n="k.d1.problem">Most fulfillment tools design for one job, usually the store operator, and make the other two adapt to it.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="k.dk.decision">Decision</span><p class="dv" data-i18n="k.d1.decision">Design for three jobs at once. A store sees its own queue, the distribution center sees every store plus where the day is going wrong, the driver gets one unambiguous stop. Same order, same statuses, same colors, different first screen.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="k.dk.why">Why</span><p class="dv" data-i18n="k.d1.why">The store needs to clear the queue before the courier arrives, the distribution center needs to route around what&rsquo;s about to breach, and the driver needs one clear next stop. Holding all three decided what goes first on a card and what earns an alert.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="k.dk.result">Result</span><p class="dv" data-i18n="k.d1.result">One platform shipped with a different home per role, and no store, distribution center or driver had to translate someone else’s workflow into their own.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="k.dk.result">Result</span><p class="dv" data-i18n="k.d1.result">One platform with a different home per role: no store, distribution center or driver had to translate someone else&rsquo;s workflow.</p></div>
       </div>
     </div>
   </div>
 
   <div class="col reveal">
     <span class="stage-label same" id="s03"><b>03</b> &middot; <span data-i18n="k.ix.3">The store board</span></span>
-    <div class="chapter"><div class="ck" data-i18n="k.ix.3">The store board</div><h2 data-i18n="k.d2.title">The store board, shaped by the first delivery round</h2></div>
-    <p data-i18n="k.d2.decision">After the first round of deliveries, store operators came back with two requests. &ldquo;I need to see the invoice number on the card, fast, to move my process along&rdquo;: the fiscal invoice was what they looked up most, so it moved onto the card. &ldquo;I need the most-late orders at the top, shouting on the screen, so I know what to prioritize&rdquo;: lateness became the sort order and the loudest thing on the card, with time in status in red at the top, the remaining SLA on the pill and the carrier logo last.</p>
+    <div class="chapter pv2"><div class="ck" data-i18n="k.ix.3">The store board</div><h2 data-i18n="k.d2.title">The store board, shaped by the first delivery round</h2></div>
+    <p data-i18n="k.d2.decision">After the first delivery round, operators asked for two things: the fiscal invoice number on the card, because it was what they looked up most, and the most-late orders at the top. Lateness became the sort order and the loudest thing on the card.</p>
+
   </div>
 
   <figure class="shot annot reveal" style="view-transition-name:shot-pp">
@@ -1084,21 +1127,20 @@
       <span class="pin" style="left:66.5%;top:46.5%">5</span>
     </div>
     <ol class="annot-list">
-      <li><b>1</b><span data-i18n="k.an1.1">&ldquo;Late in this status&rdquo; is the first thing on the card, in red, because it is the first question an operator asks.</span></li>
+      <li><b>1</b><span data-i18n="k.an1.1">&ldquo;Late in this status&rdquo; comes first, in red: it is the operator&rsquo;s first question.</span></li>
       <li><b>2</b><span data-i18n="k.an1.2">Two pills, two questions: what is happening to the order, and how much of the promise is left (UltraFast · 1h).</span></li>
-      <li><b>3</b><span data-i18n="k.an1.3">The carrier logo sits last. You only need it once you have decided to act.</span></li>
+      <li><b>3</b><span data-i18n="k.an1.3">The carrier logo sits last: you only need it once you act.</span></li>
       <li><b>4</b><span data-i18n="k.an1.4">Columns follow the store&rsquo;s own steps: received, picking, ready for pickup, in transit.</span></li>
-      <li><b>5</b><span data-i18n="k.an1.5">Click &amp; Collect orders live on the same board with their own pill (&ldquo;Retira&rdquo;), so a store never runs two tools.</span></li>
+      <li><b>5</b><span data-i18n="k.an1.5">Click &amp; Collect lives on the same board with its own pill (&ldquo;Retira&rdquo;), so a store never runs two tools.</span></li>
     </ol>
     <figcaption class="caption" data-i18n="k.an1.c">The store board as shipped. Screens show illustrative data.</figcaption>
   </figure>
 
   <div class="col reveal">
     <span class="stage-label same" id="s04"><b>04</b> &middot; <span data-i18n="k.ix.4">What shipped: the screens</span></span>
-    <div class="chapter flip"><h2 data-i18n="k.h2.shipped">What shipped: the screens</h2></div>
-    <p data-i18n="k.shipped.intro">Below, the store and distribution-center homes and the exceptions they share. The driver&rsquo;s side is one stop at a time, and I walk through it on a call.</p>
-    <h3 class="card-h" data-i18n="k.h2.s05">The distribution center: every store, and the numbers that say where the day is going wrong</h3>
-    <p data-i18n="k.s05.p1">The distribution center sees every store at once, so its first screen is four counters (late, invoicing, transport, proof pending), each one a filter. Several operators work the same queue here, so every card shows who owns it.</p>
+    <div class="chapter flip pv5"><h2 data-i18n="k.h2.shipped">What shipped: the screens</h2></div>
+    <p data-i18n="k.shipped.intro">The store and distribution-center homes, and the exceptions they share. The driver&rsquo;s side is one stop at a time; I walk through it on a call.</p>
+    <h3 class="card-h" data-i18n="k.h2.s05">The distribution center: every store at once</h3>
   </div>
 
   <figure class="shot annot reveal">
@@ -1112,7 +1154,7 @@
     <ol class="annot-list">
       <li><b>1</b><span data-i18n="k.an2.1">Four counters, each a filter: late, invoicing, transport, proof pending.</span></li>
       <li><b>2</b><span data-i18n="k.an2.2">Allocation on the card: take an order off someone or hand it over in two clicks.</span></li>
-      <li><b>3</b><span data-i18n="k.an2.3">&ldquo;Allocated to&rdquo; on every card, so &ldquo;is anyone on this?&rdquo; stops being a shout across the floor.</span></li>
+      <li><b>3</b><span data-i18n="k.an2.3">&ldquo;Allocated to&rdquo; on every card ends the shout across the floor.</span></li>
       <li><b>4</b><span data-i18n="k.an2.4">Someone else&rsquo;s card fades back: visible, not grabbable.</span></li>
     </ol>
     <figcaption class="caption" data-i18n="k.an2.c">The distribution-center board: the store&rsquo;s cards plus ownership.</figcaption>
@@ -1120,7 +1162,7 @@
 
   <div class="col reveal">
     <h3 class="card-h" data-i18n="k.h2.s05b">The same queue as a table, when the question changes</h3>
-    <p data-i18n="k.s05.p3">Every hour the distribution center asks which of 104 orders has waited longest, a question a board can&rsquo;t answer. So the same queue toggles into a sortable table, with time in queue as its own column.</p>
+    <p data-i18n="k.s05.p3">Every hour the distribution center asks which of 104 orders has waited longest, so the same queue toggles into a sortable table.</p>
   </div>
 
   <figure class="shot reveal">
@@ -1132,7 +1174,7 @@
 
   <div class="col reveal">
     <h3 class="card-h" data-i18n="k.h2.s05c">When an order becomes a phone call</h3>
-    <p data-i18n="k.s05.p4">Whoever answers a customer call needs the whole story in seconds: the SLA countdown first, the history in order, and comments with attachments on the order itself instead of in someone&rsquo;s head.</p>
+    <p data-i18n="k.s05.p4">Whoever answers a customer call gets the whole story in seconds: the SLA countdown first, then the history and the comments on the order itself.</p>
   </div>
 
   <figure class="shot reveal">
@@ -1144,26 +1186,26 @@
 
   <div class="col reveal">
     <h3 class="card-h" data-i18n="k.h2.s05d">Designing for the exceptions</h3>
-    <p data-i18n="k.s05.p5">In logistics, the exceptions decide whether an operator trusts the screen or works around it. Each of these four replaced something that used to be a phone call.</p>
+    <p data-i18n="k.s05.p5">In logistics, the exceptions decide whether operators trust the screen. Each of these four replaced a phone call.</p>
   </div>
 
   <figure class="shot states reveal">
     <div class="states-grid">
       <div class="state">
         <img decoding="async" src="/assets/pp-modal-driver.webp" alt="Modal for an order ready for pickup, flagged late: driver name, ID and plate, and a state saying the ride has not started with a tracking link" loading="lazy" width="1100" height="925">
-        <p><b data-i18n="k.st1.h">The driver took the package and the ride never started</b> <span data-i18n="k.st1.p">Who has it, what car, a plain sentence saying the ride hasn&rsquo;t begun, and tracking one click away. Used to be a call to the carrier.</span></p>
+        <p><b data-i18n="k.st1.h">The driver took the package and the ride never started</b> <span data-i18n="k.st1.p">Who has it, which car, a plain line saying the ride hasn&rsquo;t started, and tracking one click away.</span></p>
       </div>
       <div class="state">
         <img decoding="async" src="/assets/pp-modal-proof.webp" alt="Modal for a delivered order awaiting proof of delivery: a file upload area accepting images and documents, an uploaded screenshot, and a Complete order button" loading="lazy" width="1100" height="1297">
-        <p><b data-i18n="k.st2.h">Delivered, but not closed until there is proof</b> <span data-i18n="k.st2.p">An order closes when a photo or signature is attached, not when the driver says so. That is why &ldquo;proof pending&rdquo; is a counter on the distribution-center home.</span></p>
+        <p><b data-i18n="k.st2.h">Delivered, but not closed until there is proof</b> <span data-i18n="k.st2.p">An order closes when a photo or signature is attached, not when the driver says so.</span></p>
       </div>
       <div class="state">
         <img decoding="async" src="/assets/pp-modal-qr.webp" alt="Modal for a click-and-collect order awaiting pickup: a QR code the customer scans to open a form with their data and a signature before taking the order" loading="lazy" width="709" height="588">
-        <p><b data-i18n="k.st3.h">Someone is at the counter to collect</b> <span data-i18n="k.st3.p">A QR code opens a form with the buyer&rsquo;s data and signature, so the right person gets the product and the store keeps the record without a printer.</span></p>
+        <p><b data-i18n="k.st3.h">Someone is at the counter to collect</b> <span data-i18n="k.st3.p">A QR code opens a form with the buyer&rsquo;s data and signature, so the store keeps the record without a printer.</span></p>
       </div>
       <div class="state">
         <img decoding="async" src="/assets/pp-modal-export.webp" alt="Export dialog for an order report with a warning that no orders were selected so all 104 will be exported, a name field and a Generating button" loading="lazy" width="1026" height="768">
-        <p><b data-i18n="k.st4.h">Someone still needs a spreadsheet</b> <span data-i18n="k.st4.p">Exports stayed, with one guardrail: with nothing selected, the dialog says all 104 orders are about to be exported. Parallel spreadsheets falling out of use became our adoption signal.</span></p>
+        <p><b data-i18n="k.st4.h">Someone still needs a spreadsheet</b> <span data-i18n="k.st4.p">Exports stayed, with a warning that all 104 orders will go out when nothing is selected. Parallel spreadsheets falling out of use became our adoption signal.</span></p>
       </div>
     </div>
     <figcaption class="caption" data-i18n="k.states.c">Four of the 15 statuses in the shipped platform: the ones that replaced the most phone calls.</figcaption>
@@ -1171,15 +1213,14 @@
 
   <div class="col reveal">
     <span class="stage-label same" id="s05"><b>05</b> &middot; <span data-i18n="k.ix.5">Rollout, store by store</span></span>
-    <div class="chapter"><div class="ck" data-i18n="k.ix.5">Rollout, store by store</div><h2 data-i18n="k.h2.s06">We released it store by store</h2></div>
-    <p data-i18n="k.s06.p1">The flagship store went first, alone, watched daily until a full week passed without a new corner case. Then waves of about twenty stores every two weeks, close enough that problems were watched instead of reported. Three months of rollout and daily hypercare, then occasional tickets.</p>
-    <p data-i18n="k.s06.p2">Each wave surfaced cases the first version didn&rsquo;t handle, and each became a state or a rule. &ldquo;Returning to store&rdquo; is the one I&rsquo;d point to. When a driver couldn&rsquo;t deliver, the operator had to cancel the ride in the Uber app, request a new one to bring the package back and track the driver in the app by hand. We built that return into the platform: when a delivery fails, the trip back is created automatically and the operator follows it on the panel.</p>
+    <div class="chapter pv4"><div class="ck" data-i18n="k.ix.5">Rollout, store by store</div><h2 data-i18n="k.h2.s06">We released it store by store</h2></div>
+    <p data-i18n="k.s06.p1">The flagship store went first, alone, until a full week passed without a new corner case. Then waves of about twenty stores every two weeks: three months of rollout with daily hypercare.</p>
+    <p data-i18n="k.s06.p2">Each wave surfaced cases that became a state or a rule. The clearest is &ldquo;returning to store&rdquo;: when a delivery failed, operators canceled the Uber ride, requested a new one and tracked the driver by hand. Now the trip back is created automatically and followed on the panel.</p>
   </div>
 
   <div class="col reveal">
     <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="k.ix.6">Impact</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="k.ix.6">Impact</div><h2 data-i18n="k.h2.s07">The operation didn’t slow down as the load went up</h2></div>
-    <p data-i18n="k.s07.p1">Three months after rollout, the platform was running the two-hour promise across 80+ stores on more volume than the operation had ever handled. Operators stopped keeping parallel spreadsheets, and a failed delivery went from invisible to a status with a next step.</p>
+    <div class="chapter flip pv1"><div class="ck" data-i18n="k.ix.6">Impact</div><h2 data-i18n="k.h2.s07">The operation didn’t slow down as the load went up</h2></div>
     <div class="metrics-strip">
       <div class="m"><div class="num">80+ stores</div><div class="label" data-i18n="k.m0">Rolled out in waves over three months, running the two-hour promise on top of Fast Shop&rsquo;s existing 22,000+ SKU catalog</div></div>
       <div class="m"><div class="num">Chased &rarr; flagged</div><div class="label" data-i18n="k.m1">Time to detect an at-risk order: before, whenever someone happened to notice; after, the moment it enters &ldquo;Late&rdquo;</div></div>
@@ -1190,8 +1231,8 @@
 
   <div class="col reveal">
     <span class="stage-label" id="s07"><b>07</b> &middot; <span data-i18n="k.ix.7">What I’d do differently</span></span>
-    <div class="chapter"><div class="ck" data-i18n="k.ix.7">What I’d do differently</div><h2 data-i18n="k.h2.s08">I shipped the first card without asking what operators look up first</h2></div>
-    <p data-i18n="k.s08.p1">The two changes that made the store board work, the invoice number on the card and the most-late orders on top, came from operators after the first delivery round. An afternoon watching a store counter before shipping would have surfaced both. I would also have captured time-to-detect from the first release, so this page could show a measured before-and-after.</p>
+    <div class="chapter pv3"><div class="ck" data-i18n="k.ix.7">What I’d do differently</div><h2 data-i18n="k.h2.s08">I shipped the first card without asking what operators look up first</h2></div>
+    <p data-i18n="k.s08.p1">Both changes that made the store board work came from operators after the first round. An afternoon at a store counter before shipping would have surfaced them. I would also have measured time-to-detect from the first release, to show a measured before-and-after.</p>
     <div class="callout-grid">
       <div class="callout">
         <h3 class="card-h" data-i18n="k.role.h">My role</h3>
@@ -1199,7 +1240,7 @@
       </div>
       <div class="callout">
         <h3 class="card-h" data-i18n="k.team.h">The team, and what was mine</h3>
-        <p data-i18n="k.team.p">A product manager owned the roadmap and OKRs with Fast Shop, Fast Shop&rsquo;s operations leads were the domain experts, and one engineering team per product built it with me through every wave. Mine: three roles instead of a primary user, the store board and card, the table toggle, the four exception states and &ldquo;returning to store.&rdquo;</p>
+        <p data-i18n="k.team.p">A product manager owned the roadmap and OKRs with Fast Shop, its operations leads were the domain experts, and one engineering team per product built it with me. Mine: three roles instead of a primary user, the store board and card, the table toggle, the four exception states and &ldquo;returning to store.&rdquo;</p>
       </div>
     </div>
     <a class="callout" href="/compass/">
@@ -1324,12 +1365,12 @@
         'meta.v.role':`Sole product designer`,
         'meta.v.team':`PM · Eng teams · Fast Shop ops`,
         'meta.v.time':`Sep 2024 – Feb 2026`,
-        'ix.time':`7 min read`,
+        'ix.time':`6 min read`,
         'ix.k':'In this case', 'tl.k':'The short version',
         'tl.problem.k':'Problem', 'tl.did.k':'What I did', 'tl.out.k':'Outcome',
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
         'sp.dec':`Decision`, 'hero.kicker':`Enterprise logistics · B2B`,
-        'hero.h1':`Pick &amp; Pack: one order, three people, one screen each`,
+        'totop':`Back to top`, 'hero.h1':`Pick &amp; Pack: one order, three people, one screen each`,
         'hero.dek':`Fast Shop sells two-hour delivery, and the process behind that promise ran on phone calls and spreadsheets. I designed the platform that replaced them for the store, the distribution center and the driver at once, with the exceptions treated as first-class screens.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.client':'Client', 'meta.timeline':'Timeline', 'meta.scope':'Scope',
         'stage.pain':'The pain', 'stage.pointer':'The pointer', 'stage.questions':'The questions',
@@ -1353,40 +1394,40 @@
         'k.ix.6':`Impact`,
         'k.ix.7':`What I’d do differently`,
         'k.h2.hard':`Two hours, promised before anyone in a store knows the order exists`,
-        'k.hard.1':`Fast Shop runs 80+ stores, 22,000+ SKUs and around 2,500 orders a day. Checkout sells delivery in two hours before anyone in a store has seen the order, and before Pick &amp; Pack that promise ran on phone calls, a courier app and spreadsheets. The operation couldn&rsquo;t even produce an on-time figure.`,
-        'k.hard.2':`The number worth moving was time-to-detect: how long it takes an operator to find out an order is in trouble. Before the platform, that was whenever someone happened to notice or chased them about it, and an SLA is only met if exceptions surface early enough to fix.`,
-        'k.hard.3':`I spent time with store operators asking where an order actually stops and what happens when a delivery fails. The honest answer was a manual loop: cancel the ride in the courier app, request a new one, track the driver by hand. Two things couldn&rsquo;t change: the carrier integrations and the fiscal documents every order carries.`,
+        'k.hard.1':`Fast Shop runs 80+ stores, 22,000+ SKUs and around 2,500 orders a day. Checkout sells two-hour delivery before any store has seen the order, and before Pick &amp; Pack that promise ran on phone calls, a courier app and spreadsheets. There wasn&rsquo;t even an on-time figure.`,
+        'k.hard.2':`The number worth moving was time-to-detect: how long until an operator knows an order is in trouble. Before, that was whenever someone happened to notice.`,
+        'k.hard.3':`Store operators described what happened when a delivery failed: cancel the ride in the courier app, request a new one, track the driver by hand. Two things couldn&rsquo;t change: the carrier integrations and the fiscal documents every order carries.`,
         'k.tk.s01':`The win wasn&rsquo;t a rate. It was that a failed delivery finally had a name and a next step.`,
-        'k.dk.problem':'Problem', 'k.dk.decision':'Decision', 'k.dk.why':'Why', 'k.dk.argument':`What won the argument`, 'k.dk.evidence':`What it caught`, 'k.dk.result':'Result',
+        'k.dk.not':`Not chosen`, 'k.dk.problem':'Problem', 'k.dk.decision':'Decision', 'k.dk.why':'Why', 'k.dk.argument':`What won the argument`, 'k.dk.evidence':`What it caught`, 'k.dk.result':'Result',
         'k.d1.title':`One platform with a home for each of the three roles`,
-        'k.d1.problem':`&ldquo;Design it for the store operator and the rest will adapt&rdquo; was a perfectly reasonable default. Most fulfillment tools pick one job and make the other two adapt to it.`,
+        'k.d1.problem':`Most fulfillment tools design for one job, usually the store operator, and make the other two adapt to it.`,
         'k.d1.decision':`Design for three jobs at once. A store sees its own queue, the distribution center sees every store plus where the day is going wrong, the driver gets one unambiguous stop. Same order, same statuses, same colors, different first screen.`,
         'k.d1.why':`The store needs to clear the queue before the courier arrives, the distribution center needs to route around what&rsquo;s about to breach, and the driver needs one clear next stop. Holding all three decided what goes first on a card and what earns an alert.`,
         'k.d1.argument':`The map below settled it. Once the points where information fell between store, distribution center and driver were visible on one page, nobody proposed picking a primary user again.`,
-        'k.d1.result':`One platform shipped with a different home per role, and no store, distribution center or driver had to translate someone else’s workflow into their own.`,
+        'k.d1.result':`One platform with a different home per role: no store, distribution center or driver had to translate someone else&rsquo;s workflow.`,
         'k.slot1.c':`One order, three lanes. The gaps between the lanes, where information fell on the floor, are where the arrows are.`,
         'k.d2.title':`The store board, shaped by the first delivery round`,
         'k.d2.problem':``,
-        'k.d2.decision':`After the first round of deliveries, store operators came back with two requests. &ldquo;I need to see the invoice number on the card, fast, to move my process along&rdquo;: the fiscal invoice was what they looked up most, so it moved onto the card. &ldquo;I need the most-late orders at the top, shouting on the screen, so I know what to prioritize&rdquo;: lateness became the sort order and the loudest thing on the card, with time in status in red at the top, the remaining SLA on the pill and the carrier logo last.`,
+        'k.d2.decision':`After the first delivery round, operators asked for two things: the fiscal invoice number on the card, because it was what they looked up most, and the most-late orders at the top. Lateness became the sort order and the loudest thing on the card.`,
         'k.d2.why':``,
         'k.d2.evidence':``,
         'k.d2.result':``,
-        'k.an1.1':`&ldquo;Late in this status&rdquo; is the first thing on the card, in red, because it is the first question an operator asks.`,
+        'k.an1.1':`&ldquo;Late in this status&rdquo; comes first, in red: it is the operator&rsquo;s first question.`,
         'k.an1.2':`Two pills, two questions: what is happening to the order, and how much of the promise is left (UltraFast · 1h).`,
-        'k.an1.3':`The carrier logo sits last. You only need it once you have decided to act.`,
+        'k.an1.3':`The carrier logo sits last: you only need it once you act.`,
         'k.an1.4':`Columns follow the store&rsquo;s own steps: received, picking, ready for pickup, in transit.`,
-        'k.an1.5':`Click &amp; Collect orders live on the same board with their own pill (&ldquo;Retira&rdquo;), so a store never runs two tools.`,
+        'k.an1.5':`Click &amp; Collect lives on the same board with its own pill (&ldquo;Retira&rdquo;), so a store never runs two tools.`,
         'k.an1.c':`The store board as shipped. Screens show illustrative data.`,
-        'k.h2.shipped':`What shipped: the screens`, 'k.shipped.intro':`Below, the store and distribution-center homes and the exceptions they share. The driver&rsquo;s side is one stop at a time, and I walk through it on a call.`,
-        'k.h2.s05':`The distribution center: every store, and the numbers that say where the day is going wrong`,
-        'k.s05.p1':`The distribution center sees every store at once, so its first screen is four counters (late, invoicing, transport, proof pending), each one a filter. Several operators work the same queue here, so every card shows who owns it.`,
+        'k.h2.shipped':`What shipped: the screens`, 'k.shipped.intro':`The store and distribution-center homes, and the exceptions they share. The driver&rsquo;s side is one stop at a time; I walk through it on a call.`,
+        'k.h2.s05':`The distribution center: every store at once`,
+        'k.s05.p1':`The distribution center sees every store at once, so its first screen is four counters, each one a filter. Several operators share the queue, so every card shows who owns it.`,
         'k.an2.1':`Four counters, each a filter: late, invoicing, transport, proof pending.`,
         'k.an2.2':`Allocation on the card: take an order off someone or hand it over in two clicks.`,
-        'k.an2.3':`&ldquo;Allocated to&rdquo; on every card, so &ldquo;is anyone on this?&rdquo; stops being a shout across the floor.`,
+        'k.an2.3':`&ldquo;Allocated to&rdquo; on every card ends the shout across the floor.`,
         'k.an2.4':`Someone else&rsquo;s card fades back: visible, not grabbable.`,
         'k.an2.c':`The distribution-center board: the store&rsquo;s cards plus ownership.`,
         'k.h2.s05b':`The same queue as a table, when the question changes`,
-        'k.s05.p3':`Every hour the distribution center asks which of 104 orders has waited longest, a question a board can&rsquo;t answer. So the same queue toggles into a sortable table, with time in queue as its own column.`,
+        'k.s05.p3':`Every hour the distribution center asks which of 104 orders has waited longest, so the same queue toggles into a sortable table.`,
         'k.an3.1':`One toggle between board and table. Same filters, same selection, no re-learning.`,
         'k.an3.2':`A severity dot before the order number (red, amber, blue) so the eye can scan the column without reading a word.`,
         'k.an3.3':`&ldquo;Time in queue&rdquo; is its own sortable column: the one the distribution center sorts by first, every hour.`,
@@ -1394,39 +1435,39 @@
         'k.an3.5':`Rows allocated to another operator fade, exactly as cards do on the board.`,
         'k.an3.c':`The same queue as a sortable table, for &ldquo;what has waited longest.&rdquo;`,
         'k.h2.s05c':`When an order becomes a phone call`,
-        'k.s05.p4':`Whoever answers a customer call needs the whole story in seconds: the SLA countdown first, the history in order, and comments with attachments on the order itself instead of in someone&rsquo;s head.`,
+        'k.s05.p4':`Whoever answers a customer call gets the whole story in seconds: the SLA countdown first, then the history and the comments on the order itself.`,
         'k.an4.1':`The SLA countdown is the biggest thing on the page and turns red past the promise, because it is the thing the customer is asking about.`,
         'k.an4.2':`&ldquo;Time in this status&rdquo; separates &ldquo;the order is late&rdquo; from &ldquo;this step is the one that is late.&rdquo;`,
         'k.an4.3':`History as a timeline, newest first, each step with a plain-language line an operator can read aloud on the phone.`,
         'k.an4.4':`Comments with attachments on the order itself, so a screenshot of the customer’s message travels with the delivery.`,
         'k.an4.c':`The order page, for the moment a delivery turns into a phone call.`,
         'k.h2.s05d':`Designing for the exceptions`,
-        'k.s05.p5':`In logistics, the exceptions decide whether an operator trusts the screen or works around it. Each of these four replaced something that used to be a phone call.`,
+        'k.s05.p5':`In logistics, the exceptions decide whether operators trust the screen. Each of these four replaced a phone call.`,
         'k.st1.h':`The driver took the package and the ride never started`,
-        'k.st1.p':`Who has it, what car, a plain sentence saying the ride hasn&rsquo;t begun, and tracking one click away. Used to be a call to the carrier.`,
+        'k.st1.p':`Who has it, which car, a plain line saying the ride hasn&rsquo;t started, and tracking one click away.`,
         'k.st2.h':`Delivered, but not closed until there is proof`,
-        'k.st2.p':`An order closes when a photo or signature is attached, not when the driver says so. That is why &ldquo;proof pending&rdquo; is a counter on the distribution-center home.`,
+        'k.st2.p':`An order closes when a photo or signature is attached, not when the driver says so.`,
         'k.st3.h':`Someone is at the counter to collect`,
-        'k.st3.p':`A QR code opens a form with the buyer&rsquo;s data and signature, so the right person gets the product and the store keeps the record without a printer.`,
+        'k.st3.p':`A QR code opens a form with the buyer&rsquo;s data and signature, so the store keeps the record without a printer.`,
         'k.st4.h':`Someone still needs a spreadsheet`,
-        'k.st4.p':`Exports stayed, with one guardrail: with nothing selected, the dialog says all 104 orders are about to be exported. Parallel spreadsheets falling out of use became our adoption signal.`,
+        'k.st4.p':`Exports stayed, with a warning that all 104 orders will go out when nothing is selected. Parallel spreadsheets falling out of use became our adoption signal.`,
         'k.states.c':`Four of the 15 statuses in the shipped platform: the ones that replaced the most phone calls.`,
         'k.h2.s06':`We released it store by store`,
-        'k.s06.p1':`The flagship store went first, alone, watched daily until a full week passed without a new corner case. Then waves of about twenty stores every two weeks, close enough that problems were watched instead of reported. Three months of rollout and daily hypercare, then occasional tickets.`,
-        'k.s06.p2':`Each wave surfaced cases the first version didn&rsquo;t handle, and each became a state or a rule. &ldquo;Returning to store&rdquo; is the one I&rsquo;d point to. When a driver couldn&rsquo;t deliver, the operator had to cancel the ride in the Uber app, request a new one to bring the package back and track the driver in the app by hand. We built that return into the platform: when a delivery fails, the trip back is created automatically and the operator follows it on the panel.`,
+        'k.s06.p1':`The flagship store went first, alone, until a full week passed without a new corner case. Then waves of about twenty stores every two weeks: three months of rollout with daily hypercare.`,
+        'k.s06.p2':`Each wave surfaced cases that became a state or a rule. The clearest is &ldquo;returning to store&rdquo;: when a delivery failed, operators canceled the Uber ride, requested a new one and tracked the driver by hand. Now the trip back is created automatically and followed on the panel.`,
         'k.tk.s06':`The difference between an operator trusting the screen and working around it is usually one unhandled case.`,
         'k.h2.s07':`The operation didn’t slow down as the load went up`,
-        'k.s07.p1':`Three months after rollout, the platform was running the two-hour promise across 80+ stores on more volume than the operation had ever handled. Operators stopped keeping parallel spreadsheets, and a failed delivery went from invisible to a status with a next step.`,
+        'k.s07.p1':`Three months after rollout, the two-hour promise was running across 80+ stores on more volume than the operation had ever handled. Operators dropped their parallel spreadsheets, and a failed delivery became a status with a next step.`,
         'k.m0':`Rolled out in waves over three months, running the two-hour promise on top of Fast Shop&rsquo;s existing 22,000+ SKU catalog`,
         'k.m1':`Time to detect an at-risk order: before, whenever someone happened to notice; after, the moment it enters &ldquo;Late&rdquo;`,
         'k.m2':`Statuses in the shipped taxonomy, four of them exceptions that replaced phone calls`,
         'k.note':`<strong>How it was measured:</strong> the operation never produced an on-time figure before the platform, so there is no verified baseline, and I don&rsquo;t present an estimate as one. Causality isn&rsquo;t proven either: Fast Shop changed processes in the same months. The staged rollout, stores on the platform next to stores not yet on it, is the closest thing to a control.`,
         'k.h2.s08':`I shipped the first card without asking what operators look up first`,
-        'k.s08.p1':`The two changes that made the store board work, the invoice number on the card and the most-late orders on top, came from operators after the first delivery round. An afternoon watching a store counter before shipping would have surfaced both. I would also have captured time-to-detect from the first release, so this page could show a measured before-and-after.`,
+        'k.s08.p1':`Both changes that made the store board work came from operators after the first round. An afternoon at a store counter before shipping would have surfaced them. I would also have measured time-to-detect from the first release, to show a measured before-and-after.`,
         'k.role.h':`My role`,
         'k.role.p':`The only designer on the platform, Sep 2024 to Feb 2026, across Pick &amp; Pack, Compass, PIM and DevTools. Pick &amp; Pack came first because it carried the two-hour promise.`,
         'k.team.h':`The team, and what was mine`,
-        'k.team.p':`A product manager owned the roadmap and OKRs with Fast Shop, Fast Shop&rsquo;s operations leads were the domain experts, and one engineering team per product built it with me through every wave. Mine: three roles instead of a primary user, the store board and card, the table toggle, the four exception states and &ldquo;returning to store.&rdquo;`,
+        'k.team.p':`A product manager owned the roadmap and OKRs with Fast Shop, its operations leads were the domain experts, and one engineering team per product built it with me. Mine: three roles instead of a primary user, the store board and card, the table toggle, the four exception states and &ldquo;returning to store.&rdquo;`,
         'k.system.h':`Compass: the system underneath`,
         'k.system.p':`A status pill means the same thing on the board, the table and the order page because the token layer underneath says so. That work became its own case.`,
         'k.system.cta':`Read the Compass case &rarr;`
@@ -1442,12 +1483,12 @@
         'meta.v.role':`Designer único do produto`,
         'meta.v.team':`PM · Times de eng · Operações Fast Shop`,
         'meta.v.time':`Set 2024 – Fev 2026`,
-        'ix.time':`7 min de leitura`,
+        'ix.time':`6 min de leitura`,
         'ix.k':'Neste case', 'tl.k':'A versão curta',
         'tl.problem.k':'Problema', 'tl.did.k':'O que eu fiz', 'tl.out.k':'Resultado',
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
         'sp.dec':`Decisão`, 'hero.kicker':`Logística empresarial · B2B`,
-        'hero.h1':`Pick &amp; Pack: um pedido, três pessoas, uma tela para cada`,
+        'totop':`Voltar ao topo`, 'hero.h1':`Pick &amp; Pack: um pedido, três pessoas, uma tela para cada`,
         'hero.dek':`A Fast Shop vende entrega em duas horas, e o processo por trás dessa promessa rodava em telefonemas e planilhas. Desenhei a plataforma que substituiu isso para a loja, o centro de distribuição e o motorista ao mesmo tempo, com as exceções tratadas como telas de primeira classe.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.client':'Cliente', 'meta.timeline':'Período', 'meta.scope':'Escopo',
         'stage.pain':'A dor', 'stage.pointer':'O ponteiro', 'stage.questions':'As perguntas',
@@ -1471,40 +1512,40 @@
         'k.ix.6':`Impacto`,
         'k.ix.7':`O que eu faria diferente`,
         'k.h2.hard':`Duas horas, prometidas antes de alguém na loja saber que o pedido existe`,
-        'k.hard.1':`A Fast Shop opera 80+ lojas, 22.000+ SKUs e cerca de 2.500 pedidos por dia. O checkout vende entrega em duas horas antes de alguém na loja ver o pedido, e antes do Pick &amp; Pack essa promessa rodava em telefonemas, um app de entregas e planilhas. A operação não conseguia nem produzir um número de entregas no prazo.`,
-        'k.hard.2':`O número que valia mover era o tempo de detecção: quanto um operador demora para descobrir que um pedido está com problema. Antes da plataforma, era quando alguém percebia ou cobrava, e um SLA só é cumprido se as exceções aparecem cedo o bastante para serem resolvidas.`,
-        'k.hard.3':`Passei um tempo com operadores de loja perguntando onde um pedido de fato para e o que acontece quando uma entrega falha. A resposta honesta era um ciclo manual: cancelar a corrida no app de entregas, pedir outra, acompanhar o motorista na mão. Duas coisas não podiam mudar: as integrações com transportadoras e os documentos fiscais de cada pedido.`,
+        'k.hard.1':`A Fast Shop opera 80+ lojas, 22.000+ SKUs e cerca de 2.500 pedidos por dia. O checkout vende entrega em duas horas antes de qualquer loja ver o pedido, e antes do Pick &amp; Pack essa promessa rodava em telefonemas, um app de entregas e planilhas. Não existia nem um número de entregas no prazo.`,
+        'k.hard.2':`O número que valia mover era o tempo de detecção: quanto um operador demora para saber que um pedido está com problema. Antes, era quando alguém percebia.`,
+        'k.hard.3':`Os operadores de loja descreveram o que acontecia quando uma entrega falhava: cancelar a corrida no app de entregas, pedir outra, acompanhar o motorista na mão. Duas coisas não podiam mudar: as integrações com transportadoras e os documentos fiscais de cada pedido.`,
         'k.tk.s01':`O ganho não foi uma taxa. Foi uma entrega falha finalmente ter nome e próximo passo.`,
-        'k.dk.problem':'Problema', 'k.dk.decision':'Decisão', 'k.dk.why':'Por quê', 'k.dk.argument':`O que venceu a discussão`, 'k.dk.evidence':`O que a rodada pegou`, 'k.dk.result':'Resultado',
+        'k.dk.not':`Descartado`, 'k.dk.problem':'Problema', 'k.dk.decision':'Decisão', 'k.dk.why':'Por quê', 'k.dk.argument':`O que venceu a discussão`, 'k.dk.evidence':`O que a rodada pegou`, 'k.dk.result':'Resultado',
         'k.d1.title':`Uma plataforma com uma home para cada um dos três papéis`,
-        'k.d1.problem':`&ldquo;Desenha para o operador da loja e o resto se adapta&rdquo; era um padrão perfeitamente razoável. A maioria das ferramentas de fulfillment escolhe um trabalho e obriga os outros dois a se adaptar.`,
+        'k.d1.problem':`A maioria das ferramentas de fulfillment desenha para um trabalho, normalmente o do operador da loja, e obriga os outros dois a se adaptar.`,
         'k.d1.decision':`Desenhar para três trabalhos ao mesmo tempo. A loja vê a própria fila, o centro de distribuição vê todas as lojas mais onde o dia está dando errado, o motorista recebe uma única parada sem ambiguidade. Mesmo pedido, mesmos status, mesmas cores, primeira tela diferente.`,
         'k.d1.why':`A loja precisa limpar a fila antes de o entregador chegar, o centro de distribuição precisa desviar do que está prestes a estourar, e o motorista precisa de um próximo destino claro. Segurar os três decidiu o que vem primeiro no card e o que merece um alerta.`,
         'k.d1.argument':`O mapa abaixo resolveu. Quando os pontos em que a informação caía entre loja, centro de distribuição e motorista ficaram visíveis em uma página, ninguém propôs escolher um usuário principal de novo.`,
-        'k.d1.result':`Uma plataforma foi ao ar com uma casa diferente por papel, e nem loja, nem centro de distribuição, nem motorista precisou traduzir o fluxo de outra pessoa para o próprio.`,
+        'k.d1.result':`Uma plataforma com uma casa diferente por papel: nem loja, nem centro de distribuição, nem motorista precisou traduzir o fluxo de outra pessoa.`,
         'k.slot1.c':`Um pedido, três raias. Os vãos entre as raias, onde a informação caía no chão, são onde estão as setas.`,
         'k.d2.title':`O board da loja, moldado pela primeira rodada de entregas`,
         'k.d2.problem':``,
-        'k.d2.decision':`Depois da primeira rodada de entregas, os operadores de loja voltaram com dois pedidos. &ldquo;Preciso ver rápido o número da nota fiscal no card, para já agilizar meu processo&rdquo;: a nota era o que eles mais consultavam, então foi para o card. &ldquo;Preciso dos pedidos mais atrasados no topo, gritando na tela, para saber o que priorizar&rdquo;: o atraso virou a ordenação e o elemento mais forte do card, com o tempo no status em vermelho no topo, o SLA restante na pill e o logo da transportadora por último.`,
+        'k.d2.decision':`Depois da primeira rodada de entregas, os operadores pediram duas coisas: o número da nota fiscal no card, porque era o que mais consultavam, e os pedidos mais atrasados no topo. O atraso virou a ordenação e o elemento mais forte do card.`,
         'k.d2.why':``,
         'k.d2.evidence':``,
         'k.d2.result':``,
-        'k.an1.1':`&ldquo;Atrasado no status&rdquo; é a primeira coisa no card, em vermelho, porque é a primeira pergunta que o operador faz.`,
+        'k.an1.1':`&ldquo;Atrasado no status&rdquo; vem primeiro, em vermelho: é a primeira pergunta do operador.`,
         'k.an1.2':`Duas pílulas, duas perguntas: o que está acontecendo com o pedido e quanto da promessa ainda resta (UltraFast · 1h).`,
-        'k.an1.3':`O logo da transportadora fica por último. Você só precisa dele depois de decidir agir.`,
+        'k.an1.3':`O logo da transportadora fica por último: só é preciso na hora de agir.`,
         'k.an1.4':`As colunas seguem as etapas da própria loja: recebido, em separação, pronto para retirada, em transporte.`,
-        'k.an1.5':`Pedidos de Click &amp; Collect vivem no mesmo board com a própria pílula (&ldquo;Retira&rdquo;), para a loja nunca rodar duas ferramentas.`,
+        'k.an1.5':`O Click &amp; Collect vive no mesmo board com a própria pílula (&ldquo;Retira&rdquo;), para a loja nunca rodar duas ferramentas.`,
         'k.an1.c':`O board da loja como foi entregue. As telas mostram dados ilustrativos.`,
-        'k.h2.shipped':`O que foi entregue: as telas`, 'k.shipped.intro':`Abaixo, as telas iniciais da loja e do centro de distribuição e as exceções que elas compartilham. O lado do motorista é uma parada por vez, e eu mostro em uma call.`,
-        'k.h2.s05':`O centro de distribuição: todas as lojas, e os números que dizem onde o dia está dando errado`,
-        'k.s05.p1':`O centro de distribuição vê todas as lojas de uma vez, então a primeira tela são quatro contadores (atrasados, faturamento, transporte, comprovante pendente), cada um um filtro. Vários operadores trabalham a mesma fila aqui, então cada card mostra quem é o dono.`,
+        'k.h2.shipped':`O que foi entregue: as telas`, 'k.shipped.intro':`As telas iniciais da loja e do centro de distribuição, e as exceções que elas compartilham. O lado do motorista é uma parada por vez; mostro em uma call.`,
+        'k.h2.s05':`O centro de distribuição: todas as lojas de uma vez`,
+        'k.s05.p1':`O centro de distribuição vê todas as lojas de uma vez, então a primeira tela são quatro contadores, cada um um filtro. Vários operadores dividem a fila, então cada card mostra quem é o dono.`,
         'k.an2.1':`Quatro contadores, cada um um filtro: atrasados, faturamento, transporte, comprovante pendente.`,
         'k.an2.2':`Alocação no card: tirar um pedido de alguém ou passar adiante em dois cliques.`,
-        'k.an2.3':`&ldquo;Alocado para&rdquo; em todo card, para &ldquo;alguém está nisso?&rdquo; deixar de ser um grito no galpão.`,
+        'k.an2.3':`&ldquo;Alocado para&rdquo; em todo card acaba com o grito no galpão.`,
         'k.an2.4':`O card de outra pessoa recua: visível, mas não dá para pegar.`,
         'k.an2.c':`O board do centro de distribuição: os cards da loja mais o dono de cada um.`,
         'k.h2.s05b':`A mesma fila como tabela, quando a pergunta muda`,
-        'k.s05.p3':`Toda hora o centro de distribuição pergunta qual dos 104 pedidos está esperando há mais tempo, e um board não responde isso. Então a mesma fila vira uma tabela ordenável, com o tempo na fila como coluna própria.`,
+        'k.s05.p3':`Toda hora o centro de distribuição pergunta qual dos 104 pedidos espera há mais tempo, então a mesma fila vira uma tabela ordenável.`,
         'k.an3.1':`Um toggle entre board e tabela. Mesmos filtros, mesma seleção, nada para reaprender.`,
         'k.an3.2':`Um ponto de severidade antes do número do pedido (vermelho, âmbar, azul) para o olho varrer a coluna sem ler uma palavra.`,
         'k.an3.3':`&ldquo;Tempo do pedido&rdquo; é uma coluna própria e ordenável: a que o centro de distribuição ordena primeiro, toda hora.`,
@@ -1512,39 +1553,39 @@
         'k.an3.5':`Linhas alocadas para outro operador recuam, exatamente como os cards no board.`,
         'k.an3.c':`A mesma fila como tabela ordenável, para &ldquo;o que está esperando há mais tempo&rdquo;.`,
         'k.h2.s05c':`Quando um pedido vira um telefonema`,
-        'k.s05.p4':`Quem atende a ligação de um cliente precisa da história inteira em segundos: o contador de SLA primeiro, o histórico em ordem e comentários com anexos no próprio pedido, em vez de na cabeça de alguém.`,
+        'k.s05.p4':`Quem atende a ligação de um cliente tem a história inteira em segundos: o contador de SLA primeiro, depois o histórico e os comentários no próprio pedido.`,
         'k.an4.1':`A contagem do SLA é a maior coisa da página e fica vermelha depois da promessa, porque é sobre isso que o cliente está perguntando.`,
         'k.an4.2':`&ldquo;Tempo nesse status&rdquo; separa &ldquo;o pedido está atrasado&rdquo; de &ldquo;essa etapa é a que está atrasada&rdquo;.`,
         'k.an4.3':`Histórico como linha do tempo, o mais recente primeiro, cada passo com uma frase simples que o operador consegue ler em voz alta no telefone.`,
         'k.an4.4':`Comentários com anexos no próprio pedido, para o print da mensagem do cliente viajar junto com a entrega.`,
         'k.an4.c':`A página do pedido, para o momento em que uma entrega vira um telefonema.`,
         'k.h2.s05d':`Desenhando para as exceções`,
-        'k.s05.p5':`Em logística, são as exceções que decidem se o operador confia na tela ou trabalha por fora dela. Cada um destes quatro substituiu algo que antes era um telefonema.`,
+        'k.s05.p5':`Em logística, são as exceções que decidem se o operador confia na tela. Cada uma destas quatro substituiu um telefonema.`,
         'k.st1.h':`O motorista pegou o pacote e a corrida nunca começou`,
-        'k.st1.p':`Quem está com o pedido, qual carro, uma frase simples dizendo que a corrida não começou, e o rastreio a um clique. Antes era uma ligação para a transportadora.`,
+        'k.st1.p':`Quem está com o pedido, qual carro, uma frase simples dizendo que a corrida não começou, e o rastreio a um clique.`,
         'k.st2.h':`Entregue, mas não fechado até ter comprovante`,
-        'k.st2.p':`Um pedido fecha quando uma foto ou assinatura é anexada, não quando o motorista diz. Por isso &ldquo;comprovante pendente&rdquo; é um contador na home do centro de distribuição.`,
+        'k.st2.p':`Um pedido fecha quando uma foto ou assinatura é anexada, não quando o motorista diz.`,
         'k.st3.h':`Alguém está no balcão para retirar`,
-        'k.st3.p':`Um QR code abre um formulário com os dados e a assinatura do comprador, para a pessoa certa levar o produto e a loja ficar com o registro sem impressora.`,
+        'k.st3.p':`Um QR code abre um formulário com os dados e a assinatura do comprador, e a loja fica com o registro sem impressora.`,
         'k.st4.h':`Alguém ainda precisa de uma planilha`,
-        'k.st4.p':`As exportações ficaram, com um guardrail: sem nada selecionado, o diálogo avisa que os 104 pedidos vão ser exportados. As planilhas paralelas caindo em desuso viraram nosso sinal de adoção.`,
+        'k.st4.p':`As exportações ficaram, com um aviso de que os 104 pedidos vão sair quando nada está selecionado. As planilhas paralelas caindo em desuso viraram nosso sinal de adoção.`,
         'k.states.c':`Quatro dos 15 status da plataforma entregue: os que mais substituíram telefonemas.`,
         'k.h2.s06':`Lançamos loja por loja`,
-        'k.s06.p1':`A loja principal foi primeiro, sozinha, acompanhada todo dia até passar uma semana inteira sem um caso novo. Depois, ondas de cerca de vinte lojas a cada duas semanas, perto o bastante para os problemas serem vistos em vez de reportados. Três meses de rollout e acompanhamento diário, depois chamados ocasionais.`,
-        'k.s06.p2':`Cada onda revelou casos que a primeira versão não tratava, e cada um virou um estado ou uma regra. &ldquo;Retornando à loja&rdquo; é o que eu apontaria. Quando o entregador não conseguia entregar, o operador precisava cancelar a corrida no app da Uber, pedir outra para o pacote voltar e acompanhar o motorista no app, na mão. Construímos esse retorno dentro da plataforma: quando uma entrega falha, a volta é criada automaticamente e o operador acompanha no painel.`,
+        'k.s06.p1':`A loja principal foi primeiro, sozinha, até passar uma semana inteira sem um caso novo. Depois, ondas de cerca de vinte lojas a cada duas semanas: três meses de rollout com acompanhamento diário.`,
+        'k.s06.p2':`Cada onda revelou casos que viraram um estado ou uma regra. O mais claro é o &ldquo;retornando à loja&rdquo;: quando uma entrega falhava, o operador cancelava a corrida na Uber, pedia outra e acompanhava o motorista na mão. Agora a volta é criada automaticamente e acompanhada no painel.`,
         'k.tk.s06':`A diferença entre um operador confiar na tela e trabalhar por fora dela costuma ser um caso não tratado.`,
         'k.h2.s07':`A operação não desacelerou com a carga subindo`,
-        'k.s07.p1':`Três meses depois do rollout, a plataforma rodava a promessa de duas horas em 80+ lojas, com mais volume do que a operação já tinha lidado. Os operadores pararam de manter planilhas paralelas, e uma entrega falha deixou de ser invisível para virar um status com próximo passo.`,
+        'k.s07.p1':`Três meses depois do rollout, a promessa de duas horas rodava em 80+ lojas, com mais volume do que a operação já tinha lidado. Os operadores largaram as planilhas paralelas, e uma entrega falha virou um status com próximo passo.`,
         'k.m0':`Lançado em ondas ao longo de três meses, rodando a promessa de duas horas sobre o catálogo de 22.000+ SKUs da Fast Shop`,
         'k.m1':`Tempo para detectar um pedido em risco: antes, quando alguém percebia; depois, no instante em que ele entra em &ldquo;Atrasado&rdquo;`,
         'k.m2':`Status na taxonomia entregue, quatro deles exceções que substituíram telefonemas`,
         'k.note':`<strong>Como foi medido:</strong> a operação nunca produziu um número de prazo antes da plataforma, então não há linha de base verificada, e não apresento estimativa como se fosse uma. A causalidade também não está provada: a Fast Shop mudou processos nos mesmos meses. O rollout escalonado, lojas na plataforma ao lado de lojas ainda fora dela, é o mais perto de um controle.`,
         'k.h2.s08':`Lancei o primeiro card sem perguntar o que o operador consulta primeiro`,
-        'k.s08.p1':`As duas mudanças que fizeram o board da loja funcionar, a nota fiscal no card e os mais atrasados no topo, vieram dos operadores depois da primeira rodada de entregas. Uma tarde observando um balcão de loja antes de lançar teria revelado as duas. Eu também teria capturado o tempo de detecção desde o primeiro release, para esta página mostrar um antes-e-depois medido.`,
+        'k.s08.p1':`As duas mudanças que fizeram o board da loja funcionar vieram dos operadores depois da primeira rodada. Uma tarde num balcão de loja antes de lançar teria revelado as duas. Eu também teria medido o tempo de detecção desde o primeiro release, para mostrar um antes-e-depois medido.`,
         'k.role.h':`Meu papel`,
         'k.role.p':`O único designer da plataforma, de set/2024 a fev/2026, em Pick &amp; Pack, Compass, PIM e DevTools. O Pick &amp; Pack veio primeiro porque carregava a promessa de duas horas.`,
         'k.team.h':`O time, e o que foi meu`,
-        'k.team.p':`Um product manager era dono do roadmap e dos OKRs com a Fast Shop, os líderes de operação da Fast Shop eram os especialistas de domínio, e um time de engenharia por produto construiu comigo em cada onda. Meu: três papéis em vez de um usuário principal, o board e o card da loja, o toggle de tabela, os quatro estados de exceção e o &ldquo;retornando à loja&rdquo;.`,
+        'k.team.p':`Um product manager era dono do roadmap e dos OKRs com a Fast Shop, os líderes de operação dela eram os especialistas de domínio, e um time de engenharia por produto construiu comigo. Meu: três papéis em vez de um usuário principal, o board e o card da loja, o toggle de tabela, os quatro estados de exceção e o &ldquo;retornando à loja&rdquo;.`,
         'k.system.h':`Compass: o sistema por baixo`,
         'k.system.p':`Uma pill de status significa a mesma coisa no board, na tabela e na página do pedido porque a camada de tokens por baixo diz isso. Esse trabalho virou um case próprio.`,
         'k.system.cta':`Ler o case do Compass &rarr;`
@@ -1655,6 +1696,15 @@
     now.textContent=(i>=0 && !panelOn)?links[i].textContent:''; bar.classList.toggle('bare',!now.textContent); [...list.children].forEach((a,k)=>a.classList.toggle('cur',k===i)); };
   fill(); addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
   document.addEventListener('langchange',()=>{ fill(); update(); });
+})();
+</script>
+<button class="to-top" type="button" data-i18n-aria="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){ const b=document.querySelector('.to-top'); if(!b) return;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)');
+  const u=()=>b.classList.toggle('on', scrollY>innerHeight*1.2);
+  addEventListener('scroll',u,{passive:true}); u();
+  b.addEventListener('click',()=>{ scrollTo({top:0, behavior: rm.matches?'auto':'smooth'}); });
 })();
 </script>
 </body>

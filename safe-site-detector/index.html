@@ -878,7 +878,7 @@
    "@type": "Article",
    "@id": "https://cannalongadesign.github.io/safe-site-detector/#article",
    "headline": "Safe Site Detector: from more data to a decision people can act on",
-   "description": "The in-house, AI-powered Safe Site Detector at Reclame AQUI, with a verdict built on protection shields, worded to state only what was verified, and tested for comprehension. Decision rate from 45.1% to 72.4%, 99.9% lower monthly cost than the partner’s projection, +138% citations in Google AI Overview across 30 companies, and a staged rollout to 100% of users in September 2026.",
+   "description": "The in-house, AI-powered Safe Site Detector at Reclame AQUI, with a verdict built on protection shields, worded to state only what was verified, and tested for comprehension. Decision rate from 45.1% to 72.4%, 99.9% lower monthly cost than the partner’s projection, +138% citations in Google AI Overviews across 30 companies, and a staged rollout to 100% of users in September 2026.",
    "url": "https://cannalongadesign.github.io/safe-site-detector/",
    "mainEntityOfPage": "https://cannalongadesign.github.io/safe-site-detector/",
    "author": {
@@ -1019,6 +1019,118 @@
 .article-body{padding-top:0 !important;}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
+<style>
+/* v37: the product inside the cover, so every case opens on a high-fidelity screen */
+.hero-banner{display:grid !important; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); align-items:center; column-gap:clamp(20px,3vw,44px);}
+.hb-text{min-width:0;}
+.article-hero .hero-banner .hb-text h1{font-size:clamp(36px,3.5vw,50px); max-width:none;}
+.hb-shot{margin:0; display:flex; justify-content:center; align-items:center; min-width:0;}
+.hb-shot img{display:block; width:auto; height:auto; max-width:100%; max-height:clamp(250px,28vw,380px); filter:drop-shadow(0 18px 36px rgba(0,0,0,.45));}
+@media (max-width:700px){
+  .hero-banner{grid-template-columns:1fr; row-gap:22px;}
+  .article-hero .hero-banner .hb-text h1{font-size:clamp(30px,8.4vw,38px);}
+  .hb-shot img{max-height:230px;}
+}
+@media print{ .hb-shot{display:none;} }
+</style>
+<style>
+</style>
+<style>
+/* v37 round 2: a drawn monitor (crisp at any density) holding the flat product screen */
+.hb-monitor{flex-direction:column; align-items:stretch; width:100%; max-width:440px; margin-inline:auto;}
+.mon{background:#0b0b0a; border-radius:12px; padding:9px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.09), 0 0 0 1px #2b2b28, 0 30px 60px -14px rgba(0,0,0,.7);}
+.mon-screen{position:relative; aspect-ratio:16/10; border-radius:4px; overflow:hidden; background:#fff;}
+.hb-monitor .mon-screen img{display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:top center; filter:none;}
+.mon-screen::after{content:''; position:absolute; inset:0; background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%); pointer-events:none;}
+.mon-neck{width:17%; height:clamp(28px,3.4vw,44px); margin:0 auto; background:linear-gradient(90deg,#6f6f6b 0%,#b9b9b5 20%,#e4e4e1 50%,#b4b4b0 80%,#6c6c68 100%); clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);}
+.mon-foot{width:40%; height:7px; margin:0 auto; border-radius:2px 2px 6px 6px; background:linear-gradient(90deg,#80807c,#e2e2df 50%,#80807c); box-shadow:0 12px 20px -6px rgba(0,0,0,.65);}
+@media (max-width:700px){ .hb-monitor{max-width:300px;} .mon{padding:6px; border-radius:9px;} }
+/* section panels: the light sits in a different place on each one, never louder than the heading */
+.chapter.pv2::before{transform:scaleY(-1);}
+.chapter.pv1::before,.chapter.pv3::before,.chapter.pv4::before{transform:none;}
+.chapter.pv3::before{transform:scale(1.7); transform-origin:100% 0%; opacity:.85;}
+.chapter.pv4::before{transform:scaleY(-1) scale(1.6); transform-origin:100% 50%; opacity:.85;}
+.chapter.pv5::before{transform:scale(1.25); transform-origin:100% 50%; opacity:.7;}
+/* phones: no second bar; a back-to-top button instead */
+.where,.where-list{display:none !important;}
+.to-top{display:none;}
+@media (max-width:700px){
+  .to-top{display:grid; place-items:center; position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:96; width:48px; height:48px; border-radius:50%; border:0; background:#14140f; color:#f7f6f1; box-shadow:0 0 0 1px rgba(247,246,241,.18), 0 10px 24px rgba(20,20,15,.3); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s ease, transform .25s ease; cursor:pointer;}
+  .to-top.on{opacity:1; transform:none; pointer-events:auto;}
+  .to-top:focus-visible{outline:3px solid #d9f24b; outline-offset:3px;}
+}
+@media (prefers-reduced-motion:reduce){ .to-top{transition:none;} }
+</style>
+<style>
+/* v37: experiment -> V2 inside the monitor (fold, then the verdict, then the shield detail) */
+/* lined lists sit on the same column edges as everything else (the generic ul indent was leaking into them) */
+.article-body ul.receipts, .article-body ul.shield-list{margin-left:0; margin-right:0; padding-left:0;}
+.ba{margin:28px 0; max-width:720px;}
+.ba-stage{position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#14140f url(/assets/v37/anim/bg-beams.jpg) center / cover no-repeat; isolation:isolate;}
+.ba-mon{position:absolute; left:19%; width:62%; bottom:4%;}
+.ba-frame{display:block; width:100%; height:auto; filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));}
+/* the screen covers the monitor's lime area exactly (file 2000x1536: x 44-1954, y 43-1120) */
+.ba-screen{position:absolute; left:2.15%; top:2.75%; width:95.65%; height:70.3%; overflow:hidden; background:#fff;}
+.ba-layer{position:absolute; inset:0; overflow:hidden;}
+.ba-layer img{display:block; width:100%; height:auto; max-width:none;}
+.ba-exp img{transition:transform 3.6s cubic-bezier(.55,0,.95,.55);}
+.ba.scrolled .ba-exp img{transform:translateY(-66%);}
+.ba-exp{transform-origin:50% 50%; transition:transform .55s cubic-bezier(.7,0,.3,1), opacity .35s .2s;}
+.ba.is-v2 .ba-exp{transform:scaleY(.02); opacity:0;}
+.ba-v2{opacity:0; transform:translateY(7%); transition:opacity .45s, transform .45s;}
+.ba.is-v2 .ba-v2{opacity:1; transform:none; transition:opacity .5s .45s, transform .8s .45s cubic-bezier(.2,.8,.2,1);}
+.ba-v2 img{transition:transform 1.3s cubic-bezier(.6,0,.2,1);}
+.ba.step2 .ba-v2 img{transform:translateY(-24.3%);}
+/* spotlight: first the verdict (V2 file y 110-240), then the shield list and its detail panel (y 560-795) */
+.ba-mark{position:absolute; left:9.4%; top:19.4%; width:80.6%; height:25.6%; border-radius:8px; box-shadow:0 0 0 2px #14140f, 0 0 0 1600px rgba(20,20,15,.34); opacity:0; pointer-events:none;
+  transition:opacity .3s, left 1.3s cubic-bezier(.6,0,.2,1), top 1.3s cubic-bezier(.6,0,.2,1), width 1.3s cubic-bezier(.6,0,.2,1), height 1.3s cubic-bezier(.6,0,.2,1);}
+.ba.is-v2.marked .ba-mark{opacity:1;}
+.ba.step2 .ba-mark{left:9.6%; top:9.6%; width:80.8%; height:45%;}
+.ba.noanim, .ba.noanim *{transition:none !important;}
+.ba-cap{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px;}
+.ba-pill{font-size:14px; font-weight:500; color:var(--ink-2); background:var(--paper-2); border-radius:999px; padding:7px 13px; transition:background .4s, color .4s;}
+.ba-pill b{font-weight:700; color:var(--ink);}
+.ba-pill.on{background:var(--acid); color:var(--ink);}
+.ba-note{flex-basis:100%; color:var(--ink-2); font-size:14px; line-height:1.5; margin:4px 0 0;}
+.article-body .ba-cap .ba-note{font-size:14px; line-height:1.5; color:var(--ink-2); margin:4px 0 0;}
+@media (max-width:600px){ .ba-stage{aspect-ratio:4/3;} .ba-mon{left:9%; width:82%; bottom:5%;} }
+@media (prefers-reduced-motion:reduce){ .ba, .ba *{transition:none !important;} }
+</style>
+<style>
+/* v37: the six verdict levels, one after another, on a meter the reader can also click */
+.lvx{margin:28px 0 36px; max-width:720px;}
+@media (max-width:700px){ .article-body > .lvx{margin-left:20px; margin-right:20px;} }
+.lvx-stage{position:relative; border-radius:18px; overflow:hidden; background:#14140f url(/assets/v37/anim/bg-horizon.jpg) center bottom / cover no-repeat; padding:clamp(18px,4vw,36px) clamp(14px,4vw,36px) clamp(16px,3vw,26px);}
+.lvx-win{border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 24px 50px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08);}
+.lvx-bar{display:flex; gap:6px; padding:8px 10px; background:#ecebe6;}
+.lvx-bar i{width:8px; height:8px; border-radius:50%; background:#c9c7bf;}
+.lvx-view{position:relative; aspect-ratio:1600/560; overflow:hidden;}
+.lvx-shot{position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transform:translateY(6px); transition:opacity .6s ease, transform .6s ease;}
+.lvx-shot.on{opacity:1; transform:none;}
+.lvx-prog{display:grid; grid-template-columns:repeat(6,1fr); gap:5px; margin-bottom:14px;}
+.lvx-prog i{display:block; height:3px; border-radius:2px; background:rgba(247,246,241,.18); overflow:hidden;}
+.lvx-prog b{display:block; height:100%; width:0; background:var(--acid);}
+.lvx-prog i.done b{width:100%; background:rgba(247,246,241,.55);}
+.lvx-prog i.cur b{animation:lvxfill var(--d,2800ms) linear forwards;}
+.lvx.paused .lvx-prog i.cur b, .ba.paused *{animation-play-state:paused;}
+@keyframes lvxfill{from{width:0} to{width:100%}}
+.lvx-now{display:flex; align-items:center; gap:12px; margin-top:16px; color:#f7f6f1;}
+.lvx-n{font-size:clamp(22px,3vw,28px); font-weight:900; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums;}
+.lvx-ts{position:relative; flex:1; min-width:0; height:1.3em; font-size:clamp(14px,1.8vw,16px); font-weight:500;}
+.lvx-t{position:absolute; left:0; top:0; white-space:nowrap; opacity:0; transform:translateY(6px); transition:opacity .45s, transform .45s;}
+.lvx-t.on{opacity:1; transform:none;}
+.lvx-dots{display:flex; gap:5px;}
+.lvx-dots i{width:7px; height:7px; border-radius:50%; background:var(--c); opacity:.3; transition:opacity .4s, transform .4s;}
+.lvx-dots i.on{opacity:1; transform:scale(1.35);}
+.vx-pause{flex:none; width:30px; height:30px; border-radius:50%; border:0; display:grid; place-items:center; cursor:pointer; color:#f7f6f1; background:rgba(247,246,241,.12); box-shadow:inset 0 0 0 1px rgba(247,246,241,.22);}
+.vx-pause:hover{background:rgba(247,246,241,.2);}
+.vx-pause:focus-visible{outline:2px solid var(--acid); outline-offset:2px;}
+.vx-pause .r{display:none;} .vx-pause[aria-pressed="true"] .p{display:none;} .vx-pause[aria-pressed="true"] .r{display:block;}
+.ba-stage .vx-pause{position:absolute; right:12px; bottom:12px; z-index:6;}
+@media (max-width:600px){ .lvx-dots{display:none;} }
+.lvx-cap{color:var(--ink-2); font-size:14px; line-height:1.5; margin-top:12px;}
+@media (prefers-reduced-motion:reduce){ .lvx-shot{transition:none;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1044,9 +1156,12 @@
 <header class="article-hero">
   <div class="col">
     <div class="hero-banner">
+    <div class="hb-text">
     <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Consumer trust · AI product</span></div>
     <h1 data-i18n="hero.h1">Safe Site Detector: from more data to a decision people can act on</h1>
     <p class="dek" data-i18n="hero.dek">Reclame AQUI&rsquo;s site detector had to be rebuilt in-house, fast. I led design for the AI-powered replacement and reframed it around one question: does the person understand the result well enough to decide whether to buy?</p>
+    </div>
+    <figure class="hb-shot"><img src="/assets/v37/monitor-ssd.webp" width="2000" height="1774" alt="Safe Site Detector on a desktop screen: the address field and a phone showing a site verdict with five shields" fetchpriority="high" decoding="async"></figure>
     </div>
     <div class="meta-row">
       <div class="meta-item"><div class="k" data-i18n="meta.role">Role</div><div class="v" data-i18n="meta.v.role">Senior Product Designer</div></div>
@@ -1091,7 +1206,7 @@
     </a>
 
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="s.ix.1">Why it was hard</span></span>
-    <div class="chapter"><div class="ck" data-i18n="s.ix.1">Why it was hard</div><h2 data-i18n="s.h2.ctx">A trust product that had to be rebuilt without losing trust</h2></div>
+    <div class="chapter pv1"><div class="ck" data-i18n="s.ix.1">Why it was hard</div><h2 data-i18n="s.h2.ctx">A trust product that had to be rebuilt without losing trust</h2></div>
     <p data-i18n="s.ctx.1">Reclame AQUI is where Brazilian shoppers check a company&rsquo;s reputation before buying. Its site detector tells people whether a store&rsquo;s website looks safe. It ran on a partner&rsquo;s engine that would soon charge per query, and calling a company&rsquo;s site unreliable is a strong public statement.</p>
     <p data-i18n="s.ctx.3">I held every decision to four points:</p>
     <ul class="receipts framing">
@@ -1106,12 +1221,12 @@
     <p data-i18n="s.exp.3">The experiment showed far more data but never said what it concluded, so a tool built to help people decide handed the decision back to them.</p>
 
     <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="s.ix.3">Decision: test comprehension</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d1.title">Test whether people read the result correctly</h2></div><div class="decision">
+    <div class="chapter flip pv3"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d1.title">Test whether people read the result correctly</h2></div><div class="decision">
       
       <div class="decision-body">
-        <div class="decision-row"><span class="dk" data-i18n="s.dk.problem">Problem</span><p class="dv" data-i18n="s.d1.problem">A preference test would have picked the nicest screen and said nothing about whether people understood it.</p></div>
+        <div class="decision-row"><span class="dk dk-not" data-i18n="s.dk.not">Not chosen</span><p class="dv" data-i18n="s.d1.problem">A preference test would have picked the nicest screen and said nothing about whether people understood it.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="s.dk.decision">Decision</span><p class="dv" data-i18n="s.d1.decision">Test performance instead: does the person read the verdict correctly and act on it? In Useberry, each person saw one version, the experiment or a refined version I designed from the critique.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="s.dk.ev">Evidence</span><p class="dv" data-i18n="s.d1.caught">Facing a safe site, 46% of people using the experiment chose &ldquo;be careful&rdquo; and 25% &ldquo;I don&rsquo;t know&rdquo;. The extra data was making a safe site look doubtful.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="s.dk.ev">Evidence</span><p class="dv" data-i18n="s.d1.caught">Facing a safe site, 46% of people using the experiment chose &ldquo;be careful&rdquo; and 25% &ldquo;I don&rsquo;t know.&rdquo; The extra data was making a safe site look doubtful.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="s.dk.result">Result</span><p class="dv" data-i18n="s.d1.result">The refined version was read correctly by 74% of people, against 29% for the experiment, and became the base for V2.</p></div>
       </div>
     </div>
@@ -1121,6 +1236,24 @@
       <div class="m"><div class="num" data-i18n="s.q.n3">6% vs 21%</div><div class="label" data-i18n="s.q.l3">Would avoid buying from it</div></div>
     </div>
     <p class="note" data-i18n="s.q.note"><strong>How to read it:</strong> 55 answers from 450 visits, so the gap is large and directional, not a population number.</p>
+  <figure class="ba" aria-label="The experiment and V2 on the same screen">
+    <div class="ba-stage">
+      <div class="ba-mon">
+        <img class="ba-frame" src="/assets/v37/anim/monitor-front.webp" width="2000" height="1536" alt="" loading="lazy" decoding="async">
+        <div class="ba-screen">
+          <div class="ba-layer ba-exp"><img src="/assets/v37/anim/ssd-experiment.webp" width="1600" height="8670" alt="The experiment: a long page of signals and data that never states a conclusion" loading="lazy" decoding="async"></div>
+          <div class="ba-layer ba-v2"><img src="/assets/v37/levels/level-1.webp" width="1600" height="3289" alt="V2 for a risky site: the page opens with the verdict, High risk, 1 of 5 shields, and below it each shield with its result and what was found" loading="lazy" decoding="async"><span class="ba-mark" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <button type="button" class="vx-pause" data-i18n-aria="s.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+    </div>
+    <figcaption class="ba-cap">
+      <span class="ba-pill on" data-s="exp" data-i18n="s.ba.exp">Experiment <b>29%</b></span>
+      <span class="ba-pill" data-s="v2" data-i18n="s.ba.v2">V2 <b>74%</b></span>
+      <p class="ba-note" data-i18n="s.ba.note">Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. In the comprehension test, the refined version behind V2 was read correctly by 74% of people, against 29%.</p>
+    </figcaption>
+  </figure>
+
     <h3 class="card-h" data-i18n="s.h3.qual">What the interviews added</h3>
     <p data-i18n="s.qual.p">Volunteers from the test were interviewed, without screens side by side, so we measured the screen and not my explanation. Four findings:</p>
     <ul>
@@ -1132,7 +1265,7 @@
     <p data-i18n="s.qual.dir">A MaxDiff then ranked which questions about a company deserve space. Each finding became a V2 direction: the verdict before the detail, the site at the top, a seal that explains itself and traffic-light colors.</p>
 
     <span class="stage-label" id="s04"><b>04</b> &middot; <span data-i18n="s.ix.4">Decision: a verdict built on evidence</span></span>
-    <div class="chapter"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d2.title">A clear verdict, worded to state only what was verified</h2></div><div class="decision">
+    <div class="chapter pv2"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d2.title">A clear verdict, worded to state only what was verified</h2></div><div class="decision">
       
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="s.dk.problem">Problem</span><p class="dv" data-i18n="s.d2.problem">Shoppers need a clear answer, but a wrong claim about a company can harm a legitimate business and give it grounds to sue.</p></div>
@@ -1142,12 +1275,13 @@
     </div>
   </div>
 
-  <figure class="shot wire-fig reveal">
-    <div class="wire-stage">
-      <div class="wire before"><span class="wl" data-i18n="s.wf.before">Before: every signal, no conclusion</span><span class="wbox"><span class="wh"></span><span class="wr"><i class="sq"></i><i class="b" style="width:78%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:62%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:84%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:55%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:70%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:66%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:81%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:58%"></i></span></span></div>
-      <div class="wire after"><span class="wl" data-i18n="s.wf.after">After: the verdict first, evidence below</span><span class="wbox"><span class="wh"></span><span class="wv"><span class="wsh"><i></i><i></i><i></i><i></i><i></i></span><i class="b" style="width:72%"></i><i class="b" style="width:48%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:64%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:52%"></i></span><span class="wr"><i class="sq"></i><i class="b" style="width:70%"></i></span></span></div>
+  <figure class="lvx" aria-label="The six verdict levels of the Safe Site Detector">
+    <div class="lvx-stage">
+      <div class="lvx-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="lvx-win"><div class="lvx-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="lvx-view" role="img" aria-live="polite" aria-label="Signs of imitation, 0 of 5 shields"><img class="lvx-shot on" src="/assets/v37/levels/level-0-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async"><img class="lvx-shot" src="/assets/v37/levels/level-1-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async"><img class="lvx-shot" src="/assets/v37/levels/level-2-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async"><img class="lvx-shot" src="/assets/v37/levels/level-3-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async"><img class="lvx-shot" src="/assets/v37/levels/level-4-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async"><img class="lvx-shot" src="/assets/v37/levels/level-5-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="lvx-now"><span class="lvx-n">0/5</span><span class="lvx-ts"><span class="lvx-t on" data-i18n="s.lv.0">Signs of imitation</span><span class="lvx-t" data-i18n="s.lv.1">High risk</span><span class="lvx-t" data-i18n="s.lv.2">Low trust</span><span class="lvx-t" data-i18n="s.lv.3">Partial trust</span><span class="lvx-t" data-i18n="s.lv.4">Probably trustworthy</span><span class="lvx-t" data-i18n="s.lv.5">Trustworthy</span></span><span class="lvx-dots" aria-hidden="true"><i style="--c:#c8433b"></i><i style="--c:#d8642f"></i><i style="--c:#e08a23"></i><i style="--c:#cfa41c"></i><i style="--c:#3466d6"></i><i style="--c:#2f8a4a"></i></span><button type="button" class="vx-pause" data-i18n-aria="s.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
     </div>
-    <figcaption class="caption" data-i18n="s.wf.cap">Abstract wireframes of the idea, not the product screens.</figcaption>
+    <figcaption class="lvx-cap" data-i18n="s.lv.p">Each level has its own report: what was checked, which shield the site didn&rsquo;t pass and what to do next. While the analysis runs, the screen shows each source being checked.</figcaption>
   </figure>
 
   <div class="col reveal">
@@ -1159,24 +1293,14 @@
       <li><svg class="shield-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V5.5z"/><path class="tick" d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg><b data-i18n="s.sh.4.k">Consumer behavior</b><span data-i18n="s.sh.4.v">unrealistic offers, false urgency and suspicious contacts.</span></li>
       <li><svg class="shield-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V5.5z"/><path class="tick" d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg><b data-i18n="s.sh.5.k">Reputation and seal</b><span data-i18n="s.sh.5.v">the company&rsquo;s reputation on Reclame AQUI and its verification seal.</span></li>
     </ul>
-    <h3 class="card-h" data-i18n="s.h3.levels">Six levels, one report each</h3>
-    <div class="levels" role="list">
-      <div class="lv" role="listitem" style="--c:#c8433b"><span class="dots"><i></i><i></i><i></i><i></i><i></i></span><b data-i18n="s.lv.0">Signs of imitation</b><span class="n">0/5</span></div>
-      <div class="lv" role="listitem" style="--c:#d8642f"><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span><b data-i18n="s.lv.1">High risk</b><span class="n">1/5</span></div>
-      <div class="lv" role="listitem" style="--c:#e08a23"><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b data-i18n="s.lv.2">Low trust</b><span class="n">2/5</span></div>
-      <div class="lv" role="listitem" style="--c:#cfa41c"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b data-i18n="s.lv.3">Partial trust</b><span class="n">3/5</span></div>
-      <div class="lv" role="listitem" style="--c:#6aa03d"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b data-i18n="s.lv.4">Probably trustworthy</b><span class="n">4/5</span></div>
-      <div class="lv" role="listitem" style="--c:#2f8a4a"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b data-i18n="s.lv.5">Trustworthy</b><span class="n">5/5</span></div>
-    </div>
-    <p data-i18n="s.lv.p">Each level has its own report: what was checked, which shield the site didn&rsquo;t pass and what to do next. While the analysis runs, the screen shows each source being checked.</p>
 
     <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="s.ix.5">Designing for AI readers</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="s.ix.5">Designing for AI readers</div><h2 data-i18n="s.h2.ai">A second reader: the AI answering for the shopper</h2></div>
+    <div class="chapter flip pv5"><div class="ck" data-i18n="s.ix.5">Designing for AI readers</div><h2 data-i18n="s.h2.ai">A second reader: the AI answering for the shopper</h2></div>
     <p data-i18n="s.ai.1">More people now ask an AI assistant whether a store is trustworthy before they open any website. Engineering structured the data with JSON-LD, and I reshaped the page so it opens with the question people ask and answers four short ones first: is it trustworthy, does the company exist, what is its reputation, does it have the seal.</p>
-    <p class="takeaway" data-i18n="s.takeaway">Across 30 companies, citations in Google AI Overview rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.</p>
+    <p class="takeaway" data-i18n="s.takeaway">Across 30 companies, citations in Google AI Overviews rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.</p>
 
     <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="s.ix.6">Impact</span></span>
-    <div class="chapter"><div class="ck" data-i18n="s.ix.6">Impact</div><h2 data-i18n="s.h2.impact">Cheaper, live, and easier to decide with</h2></div>
+    <div class="chapter pv4"><div class="ck" data-i18n="s.ix.6">Impact</div><h2 data-i18n="s.h2.impact">Cheaper, live, and easier to decide with</h2></div>
   </div>
 
   <figure class="shot flow-fig reveal">
@@ -1207,12 +1331,12 @@
       </tbody>
     </table>
     <p data-i18n="s.imp.2">The loop is still running: when a corner case appears, we check whether the cause is ours or the company&rsquo;s own Reclame AQUI profile, and fix it at the right end.</p>
-    <p class="note" data-i18n="s.imp.note"><strong>How it was measured:</strong> the 99.9% compares the partner&rsquo;s per-query price applied to our volume, not an invoice we paid, with V2&rsquo;s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overview citations in Search Console for the 30 companies in the experiment.</p>
+    <p class="note" data-i18n="s.imp.note"><strong>How it was measured:</strong> the 99.9% compares the partner&rsquo;s per-query price applied to our volume, not an invoice we paid, with V2&rsquo;s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overviews citations in Search Console for the 30 companies in the experiment.</p>
 
     <span class="stage-label" id="s07"><b>07</b> &middot; <span data-i18n="s.ix.7">What I&rsquo;d do differently</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="s.ix.7">What I&rsquo;d do differently</div><h2 data-i18n="s.h2.dif">Hold the screen to its job, and align earlier</h2></div>
+    <div class="chapter flip pv1"><div class="ck" data-i18n="s.ix.7">What I&rsquo;d do differently</div><h2 data-i18n="s.h2.dif">Hold the screen to its job, and align earlier</h2></div>
     <ul>
-      <li><span data-i18n="s.dif.1"><strong>Hold every version to the job from day one.</strong> The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered &ldquo;is this a scam?&rdquo;.</span></li>
+      <li><span data-i18n="s.dif.1"><strong>Hold every version to the job from day one.</strong> The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered &ldquo;is this a scam?&rdquo;</span></li>
       <li><span data-i18n="s.dif.2"><strong>Bring every decision level, and the neighboring teams, in at the start.</strong> A direction approved at one level could meet new context at the next and come back for rework.</span></li>
       <li><span data-i18n="s.dif.4"><strong>Ask the three-sided question first.</strong> Is it good for Reclame AQUI, for the company analyzed and for the shopper? If one is left unprotected, the idea needs rethinking.</span></li>
     </ul>
@@ -1348,7 +1472,7 @@
         'nav.back':`Back to portfolio`,
         'nav.cta':`Let’s talk`,
         's.dk.ev':`Evidence`, 'sp.dec':`Decision`, 'hero.kicker':`Consumer trust · AI product`,
-        'hero.h1':`Safe Site Detector: from more data to a decision people can act on`,
+        'totop':`Back to top`, 'hero.h1':`Safe Site Detector: from more data to a decision people can act on`,
         'hero.dek':`Reclame AQUI&rsquo;s site detector had to be rebuilt in-house, fast. I led design for the AI-powered replacement and reframed it around one question: does the person understand the result well enough to decide whether to buy?`,
         'meta.role':`Role`,
         'meta.team':`Team`,
@@ -1380,7 +1504,7 @@
         's.m0':`Monthly cost, against the partner&rsquo;s projection`,
         's.m.n1':`45.1% &rarr; 72.4%`,
         's.m1':`People who said the detector helped them decide, experiment vs V2`,
-        's.m2':`Citations in Google AI Overview across 30 companies, after structuring the data for LLMs`,
+        's.m2':`Citations in Google AI Overviews across 30 companies, after structuring the data for LLMs`,
         's.tbl.metric':`Metric`,
         's.tbl.before':`Before`,
         's.tbl.after':`V2`,
@@ -1401,7 +1525,7 @@
         's.fr.3.v':`Dona Neide, an older woman in a small town in Acre, deep in Brazil&rsquo;s interior. If it was clear for her, it was clear for everyone.`,
         's.fr.4.k':`Opportunity`,
         's.fr.4.v':`Use the forced rebuild to clear accessibility, design system and technical debt.`,
-        's.dk.problem':`Problem`,
+        's.dk.not':`Not chosen`, 's.dk.problem':`Problem`,
         's.dk.decision':`Decision`,
         's.dk.why':`Why`,
         's.dk.caught':`What it caught`,
@@ -1453,8 +1577,9 @@
         's.d1.problem':`A preference test would have picked the nicest screen and said nothing about whether people understood it.`,
         's.d1.decision':`Test performance instead: does the person read the verdict correctly and act on it? In Useberry, each person saw one version, the experiment or a refined version I designed from the critique.`,
         's.d1.why':`A heatmap of the previous page showed attention almost entirely on the link field and the analyze button, and a benchmark of public tools like ScamAdviser and ScamDoc showed how others structure a safety result. Both showed where people look. Neither showed whether they understood what they saw, which is what a trust product depends on.`,
-        's.d1.caught':`Facing a safe site, 46% of people using the experiment chose &ldquo;be careful&rdquo; and 25% &ldquo;I don&rsquo;t know&rdquo;. The extra data was making a safe site look doubtful.`,
+        's.d1.caught':`Facing a safe site, 46% of people using the experiment chose &ldquo;be careful&rdquo; and 25% &ldquo;I don&rsquo;t know.&rdquo; The extra data was making a safe site look doubtful.`,
         's.d1.result':`The refined version was read correctly by 74% of people, against 29% for the experiment, and became the base for V2.`,
+        's.vx.pause':`Pause or play the animation`, 's.ba.exp':`Experiment <b>29%</b>`, 's.ba.v2':`V2 <b>74%</b>`, 's.ba.note':`Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. In the comprehension test, the refined version behind V2 was read correctly by 74% of people, against 29%.`,
         's.q.note':`<strong>How to read it:</strong> 55 answers from 450 visits, so the gap is large and directional, not a population number.`,
         's.h3.qual':`What the interviews added`,
         's.qual.p':`Volunteers from the test were interviewed, without screens side by side, so we measured the screen and not my explanation. Four findings:`,
@@ -1492,7 +1617,7 @@
         's.lv.p':`Each level has its own report: what was checked, which shield the site didn&rsquo;t pass and what to do next. While the analysis runs, the screen shows each source being checked.`,
         's.h2.ai':`A second reader: the AI answering for the shopper`,
         's.ai.1':`More people now ask an AI assistant whether a store is trustworthy before they open any website. Engineering structured the data with JSON-LD, and I reshaped the page so it opens with the question people ask and answers four short ones first: is it trustworthy, does the company exist, what is its reputation, does it have the seal.`,
-        's.takeaway':`Across 30 companies, citations in Google AI Overview rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.`,
+        's.takeaway':`Across 30 companies, citations in Google AI Overviews rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.`,
         's.h2.impact':`Cheaper, live, and easier to decide with`,
         's.flow.cap':`From first conversation to full launch in three months. An illustration of the process, not the product.`,
         's.imp.1':`V2 went live in stages: 20% of users, then 50%, then 100% in September 2026. At each step we checked errors and user reports before widening, so a wrong answer about a company would reach as few people as possible.`,
@@ -1501,10 +1626,10 @@
         's.imp.l2':`<strong>It is fair to the company being analyzed.</strong> The verdict states only what the analysis can prove, and each shield shows the signal behind it.`,
         's.imp.l3':`<strong>It can be measured.</strong> The decision metric gives the team a running read on whether the detector helps people decide, which the old product never had.`,
         's.imp.2':`The loop is still running: when a corner case appears, we check whether the cause is ours or the company&rsquo;s own Reclame AQUI profile, and fix it at the right end.`,
-        's.imp.note':`<strong>How it was measured:</strong> the 99.9% compares the partner&rsquo;s per-query price applied to our volume, not an invoice we paid, with V2&rsquo;s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overview citations in Search Console for the 30 companies in the experiment.`,
+        's.imp.note':`<strong>How it was measured:</strong> the 99.9% compares the partner&rsquo;s per-query price applied to our volume, not an invoice we paid, with V2&rsquo;s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overviews citations in Search Console for the 30 companies in the experiment.`,
         's.h2.dif':`Hold the screen to its job, and align earlier`,
         's.dif.p':`Most of what I would change is about focus and alignment, not the screen itself.`,
-        's.dif.1':`<strong>Hold every version to the job from day one.</strong> The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered &ldquo;is this a scam?&rdquo;.`,
+        's.dif.1':`<strong>Hold every version to the job from day one.</strong> The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered &ldquo;is this a scam?&rdquo;`,
         's.dif.2':`<strong>Bring every decision level, and the neighboring teams, in at the start.</strong> A direction approved at one level could meet new context at the next and come back for rework.`,
         's.dif.4':`<strong>Ask the three-sided question first.</strong> Is it good for Reclame AQUI, for the company analyzed and for the shopper? If one is left unprotected, the idea needs rethinking.`,
         's.dif.close':`I would also look at the data companies send about themselves earlier: a detector is only as good as what goes into it.`,
@@ -1532,7 +1657,7 @@
         'nav.back':`Voltar ao portfólio`,
         'nav.cta':`Vamos conversar`,
         's.dk.ev':`Evidência`, 'sp.dec':`Decisão`, 'hero.kicker':`Confiança do consumidor · Produto de IA`,
-        'hero.h1':`Detector de Site Confiável: de mais dados a uma decisão que as pessoas conseguem tomar`,
+        'totop':`Voltar ao topo`, 'hero.h1':`Detector de Site Confiável: de mais dados a uma decisão que as pessoas conseguem tomar`,
         'hero.dek':`O detector de sites do Reclame AQUI precisava ser reconstruído internamente, e rápido. Liderei o design do substituto com IA e reorganizei o trabalho em torno de uma pergunta: a pessoa entende o resultado bem o bastante para decidir se compra?`,
         'meta.role':`Papel`,
         'meta.team':`Time`,
@@ -1564,7 +1689,7 @@
         's.m0':`Custo mensal, contra o projetado pelo parceiro`,
         's.m.n1':`45,1% &rarr; 72,4%`,
         's.m1':`Pessoas que disseram que o detector ajudou a decidir, experimento vs V2`,
-        's.m2':`Citações no Google AI Overview em 30 empresas, depois de estruturar os dados para LLMs`,
+        's.m2':`Citações no Google AI Overviews em 30 empresas, depois de estruturar os dados para LLMs`,
         's.tbl.metric':`Métrica`,
         's.tbl.before':`Antes`,
         's.tbl.after':`V2`,
@@ -1585,7 +1710,7 @@
         's.fr.3.v':`A Dona Neide, do interior do Acre. Se ficasse claro para ela, ficaria claro para todo mundo.`,
         's.fr.4.k':`Oportunidade`,
         's.fr.4.v':`Aproveitar a reconstrução forçada para quitar débitos de acessibilidade, de design system e técnicos.`,
-        's.dk.problem':`Problema`,
+        's.dk.not':`Descartado`, 's.dk.problem':`Problema`,
         's.dk.decision':`Decisão`,
         's.dk.why':`Por quê`,
         's.dk.caught':`O que a rodada pegou`,
@@ -1639,6 +1764,7 @@
         's.d1.why':`Um mapa de calor da página anterior mostrou a atenção quase toda no campo do link e no botão de analisar, e um benchmark de ferramentas públicas como ScamAdviser e ScamDoc mostrou como outros estruturam um resultado de segurança. Os dois mostravam para onde as pessoas olham. Nenhum mostrava se elas entendiam o que viam, que é do que um produto de confiança depende.`,
         's.d1.caught':`Diante de um site seguro, 46% das pessoas no experimento escolheram &ldquo;cautela&rdquo; e 25% &ldquo;não sei&rdquo;. O excesso de dados fazia um site seguro parecer duvidoso.`,
         's.d1.result':`A versão refinada foi lida corretamente por 74% das pessoas, contra 29% no experimento, e virou a base da V2.`,
+        's.vx.pause':`Pausar ou continuar a animação`, 's.ba.exp':`Experimento <b>29%</b>`, 's.ba.v2':`V2 <b>74%</b>`, 's.ba.note':`Dois sites com sinais sérios de alerta. O experimento listava todos os sinais e deixava a conclusão para quem lia; a V2 abre com o veredito, Alto risco, e explica cada escudo logo abaixo. No teste de entendimento, a versão refinada que deu origem à V2 foi lida corretamente por 74% das pessoas, contra 29%.`,
         's.q.note':`<strong>Como ler:</strong> 55 respostas de 450 acessos, então a diferença é grande e direcional, não um número populacional.`,
         's.h3.qual':`O que as entrevistas acrescentaram`,
         's.qual.p':`Voluntários do teste foram entrevistados, sem telas lado a lado, para medir a tela e não a minha explicação. Quatro achados:`,
@@ -1676,7 +1802,7 @@
         's.lv.p':`Cada nível tem o próprio relatório: o que foi checado, qual escudo o site não passou e o que fazer a seguir. Enquanto a análise roda, a tela mostra cada fonte sendo checada.`,
         's.h2.ai':`Um segundo leitor: a IA que responde pelo consumidor`,
         's.ai.1':`Cada vez mais gente pergunta a um assistente de IA se uma loja é confiável antes de abrir qualquer site. A engenharia estruturou os dados com JSON-LD, e eu reorganizei a página para abrir com a pergunta que as pessoas fazem e responder primeiro a quatro perguntas curtas: é confiável, a empresa existe, qual é a reputação, tem o selo.`,
-        's.takeaway':`Em 30 empresas, as citações no Google AI Overview subiram 138%, medidas no Search Console. A página agora serve dois leitores: a pessoa decidindo uma compra, e o assistente respondendo por ela.`,
+        's.takeaway':`Em 30 empresas, as citações no Google AI Overviews subiram 138%, medidas no Search Console. A página agora serve dois leitores: a pessoa decidindo uma compra, e o assistente respondendo por ela.`,
         's.h2.impact':`Mais barato, no ar, e mais fácil de decidir com ele`,
         's.flow.cap':`Da primeira conversa ao lançamento completo em três meses. Uma ilustração do processo, não do produto.`,
         's.imp.1':`A V2 entrou no ar em etapas: 20% dos usuários, depois 50%, depois 100% em setembro de 2026. A cada etapa checamos erros e relatos de usuários antes de ampliar, para que uma resposta errada sobre uma empresa chegasse ao menor número possível de pessoas.`,
@@ -1685,7 +1811,7 @@
         's.imp.l2':`<strong>É justa com a empresa analisada.</strong> O veredito afirma só o que a análise consegue provar, e cada escudo mostra o sinal por trás dele.`,
         's.imp.l3':`<strong>Pode ser medida.</strong> A métrica de decisão dá ao time uma leitura contínua de se o detector ajuda a decidir, coisa que o produto antigo nunca teve.`,
         's.imp.2':`O ciclo continua: quando aparece um caso de borda, checamos se a causa é nossa ou do próprio perfil da empresa no Reclame AQUI, e corrigimos na ponta certa.`,
-        's.imp.note':`<strong>Como foi medido:</strong> os 99,9% comparam o preço por consulta do parceiro aplicado ao nosso volume, não uma fatura que pagamos, com o custo mensal real da V2. As duas taxas de decisão vêm da mesma pergunta de decisão dentro do produto, lidas durante o experimento e depois da V2: um antes e depois, não um teste controlado. O +138% compara as citações no Google AI Overview no Search Console das 30 empresas do experimento.`,
+        's.imp.note':`<strong>Como foi medido:</strong> os 99,9% comparam o preço por consulta do parceiro aplicado ao nosso volume, não uma fatura que pagamos, com o custo mensal real da V2. As duas taxas de decisão vêm da mesma pergunta de decisão dentro do produto, lidas durante o experimento e depois da V2: um antes e depois, não um teste controlado. O +138% compara as citações no Google AI Overviews no Search Console das 30 empresas do experimento.`,
         's.h2.dif':`Manter a tela no seu job, e alinhar antes`,
         's.dif.p':`Quase tudo o que eu mudaria é sobre foco e alinhamento, não sobre a tela em si.`,
         's.dif.1':`<strong>Cobrar cada versão contra o job desde o primeiro dia.</strong> O crawler trazia muito mais do que a tela precisava, e foram várias rodadas até voltar ao que respondia &ldquo;é golpe?&rdquo;.`,
@@ -1797,6 +1923,66 @@
     now.textContent=(i>=0 && !panelOn)?links[i].textContent:''; bar.classList.toggle('bare',!now.textContent); [...list.children].forEach((a,k)=>a.classList.toggle('cur',k===i)); };
   fill(); addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
   document.addEventListener('langchange',()=>{ fill(); update(); });
+})();
+</script>
+<button class="to-top" type="button" data-i18n-aria="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){ const b=document.querySelector('.to-top'); if(!b) return;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)');
+  const u=()=>b.classList.toggle('on', scrollY>innerHeight*1.2);
+  addEventListener('scroll',u,{passive:true}); u();
+  b.addEventListener('click',()=>{ scrollTo({top:0, behavior: rm.matches?'auto':'smooth'}); });
+})();
+</script>
+<script>
+/* v37: experiment -> V2 animation; plays while in view, a small button pauses it */
+(function(){
+  const fig=document.querySelector('.ba'); if(!fig) return;
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, pills=[...fig.querySelectorAll('.ba-pill')], btn=fig.querySelector('.vx-pause');
+  let gen=0, visible=false, paused=RM;
+  const wait=(ms,g)=>new Promise((res,rej)=>setTimeout(()=>g===gen?res():rej('stop'),ms));
+  const mark=st=>pills.forEach(p=>p.classList.toggle('on',p.dataset.s===st));
+  const quiet=fn=>{ fig.classList.add('noanim'); fn(); void fig.offsetWidth; fig.classList.remove('noanim'); };
+  const reset=()=>{ mark('exp'); quiet(()=>fig.classList.remove('scrolled','is-v2','marked','step2')); };
+  async function loop(g){
+    try{ while(true){
+      reset(); await wait(1000,g);                                       /* hold the top of the experiment first */
+      fig.classList.add('scrolled'); await wait(3400,g);                 /* page after page of data */
+      mark('v2'); fig.classList.add('is-v2'); await wait(1250,g);
+      fig.classList.add('marked'); await wait(2800,g);                   /* the verdict */
+      fig.classList.add('step2'); await wait(4600,g);                    /* then each shield, explained */
+      quiet(()=>fig.classList.remove('scrolled'));                       /* while it is folded away, back to its top */
+      mark('exp'); fig.classList.remove('is-v2','marked'); await wait(900,g);
+      quiet(()=>fig.classList.remove('step2'));
+    } }catch(e){}
+  }
+  const go=()=>{ if(visible && !paused) loop(++gen); else gen++; };
+  window.vxPauseLabel && window.vxPauseLabel(btn, paused);
+  btn.addEventListener('click',()=>{ paused=!paused; btn.setAttribute('aria-pressed',String(paused)); fig.classList.toggle('paused',paused); go(); });
+  if(RM){ btn.hidden=true; return; }
+  new IntersectionObserver(es=>es.forEach(e=>{ const v=e.isIntersecting; if(v!==visible){ visible=v; go(); } }),{threshold:.45}).observe(fig);
+})();
+</script>
+<script>
+/* v37: six levels, automatic; a thin progress line shows the time on each one; a small button pauses it */
+(function(){
+  const fig=document.querySelector('.lvx'); if(!fig) return;
+  const D=2800, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shots=[...fig.querySelectorAll('.lvx-shot')], segs=[...fig.querySelectorAll('.lvx-prog i')], ts=[...fig.querySelectorAll('.lvx-t')], dots=[...fig.querySelectorAll('.lvx-dots i')];
+  const num=fig.querySelector('.lvx-n'), view=fig.querySelector('.lvx-view'), btn=fig.querySelector('.vx-pause');
+  let i=0, timer=null, visible=false, paused=RM;
+  fig.style.setProperty('--d',D+'ms');
+  const set=n=>{ i=n; num.textContent=n+'/5';
+    shots.forEach((x,k)=>x.classList.toggle('on',k===n)); ts.forEach((x,k)=>x.classList.toggle('on',k===n)); dots.forEach((x,k)=>x.classList.toggle('on',k===n));
+    segs.forEach((x,k)=>{ x.classList.remove('cur'); x.classList.toggle('done',k<n); }); void fig.offsetWidth; if(!RM) segs[n].classList.add('cur');
+    view.setAttribute('aria-label', ts[n].textContent+', '+n+'/5'); };
+  const stop=()=>{ clearInterval(timer); timer=null; };
+  const run=()=>{ stop(); if(visible && !paused){ set(i); timer=setInterval(()=>set((i+1)%6),D); } };
+  set(0);
+  btn.addEventListener('click',()=>{ paused=!paused; btn.setAttribute('aria-pressed',String(paused)); fig.classList.toggle('paused',paused); paused?stop():run(); });
+  document.addEventListener('langchange',()=>view.setAttribute('aria-label', ts[i].textContent+', '+i+'/5'));
+  if(RM){ btn.hidden=true; return; }
+  new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; visible?run():stop(); }),{threshold:.4}).observe(fig);
 })();
 </script>
 </body>

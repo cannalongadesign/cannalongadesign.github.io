@@ -927,7 +927,7 @@
 .hero-banner{position:relative; overflow:hidden; border-radius:18px; background:#14140f; color:#f7f6f1;
   min-height:clamp(340px,30vw,440px); padding:clamp(28px,4.4vw,56px); display:flex; flex-direction:column; justify-content:center;
   margin-bottom:var(--sp-6);}
-.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/hero-liam.jpg) right center / cover no-repeat;}
+.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v37/hero-liam.jpg) right center / cover no-repeat;}
 .hero-banner > *{position:relative; z-index:1;}
 .hero-banner .kicker{background:transparent; color:rgba(247,246,241,.72); padding:0; border-radius:0; margin-bottom:0;
   font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
@@ -949,6 +949,48 @@
 .article-body{padding-top:0 !important;}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
+<style>
+/* v37: the product inside the cover, so every case opens on a high-fidelity screen */
+.hero-banner{display:grid !important; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); align-items:center; column-gap:clamp(20px,3vw,44px);}
+.hb-text{min-width:0;}
+.article-hero .hero-banner .hb-text h1{font-size:clamp(36px,3.5vw,50px); max-width:none;}
+.hb-shot{margin:0; display:flex; justify-content:center; align-items:center; min-width:0;}
+.hb-shot img{display:block; width:auto; height:auto; max-width:100%; max-height:clamp(250px,28vw,380px); filter:drop-shadow(0 18px 36px rgba(0,0,0,.45));}
+@media (max-width:700px){
+  .hero-banner{grid-template-columns:1fr; row-gap:22px;}
+  .article-hero .hero-banner .hb-text h1{font-size:clamp(30px,8.4vw,38px);}
+  .hb-shot img{max-height:230px;}
+}
+@media print{ .hb-shot{display:none;} }
+/* the tablet photo ends at the hand: fade it out instead of a hard cut */
+.hb-shot img{-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%); mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);}
+</style>
+<style>
+/* v37 round 2: a drawn monitor (crisp at any density) holding the flat product screen */
+.hb-monitor{flex-direction:column; align-items:stretch; width:100%; max-width:440px; margin-inline:auto;}
+.mon{background:#0b0b0a; border-radius:12px; padding:9px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.09), 0 0 0 1px #2b2b28, 0 30px 60px -14px rgba(0,0,0,.7);}
+.mon-screen{position:relative; aspect-ratio:16/10; border-radius:4px; overflow:hidden; background:#fff;}
+.hb-monitor .mon-screen img{display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:top center; filter:none;}
+.mon-screen::after{content:''; position:absolute; inset:0; background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%); pointer-events:none;}
+.mon-neck{width:17%; height:clamp(28px,3.4vw,44px); margin:0 auto; background:linear-gradient(90deg,#6f6f6b 0%,#b9b9b5 20%,#e4e4e1 50%,#b4b4b0 80%,#6c6c68 100%); clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);}
+.mon-foot{width:40%; height:7px; margin:0 auto; border-radius:2px 2px 6px 6px; background:linear-gradient(90deg,#80807c,#e2e2df 50%,#80807c); box-shadow:0 12px 20px -6px rgba(0,0,0,.65);}
+@media (max-width:700px){ .hb-monitor{max-width:300px;} .mon{padding:6px; border-radius:9px;} }
+/* section panels: the light sits in a different place on each one, never louder than the heading */
+.chapter.pv2::before{transform:scaleY(-1);}
+.chapter.pv1::before,.chapter.pv3::before,.chapter.pv4::before{transform:none;}
+.chapter.pv3::before{transform:scale(1.7); transform-origin:100% 0%; opacity:.85;}
+.chapter.pv4::before{transform:scaleY(-1) scale(1.6); transform-origin:100% 50%; opacity:.85;}
+.chapter.pv5::before{transform:scale(1.25); transform-origin:100% 50%; opacity:.7;}
+/* phones: no second bar; a back-to-top button instead */
+.where,.where-list{display:none !important;}
+.to-top{display:none;}
+@media (max-width:700px){
+  .to-top{display:grid; place-items:center; position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:96; width:48px; height:48px; border-radius:50%; border:0; background:#14140f; color:#f7f6f1; box-shadow:0 0 0 1px rgba(247,246,241,.18), 0 10px 24px rgba(20,20,15,.3); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s ease, transform .25s ease; cursor:pointer;}
+  .to-top.on{opacity:1; transform:none; pointer-events:auto;}
+  .to-top:focus-visible{outline:3px solid #d9f24b; outline-offset:3px;}
+}
+@media (prefers-reduced-motion:reduce){ .to-top{transition:none;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -974,9 +1016,12 @@
 <header class="article-hero">
   <div class="col">
     <div class="hero-banner">
+    <div class="hb-text">
     <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Healthcare · AI Design</span></div>
     <h1 data-i18n="hero.h1">LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review</h1>
     <p class="dek" data-i18n="hero.dek">Therapists at Genial Care were losing up to two hours after every session reconstructing it from memory for mandatory clinical reports. LIAM lets them narrate instead, and hands back a draft they review and sign.</p>
+    </div>
+    <figure class="hb-shot"><img src="/assets/liam-tablet.webp" width="1400" height="1430" alt="The clinical panel on a tablet, with a LIAM suggestion beside the session details" fetchpriority="high" decoding="async"></figure>
     </div>
     <div class="meta-row">
       <div class="meta-item"><div class="k" data-i18n="meta.role">Role</div><div class="v" data-i18n="meta.v.role">Senior Product Designer</div></div>
@@ -1019,15 +1064,15 @@
     <p class="lead" data-i18n="l.lead">Every session at Genial Care generates a clinical record. Therapists were writing it from memory, hours later, at the end of a full day of sessions. LIAM&rsquo;s job was to move that work into the moment the session happens.</p>
 
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="l.ix.1">Why it was hard</span></span>
-    <div class="chapter"><div class="ck" data-i18n="l.ix.1">Why it was hard</div><h2 data-i18n="l.h2.hard">Two hours of reconstruction, and the constraint underneath it</h2></div>
+    <div class="chapter pv1"><div class="ck" data-i18n="l.ix.1">Why it was hard</div><h2 data-i18n="l.h2.hard">Two hours of reconstruction, and the constraint underneath it</h2></div>
     <p data-i18n="l.hard.2">The number worth moving was documentation time per session: every hour spent reconstructing a session is an hour not spent in one, which caps how many sessions a therapist can carry. Unpaid evening paperwork is also a retention risk.</p>
     <p data-i18n="l.hard.3">In a clinical context an AI feature fails on governance before usability. Before any screen, the team agreed who signs the record, what it must contain and how long a recording is kept. The clinical lead held a veto: a time saving bought with thinner records counted as a failure.</p>
 
     <span class="stage-label same" id="s02"><b>02</b> &middot; <span data-i18n="l.ix.2">Decision: LIAM proposes, the clinician decides</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="l.d1.title">LIAM drafts and the clinician decides</h2></div>
+    <div class="chapter flip pv3"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="l.d1.title">LIAM drafts and the clinician decides</h2></div>
     <div class="decision">
       <div class="decision-body">
-        <div class="decision-row"><span class="dk" data-i18n="l.dk.problem">Problem</span><p class="dv" data-i18n="l.d1.problem">If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical record with no clear author is a liability, not a convenience.</p></div>
+        <div class="decision-row"><span class="dk dk-not" data-i18n="l.dk.not">Not chosen</span><p class="dv" data-i18n="l.d1.problem">If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical record with no clear author is a liability, not a convenience.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="l.dk.decision">Decision</span><p class="dv" data-i18n="l.d1.decision">LIAM drafts every required field as a suggestion the therapist copies in by hand, with the recording attached to check any line. Nothing reaches the record unread, and nothing submits itself.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="l.dk.evidence">Evidence</span><p class="dv" data-i18n="l.d1.evidence">Before touching the recording flow, we mapped the existing clinical panel on a wall to decide where a voice note belongs inside the workspace therapists already use.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="l.dk.result">Result</span><p class="dv" data-i18n="l.d1.result">The interaction model held through launch: LIAM proposes, the clinician decides, and record quality stayed the clinical lead&rsquo;s to veto.</p></div>
@@ -1043,7 +1088,7 @@
   <div class="col reveal">
 
     <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="l.ix.3">Decision: how I read trust</span></span>
-    <div class="chapter"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="l.d2.title">Put the trust signal inside the flow</h2></div>
+    <div class="chapter pv2"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="l.d2.title">Put the trust signal inside the flow</h2></div>
     <div class="decision">
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="l.dk.problem">Problem</span><p class="dv" data-i18n="l.d2.problem">The population is the ~80 therapists on staff, and the real risk, a therapist quietly losing trust in a draft, never shows up in a funnel.</p></div>
@@ -1056,7 +1101,8 @@
 
   <div class="col reveal">
     <span class="stage-label same" id="s04"><b>04</b> &middot; <span data-i18n="l.ix.4">What shipped</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="l.h2.shipped">What shipped</div><h2 data-i18n="l.shipped.intro">Three pieces carried the two decisions above into a working product.</h2></div>
+    <div class="chapter flip pv5"><div class="ck" data-i18n="l.h2.shipped">What shipped</div><h2 data-i18n="l.shipped.intro">Three pieces carried the two decisions above into a working product.</h2></div>
+
 
     <h3 class="card-h" data-i18n="l.ship1.h">Recording, inside the work already happening</h3>
     <p data-i18n="l.recording.p">A single mic control sits in the corner of the intervention screen where the therapist already spends the session. Only the therapist is recorded, narrating what they do and how the child responds; the child is never the input. If an upload fails, the screen says &ldquo;your voice note wasn&rsquo;t sent&rdquo; and offers a retry.</p>
@@ -1095,7 +1141,7 @@
 
   <div class="col reveal">
     <span class="stage-label same" id="s05"><b>05</b> &middot; <span data-i18n="l.ix.5">Impact</span></span>
-    <div class="chapter"><h2 data-i18n="l.h2.impact">Impact</h2></div>
+    <div class="chapter pv4"><h2 data-i18n="l.h2.impact">Impact</h2></div>
     <div class="metrics-strip">
       <div class="m"><div class="num">Up to 2h</div><div class="label" data-i18n="l.m0">Writing the record from memory after a full day, per session, before LIAM (self-reported)</div></div>
       <div class="m"><div class="num">~25min</div><div class="label" data-i18n="l.m1">Reviewing and submitting LIAM’s draft, per session, after</div></div>
@@ -1105,7 +1151,7 @@
     <p class="pull" data-i18n="l.arg.p">The pressure on an AI feature is to make it do more. I held that LIAM proposes and never submits, even when signing a draft unread would be tempting. It cost us the most impressive demo, and it is why the clinical side let the feature exist.</p>
 
     <span class="stage-label same" id="s06"><b>06</b> &middot; <span data-i18n="l.ix.6">What I&rsquo;d do differently</span></span>
-    <div class="chapter flip"><h2 data-i18n="l.h2.dif">What I&rsquo;d do differently</h2></div>
+    <div class="chapter flip pv1"><h2 data-i18n="l.h2.dif">What I&rsquo;d do differently</h2></div>
     <p data-i18n="l.dif.p">I would bring the clinical lead into the interface decisions, not only the review of the output. And I under-designed the moment a therapist corrects a field: editing never asks what was wrong, so the most precise signal in the feature goes unrecorded.</p>
     <p data-i18n="l.bigpicture.p">LIAM came after the family app went from 8% to 62% daily use. With families engaged, the constraint moved to the therapists producing what they read.</p>
   </div>
@@ -1244,7 +1290,7 @@
         'l.demo.1':'AI product design', 'l.demo.2':'Human-in-the-loop', 'l.demo.3':'Healthcare', 'l.demo.4':'Trust &amp; safety',
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
         'hero.kicker':'Healthcare · AI Design',
-        'hero.h1':`LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review`,
+        'totop':`Back to top`, 'hero.h1':`LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review`,
         'hero.dek':`Therapists at Genial Care were losing up to two hours after every session reconstructing it from memory for mandatory clinical reports. LIAM lets them narrate instead, and hands back a draft they review and sign.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.company':'Company', 'meta.timeline':'Timeline', 'meta.outcome':'Outcome',
         'l.cover':`LIAM lives inside the screen therapists already use during a session, on the tablet they already have in their hand. Screens show illustrative data.`,
@@ -1256,7 +1302,7 @@
         'l.hard.1':`The paperwork happened at the wrong time. A therapist finishes a session, moves to the next child, and writes the record hours later from memory, losing the specific detail from minute twelve that the record exists to capture, on top of a full day of sessions.`,
         'l.hard.2':`The number worth moving was documentation time per session: every hour spent reconstructing a session is an hour not spent in one, which caps how many sessions a therapist can carry. Unpaid evening paperwork is also a retention risk.`,
         'l.hard.3':`In a clinical context an AI feature fails on governance before usability. Before any screen, the team agreed who signs the record, what it must contain and how long a recording is kept. The clinical lead held a veto: a time saving bought with thinner records counted as a failure.`,
-        'l.dk.problem':'Problem', 'l.dk.decision':'Decision', 'l.dk.why':'Why', 'l.dk.evidence':`Evidence`, 'l.dk.result':'Result',
+        'l.dk.not':`Not chosen`, 'l.dk.problem':'Problem', 'l.dk.decision':'Decision', 'l.dk.why':'Why', 'l.dk.evidence':`Evidence`, 'l.dk.result':'Result',
         'l.d1.title':`LIAM drafts and the clinician decides`,
         'l.d1.problem':`If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical record with no clear author is a liability, not a convenience.`,
         'l.d1.decision':`LIAM drafts every required field as a suggestion the therapist copies in by hand, with the recording attached to check any line. Nothing reaches the record unread, and nothing submits itself.`,
@@ -1323,7 +1369,7 @@
         'l.demo.1':'Design de produto de IA', 'l.demo.2':'Humano no loop', 'l.demo.3':'Saúde', 'l.demo.4':'Confiança e segurança',
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
         'hero.kicker':'Saúde · Design de IA',
-        'hero.h1':`LIAM: transformando até 2 horas de papelada clínica em uma revisão de 25 minutos`,
+        'totop':`Voltar ao topo`, 'hero.h1':`LIAM: transformando até 2 horas de papelada clínica em uma revisão de 25 minutos`,
         'hero.dek':`Terapeutas na Genial Care perdiam até duas horas depois de cada sessão reconstruindo tudo de memória para relatórios clínicos obrigatórios. O LIAM deixa eles narrarem em vez disso, e devolve um rascunho que eles revisam e assinam.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.company':'Empresa', 'meta.timeline':'Período', 'meta.outcome':'Resultado',
         'l.cover':`O LIAM vive dentro da tela que o terapeuta já usa durante a sessão, no tablet que ele já tem na mão. As telas mostram dados ilustrativos.`,
@@ -1334,7 +1380,7 @@
         'l.hard.1':`O registro acontecia na hora errada. A terapeuta termina a sessão, vai para a próxima criança e escreve o registro horas depois, de memória, perdendo o detalhe específico do minuto doze que é exatamente o detalhe para o qual o registro existe, em cima de um dia inteiro de sessões.`,
         'l.hard.2':`O número que valia mover era o tempo de documentação por sessão: cada hora reconstruindo uma sessão é uma hora que não foi em sessão, e isso limita quantas sessões uma terapeuta consegue carregar. Papelada não paga à noite também é um risco de retenção.`,
         'l.hard.3':`Em contexto clínico, uma feature de IA falha em governança antes de falhar em usabilidade. Antes de qualquer tela, o time combinou quem assina o registro, o que ele precisa conter e por quanto tempo uma gravação fica guardada. A liderança clínica tinha veto: economia de tempo comprada com registro mais raso contava como fracasso.`,
-        'l.dk.problem':'Problema', 'l.dk.decision':'Decisão', 'l.dk.why':'Por quê', 'l.dk.evidence':`Evidência`, 'l.dk.result':'Resultado',
+        'l.dk.not':`Descartado`, 'l.dk.problem':'Problema', 'l.dk.decision':'Decisão', 'l.dk.why':'Por quê', 'l.dk.evidence':`Evidência`, 'l.dk.result':'Resultado',
         'l.d1.title':`O LIAM rascunha e a clínica decide`,
         'l.d1.problem':`Se o LIAM rascunha e envia sozinho, a autoria se embaça, e um registro clínico errado sem autor definido é um passivo, não uma conveniência.`,
         'l.d1.decision':`O LIAM rascunha cada campo obrigatório como uma sugestão que a terapeuta copia à mão, com a gravação anexada para conferir qualquer trecho. Nada chega ao registro sem leitura, e nada se envia sozinho.`,
@@ -1473,6 +1519,15 @@
     now.textContent=(i>=0 && !panelOn)?links[i].textContent:''; bar.classList.toggle('bare',!now.textContent); [...list.children].forEach((a,k)=>a.classList.toggle('cur',k===i)); };
   fill(); addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
   document.addEventListener('langchange',()=>{ fill(); update(); });
+})();
+</script>
+<button class="to-top" type="button" data-i18n-aria="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){ const b=document.querySelector('.to-top'); if(!b) return;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)');
+  const u=()=>b.classList.toggle('on', scrollY>innerHeight*1.2);
+  addEventListener('scroll',u,{passive:true}); u();
+  b.addEventListener('click',()=>{ scrollTo({top:0, behavior: rm.matches?'auto':'smooth'}); });
 })();
 </script>
 </body>

@@ -16,7 +16,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Guilherme Cannalonga">
 <meta property="og:title" content="Genial App case study · from 8% to 62% daily active users">
-<meta property="og:description" content="How a forgotten app became the tool 62% of families open every day, by fixing a scheduling bottleneck instead of redesigning the app.">
+<meta property="og:description" content="How a content app became the tool 62% of families open every day, by fixing a scheduling bottleneck instead of redesigning the app.">
 <meta property="og:url" content="https://cannalongadesign.github.io/genial/">
 <link rel="canonical" href="https://cannalongadesign.github.io/genial/">
 <meta property="og:image" content="https://cannalongadesign.github.io/assets/og-cannalonga-v3.jpg">
@@ -24,7 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Genial App case study · from 8% to 62% daily active users">
-<meta name="twitter:description" content="How a forgotten app became the tool 62% of families open every day.">
+<meta name="twitter:description" content="How a content app became the tool 62% of families open every day.">
 <meta name="twitter:image" content="https://cannalongadesign.github.io/assets/og-cannalonga-v3.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -785,7 +785,7 @@
   {
    "@type": "Article",
    "@id": "https://cannalongadesign.github.io/genial/#article",
-   "headline": "Genial App: turning a forgotten app into the tool 62% of families open every day",
+   "headline": "Genial App: turning a content app into the tool 62% of families open every day",
    "description": "How the Genial Care family app went from 8.59% to 62.3% daily active families in 13 months by fixing a scheduling bottleneck instead of redesigning content.",
    "url": "https://cannalongadesign.github.io/genial/",
    "mainEntityOfPage": "https://cannalongadesign.github.io/genial/",
@@ -897,7 +897,7 @@
 .hero-banner{position:relative; overflow:hidden; border-radius:18px; background:#14140f; color:#f7f6f1;
   min-height:clamp(340px,30vw,440px); padding:clamp(28px,4.4vw,56px); display:flex; flex-direction:column; justify-content:center;
   margin-bottom:var(--sp-6);}
-.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/hero-genial.jpg) right center / cover no-repeat;}
+.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v37/hero-genial.jpg) right center / cover no-repeat;}
 .hero-banner > *{position:relative; z-index:1;}
 .hero-banner .kicker{background:transparent; color:rgba(247,246,241,.72); padding:0; border-radius:0; margin-bottom:0;
   font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
@@ -926,6 +926,110 @@
 .article-body{padding-top:0 !important;}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
+<style>
+/* v37: the product inside the cover, so every case opens on a high-fidelity screen */
+.hero-banner{display:grid !important; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); align-items:center; column-gap:clamp(20px,3vw,44px);}
+.hb-text{min-width:0;}
+.article-hero .hero-banner .hb-text h1{font-size:clamp(36px,3.5vw,50px); max-width:none;}
+.hb-shot{margin:0; display:flex; justify-content:center; align-items:center; min-width:0;}
+.hb-shot img{display:block; width:auto; height:auto; max-width:100%; max-height:clamp(250px,28vw,380px); filter:drop-shadow(0 18px 36px rgba(0,0,0,.45));}
+@media (max-width:700px){
+  .hero-banner{grid-template-columns:1fr; row-gap:22px;}
+  .article-hero .hero-banner .hb-text h1{font-size:clamp(30px,8.4vw,38px);}
+  .hb-shot img{max-height:230px;}
+}
+@media print{ .hb-shot{display:none;} }
+</style>
+<style>
+/* v37 round 2: a drawn monitor (crisp at any density) holding the flat product screen */
+.hb-monitor{flex-direction:column; align-items:stretch; width:100%; max-width:440px; margin-inline:auto;}
+.mon{background:#0b0b0a; border-radius:12px; padding:9px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.09), 0 0 0 1px #2b2b28, 0 30px 60px -14px rgba(0,0,0,.7);}
+.mon-screen{position:relative; aspect-ratio:16/10; border-radius:4px; overflow:hidden; background:#fff;}
+.hb-monitor .mon-screen img{display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:top center; filter:none;}
+.mon-screen::after{content:''; position:absolute; inset:0; background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%); pointer-events:none;}
+.mon-neck{width:17%; height:clamp(28px,3.4vw,44px); margin:0 auto; background:linear-gradient(90deg,#6f6f6b 0%,#b9b9b5 20%,#e4e4e1 50%,#b4b4b0 80%,#6c6c68 100%); clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);}
+.mon-foot{width:40%; height:7px; margin:0 auto; border-radius:2px 2px 6px 6px; background:linear-gradient(90deg,#80807c,#e2e2df 50%,#80807c); box-shadow:0 12px 20px -6px rgba(0,0,0,.65);}
+@media (max-width:700px){ .hb-monitor{max-width:300px;} .mon{padding:6px; border-radius:9px;} }
+/* section panels: the light sits in a different place on each one, never louder than the heading */
+.chapter.pv2::before{transform:scaleY(-1);}
+.chapter.pv1::before,.chapter.pv3::before,.chapter.pv4::before{transform:none;}
+.chapter.pv3::before{transform:scale(1.7); transform-origin:100% 0%; opacity:.85;}
+.chapter.pv4::before{transform:scaleY(-1) scale(1.6); transform-origin:100% 50%; opacity:.85;}
+.chapter.pv5::before{transform:scale(1.25); transform-origin:100% 50%; opacity:.7;}
+/* phones: no second bar; a back-to-top button instead */
+.where,.where-list{display:none !important;}
+.to-top{display:none;}
+@media (max-width:700px){
+  .to-top{display:grid; place-items:center; position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:96; width:48px; height:48px; border-radius:50%; border:0; background:#14140f; color:#f7f6f1; box-shadow:0 0 0 1px rgba(247,246,241,.18), 0 10px 24px rgba(20,20,15,.3); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s ease, transform .25s ease; cursor:pointer;}
+  .to-top.on{opacity:1; transform:none; pointer-events:auto;}
+  .to-top:focus-visible{outline:3px solid #d9f24b; outline-offset:3px;}
+}
+@media (prefers-reduced-motion:reduce){ .to-top{transition:none;} }
+</style>
+<style>
+/* v37: cancelling a session, screen by screen, inside the phone (same language as the Detector animations) */
+.gx{margin:20px 0 32px; max-width:720px;}
+.gx-stage{position:relative; display:grid; grid-template-columns:auto 1fr; align-items:center; gap:clamp(20px,5vw,48px); aspect-ratio:16/10; padding:0 clamp(24px,6vw,64px); border-radius:18px; overflow:hidden; background:#14140f url(/assets/v37/genial/bg-wave.jpg) center / cover no-repeat;}
+.gx-phone{position:relative; height:88%; aspect-ratio:1200/2485; align-self:center; filter:drop-shadow(0 26px 40px rgba(0,0,0,.55));}
+.gx-frame{position:absolute; inset:0; width:100%; height:100%; display:block; z-index:2; pointer-events:none;}
+/* the window in the frame (1200x2485 file: x 46-1153, y 39-2445) */
+.gx-screen{position:absolute; left:3.6%; top:1.4%; width:92.8%; height:97.2%; border-radius:15% / 7%; overflow:hidden; background:#fff; z-index:1;}
+.gx-shot{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transform:translateX(5%); transition:opacity .5s ease, transform .5s ease;}
+.gx-shot.on{opacity:1; transform:none;}
+.gx-shot.out{opacity:0; transform:translateX(-5%);}
+.gx-tap{position:absolute; width:22%; aspect-ratio:1; margin:-11% 0 0 -11%; border-radius:50%; border:2px solid #d9f24b; box-shadow:0 0 0 3px rgba(217,242,75,.25); opacity:0; transform:scale(.5); z-index:3; pointer-events:none;}
+.gx-tap.go{animation:gxtap 1.1s ease-out 2;}
+@keyframes gxtap{0%{opacity:0; transform:scale(.45)} 25%{opacity:1} 100%{opacity:0; transform:scale(1.15)}}
+.gx-box{position:absolute; left:5%; top:9.4%; width:90%; height:30.8%; border-radius:6px; box-shadow:0 0 0 2px #14140f, 0 0 0 1600px rgba(20,20,15,.3); opacity:0; transition:opacity .5s; z-index:3; pointer-events:none;}
+.gx-box.on{opacity:1;}
+.gx-side{display:grid; grid-template-columns:1fr auto; grid-template-areas:"prog prog" "n pause" "t t"; align-items:end; gap:12px 12px; color:#f7f6f1; min-width:0;}
+.gx-prog{grid-area:prog; display:grid; grid-template-columns:repeat(5,1fr); gap:5px;}
+.gx-prog i{display:block; height:3px; border-radius:2px; background:rgba(247,246,241,.18); overflow:hidden;}
+.gx-prog b{display:block; height:100%; width:0; background:var(--acid);}
+.gx-prog i.done b{width:100%; background:rgba(247,246,241,.55);}
+.gx-prog i.cur b{animation:gxfill var(--d,3000ms) linear forwards;}
+.gx.paused .gx-prog i.cur b{animation-play-state:paused;}
+@keyframes gxfill{from{width:0} to{width:100%}}
+.gx-n{grid-area:n; font-size:clamp(30px,4.4vw,44px); font-weight:900; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums;}
+.gx-side .vx-pause{grid-area:pause;}
+.gx-ts{grid-area:t; position:relative; min-height:2.6em; font-size:clamp(15px,1.9vw,18px); line-height:1.3; font-weight:500;}
+.gx-t{position:absolute; left:0; top:0; right:0; opacity:0; transform:translateY(6px); transition:opacity .45s, transform .45s;}
+.gx-t.on{opacity:1; transform:none;}
+.vx-pause{flex:none; width:30px; height:30px; border-radius:50%; border:0; display:grid; place-items:center; cursor:pointer; color:#f7f6f1; background:rgba(247,246,241,.12); box-shadow:inset 0 0 0 1px rgba(247,246,241,.22);}
+.vx-pause:hover{background:rgba(247,246,241,.2);}
+.vx-pause:focus-visible{outline:2px solid #d9f24b; outline-offset:2px;}
+.vx-pause .r{display:none;} .vx-pause[aria-pressed="true"] .p{display:none;} .vx-pause[aria-pressed="true"] .r{display:block;}
+.article-body .gx-cap{color:var(--ink-2); font-size:14px; line-height:1.5; margin-top:12px;}
+@media (max-width:600px){
+  .gx-stage{grid-template-columns:1fr; grid-template-rows:auto auto; aspect-ratio:auto; padding:24px 20px 20px; gap:18px; justify-items:center;}
+  .gx-phone{height:auto; width:52%;}
+  .gx-side{width:100%;}
+}
+@media (prefers-reduced-motion:reduce){ .gx-shot,.gx-t,.gx-box{transition:none;} .gx-tap{display:none;} }
+</style>
+<style>
+/* v37: the first version folds into the home after the MVP (same fold as the Detector) */
+.gf{margin:20px 0 32px; max-width:720px;}
+.gf-stage{position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; display:grid; place-items:center; background:#14140f url(/assets/v37/genial/bg-lobes.jpg) center / cover no-repeat;}
+.gf-phone{height:88%;}
+.gf-layer{position:absolute; inset:0; overflow:hidden;}
+.gf-layer img{display:block; width:100%; height:100%; object-fit:cover; object-position:top;}
+.gf-old{transform-origin:50% 50%; transition:transform .55s cubic-bezier(.7,0,.3,1), opacity .35s .2s;}
+.gf.is-new .gf-old{transform:scaleY(.02); opacity:0;}
+.gf-new{opacity:0; transform:translateY(7%); transition:opacity .45s, transform .45s;}
+.gf.is-new .gf-new{opacity:1; transform:none; transition:opacity .5s .45s, transform .8s .45s cubic-bezier(.2,.8,.2,1);}
+/* the session card on the new home (screen y 21-40%) */
+.gf-mark{position:absolute; left:5%; top:20.4%; width:90%; height:19.8%; border-radius:10px; box-shadow:0 0 0 2px #14140f, 0 0 0 1600px rgba(20,20,15,.34); opacity:0; transition:opacity .5s; pointer-events:none;}
+.gf.marked .gf-mark{opacity:1;}
+.gf.noanim, .gf.noanim *{transition:none !important;}
+.gf-stage .vx-pause{position:absolute; right:12px; bottom:12px; z-index:6;}
+.gf-cap{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px;}
+.gf-pill{font-size:14px; font-weight:500; color:var(--ink-2); background:var(--paper-2); border-radius:999px; padding:7px 13px; transition:background .4s, color .4s;}
+.gf-pill.on{background:var(--acid); color:var(--ink);}
+.article-body .gf-cap .gf-note{flex-basis:100%; color:var(--ink-2); font-size:14px; line-height:1.5; margin:4px 0 0;}
+@media (max-width:600px){ .gf-stage{aspect-ratio:4/5;} .gf-phone{height:90%;} }
+@media (prefers-reduced-motion:reduce){ .gf, .gf *{transition:none !important;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -951,9 +1055,12 @@
 <header class="article-hero">
   <div class="col">
     <div class="hero-banner">
+    <div class="hb-text">
     <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Healthcare · Product Growth</span></div>
-    <h1 data-i18n="hero.h1">Turning a forgotten app into the tool 62% of families open every day</h1>
+    <h1 data-i18n="hero.h1">Turning a content app into the tool 62% of families open every day</h1>
     <p class="dek" data-i18n="hero.dek">The Genial Care family app went from an 8% daily-active rate to 62% in 13 months by fixing a scheduling bottleneck that was overloading operations, then letting usage decide what came next.</p>
+    </div>
+    <figure class="hb-shot"><img src="/assets/genial-sessions.webp" width="1500" height="1944" alt="Genial App on two phones: upcoming sessions on the home screen and the details of one session" fetchpriority="high" decoding="async"></figure>
     </div>
     <div class="meta-row">
       <div class="meta-item"><div class="k" data-i18n="meta.role">Role</div><div class="v" data-i18n="meta.v.role">Senior Product Designer</div></div>
@@ -968,7 +1075,7 @@
 <article class="article-body">
   <div class="case-intro">
   <div class="index reveal">
-    <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">6 min read</span></span>
+    <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">5 min read</span></span>
     <ol>
       <li><a href="#s01" data-i18n="g.ix.1">Why it was hard</a></li>
       <li><a href="#s02" data-i18n="g.ix.2">Decision: scope the MVP</a></li>
@@ -982,7 +1089,7 @@
     <div class="tldr">
       <span class="k" data-i18n="tl.k">The short version</span>
       <dl>
-        <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="g.tl.problem">A content app almost nobody opened, on top of an operations team building every family’s weekly schedule by hand.</dd></div>
+        <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="g.tl.problem">A content app families liked but rarely opened, on top of an operations team building every family&rsquo;s weekly schedule by hand.</dd></div>
         <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="g.tl.did">Found the real bottleneck in scheduling, shipped a one-month MVP that let families see and cancel sessions, then ran a continuous loop of small bets read against a weekly behavior curve.</dd></div>
         <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="g.tl.out">Daily active families went from <b>8.59% to 62.3%</b> in 13 months, in a staircase that tracks releases rather than one redesign spike.</dd></div>
       </dl>
@@ -992,42 +1099,59 @@
   </div>
 
   <div class="col reveal">
-    <p class="lead" data-i18n="g.lead1">I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer, brought in to build the Atípico design system from scratch, improve the family-facing app, and stand up the clinical panel therapists use to run sessions (the same panel LIAM would later live inside). This case is about the app half of that mandate.</p>
+    <p class="lead" data-i18n="g.lead1">I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer: the Atípico design system, the family app and the clinical panel therapists use, where LIAM would later live. This case is the family app.</p>
 
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="g.ix.1">Why it was hard</span></span>
-    <div class="chapter"><div class="ck" data-i18n="g.ix.1">Why it was hard</div><h2 data-i18n="g.h2.bottleneck">The real bottleneck was scheduling</h2></div>
-    <p data-i18n="g.hard.1"><strong>Good content, almost no opens.</strong> The app was full of good material about autism care and almost nobody opened it. Underneath, the actual work (building every family&rsquo;s weekly therapy schedule, dozens of therapists and time slots) was happening by hand. Nothing was centralized; every reschedule was a phone call.</p>
-    <p data-i18n="g.hard.2"><strong>Growth was capped by operations capacity.</strong> Every hour the operations team spent rescheduling by phone was an hour not spent onboarding the next family. Daily use was the metric everyone watched. Operations capacity was the actual ceiling.</p>
-    <p data-i18n="g.hard.3"><strong>No safe base to A/B test.</strong> Genial Care served families in the hundreds, not millions: too small to split traffic without each experiment costing weeks it didn&rsquo;t have.</p>
+    <div class="chapter pv1"><div class="ck" data-i18n="g.ix.1">Why it was hard</div><h2 data-i18n="g.h2.bottleneck">The real bottleneck was scheduling</h2></div>
+    <p data-i18n="g.hard.1"><strong>A handover, and a new problem.</strong> When I joined, the family app was the work of Genial Care&rsquo;s first designer, from the founding team and later head of design: a parent-training content app made when the company served fewer than ten families. It did that job well, but families had little reason to open it every day. I took the baton from there. As Genial grew, the pain moved: every family&rsquo;s weekly therapy schedule was built by hand, and every reschedule was a phone call.</p>
+    <p data-i18n="g.hard.2"><strong>Growth was capped by operations.</strong> Every hour spent rescheduling by phone was an hour not spent onboarding the next family. Daily use was the metric everyone watched; operations capacity was the real ceiling.</p>
   </div>
 
   <div class="col reveal">
     <span class="stage-label same" id="s02"><b>02</b> &middot; <span data-i18n="g.ix.2">Decision: scope the MVP</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="g.h2.d1">Scope the MVP around two actions, not a redesign</h2></div>
+    <div class="chapter flip pv3"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="g.h2.d1">Scope the MVP around two actions, not a redesign</h2></div>
     <h3 data-i18n="g.d1.title">Give families something to do in the app</h3>
     <div class="decision">
       
       <div class="decision-body">
-        <div class="decision-row"><span class="dk" data-i18n="g.dk.problem">Problem</span><p class="dv" data-i18n="g.d1.problem">A full redesign was the obvious ask. Defending three weeks of mapping the operations team&rsquo;s week (with nothing visible shipping) was hard.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="g.dk.decision">Decision</span><p class="dv" data-i18n="g.d1.decision">I scoped the first release around exactly two actions: showing each child&rsquo;s upcoming sessions, and letting a family cancel one themselves instead of calling. Shipped in one month, discovery to build.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="g.dk.why">Why</span><p class="dv" data-i18n="g.d1.why">Those two actions were driving most of the manual back-and-forth between families and operations. Nobody opens a healthcare app to read about autism: they open it to find out what happens with their child on Thursday.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="g.dk.argument">What won the argument</span><p class="dv" data-i18n="g.d1.argument">A map of the operations team&rsquo;s week. Once the team could see the hours a single reschedule cost, nobody wanted to talk about the content grid anymore.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="g.dk.result">Result</span><p class="dv" data-i18n="g.d1.result">Families used it immediately, and cancellations started arriving through the app instead of by phone within a few months. Proved the actual lever: give families a reason to act, not just read.</p></div>
+        <div class="decision-row"><span class="dk dk-not" data-i18n="g.dk.not">Not chosen</span><p class="dv" data-i18n="g.d1.problem">A full redesign was the obvious ask. But nobody opens a healthcare app to read about autism: they open it to find out what happens with their child on Thursday.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="g.dk.decision">Decision</span><p class="dv" data-i18n="g.d1.decision">Scope the first release around two actions: see each child&rsquo;s upcoming sessions, and cancel one without calling. Shipped in one month, discovery to build.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="g.dk.evidence">Evidence</span><p class="dv" data-i18n="g.d1.argument">A map of the operations team&rsquo;s week. Once the team saw the hours a single reschedule cost, nobody wanted to talk about the content grid anymore.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="g.dk.result">Result</span><p class="dv" data-i18n="g.d1.result">Families used it immediately, and within a few months cancellations arrived through the app instead of by phone. The lever was giving families a reason to act, not just read.</p></div>
       </div>
     </div>
   </div>
 
   <div class="col reveal">
+    <figure class="gf" aria-label="The first version of the family app and the home after the MVP">
+      <div class="gf-stage">
+        <div class="gx-phone gf-phone">
+          <div class="gx-screen">
+            <div class="gf-layer gf-old"><img src="/assets/v37/genial/old-home.webp" width="1000" height="2167" alt="The first version of the family app: a home made of parent-training content, videos and an audio story" loading="lazy" decoding="async"></div>
+            <div class="gf-layer gf-new"><img src="/assets/v37/genial/cancel-g1.webp" width="1000" height="2168" alt="The home after the MVP: the child&rsquo;s next session at the top, content below" loading="lazy" decoding="async"><span class="gf-mark" aria-hidden="true"></span></div>
+          </div>
+          <img class="gx-frame" src="/assets/v37/genial/phone-frame.webp" width="1200" height="2485" alt="" loading="lazy" decoding="async">
+        </div>
+        <button type="button" class="vx-pause" data-i18n-aria="g.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+      </div>
+      <figcaption class="gf-cap">
+        <span class="gf-pill on" data-s="old" data-i18n="g.gf.old">Content only</span>
+        <span class="gf-pill" data-s="new" data-i18n="g.gf.new">Sessions first</span>
+        <p class="gf-note" data-i18n="g.gf.cap">The app I inherited, a parent-training content app from the founding team, and the home after the MVP I led: the next session first, content below. The cleaner look came later, with the Atípico design system. Screens show illustrative data.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="col reveal">
     <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="g.ix.3">Decision: skip the A/B test</span></span>
-    <div class="chapter"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="g.h2.d2">Read behavior against a weekly curve, not an A/B test</h2></div>
+    <div class="chapter pv2"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="g.h2.d2">Read behavior against a weekly curve, not an A/B test</h2></div>
     <h3 data-i18n="g.d2.title">Use interviews to explain what the funnel showed</h3>
     <div class="decision">
       
       <div class="decision-body">
-        <div class="decision-row"><span class="dk" data-i18n="g.dk.problem">Problem</span><p class="dv" data-i18n="g.d2.problem">The textbook answer is to split traffic and A/B test each release.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="g.dk.decision">Decision</span><p class="dv" data-i18n="g.d2.decision">I didn&rsquo;t. Every release became its own before/after against a weekly funnel-and-curve instead: who came in, what they opened, where they stopped.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="g.dk.why">Why</span><p class="dv" data-i18n="g.d2.why">At this scale, splitting the base in half doubles the wait for a result that already needs weeks. That’s not worth it on a product whose whole advantage was learning fast.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="g.dk.evidence">What it caught</span><p class="dv" data-i18n="g.d2.evidence">What the interviews kept returning to was rescheduling. Booking and rebooking was hard, calendars kept falling out of sync, and sometimes a therapist traveled to a session a parent had tried to cancel at the last minute, because the cancellation never reached them in time. That made canceling a scheduling-sync problem first.</p></div>
+        <div class="decision-row"><span class="dk dk-not" data-i18n="g.dk.not">Not chosen</span><p class="dv" data-i18n="g.d2.problem">The textbook answer is an A/B test per release. With families in the hundreds, splitting the base would double a wait that already took weeks.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="g.dk.decision">Decision</span><p class="dv" data-i18n="g.d2.decision">Read every release as its own before and after against a weekly funnel and curve: who came in, what they opened, where they stopped.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="g.dk.evidence">Evidence</span><p class="dv" data-i18n="g.d2.evidence">Interviews kept returning to rescheduling: calendars fell out of sync, and a therapist sometimes traveled to a session a parent had tried to cancel at the last minute. Canceling was a scheduling-sync problem first.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="g.dk.result">Result</span><p class="dv" data-i18n="g.d2.result">The funnel showed which releases moved daily use; the interviews explained why. Families came back for the schedule, and every release after the MVP was chosen against that.</p></div>
       </div>
     </div>
@@ -1035,41 +1159,57 @@
 
   <div class="col reveal">
     <span class="stage-label same" id="s04"><b>04</b> &middot; <span data-i18n="g.ix.4">What shipped</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="g.ix.4">What shipped</div><h2 data-i18n="g.h2.shipped">What shipped, once the mechanism was proven</h2></div>
-    <p data-i18n="g.shipped.intro">Each addition earned its place the same way: does this give someone a reason to come back, measured before the next bet started.</p>
+    <div class="chapter flip pv5"><div class="ck" data-i18n="g.ix.4">What shipped</div><h2 data-i18n="g.h2.shipped">What shipped, once the mechanism was proven</h2></div>
+    <p data-i18n="g.shipped.intro">Once sessions worked, the app stopped being something to read and became where a family manages its journey at Genial. The PEI came next, then Genial Junto, each picked from research and usage and shipped first as a small MVP. In parallel, the Atípico design system gained new components and the app a cleaner look. Each addition earned its place the same way: does it give someone a reason to come back, measured before the next bet started.</p>
   </div>
 
-  <div class="col reveal"><h3 class="sub" data-i18n="g.ship1.h">Sessions + cancel: the MVP</h3></div>
+  <div class="col reveal"><h3 class="sub" data-i18n="g.ship1.h">Sessions + cancel: the MVP</h3>
+    <figure class="gx" aria-label="Cancelling a session in the Genial App, screen by screen">
+      <div class="gx-stage">
+        <div class="gx-phone">
+          <div class="gx-screen" role="img" aria-label="The next session, on the home screen"><img class="gx-shot on" src="/assets/v37/genial/cancel-g1.webp" width="1000" height="2168" alt="" loading="lazy" decoding="async"><img class="gx-shot" src="/assets/v37/genial/cancel-g2.webp" width="1000" height="2168" alt="" loading="lazy" decoding="async"><img class="gx-shot" src="/assets/v37/genial/cancel-g3.webp" width="1000" height="2168" alt="" loading="lazy" decoding="async"><img class="gx-shot" src="/assets/v37/genial/cancel-g4.webp" width="1000" height="2168" alt="" loading="lazy" decoding="async"><img class="gx-shot" src="/assets/v37/genial/cancel-g5.webp" width="1000" height="2168" alt="" loading="lazy" decoding="async"><span class="gx-tap" aria-hidden="true"></span><span class="gx-box" aria-hidden="true"></span></div>
+          <img class="gx-frame" src="/assets/v37/genial/phone-frame.webp" width="1200" height="2485" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="gx-side">
+          <div class="gx-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+          <span class="gx-n">1/5</span>
+          <span class="gx-ts"><span class="gx-t on" data-i18n="g.gx.1">The next session, on the home screen</span><span class="gx-t" data-i18n="g.gx.2">Session details, with cancel one tap away</span><span class="gx-t" data-i18n="g.gx.3">A heads-up on the cancellation policy</span><span class="gx-t" data-i18n="g.gx.4">Pick a reason, and say more if you want</span><span class="gx-t" data-i18n="g.gx.5">Back on the home: cancelled by the caregiver</span></span>
+          <button type="button" class="vx-pause" data-i18n-aria="g.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <figcaption class="gx-cap" data-i18n="g.gx.cap">The MVP&rsquo;s second action. Cancelling used to be a phone call that operations handled by hand; now a caregiver does it in the app, from the home screen to the confirmation. Screens show illustrative data.</figcaption>
+    </figure>
+  </div>
   
   <div class="col reveal">
     <h3 class="sub" data-i18n="g.ship2.h">The PEI, translated</h3>
-    <p data-i18n="g.longterm.p1">Sessions answer &ldquo;what happened this week.&rdquo; They don&rsquo;t answer &ldquo;is my child actually progressing?&rdquo; The PEI, the individualized education plan, already existed as a clinical document families couldn&rsquo;t see. I brought it into the app as a plain-language list of skills in progress, each with a start date. Not a new capability: an existing document moved to where a family could see their child inside it.</p>
+    <p data-i18n="g.longterm.p1">Sessions answer &ldquo;what happened this week,&rdquo; not &ldquo;is my child progressing?&rdquo; The PEI, the individualized education plan, already existed as a clinical document families couldn&rsquo;t see. I brought it into the app as a plain-language list of skills in progress, each with a start date.</p>
   </div>
 
   <figure class="shot shot-phone reveal">
     <div class="phone-row">
       <img loading="lazy" decoding="async" src="/assets/genial-pei.webp" alt="Genial Care app, PEI screen showing the child’s individualized plan and the specific skills being worked on in sessions" width="1500" height="1981">
     </div>
-    <figcaption class="caption" data-i18n="g.cap2">The PEI, translated from clinical document into something a parent can read: concrete skills, in plain language, with dates. Illustrative data.</figcaption>
+    <figcaption class="caption" data-i18n="g.cap2">The PEI in plain language: concrete skills, with dates. Illustrative data.</figcaption>
   </figure>
 
   <div class="col reveal">
     <h3 class="sub" data-i18n="g.ship3.h">Genial Junto: support between sessions</h3>
     <p data-i18n="g.between.p1">The hardest moments don&rsquo;t happen during a session. They happen at 8pm on a Tuesday when a child bites someone and a parent has no idea what to do. <em>Genial Junto</em> opened a chat run by the therapists themselves for exactly that.</p>
-    <p data-i18n="g.between.p2">The decision I&rsquo;d defend here: a visible response-time badge. An open-ended &ldquo;we&rsquo;ll get back to you&rdquo; invites obsessive checking and erodes trust. Stating &ldquo;up to 2 business days&rdquo; up front sets the expectation once, honestly, and lets the parent put the phone down.</p>
+    <p data-i18n="g.between.p2">The decision I&rsquo;d defend: a visible response-time badge. &ldquo;Up to 2 business days,&rdquo; stated up front, sets the expectation once and lets the parent put the phone down, instead of checking again and again.</p>
   </div>
 
   <figure class="shot shot-phone reveal">
     <div class="phone-row">
       <img loading="lazy" decoding="async" src="/assets/genial-chat.webp" alt="Genial Junto support request flow and a conversation with a Genial advisor about a challenging behavior situation" width="1500" height="1996">
     </div>
-    <figcaption class="caption" data-i18n="g.cap3">Genial Junto: support for the moments between sessions, with the response-time expectation stated before the parent writes anything.</figcaption>
+    <figcaption class="caption" data-i18n="g.cap3">Genial Junto: support between sessions, with the response time stated before the parent writes.</figcaption>
   </figure>
 
   <div class="col reveal">
     <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="g.ix.5">Impact</span></span>
-    <div class="chapter"><h2 data-i18n="g.ix.5">Impact</h2></div>
-    <p data-i18n="g.curve.p1">Each addition shipped narrow, then was measured before the next one started. The weekly active-user chart below is the honest version of that story, release markers and all: it is a staircase with visible dips, where each step up follows a release.</p>
+    <div class="chapter pv4"><h2 data-i18n="g.ix.5">Impact</h2></div>
+    <p data-i18n="g.curve.p1">Each addition shipped narrow and was measured before the next one started. The chart below shows it, release markers and all: a staircase with visible dips, each step up following a release.</p>
   </div>
 
   <figure class="shot reveal" id="growthShot">
@@ -1090,22 +1230,22 @@
       <div class="m"><div class="num">62.3%</div><div class="label" data-i18n="g.m1">Families opening the app on a given day, July 2024, weekly average</div></div>
       <div class="m"><div class="num" data-i18n="g.m3n">1 month</div><div class="label" data-i18n="g.m3">Discovery, prototype and build for the first release</div></div>
     </div>
-    <p class="note" data-i18n="g.note"><strong>How it was measured:</strong> the share of families on the platform opening the app on a given day, tracked in Metabase and read as a weekly average across the 13 months from the June 2023 baseline to July 2024. The chart above is the raw weekly series (its axis labels are in Portuguese: <em>Semana</em> is week, <em>Meta</em> is the target line). Two things it does not show, stated on purpose. The first is that the base moved underneath the rate: around 30 families when I joined, around 500 when I left. The share climbed while the denominator grew roughly sixteen times, which makes the rise harder to achieve, not easier, but it does mean the 8.59% baseline sits on a much smaller base than the 62.3%. The second is that the operations-hours saving, the other pointer, was never instrumented; the operations lead&rsquo;s recollection is that rescheduling work went from about six hours to one, and I present it as that. One guardrail we agreed before launch: a cancellation rate above roughly 10% would have meant the change made things worse. I don&rsquo;t have the closed-out reading.</p>
+    <p class="note" data-i18n="g.note"><strong>How it was measured:</strong> the share of families opening the app on a given day, tracked in Metabase and read as a weekly average from June 2023 to July 2024 (the chart&rsquo;s labels are in Portuguese: <em>Semana</em> is week, <em>Meta</em> is the target). The base grew underneath the rate, from around 30 families to around 500, roughly sixteen times. That makes the rise harder, not easier, but the 8.59% sits on a much smaller base than the 62.3%. The operations saving was never instrumented: the operations lead recalls rescheduling going from about six hours to one. We agreed on a guardrail before launch, a cancellation rate above roughly 10%, and I don&rsquo;t have its closed-out reading.</p>
   </div>
 
   <div class="col reveal">
     <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="g.ix.6">What I&rsquo;d do differently</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="g.ix.6">What I&rsquo;d do differently</div><h2 data-i18n="g.h2.dif">Act on the evidence sooner</h2></div>
+    <div class="chapter flip pv1"><div class="ck" data-i18n="g.ix.6">What I&rsquo;d do differently</div><h2 data-i18n="g.h2.dif">Act on the evidence sooner</h2></div>
     <p data-i18n="g.dif.p">I spent longer than I should have trying to make the content section work before accepting that content was not the problem. The evidence for that was available weeks before I acted on it.</p>
 
     <p class="note" data-i18n="g.instrument.p1">Different project, different instrument. <a href="/#method">How I chose the instrument on each project &rarr;</a></p>
 
     <h2 data-i18n="g.h2.next">What came next</h2>
-    <p data-i18n="g.next.p">Once families were opening the app daily, the constraint moved to the other side of the platform: the therapists. Their bottleneck was documentation: up to two hours after every session, reconstructing what happened from memory for mandatory clinical reports. That became the next project, LIAM.</p>
+    <p data-i18n="g.next.p">With families opening the app daily, the constraint moved to the therapists: up to two hours after every session reconstructing it from memory for clinical reports. That became LIAM.</p>
     <div class="callout-grid">
       <a class="callout" href="/liam/">
         <h3 class="card-h" data-i18n="g.liam.h">LIAM: AI clinical documentation</h3>
-        <p data-i18n="g.liam.p">An assistant that lets therapists narrate a session out loud as it happens, then drafts the required report fields for review. Session documentation went from up to 2 hours to about 25 minutes, as reported by the clinical team after rollout.</p>
+        <p data-i18n="g.liam.p">Therapists narrate the session as it happens and LIAM drafts the report fields for review. Documentation went from up to 2 hours to about 25 minutes, as reported by the clinical team.</p>
       <span class="go" data-i18n="g.liam.go">Read the case &rarr;</span>
       </a>
     </div>
@@ -1296,30 +1436,30 @@
         'g.meas.2t':`Cancellation rate. If making cancellation easy made canceling more frequent, the product win would have been an operational loss. We agreed on the line before launch, not after: roughly 10%. I don&rsquo;t have the closed-out reading.`,
         'g.meas.3b':`Read cadence`,
         'g.meas.3t':`Weekly, with each release marked on the curve, so a step could be attributed to a specific bet instead of to the month it happened in.`,
-        'ix.time':`6 min read`,
+        'ix.time':`5 min read`,
         'g.demo.1':'Product strategy', 'g.demo.2':'0&rarr;1', 'g.demo.3':'Consumer healthcare', 'g.demo.4':'Growth',
         'g.ix.1':'Why it was hard', 'g.ix.2':'Decision: scope the MVP', 'g.ix.3':'Decision: skip the A/B test',
         'g.ix.4':'What shipped', 'g.ix.5':'Impact', 'g.ix.6':`What I&rsquo;d do differently`,
-        'g.hard.1':`<strong>Good content, almost no opens.</strong> The app was full of good material about autism care and almost nobody opened it. Underneath, the actual work (building every family&rsquo;s weekly therapy schedule, dozens of therapists and time slots) was happening by hand. Nothing was centralized; every reschedule was a phone call.`,
-        'g.hard.2':`<strong>Growth was capped by operations capacity.</strong> Every hour the operations team spent rescheduling by phone was an hour not spent onboarding the next family. Daily use was the metric everyone watched. Operations capacity was the actual ceiling.`,
+        'g.hard.1':`<strong>A handover, and a new problem.</strong> When I joined, the family app was the work of Genial Care&rsquo;s first designer, from the founding team and later head of design: a parent-training content app made when the company served fewer than ten families. It did that job well, but families had little reason to open it every day. I took the baton from there. As Genial grew, the pain moved: every family&rsquo;s weekly therapy schedule was built by hand, and every reschedule was a phone call.`,
+        'g.hard.2':`<strong>Growth was capped by operations.</strong> Every hour spent rescheduling by phone was an hour not spent onboarding the next family. Daily use was the metric everyone watched; operations capacity was the real ceiling.`,
         'g.hard.3':`<strong>No safe base to A/B test.</strong> Genial Care served families in the hundreds, not millions: too small to split traffic without each experiment costing weeks it didn&rsquo;t have.`,
         'g.h2.d1':'Scope the MVP around two actions, not a redesign',
         'g.d1.title':'Give families something to do in the app',
-        'g.dk.problem':'Problem', 'g.dk.decision':'Decision', 'g.dk.why':'Why', 'g.dk.argument':`What won the argument`, 'g.dk.result':'Result', 'g.dk.evidence':`What it caught`,
-        'g.d1.problem':`A full redesign was the obvious ask. Defending three weeks of mapping the operations team&rsquo;s week (with nothing visible shipping) was hard.`,
-        'g.d1.decision':`I scoped the first release around exactly two actions: showing each child&rsquo;s upcoming sessions, and letting a family cancel one themselves instead of calling. Shipped in one month, discovery to build.`,
+        'g.dk.not':`Not chosen`, 'g.dk.problem':'Problem', 'g.dk.decision':'Decision', 'g.dk.why':'Why', 'g.dk.argument':`What won the argument`, 'g.dk.result':'Result', 'g.dk.evidence':`Evidence`,
+        'g.d1.problem':`A full redesign was the obvious ask. But nobody opens a healthcare app to read about autism: they open it to find out what happens with their child on Thursday.`,
+        'g.d1.decision':`Scope the first release around two actions: see each child&rsquo;s upcoming sessions, and cancel one without calling. Shipped in one month, discovery to build.`,
         'g.d1.why':`Those two actions were driving most of the manual back-and-forth between families and operations. Nobody opens a healthcare app to read about autism: they open it to find out what happens with their child on Thursday.`,
-        'g.d1.argument':`A map of the operations team&rsquo;s week. Once the team could see the hours a single reschedule cost, nobody wanted to talk about the content grid anymore.`,
-        'g.d1.result':`Families used it immediately, and cancellations started arriving through the app instead of by phone within a few months. Proved the actual lever: give families a reason to act, not just read.`,
+        'g.d1.argument':`A map of the operations team&rsquo;s week. Once the team saw the hours a single reschedule cost, nobody wanted to talk about the content grid anymore.`,
+        'g.d1.result':`Families used it immediately, and within a few months cancellations arrived through the app instead of by phone. The lever was giving families a reason to act, not just read.`,
         'g.h2.d2':'Read behavior against a weekly curve, not an A/B test',
         'g.d2.title':`Use interviews to explain what the funnel showed`,
-        'g.d2.problem':`The textbook answer is to split traffic and A/B test each release.`,
-        'g.d2.decision':`I didn&rsquo;t. Every release became its own before/after against a weekly funnel-and-curve instead: who came in, what they opened, where they stopped.`,
+        'g.d2.problem':`The textbook answer is an A/B test per release. With families in the hundreds, splitting the base would double a wait that already took weeks.`,
+        'g.d2.decision':`Read every release as its own before and after against a weekly funnel and curve: who came in, what they opened, where they stopped.`,
         'g.d2.why':`At this scale, splitting the base in half doubles the wait for a result that already needs weeks. That’s not worth it on a product whose whole advantage was learning fast.`,
-        'g.d2.evidence':`What the interviews kept returning to was rescheduling. Booking and rebooking was hard, calendars kept falling out of sync, and sometimes a therapist traveled to a session a parent had tried to cancel at the last minute, because the cancellation never reached them in time. That made canceling a scheduling-sync problem first.`,
+        'g.d2.evidence':`Interviews kept returning to rescheduling: calendars fell out of sync, and a therapist sometimes traveled to a session a parent had tried to cancel at the last minute. Canceling was a scheduling-sync problem first.`,
         'g.d2.result':`The funnel showed which releases moved daily use; the interviews explained why. Families came back for the schedule, and every release after the MVP was chosen against that.`,
         'g.h2.shipped':'What shipped, once the mechanism was proven',
-        'g.shipped.intro':`Each addition earned its place the same way: does this give someone a reason to come back, measured before the next bet started.`,
+        'g.shipped.intro':`Once sessions worked, the app stopped being something to read and became where a family manages its journey at Genial. The PEI came next, then Genial Junto, each picked from research and usage and shipped first as a small MVP. In parallel, the Atípico design system gained new components and the app a cleaner look. Each addition earned its place the same way: does it give someone a reason to come back, measured before the next bet started.`,
         'g.ship1.h':`Sessions + cancel: the MVP`,
         'g.ship2.h':'The PEI, translated',
         'g.ship3.h':`Genial Junto: support between sessions`,
@@ -1331,15 +1471,15 @@
         'g.slot2.c':`The funnel underneath the curve: where families entered, what they opened, where they stopped.`,
         'ix.k':'In this case', 'tl.k':'The short version',
         'tl.problem.k':'Problem', 'tl.did.k':'What I did', 'tl.out.k':'Outcome',
-        'g.tl.problem':`A content app almost nobody opened, on top of an operations team building every family’s weekly schedule by hand.`,
+        'g.tl.problem':`A content app families liked but rarely opened, on top of an operations team building every family&rsquo;s weekly schedule by hand.`,
         'g.tl.did':`Found the real bottleneck in scheduling, shipped a one-month MVP that let families see and cancel sessions, then ran a continuous loop of small bets read against a weekly behavior curve.`,
         'g.tl.out':`Daily active families went from <b>8.59% to 62.3%</b> in 13 months, in a staircase that tracks releases rather than one redesign spike.`,
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
         'sp.dec':`Decision`, 'hero.kicker':'Healthcare · Product Growth',
-        'hero.h1':'Turning a forgotten app into the tool 62% of families open every day',
+        'totop':`Back to top`, 'g.gx.1':`The next session, on the home screen`, 'g.gx.2':`Session details, with cancel one tap away`, 'g.gx.3':`A heads-up on the cancellation policy`, 'g.gx.4':`Pick a reason, and say more if you want`, 'g.gx.5':`Back on the home: cancelled by the caregiver`, 'g.gx.cap':`The MVP&rsquo;s second action. Cancelling used to be a phone call that operations handled by hand; now a caregiver does it in the app, from the home screen to the confirmation. Screens show illustrative data.`, 'g.vx.pause':`Pause or play the animation`, 'g.gf.old':`Content only`, 'g.gf.new':`Sessions first`, 'g.gf.cap':`The app I inherited, a parent-training content app from the founding team, and the home after the MVP I led: the next session first, content below. The cleaner look came later, with the Atípico design system. Screens show illustrative data.`, 'hero.h1':`Turning a content app into the tool 62% of families open every day`,
         'hero.dek':`The Genial Care family app went from an 8% daily-active rate to 62% in 13 months by fixing a scheduling bottleneck that was overloading operations, then letting usage decide what came next.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.company':'Company', 'meta.timeline':'Timeline', 'meta.outcome':'Outcome',
-        'g.lead1':`I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer, brought in to build the Atípico design system from scratch, improve the family-facing app, and stand up the clinical panel therapists use to run sessions (the same panel LIAM would later live inside). This case is about the app half of that mandate.`,
+        'g.lead1':`I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer: the Atípico design system, the family app and the clinical panel therapists use, where LIAM would later live. This case is the family app.`,
         'g.lead2':`When I joined, the app was a one-way channel: articles and content cards to read, with no direct interaction of any kind. There was nothing to do in it, only things to look at. About 8% of families opened it on a given day, which is roughly what you’d expect from a digital pamphlet. There were around 30 families on the platform then; by the time I left there were about 500.`,
         'g.h2.bottleneck':`The real bottleneck was scheduling`,
         'g.bottleneck.p1':`Instead of starting from the app, we started by mapping the biggest process gaps across Genial Care as a whole. One stood out immediately: session scheduling. Every family’s weekly schedule, dozens of therapists and dozens of time slots, was built by hand by the operations team. The moment anything changed, a reschedule, a cancellation, that manual process broke. Information about who knew what lived across phone calls and spreadsheets, nothing was centralized, and keeping everyone aligned consumed a disproportionate share of the team’s time every single week.`,
@@ -1383,26 +1523,26 @@
         'g.opening.p3':`That first release proved something bigger than the feature itself: give families a reason to <em>act</em>, not just read, and they’ll show up. From there, we kept adding to it, each new feature earning its place by giving someone another reason to open the app, and each one pulling another manual task off operations so the team could focus on higher-value work instead of rebuilding the same schedule by hand every week.`,
         'g.cap1':`The result of that first MVP: upcoming sessions and a therapist’s note on the home screen, with cancellation now handled in-app instead of by phone.`,
         'g.h2.longterm':`Then: make the long-term visible, not just the next appointment`,
-        'g.longterm.p1':`Sessions answer &ldquo;what happened this week.&rdquo; They don&rsquo;t answer &ldquo;is my child actually progressing?&rdquo; The PEI, the individualized education plan, already existed as a clinical document families couldn&rsquo;t see. I brought it into the app as a plain-language list of skills in progress, each with a start date. Not a new capability: an existing document moved to where a family could see their child inside it.`,
+        'g.longterm.p1':`Sessions answer &ldquo;what happened this week,&rdquo; not &ldquo;is my child progressing?&rdquo; The PEI, the individualized education plan, already existed as a clinical document families couldn&rsquo;t see. I brought it into the app as a plain-language list of skills in progress, each with a start date.`,
         'g.longterm.p2':`This is a different kind of move than the scheduling MVP: not a new capability, but taking something the clinical side already produces and putting it where the family can see their child inside it.`,
-        'g.cap2':`The PEI, translated from clinical document into something a parent can read: concrete skills, in plain language, with dates. Illustrative data.`,
+        'g.cap2':`The PEI in plain language: concrete skills, with dates. Illustrative data.`,
         'g.h2.between':`And then: the moment between sessions`,
         'g.between.p1':`The hardest moments don&rsquo;t happen during a session. They happen at 8pm on a Tuesday when a child bites someone and a parent has no idea what to do. <em>Genial Junto</em> opened a chat run by the therapists themselves for exactly that.`,
-        'g.between.p2':`The decision I&rsquo;d defend here: a visible response-time badge. An open-ended &ldquo;we&rsquo;ll get back to you&rdquo; invites obsessive checking and erodes trust. Stating &ldquo;up to 2 business days&rdquo; up front sets the expectation once, honestly, and lets the parent put the phone down.`,
-        'g.cap3':`Genial Junto: support for the moments between sessions, with the response-time expectation stated before the parent writes anything.`,
-        'g.curve.p1':`Each addition shipped narrow, then was measured before the next one started. The weekly active-user chart below is the honest version of that story, release markers and all: it is a staircase with visible dips, where each step up follows a release.`,
+        'g.between.p2':`The decision I&rsquo;d defend: a visible response-time badge. &ldquo;Up to 2 business days,&rdquo; stated up front, sets the expectation once and lets the parent put the phone down, instead of checking again and again.`,
+        'g.cap3':`Genial Junto: support between sessions, with the response time stated before the parent writes.`,
+        'g.curve.p1':`Each addition shipped narrow and was measured before the next one started. The chart below shows it, release markers and all: a staircase with visible dips, each step up following a release.`,
         'g.curve.pull':`A staircase of small bets, each one earning the next.`,
         'g.growth.label':'weekly average daily active users',
         'g.growth.caption':`Weekly average share of families opening the app on a given day, Jun 2023 → Jul 2024: 8.59% to 62.3%. Star markers are releases: the growth tracks them, which is the point.`,
         'g.m0':`Families opening the app on a given day, June 2023 baseline`, 'g.m1':`Families opening the app on a given day, July 2024, weekly average`, 'g.m3':`Discovery, prototype and build for the first release`,
-        'g.note':`<strong>How it was measured:</strong> the share of families on the platform opening the app on a given day, tracked in Metabase and read as a weekly average across the 13 months from the June 2023 baseline to July 2024. The chart above is the raw weekly series (its axis labels are in Portuguese: <em>Semana</em> is week, <em>Meta</em> is the target line). Two things it does not show, stated on purpose. The first is that the base moved underneath the rate: around 30 families when I joined, around 500 when I left. The share climbed while the denominator grew roughly sixteen times, which makes the rise harder to achieve, not easier, but it does mean the 8.59% baseline sits on a much smaller base than the 62.3%. The second is that the operations-hours saving, the other pointer, was never instrumented; the operations lead&rsquo;s recollection is that rescheduling work went from about six hours to one, and I present it as that. One guardrail we agreed before launch: a cancellation rate above roughly 10% would have meant the change made things worse. I don&rsquo;t have the closed-out reading.`,
+        'g.note':`<strong>How it was measured:</strong> the share of families opening the app on a given day, tracked in Metabase and read as a weekly average from June 2023 to July 2024 (the chart&rsquo;s labels are in Portuguese: <em>Semana</em> is week, <em>Meta</em> is the target). The base grew underneath the rate, from around 30 families to around 500, roughly sixteen times. That makes the rise harder, not easier, but the 8.59% sits on a much smaller base than the 62.3%. The operations saving was never instrumented: the operations lead recalls rescheduling going from about six hours to one. We agreed on a guardrail before launch, a cancellation rate above roughly 10%, and I don&rsquo;t have its closed-out reading.`,
         'g.h2.defend':`What I’d defend in a design review`,
         'g.defend.p2':`The decision I would defend hardest is scoping the MVP around actions, not features. Showing a schedule and letting a family cancel are unglamorous next to a full engagement suite, but they were the two things driving operations&rsquo; manual workload &mdash; so they were the two worth building first, in a month, to get a real answer instead of a better guess.`,
         'g.defend.p3':`That was also the argument I had to win. A redesign was the obvious ask, and spending the first weeks mapping how the operations team&rsquo;s week actually went is hard to defend when nothing visible is being produced. What made it land was not a better opinion, it was the map: once you could see the hours a single reschedule cost, nobody wanted to talk about the content grid any more.`,
         'g.h2.next':'What came next',
-        'g.next.p':`Once families were opening the app daily, the constraint moved to the other side of the platform: the therapists. Their bottleneck was documentation: up to two hours after every session, reconstructing what happened from memory for mandatory clinical reports. That became the next project, LIAM.`,
+        'g.next.p':`With families opening the app daily, the constraint moved to the therapists: up to two hours after every session reconstructing it from memory for clinical reports. That became LIAM.`,
         'g.liam.h':'LIAM: AI clinical documentation',
-        'g.liam.p':`An assistant that lets therapists narrate a session out loud as it happens, then drafts the required report fields for review. Session documentation went from up to 2 hours to about 25 minutes, as reported by the clinical team after rollout.`,
+        'g.liam.p':`Therapists narrate the session as it happens and LIAM drafts the report fields for review. Documentation went from up to 2 hours to about 25 minutes, as reported by the clinical team.`,
         'close.h2':`Questions this page doesn’t answer?`,
         'close.p.genial':`The interview findings, the features that didn’t work, the guardrail numbers and how I argued against the redesign everyone wanted: all of it is a 30-minute call away.`,
         'close.cta1':'Get in touch', 'close.cta2.genial':`Read the Pick &amp; Pack case`,
@@ -1448,30 +1588,30 @@
         'g.meas.2t':`Taxa de cancelamento. Se facilitar o cancelamento tornasse cancelar mais frequente, a vitória de produto seria uma perda operacional &mdash; combinamos a linha antes do lançamento, não depois: uns 10%. Não tenho a leitura fechada.`,
         'g.meas.3b':`Cadência de leitura`,
         'g.meas.3t':`Semanal, com cada release marcado na curva, para um degrau poder ser atribuído a uma aposta específica em vez de ao mês em que aconteceu.`,
-        'ix.time':`6 min de leitura`,
+        'ix.time':`5 min de leitura`,
         'g.demo.1':'Estratégia de produto', 'g.demo.2':'0&rarr;1', 'g.demo.3':'Saúde para o consumidor', 'g.demo.4':'Crescimento',
         'g.ix.1':'Por que era difícil', 'g.ix.2':'Decisão: escopo do MVP', 'g.ix.3':'Decisão: sem teste A/B',
         'g.ix.4':'O que foi lançado', 'g.ix.5':'Impacto', 'g.ix.6':'O que eu faria diferente',
-        'g.hard.1':`<strong>Bom conteúdo, quase nenhuma abertura.</strong> O app estava cheio de bom material sobre autismo e quase ninguém abria. Por baixo, o trabalho de verdade (montar a agenda semanal de terapia de cada família, dezenas de terapeutas e horários) acontecia à mão. Nada era centralizado; cada reagendamento era um telefonema.`,
-        'g.hard.2':`<strong>O crescimento era limitado pela capacidade da operação.</strong> Cada hora que a operação gastava reagendando por telefone era uma hora a menos para receber a próxima família. Uso diário era a métrica que todo mundo olhava. A capacidade da operação era o teto de verdade.`,
+        'g.hard.1':`<strong>Uma passagem de bastão, e um problema novo.</strong> Quando cheguei, o app das famílias era trabalho do primeiro designer da Genial Care, do time fundador e depois head de design: um app de conteúdo para os pais, feito quando a empresa atendia menos de dez famílias. Ele cumpria bem esse papel, mas as famílias tinham pouco motivo para abrir o app todo dia. Assumi a partir daí. Com o crescimento da Genial, a dor mudou de lugar: a agenda semanal de terapia de cada família era montada à mão, e cada reagendamento era uma ligação.`,
+        'g.hard.2':`<strong>O crescimento era limitado pela operação.</strong> Cada hora reagendando por telefone era uma hora a menos para receber a próxima família. Uso diário era a métrica que todo mundo olhava; a capacidade da operação era o teto de verdade.`,
         'g.hard.3':`<strong>Sem base segura para teste A/B.</strong> A Genial Care atendia famílias na casa das centenas, não milhões: base pequena demais para dividir tráfego sem cada experimento custar semanas que não sobravam.`,
         'g.h2.d1':'Escopar o MVP em torno de duas ações, não um redesign',
         'g.d1.title':'Dar às famílias algo para fazer no app',
-        'g.dk.problem':'Problema', 'g.dk.decision':'Decisão', 'g.dk.why':'Por quê', 'g.dk.argument':'O que venceu a discussão', 'g.dk.result':'Resultado', 'g.dk.evidence':'O que a rodada pegou',
-        'g.d1.problem':`O redesign era o pedido óbvio. Defender três semanas mapeando a semana da operação (sem nada visível sendo entregue) era difícil.`,
-        'g.d1.decision':`Escopei o primeiro release em torno de exatamente duas ações: mostrar as próximas sessões de cada criança, e deixar a família cancelar uma sessão sozinha em vez de ligar. Lançado em um mês, da descoberta ao build.`,
+        'g.dk.not':`Descartado`, 'g.dk.problem':'Problema', 'g.dk.decision':'Decisão', 'g.dk.why':'Por quê', 'g.dk.argument':'O que venceu a discussão', 'g.dk.result':'Resultado', 'g.dk.evidence':'Evidência',
+        'g.d1.problem':`O redesign era o pedido óbvio. Mas ninguém abre um app de saúde para ler sobre autismo: abre para saber o que acontece com o filho na quinta-feira.`,
+        'g.d1.decision':`Escopar o primeiro release em duas ações: ver as próximas sessões de cada criança e cancelar uma sem ligar. Lançado em um mês, da descoberta ao build.`,
         'g.d1.why':`Essas duas ações sustentavam a maior parte da troca manual entre famílias e operação. Ninguém abre um app de saúde para ler sobre autismo: abre para saber o que acontece com o filho na quinta-feira.`,
         'g.d1.argument':`Um mapa da semana do time de operações. Quando o time viu quantas horas um único reagendamento custava, ninguém mais quis falar da grade de conteúdo.`,
-        'g.d1.result':`As famílias usaram na hora, e os cancelamentos passaram a chegar pelo app em vez de por telefone em poucos meses. Provou a alavanca de verdade: dar às famílias um motivo para agir, não só ler.`,
+        'g.d1.result':`As famílias usaram na hora, e em poucos meses os cancelamentos chegavam pelo app em vez de por telefone. A alavanca era dar às famílias um motivo para agir, não só ler.`,
         'g.h2.d2':'Ler o comportamento contra uma curva semanal, não um teste A/B',
         'g.d2.title':'Usar entrevistas para explicar o que o funil mostrava',
-        'g.d2.problem':`A resposta de livro-texto é dividir o tráfego e testar A/B cada release.`,
-        'g.d2.decision':`Eu não fiz isso. Cada release virou seu próprio antes/depois contra um funil-e-curva semanal: quem entrou, o que abriu, onde parou.`,
+        'g.d2.problem':`A resposta de livro-texto é um teste A/B por release. Com famílias na casa das centenas, dividir a base dobraria uma espera que já levava semanas.`,
+        'g.d2.decision':`Ler cada release como seu próprio antes e depois contra um funil e uma curva semanais: quem entrou, o que abriu, onde parou.`,
         'g.d2.why':`Nessa escala, dividir a base ao meio dobra a espera por um resultado que já precisa de semanas. Não vale a pena, num produto cuja vantagem inteira era aprender rápido.`,
-        'g.d2.evidence':`O que as entrevistas repetiam era reagendamento. Marcar e remarcar era difícil, as agendas viviam fora de sincronia, e às vezes um terapeuta se deslocava para uma sessão que os pais tinham tentado cancelar em cima da hora, porque o cancelamento não chegava a tempo. Isso fez de cancelar, antes de tudo, um problema de sincronia de agenda.`,
+        'g.d2.evidence':`As entrevistas voltavam sempre ao reagendamento: as agendas saíam de sincronia, e às vezes um terapeuta se deslocava para uma sessão que os pais tinham tentado cancelar em cima da hora. Cancelar era, antes de tudo, um problema de sincronia de agenda.`,
         'g.d2.result':`O funil mostrou quais releases moveram o uso diário; as entrevistas explicaram por quê. As famílias voltavam pela agenda, e cada release depois do MVP foi escolhido com base nisso.`,
         'g.h2.shipped':'O que foi lançado, depois que o mecanismo provou seu valor',
-        'g.shipped.intro':`Cada adição ganhou seu lugar da mesma forma: isso dá a alguém um motivo para voltar, medido antes da próxima aposta começar.`,
+        'g.shipped.intro':`Com as sessões funcionando, o app deixou de ser só leitura e virou o lugar onde a família acompanha a jornada na Genial. Depois veio o PEI, depois o Genial Junto, cada um escolhido a partir de pesquisa e de uso, e lançado primeiro como um MVP pequeno. Em paralelo, o design system Atípico ganhou componentes novos e o app, uma cara mais limpa. Cada adição ganhou seu lugar da mesma forma: isso dá a alguém um motivo para voltar, medido antes da próxima aposta começar.`,
         'g.ship1.h':`Sessões + cancelamento: o MVP`,
         'g.ship2.h':'O PEI, traduzido',
         'g.ship3.h':`Genial Junto: suporte entre sessões`,
@@ -1483,15 +1623,15 @@
         'g.slot2.c':`O funil embaixo da curva: por onde as famílias entravam, o que abriam, onde paravam.`,
         'ix.k':'Neste case', 'tl.k':'A versão curta',
         'tl.problem.k':'Problema', 'tl.did.k':'O que eu fiz', 'tl.out.k':'Resultado',
-        'g.tl.problem':`Um app de conteúdo que quase ninguém abria, em cima de uma operação que montava a agenda semanal de cada família na mão.`,
+        'g.tl.problem':`Um app de conteúdo de que as famílias gostavam, mas que pouco abriam, em cima de uma operação que montava a agenda semanal de cada família à mão.`,
         'g.tl.did':`Achei o gargalo real na agenda, entreguei um MVP de um mês que deixou as famílias verem e cancelarem sessões, e rodei um ciclo contínuo de apostas pequenas lidas contra uma curva semanal de comportamento.`,
         'g.tl.out':`As famílias ativas por dia foram de <b>8,59% para 62,3%</b> em 13 meses, numa escada que acompanha os releases em vez de um pico de redesenho.`,
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
         'sp.dec':`Decisão`, 'hero.kicker':'Saúde · Crescimento de Produto',
-        'hero.h1':'Transformando um app esquecido na ferramenta que 62% das famílias abrem todo dia',
+        'totop':`Voltar ao topo`, 'g.gx.1':`A próxima sessão, na home`, 'g.gx.2':`Os detalhes da sessão, com o cancelar a um toque`, 'g.gx.3':`Um aviso sobre a política de cancelamento`, 'g.gx.4':`Escolhe o motivo e, se quiser, conta mais`, 'g.gx.5':`De volta à home: cancelada pelo cuidador`, 'g.gx.cap':`A segunda ação do MVP. Cancelar era uma ligação que operações resolvia à mão; agora quem cuida da criança faz isso no app, da home até a confirmação. As telas mostram dados ilustrativos.`, 'g.vx.pause':`Pausar ou continuar a animação`, 'g.gf.old':`Só conteúdo`, 'g.gf.new':`Sessões primeiro`, 'g.gf.cap':`O app que herdei, de conteúdo para os pais, feito pelo time fundador, e a home depois do MVP que liderei: a próxima sessão primeiro, o conteúdo embaixo. O visual mais limpo veio depois, com o design system Atípico. As telas mostram dados ilustrativos.`, 'hero.h1':`Transformando um app de conteúdo na ferramenta que 62% das famílias abrem todo dia`,
         'hero.dek':`O app das famílias na Genial Care foi de 8% de uso diário para 62% em 13 meses corrigindo um gargalo de agendamento que sobrecarregava a operação, e deixando o uso real decidir o próximo passo.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.company':'Empresa', 'meta.timeline':'Período', 'meta.outcome':'Resultado',
-        'g.lead1':`Entrei na Genial Care, uma plataforma de terapia ABA para cuidado com autismo, como o primeiro Senior Product Designer, trazido para construir o design system Atípico do zero, melhorar o app das famílias e estruturar o painel clínico que os terapeutas usam para conduzir sessões (o mesmo painel onde o LIAM viveria depois). Este case é sobre a metade do mandato ligada ao app.`,
+        'g.lead1':`Entrei na Genial Care, uma plataforma de terapia ABA para cuidado com autismo, como o primeiro Senior Product Designer: o design system Atípico, o app das famílias e o painel clínico que os terapeutas usam, onde o LIAM viveria depois. Este case é o app das famílias.`,
         'g.lead2':`Quando entrei, o app era um canal de mão única: artigos e cards de conteúdo pra rolar a tela, sem interação direta de nenhum tipo. Não dava pra fazer nada nele, só olhar. Cerca de 8% das famílias abriam por dia, o que é mais ou menos o que se espera de um panfleto digital. Eram por volta de 30 famílias na plataforma naquele momento; quando saí, eram cerca de 500.`,
         'g.h2.bottleneck':'O gargalo de verdade era o agendamento',
         'g.bottleneck.p1':`Em vez de começar pelo app, começamos mapeando os maiores gargalos de processo na Genial Care como um todo. Um se destacou na hora: o agendamento de sessões. A agenda semanal de cada família, dezenas de terapeutas e dezenas de horários, era montada à mão pela equipe de operações. No momento em que algo mudava, um reagendamento, um cancelamento, esse processo manual quebrava. A informação sobre quem sabia o quê vivia espalhada em ligações e planilhas, nada era centralizado, e manter todo mundo alinhado consumia uma fatia desproporcional do tempo do time toda semana.`,
@@ -1535,26 +1675,26 @@
         'g.opening.p3':`Aquele primeiro lançamento provou algo maior que a funcionalidade em si: dê às famílias um motivo pra <em>agir</em>, não só ler, e elas aparecem. A partir daí, continuamos adicionando, cada nova funcionalidade conquistando seu espaço ao dar a alguém mais um motivo pra abrir o app, e cada uma tirando mais uma tarefa manual da operação pro time focar em trabalho de maior valor em vez de remontar a mesma agenda à mão toda semana.`,
         'g.cap1':'O resultado daquele primeiro MVP: próximas sessões e a nota de um terapeuta na tela inicial, com cancelamento agora tratado dentro do app em vez de por telefone.',
         'g.h2.longterm':'Depois: tornar o longo prazo visível, não só a próxima consulta',
-        'g.longterm.p1':`As sessões respondem &ldquo;o que aconteceu essa semana&rdquo;. Não respondem &ldquo;meu filho está progredindo de verdade?&rdquo; O PEI, o plano educacional individualizado, já existia como documento clínico que as famílias não viam. Eu o trouxe pro app como uma lista de habilidades em andamento, em linguagem simples, cada uma com data de início. Não é uma capacidade nova: é um documento que já existia, movido para onde a família consegue ver o filho dentro dele.`,
+        'g.longterm.p1':`As sessões respondem &ldquo;o que aconteceu essa semana&rdquo;, não &ldquo;meu filho está progredindo?&rdquo; O PEI, o plano educacional individualizado, já existia como documento clínico que as famílias não viam. Eu o trouxe para o app como uma lista de habilidades em andamento, em linguagem simples, cada uma com data de início.`,
         'g.longterm.p2':'Esse é um tipo de movimento diferente do MVP de agendamento: não uma capacidade nova, mas pegar algo que o time clínico já produzia e colocar onde a família consegue ver o filho dentro dele.',
-        'g.cap2':`O PEI, traduzido de documento clínico para algo que um pai ou mãe consegue ler: habilidades concretas, em linguagem simples, com datas. Dados ilustrativos.`,
+        'g.cap2':`O PEI em linguagem simples: habilidades concretas, com datas. Dados ilustrativos.`,
         'g.h2.between':'E depois: o momento entre as sessões',
         'g.between.p1':`Os momentos mais difíceis não acontecem durante uma sessão. Acontecem às 20h de uma terça quando uma criança morde alguém e o pai ou mãe não sabe o que fazer. O <em>Genial Junto</em> abriu um chat conduzido pelas próprias terapeutas exatamente pra isso.`,
-        'g.between.p2':`A decisão que eu defenderia aqui: o selo visível de tempo de resposta. Um &ldquo;a gente te retorna&rdquo; em aberto convida a checar obsessivamente e corrói a confiança. Declarar &ldquo;até 2 dias úteis&rdquo; de antemão define a expectativa uma vez, com honestidade, e deixa o pai ou mãe largar o celular.`,
-        'g.cap3':'Genial Junto: suporte para os momentos entre sessões, com a expectativa de tempo de resposta declarada antes mesmo do pai ou mãe escrever qualquer coisa.',
-        'g.curve.p1':`Cada adição foi lançada estreita, depois medida antes da próxima começar. O gráfico de usuários ativos semanais abaixo é a versão honesta dessa história, com marcadores de release e tudo: é uma escada com quedas visíveis, onde cada degrau segue um release.`,
+        'g.between.p2':`A decisão que eu defenderia: o selo visível de tempo de resposta. &ldquo;Até 2 dias úteis&rdquo;, declarado de antemão, define a expectativa uma vez e deixa o pai ou mãe largar o celular, em vez de checar de novo e de novo.`,
+        'g.cap3':'Genial Junto: suporte entre sessões, com o tempo de resposta declarado antes de o pai ou mãe escrever.',
+        'g.curve.p1':`Cada adição foi lançada estreita e medida antes da próxima começar. O gráfico abaixo mostra isso, com marcadores de release e tudo: uma escada com quedas visíveis, cada degrau seguindo um release.`,
         'g.curve.pull':`Uma escada de apostas pequenas, cada uma conquistando a próxima.`,
         'g.growth.label':'média semanal de usuários ativos diários',
         'g.growth.caption':`Média semanal da parcela de famílias que abre o app em um dia qualquer, jun/2023 → jul/2024: 8,59% a 62,3%. As estrelas marcam releases: o crescimento acompanha eles, e esse é o ponto.`,
         'g.m0':`Famílias abrindo o app em um dia qualquer, linha de base de junho de 2023`, 'g.m1':`Famílias abrindo o app em um dia qualquer, julho de 2024, média semanal`, 'g.m3':`Descoberta, protótipo e build do primeiro release`,
-        'g.note':`<strong>Como foi medido:</strong> a parcela de famílias na plataforma que abre o app em um dia qualquer, rastreada no Metabase e lida como média semanal ao longo dos 13 meses, da linha de base de junho de 2023 a julho de 2024. O gráfico acima é a série semanal bruta. Duas coisas que ele não mostra, de propósito. A primeira é que a base se mexeu debaixo da taxa: por volta de 30 famílias quando entrei, cerca de 500 quando saí. A proporção subiu enquanto o denominador crescia umas dezesseis vezes, o que torna a alta mais difícil, não mais fácil, mas significa que o 8,59% da linha de base está sobre uma base bem menor que a do 62,3%. A segunda é que a economia de horas da operação, o outro ponteiro, nunca foi instrumentada; a lembrança da líder de operações é que o trabalho de remarcação foi de cerca de seis horas para uma, e eu apresento assim. Um guardrail combinado antes do lançamento: uma taxa de cancelamento acima de uns 10% teria significado que a mudança piorou as coisas. Não tenho a leitura fechada disso.`,
+        'g.note':`<strong>Como foi medido:</strong> a parcela de famílias que abre o app em um dia qualquer, rastreada no Metabase e lida como média semanal de junho de 2023 a julho de 2024. A base cresceu por baixo da taxa, de cerca de 30 para cerca de 500 famílias, umas dezesseis vezes. Isso torna a alta mais difícil, não mais fácil, mas o 8,59% está sobre uma base bem menor que o 62,3%. A economia da operação nunca foi instrumentada: a líder de operações lembra do reagendamento indo de cerca de seis horas para uma. Combinamos um guardrail antes do lançamento, uma taxa de cancelamento acima de uns 10%, e não tenho a leitura fechada dele.`,
         'g.h2.defend':'O que eu defenderia numa design review',
         'g.defend.p2':`A decisão que eu defenderia com mais convicção é ter escopado o MVP em torno de ações, não de funcionalidades. Mostrar a agenda e deixar a família cancelar é pouco glamouroso perto de uma suíte de engajamento, mas eram as duas coisas que sustentavam o trabalho manual da operação &mdash; então eram as duas que valia construir primeiro, em um mês, para ter uma resposta real em vez de um palpite melhor.`,
         'g.defend.p3':`Esse também foi o argumento que eu precisei vencer. O redesenho era o pedido óbvio, e passar as primeiras semanas mapeando como a semana da operação acontecia de verdade é difícil de defender quando nada visível está sendo produzido. O que fez isso passar não foi uma opinião melhor, foi o mapa: quando dava para ver quantas horas uma única remarcação custava, ninguém queria mais falar da grade de conteúdo.`,
         'g.h2.next':'O que veio depois',
-        'g.next.p':`Com as famílias abrindo o app diariamente, a restrição se moveu para o outro lado da plataforma: os terapeutas. O gargalo deles era documentação: até duas horas depois de cada sessão, reconstruindo o que aconteceu de memória para relatórios clínicos obrigatórios. Isso virou o próximo projeto, o LIAM.`,
+        'g.next.p':`Com as famílias abrindo o app todo dia, a restrição passou para os terapeutas: até duas horas depois de cada sessão reconstruindo tudo de memória para relatórios clínicos. Isso virou o LIAM.`,
         'g.liam.h':'LIAM: documentação clínica com IA',
-        'g.liam.p':`Um assistente que deixa o terapeuta narrar uma sessão em voz alta enquanto ela acontece, e depois rascunha os campos obrigatórios do relatório pra revisão. A documentação da sessão foi de até 2 horas para cerca de 25 minutos, segundo o time clínico depois do rollout.`,
+        'g.liam.p':`O terapeuta narra a sessão enquanto ela acontece e o LIAM rascunha os campos do relatório para revisão. A documentação foi de até 2 horas para cerca de 25 minutos, segundo o time clínico.`,
         'close.h2':`Ficou alguma pergunta?`,
         'close.p.genial':`Os achados das entrevistas, as funcionalidades que não funcionaram, os números do guardrail e como argumentei contra o redesign que todo mundo queria: tudo isso cabe em uma call de 30 minutos.`,
         'close.cta1':'Entrar em contato', 'close.cta2.genial':`Ler o case do Pick &amp; Pack`,
@@ -1664,6 +1804,63 @@
     now.textContent=(i>=0 && !panelOn)?links[i].textContent:''; bar.classList.toggle('bare',!now.textContent); [...list.children].forEach((a,k)=>a.classList.toggle('cur',k===i)); };
   fill(); addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
   document.addEventListener('langchange',()=>{ fill(); update(); });
+})();
+</script>
+<button class="to-top" type="button" data-i18n-aria="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){ const b=document.querySelector('.to-top'); if(!b) return;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)');
+  const u=()=>b.classList.toggle('on', scrollY>innerHeight*1.2);
+  addEventListener('scroll',u,{passive:true}); u();
+  b.addEventListener('click',()=>{ scrollTo({top:0, behavior: rm.matches?'auto':'smooth'}); });
+})();
+</script>
+<script>
+/* v37: cancel flow; plays while in view, a small button pauses it */
+(function(){
+  const fig=document.querySelector('.gx'); if(!fig) return;
+  const D=3000, RM=matchMedia('(prefers-reduced-motion: reduce)').matches, T=[["tap",79,36.3],["tap",50,78.2],["tap",50,77.2],["tap",50,77.2],["box",0,0]];
+  const shots=[...fig.querySelectorAll('.gx-shot')], ts=[...fig.querySelectorAll('.gx-t')], segs=[...fig.querySelectorAll('.gx-prog i')];
+  const tap=fig.querySelector('.gx-tap'), box=fig.querySelector('.gx-box'), num=fig.querySelector('.gx-n'), scr=fig.querySelector('.gx-screen'), btn=fig.querySelector('.vx-pause');
+  let i=0, timer=null, tapT=null, visible=false, paused=RM;
+  fig.style.setProperty('--d',D+'ms');
+  const set=n=>{ const prev=i; i=n; num.textContent=(n+1)+'/5';
+    shots.forEach((x,k)=>{ x.classList.toggle('on',k===n); x.classList.toggle('out',k===prev && k!==n && n!==0); });
+    ts.forEach((x,k)=>x.classList.toggle('on',k===n));
+    segs.forEach((x,k)=>{ x.classList.remove('cur'); x.classList.toggle('done',k<n); }); void fig.offsetWidth; if(!RM) segs[n].classList.add('cur');
+    scr.setAttribute('aria-label', ts[n].textContent);
+    tap.classList.remove('go'); box.classList.remove('on'); clearTimeout(tapT);
+    const [kind,x,y]=T[n];
+    if(kind==='tap'){ tap.style.left=x+'%'; tap.style.top=y+'%'; if(!RM) tapT=setTimeout(()=>{ void tap.offsetWidth; tap.classList.add('go'); },900); }
+    else box.classList.add('on'); };
+  const stop=()=>{ clearInterval(timer); timer=null; clearTimeout(tapT); };
+  const run=()=>{ stop(); if(visible && !paused){ set(i); timer=setInterval(()=>set((i+1)%5),D); } };
+  set(0);
+  btn.addEventListener('click',()=>{ paused=!paused; btn.setAttribute('aria-pressed',String(paused)); fig.classList.toggle('paused',paused); paused?stop():run(); });
+  document.addEventListener('langchange',()=>scr.setAttribute('aria-label', ts[i].textContent));
+  if(RM){ btn.hidden=true; return; }
+  new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; visible?run():stop(); }),{threshold:.4}).observe(fig);
+})();
+</script>
+<script>
+/* v37: first version -> after the MVP; plays while in view, a small button pauses it */
+(function(){
+  const fig=document.querySelector('.gf'); if(!fig) return;
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, pills=[...fig.querySelectorAll('.gf-pill')], btn=fig.querySelector('.vx-pause');
+  let gen=0, visible=false, paused=RM;
+  const wait=(ms,g)=>new Promise((res,rej)=>setTimeout(()=>g===gen?res():rej('stop'),ms));
+  const mark=st=>pills.forEach(p=>p.classList.toggle('on',p.dataset.s===st));
+  async function loop(g){
+    try{ while(true){
+      mark('old'); fig.classList.remove('is-new','marked'); await wait(3000,g);   /* a home made only of content */
+      mark('new'); fig.classList.add('is-new'); await wait(1300,g);
+      fig.classList.add('marked'); await wait(3600,g);                         /* the next session comes first */
+    } }catch(e){}
+  }
+  const go=()=>{ if(visible && !paused) loop(++gen); else gen++; };
+  btn.addEventListener('click',()=>{ paused=!paused; btn.setAttribute('aria-pressed',String(paused)); fig.classList.toggle('paused',paused); go(); });
+  if(RM){ btn.hidden=true; return; }
+  new IntersectionObserver(es=>es.forEach(e=>{ const v=e.isIntersecting; if(v!==visible){ visible=v; go(); } }),{threshold:.45}).observe(fig);
 })();
 </script>
 </body>

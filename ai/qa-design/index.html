@@ -1047,7 +1047,7 @@
 <header class="article-hero">
   <div class="col">
     <div class="hero-banner">
-    <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Note · AI in my process · 2026</span><span class="updated" data-i18n="ix.time">6 min read</span></div>
+    <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Note · AI in my process · 2026</span><span class="updated" data-i18n="ix.time">4 min read</span></div>
     <h1 data-i18n="hero.h1">I was about to become the bottleneck, so I built an AI skill to do my design QA</h1>
     <p class="dek" data-i18n="hero.dek">My team ships fast experiments with nine developers and one product designer: me. To keep quality without slowing anyone down, I built a Claude skill that reviews each build against the design, writes the fixes for the developer and opens the ticket. It was one of four champions out of 353 prototypes in Reclame AQUI’s company-wide AI challenge.</p>
     <p class="award"><svg class="tr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M8 20h8M9.5 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="n.award">One of 4 champions out of 353 prototypes · Company-wide AI challenge · Reclame AQUI · 2026</span></p>
@@ -1058,25 +1058,25 @@
 <article class="article-body">
   <div class="col">
     <h2 data-i18n="n.h.1">The tension: speed or quality</h2>
-    <p data-i18n="n.1.1">My team owns the largest share of Reclame AQUI’s consumer-facing product: the home page, complaint reading and most of what a shopper touches. It is also the biggest team in the company, with around nine developers and one product designer.</p>
-    <p data-i18n="n.1.2">We work with an experimentation method that links every experiment to a key result, a thesis and a hypothesis. Each developer takes a hypothesis, builds an experiment, ships it to production and switches it off quickly if it doesn’t work. Speed is the point. But it started producing a lot of noise. The ideas were often good, and the execution wasn’t. When people don’t understand what they’re supposed to do on a screen, the experiment doesn’t test the hypothesis; it tests the confusion. We were at risk of killing good ideas because of bad execution.</p>
-    <p data-i18n="n.1.3">So I started pushing a different question: what is the minimum quality an experiment needs to teach us anything? I brought examples of what wasn’t working, and the product trio agreed that I would review every experiment before it shipped.</p>
-    <p data-i18n="n.1.4">The tech lead raised the obvious problem straight away: with nine developers and my own work, I would become the bottleneck, which is the opposite of what fast experimentation is for. He was right. That became my project.</p>
+    <p data-i18n="n.1.1">My team owns most of Reclame AQUI&rsquo;s consumer product: the home page, complaint reading and most of what a shopper touches. It is the company&rsquo;s biggest team, with around nine developers and one product designer.</p>
+    <p data-i18n="n.1.2">We run fast experiments: each developer takes a hypothesis, ships an experiment and switches it off if it doesn&rsquo;t work. But the execution often let the idea down. When people don&rsquo;t understand a screen, the experiment tests the confusion, not the hypothesis, and we risked killing good ideas with bad execution.</p>
+    <p data-i18n="n.1.3">I asked what minimum quality an experiment needs to teach us anything, and the product trio agreed I would review every experiment before it shipped.</p>
+    <p data-i18n="n.1.4">The tech lead saw the problem straight away: with nine developers and my own work, I would become the bottleneck. He was right, and that became my project.</p>
 
-    <div class="chapter flip"><h2 data-i18n="n.h.2">The challenge: one employee, one project</h2></div>
-    <p data-i18n="n.2.1">At the same time, Reclame AQUI challenged its 500+ employees to each build one AI project around a real pain in their day-to-day, with mentoring sessions on how to scope a good project and guidance from information security on data access. Projects that touched company data had to follow security’s rules. Mine didn’t need any: the pain was in the design process itself.</p>
+    <div class="chapter"><h2 data-i18n="n.h.2">The challenge: one employee, one project</h2></div>
+    <p data-i18n="n.2.1">At the same time, Reclame AQUI challenged its 500+ employees to each build one AI project around a real pain in their work, with mentoring and information-security rules for projects that touched company data. Mine touched none: the pain was the design process itself.</p>
 
-    <div class="chapter"><h2 data-i18n="n.h.3">What I built</h2></div>
-    <p data-i18n="n.3.1"><code>qa-design</code>, a Claude skill that does the design QA I used to do by hand, and then the work that comes after it. The first version worked on day one: it compared the two links and wrote a report. Over the next three days it grew into the full loop, one question at a time. What if it also wrote the fixes? What if it opened the ticket too?</p>
-    <p data-i18n="n.3.2"><strong>What it knows.</strong> I gave it a library to reason with: our internal design practices, the rules of our experimentation method, our design system and tokens, the heuristics and hierarchy checks I ran manually, and reference books such as Marty Cagan’s work and Teresa Torres’s <em>Continuous Discovery Habits</em>. That’s what lets it judge whether something will work, not just whether it matches.</p>
+    <div class="chapter flip"><h2 data-i18n="n.h.3">What I built</h2></div>
+    <p data-i18n="n.3.1"><code>qa-design</code> is a Claude skill that does the design QA I used to do by hand, and the work that comes after it. On day one it compared two links and wrote a report; over the next three days it grew into the full loop: writing the fixes, then opening the ticket.</p>
+    <p data-i18n="n.3.2"><strong>What it knows.</strong> Our design practices, the rules of our experimentation method, the design system and tokens, the heuristics I used to check by hand, and references such as Marty Cagan and Teresa Torres&rsquo;s <em>Continuous Discovery Habits</em>. That lets it judge whether something will work, not just whether it matches.</p>
     <p data-i18n="n.3.3"><strong>What it receives.</strong> Two links: the Figma file and the staging build.</p>
     <p data-i18n="n.3.4"><strong>What it does.</strong></p>
     <ol class="steps">
       <li data-i18n="n.3.s1">Opens the staging build, reads the Figma file through the Figma MCP and compares them: spacing, type, color, position and token usage.</li>
       <li data-i18n="n.3.s2">Builds a <strong>visual report</strong> for the developer: the staging screenshot next to the original design, with each problem marked and an instruction for the fix.</li>
-      <li data-i18n="n.3.s3">Writes a <strong>fix file</strong>: a markdown file with every correction, ready for the developer to run in their own Claude or Cursor. They don’t have to read the report and fix things one by one; they run the file.</li>
-      <li data-i18n="n.3.s4">Keeps a <strong>design decisions</strong> section. When something can’t be resolved from the design alone, the skill asks me instead of guessing. I decide, drop it, or add the missing context. It also suggests improvements when it spots a decision that was never made.</li>
-      <li data-i18n="n.3.s5"><strong>Logs the work in Jira</strong>: it closes my design task, opens an adjustment task for the right developer, attaches the report and the fix file and tags them. The developer runs the fix and closes the task, so the whole loop is recorded.</li>
+      <li data-i18n="n.3.s3">Writes a <strong>fix file</strong>: a Markdown file with every correction that the developer runs in their own Claude or Cursor, instead of fixing items one by one.</li>
+      <li data-i18n="n.3.s4">Keeps a <strong>design decisions</strong> section: when something can&rsquo;t be resolved from the design alone, it asks me instead of guessing, and it flags decisions that were never made.</li>
+      <li data-i18n="n.3.s5"><strong>Logs it in Jira</strong>: closes my design task and opens an adjustment task for the right developer, with the report and the fix file attached.</li>
     </ol>
     <figure class="flow">
     <ol>
@@ -1089,15 +1089,15 @@
     </ol>
     <figcaption data-i18n="fl.cap">The qa-design loop, from two links to a closed task.</figcaption>
     </figure>
-    <div class="chapter flip"><h2 data-i18n="n.h.4">Getting it right</h2></div>
-    <p data-i18n="n.4.1">The first real run was on a developer’s experiment built from my Figma file. The skill found more than 30 inconsistencies: components rebuilt instead of reused, tokens off the design system, spacing and type that had drifted. Running the fix file resolved all of them in one go except one, and that one was a design decision that needed my call, not a fix.</p>
-    <p data-i18n="n.4.2">I then ran it on three or four more experiments, with two developers. Each time it caught at least ten issues on the first pass, and the fix file cleared them. The design-decisions section came from those rounds: the skill was most useful when it knew where its judgment ended and mine began.</p>
-    <p data-i18n="n.4.3">The fix file doesn’t skip people, either. The developer reviews it before applying, checks nothing breaks and pushes to staging, and I take one last look before production. So far, none of the fixes has broken anything.</p>
+    <div class="chapter"><h2 data-i18n="n.h.4">Getting it right</h2></div>
+    <p data-i18n="n.4.1">On the first real run, on an experiment built from my Figma file, it found more than 30 inconsistencies: rebuilt components, tokens off the design system, drifted spacing and type. The fix file resolved all of them except one, which was a design decision for me to make.</p>
+    <p data-i18n="n.4.2">On three or four more experiments with two developers, it caught at least ten issues on each first pass. The design-decisions section came from those rounds.</p>
+    <p data-i18n="n.4.3">The developer still reviews each fix before applying it, and I take a last look before production. So far, no fix has broken anything.</p>
 
-    <div class="chapter"><h2 data-i18n="n.h.5">What changed</h2></div>
-    <p data-i18n="n.5.1">The review every experiment had to pass stayed in place, without the queue the tech lead warned about. Developers no longer stop to send me a build and wait: the skill produces the report and the fix file, and the developer opens the task and resolves it. That removes two delays at once: the time a build waits for design, and the time a developer spends working out what to fix. Every review is also recorded in Jira, so the team can see how adjustments flow, not just guess.</p>
-    <p data-i18n="n.5.2">The bigger change was autonomy. The skill doesn’t have to run on my machine: any developer can run it on their own machine, against their own build, without asking me to run it. When the result was shared in the team channel, the developers’ reaction was exactly that: it unblocked them from waiting for design to decide whether a delivery needed changes.</p>
-    <p data-i18n="n.5.3">The project went to a jury with full documentation of the problem, how the skill works and how it was tested. The challenge received 353 prototypes. The jury approved 115, highlighted 15 and picked four champions, and <code>qa-design</code> was one of them, the only one built by a product designer.</p>
+    <div class="chapter flip"><h2 data-i18n="n.h.5">What changed</h2></div>
+    <p data-i18n="n.5.1">The review stayed, without the queue. Developers no longer send me a build and wait: the skill produces the report and the fix file, which removes two delays at once, the build waiting for design and the developer working out what to fix. Every review is logged in Jira.</p>
+    <p data-i18n="n.5.2">The bigger change was autonomy: any developer runs it on their own build, without asking me. That is what the team reacted to when the result was shared.</p>
+    <p data-i18n="n.5.3">The project went to a jury with full documentation. The challenge received 353 prototypes; the jury approved 115, highlighted 15 and picked four champions. <code>qa-design</code> was one of them, the only one built by a product designer.</p>
     <figure class="funnel-fig reveal">
 <svg class="funnel-svg" lang="en" viewBox="0 0 1200 760" role="img" aria-label="Funnel: 353 prototypes submitted, 115 approved by the jury, 15 highlighted, 4 champions. qa-design was the only one by a product designer." xmlns="http://www.w3.org/2000/svg">
 <rect width="1200" height="760" fill="var(--paper-2)"/>
@@ -1156,12 +1156,13 @@
       <p class="note" data-i18n="fn.src"><strong>Source:</strong> internal announcement of results. <code>qa-design</code> was the only champion built by a product designer.</p>
     </figure>
 
-    <div class="chapter flip"><h2 data-i18n="n.h.6">What’s next</h2></div>
-    <p data-i18n="n.6.1">After the result was shared in the company’s design channel, other designers asked how the skill works, because every team has the same problem. The plan now is to share it across the design team and turn it into part of how we run experiments, not a tool that belongs to one squad.</p>
-    <p data-i18n="n.6.2">It also connects to a question the whole company is still answering: what is the minimum viable quality for an experiment? With AI on both ends, the answer gets cheaper to reach. A designer can build a credible prototype quickly with Claude and Figma Make, and once a developer builds it, <code>qa-design</code> checks the delivery against that prototype side by side. AI speeds up making the design, and AI checks that what ships matches it, so moving fast stops costing us the quality an experiment needs.</p>
+    <div class="chapter"><h2 data-i18n="n.h.6">What’s next</h2></div>
+    <p data-i18n="n.6.1">After the result reached the company&rsquo;s design channel, other designers asked how it works. The plan is to share it across the design team as part of how we run experiments.</p>
+    <p data-i18n="n.6.2">It also helps with a question the company is still answering: the minimum viable quality of an experiment. A designer can prototype quickly with Claude and Figma Make, and <code>qa-design</code> checks the build against that prototype, so moving fast stops costing quality.</p>
 
-    <div class="chapter"><h2 data-i18n="n.h.7">What I learned</h2></div>
-    <p data-i18n="n.7.1">The interesting part wasn’t the comparison; tools can diff pixels. It was everything around it: writing my judgment down well enough for a model to apply it, deciding what the skill should never decide on its own, and making the output something a developer could act on in one step. Designing a tool for my own team turned out to be the same job as designing for anyone else: find where people lose time on something that isn’t the real work, and turn it into a decision they can make quickly.</p>
+    
+    <h3 class="card-h" data-i18n="n.h.7">What I learned</h3>
+    <p data-i18n="n.7.1">The comparison was the easy part; tools can diff pixels. The work was writing my judgment down well enough for a model to apply it, deciding what it should never decide alone, and making the output something a developer acts on in one step.</p>
   </div>
 </article>
 
@@ -1290,28 +1291,28 @@
         'modal.resume.sub':`Web page, also as PDF`,
         'modal.call.title':`Book a 30-min call`,
         'modal.call.sub':`Pick a time that works for you (ET)`,
-        'ix.time':`6 min read`,
+        'ix.time':`4 min read`,
         'hero.kicker':`Note · AI in my process · 2026`,
         'hero.h1':`I was about to become the bottleneck, so I built an AI skill to do my design QA`,
         'hero.dek':`My team ships fast experiments with nine developers and one product designer: me. To keep quality without slowing anyone down, I built a Claude skill that reviews each build against the design, writes the fixes for the developer and opens the ticket. It was one of four champions out of 353 prototypes in Reclame AQUI’s company-wide AI challenge.`,
         'n.award':`One of 4 champions out of 353 prototypes · Company-wide AI challenge · Reclame AQUI · 2026`,
         'n.h.1':`The tension: speed or quality`,
-        'n.1.1':`My team owns the largest share of Reclame AQUI’s consumer-facing product: the home page, complaint reading and most of what a shopper touches. It is also the biggest team in the company, with around nine developers and one product designer.`,
-        'n.1.2':`We work with an experimentation method that links every experiment to a key result, a thesis and a hypothesis. Each developer takes a hypothesis, builds an experiment, ships it to production and switches it off quickly if it doesn’t work. Speed is the point. But it started producing a lot of noise. The ideas were often good, and the execution wasn’t. When people don’t understand what they’re supposed to do on a screen, the experiment doesn’t test the hypothesis; it tests the confusion. We were at risk of killing good ideas because of bad execution.`,
-        'n.1.3':`So I started pushing a different question: what is the minimum quality an experiment needs to teach us anything? I brought examples of what wasn’t working, and the product trio agreed that I would review every experiment before it shipped.`,
-        'n.1.4':`The tech lead raised the obvious problem straight away: with nine developers and my own work, I would become the bottleneck, which is the opposite of what fast experimentation is for. He was right. That became my project.`,
+        'n.1.1':`My team owns most of Reclame AQUI&rsquo;s consumer product: the home page, complaint reading and most of what a shopper touches. It is the company&rsquo;s biggest team, with around nine developers and one product designer.`,
+        'n.1.2':`We run fast experiments: each developer takes a hypothesis, ships an experiment and switches it off if it doesn&rsquo;t work. But the execution often let the idea down. When people don&rsquo;t understand a screen, the experiment tests the confusion, not the hypothesis, and we risked killing good ideas with bad execution.`,
+        'n.1.3':`I asked what minimum quality an experiment needs to teach us anything, and the product trio agreed I would review every experiment before it shipped.`,
+        'n.1.4':`The tech lead saw the problem straight away: with nine developers and my own work, I would become the bottleneck. He was right, and that became my project.`,
         'n.h.2':`The challenge: one employee, one project`,
-        'n.2.1':`At the same time, Reclame AQUI challenged its 500+ employees to each build one AI project around a real pain in their day-to-day, with mentoring sessions on how to scope a good project and guidance from information security on data access. Projects that touched company data had to follow security’s rules. Mine didn’t need any: the pain was in the design process itself.`,
+        'n.2.1':`At the same time, Reclame AQUI challenged its 500+ employees to each build one AI project around a real pain in their work, with mentoring and information-security rules for projects that touched company data. Mine touched none: the pain was the design process itself.`,
         'n.h.3':`What I built`,
-        'n.3.1':`<code>qa-design</code>, a Claude skill that does the design QA I used to do by hand, and then the work that comes after it. The first version worked on day one: it compared the two links and wrote a report. Over the next three days it grew into the full loop, one question at a time. What if it also wrote the fixes? What if it opened the ticket too?`,
-        'n.3.2':`<strong>What it knows.</strong> I gave it a library to reason with: our internal design practices, the rules of our experimentation method, our design system and tokens, the heuristics and hierarchy checks I ran manually, and reference books such as Marty Cagan’s work and Teresa Torres’s <em>Continuous Discovery Habits</em>. That’s what lets it judge whether something will work, not just whether it matches.`,
+        'n.3.1':`<code>qa-design</code> is a Claude skill that does the design QA I used to do by hand, and the work that comes after it. On day one it compared two links and wrote a report; over the next three days it grew into the full loop: writing the fixes, then opening the ticket.`,
+        'n.3.2':`<strong>What it knows.</strong> Our design practices, the rules of our experimentation method, the design system and tokens, the heuristics I used to check by hand, and references such as Marty Cagan and Teresa Torres&rsquo;s <em>Continuous Discovery Habits</em>. That lets it judge whether something will work, not just whether it matches.`,
         'n.3.3':`<strong>What it receives.</strong> Two links: the Figma file and the staging build.`,
         'n.3.4':`<strong>What it does.</strong>`,
         'n.3.s1':`Opens the staging build, reads the Figma file through the Figma MCP and compares them: spacing, type, color, position and token usage.`,
         'n.3.s2':`Builds a <strong>visual report</strong> for the developer: the staging screenshot next to the original design, with each problem marked and an instruction for the fix.`,
-        'n.3.s3':`Writes a <strong>fix file</strong>: a markdown file with every correction, ready for the developer to run in their own Claude or Cursor. They don’t have to read the report and fix things one by one; they run the file.`,
-        'n.3.s4':`Keeps a <strong>design decisions</strong> section. When something can’t be resolved from the design alone, the skill asks me instead of guessing. I decide, drop it, or add the missing context. It also suggests improvements when it spots a decision that was never made.`,
-        'n.3.s5':`<strong>Logs the work in Jira</strong>: it closes my design task, opens an adjustment task for the right developer, attaches the report and the fix file and tags them. The developer runs the fix and closes the task, so the whole loop is recorded.`,
+        'n.3.s3':`Writes a <strong>fix file</strong>: a Markdown file with every correction that the developer runs in their own Claude or Cursor, instead of fixing items one by one.`,
+        'n.3.s4':`Keeps a <strong>design decisions</strong> section: when something can&rsquo;t be resolved from the design alone, it asks me instead of guessing, and it flags decisions that were never made.`,
+        'n.3.s5':`<strong>Logs it in Jira</strong>: closes my design task and opens an adjustment task for the right developer, with the report and the fix file attached.`,
         'fl.cap':`The qa-design loop, from two links to a closed task.`,
         'fl.1':`Figma + staging`,
         'fl.2':`qa-design compares`,
@@ -1320,18 +1321,18 @@
         'fl.5':`Jira task`,
         'fl.6':`Dev reviews, runs the fix and closes`,
         'n.h.4':`Getting it right`,
-        'n.4.1':`The first real run was on a developer’s experiment built from my Figma file. The skill found more than 30 inconsistencies: components rebuilt instead of reused, tokens off the design system, spacing and type that had drifted. Running the fix file resolved all of them in one go except one, and that one was a design decision that needed my call, not a fix.`,
-        'n.4.2':`I then ran it on three or four more experiments, with two developers. Each time it caught at least ten issues on the first pass, and the fix file cleared them. The design-decisions section came from those rounds: the skill was most useful when it knew where its judgment ended and mine began.`,
-        'n.4.3':`The fix file doesn’t skip people, either. The developer reviews it before applying, checks nothing breaks and pushes to staging, and I take one last look before production. So far, none of the fixes has broken anything.`,
+        'n.4.1':`On the first real run, on an experiment built from my Figma file, it found more than 30 inconsistencies: rebuilt components, tokens off the design system, drifted spacing and type. The fix file resolved all of them except one, which was a design decision for me to make.`,
+        'n.4.2':`On three or four more experiments with two developers, it caught at least ten issues on each first pass. The design-decisions section came from those rounds.`,
+        'n.4.3':`The developer still reviews each fix before applying it, and I take a last look before production. So far, no fix has broken anything.`,
         'n.h.5':`What changed`,
-        'n.5.1':`The review every experiment had to pass stayed in place, without the queue the tech lead warned about. Developers no longer stop to send me a build and wait: the skill produces the report and the fix file, and the developer opens the task and resolves it. That removes two delays at once: the time a build waits for design, and the time a developer spends working out what to fix. Every review is also recorded in Jira, so the team can see how adjustments flow, not just guess.`,
-        'n.5.2':`The bigger change was autonomy. The skill doesn’t have to run on my machine: any developer can run it on their own machine, against their own build, without asking me to run it. When the result was shared in the team channel, the developers’ reaction was exactly that: it unblocked them from waiting for design to decide whether a delivery needed changes.`,
-        'n.5.3':`The project went to a jury with full documentation of the problem, how the skill works and how it was tested. The challenge received 353 prototypes. The jury approved 115, highlighted 15 and picked four champions, and <code>qa-design</code> was one of them, the only one built by a product designer.`,
+        'n.5.1':`The review stayed, without the queue. Developers no longer send me a build and wait: the skill produces the report and the fix file, which removes two delays at once, the build waiting for design and the developer working out what to fix. Every review is logged in Jira.`,
+        'n.5.2':`The bigger change was autonomy: any developer runs it on their own build, without asking me. That is what the team reacted to when the result was shared.`,
+        'n.5.3':`The project went to a jury with full documentation. The challenge received 353 prototypes; the jury approved 115, highlighted 15 and picked four champions. <code>qa-design</code> was one of them, the only one built by a product designer.`,
         'n.h.6':`What’s next`,
-        'n.6.1':`After the result was shared in the company’s design channel, other designers asked how the skill works, because every team has the same problem. The plan now is to share it across the design team and turn it into part of how we run experiments, not a tool that belongs to one squad.`,
-        'n.6.2':`It also connects to a question the whole company is still answering: what is the minimum viable quality for an experiment? With AI on both ends, the answer gets cheaper to reach. A designer can build a credible prototype quickly with Claude and Figma Make, and once a developer builds it, <code>qa-design</code> checks the delivery against that prototype side by side. AI speeds up making the design, and AI checks that what ships matches it, so moving fast stops costing us the quality an experiment needs.`,
+        'n.6.1':`After the result reached the company&rsquo;s design channel, other designers asked how it works. The plan is to share it across the design team as part of how we run experiments.`,
+        'n.6.2':`It also helps with a question the company is still answering: the minimum viable quality of an experiment. A designer can prototype quickly with Claude and Figma Make, and <code>qa-design</code> checks the build against that prototype, so moving fast stops costing quality.`,
         'n.h.7':`What I learned`,
-        'n.7.1':`The interesting part wasn’t the comparison; tools can diff pixels. It was everything around it: writing my judgment down well enough for a model to apply it, deciding what the skill should never decide on its own, and making the output something a developer could act on in one step. Designing a tool for my own team turned out to be the same job as designing for anyone else: find where people lose time on something that isn’t the real work, and turn it into a decision they can make quickly.`,
+        'n.7.1':`The comparison was the easy part; tools can diff pixels. The work was writing my judgment down well enough for a model to apply it, deciding what it should never decide alone, and making the output something a developer acts on in one step.`,
         'n.back':`How I work with AI`,
         'close.p':`How the skill’s library is put together, what it is never allowed to decide and how a team could adopt it: all of it is a 30-minute call away.`,
         'fn.k':`Company-wide AI challenge · 2026`,
@@ -1369,28 +1370,28 @@
         'modal.resume.sub':`Página web, também em PDF`,
         'modal.call.title':`Agendar uma call de 30 min`,
         'modal.call.sub':`Escolha um horário (ET)`,
-        'ix.time':`6 min de leitura`,
+        'ix.time':`4 min de leitura`,
         'hero.kicker':`Nota · IA no meu processo · 2026`,
         'hero.h1':`Eu estava prestes a virar o gargalo, então criei uma skill de IA para fazer meu design QA`,
         'hero.dek':`Meu time lança experimentos rápidos com nove desenvolvedores e um product designer: eu. Para manter a qualidade sem travar ninguém, criei uma skill no Claude que revisa cada build contra o design, escreve as correções para o dev e abre o ticket. Ela foi uma das quatro campeãs, entre 353 protótipos, do desafio de IA do Reclame AQUI.`,
         'n.award':`Um dos 4 campeões entre 353 protótipos · Desafio de IA da empresa · Reclame AQUI · 2026`,
         'n.h.1':`A tensão: velocidade ou qualidade`,
-        'n.1.1':`Meu time cuida da maior parte do produto B2C do Reclame AQUI: a home, a leitura de reclamações e quase tudo o que o consumidor toca. É também o maior time da empresa, com cerca de nove desenvolvedores e um product designer.`,
-        'n.1.2':`Trabalhamos com um método de experimentação que liga cada experimento a um resultado-chave, uma tese e uma hipótese. Cada dev pega uma hipótese, cria um experimento, solta em produção e desliga rápido se não funcionar. A velocidade é o ponto. Mas isso começou a gerar muito ruído. As ideias muitas vezes eram boas, e a execução não. Quando a pessoa não entende o que precisa fazer na tela, o experimento não testa a hipótese; testa a confusão. A gente corria o risco de matar ideias boas por causa de execução ruim.`,
-        'n.1.3':`Então comecei a levantar outra pergunta: qual é a qualidade mínima que um experimento precisa ter para ensinar alguma coisa? Levei exemplos do que não estava funcionando, e o trio de produto concordou que eu validaria todos os experimentos antes de irem para produção.`,
-        'n.1.4':`O tech lead apontou o problema óbvio na hora: com nove devs e o meu próprio trabalho, eu viraria o gargalo, o contrário do que a experimentação rápida propõe. Ele tinha razão. Isso virou o meu projeto.`,
+        'n.1.1':`Meu time cuida da maior parte do produto B2C do Reclame AQUI: a home, a leitura de reclamações e quase tudo o que o consumidor toca. É o maior time da empresa, com cerca de nove desenvolvedores e um product designer.`,
+        'n.1.2':`Rodamos experimentos rápidos: cada dev pega uma hipótese, solta um experimento e desliga se não funcionar. Mas a execução muitas vezes atrapalhava a ideia. Quando a pessoa não entende a tela, o experimento testa a confusão, não a hipótese, e corríamos o risco de matar ideias boas por execução ruim.`,
+        'n.1.3':`Levantei a pergunta de qual qualidade mínima um experimento precisa para ensinar alguma coisa, e o trio de produto concordou que eu validaria todos os experimentos antes de irem ao ar.`,
+        'n.1.4':`O tech lead viu o problema na hora: com nove devs e o meu próprio trabalho, eu viraria o gargalo. Ele tinha razão, e isso virou o meu projeto.`,
         'n.h.2':`O desafio: um funcionário, um projeto`,
-        'n.2.1':`Na mesma época, o Reclame AQUI desafiou seus mais de 500 funcionários a criar, cada um, um projeto de IA em cima de uma dor real do dia a dia, com sessões de mentoria sobre como escolher um bom projeto e orientação da segurança da informação sobre acesso a dados. Projetos que mexiam com dados da empresa precisavam seguir as regras da segurança. O meu não precisava de nenhum: a dor estava no próprio processo de design.`,
+        'n.2.1':`Na mesma época, o Reclame AQUI desafiou seus mais de 500 funcionários a criar, cada um, um projeto de IA em cima de uma dor real do trabalho, com mentoria e regras da segurança da informação para projetos que mexessem com dados da empresa. O meu não mexia em nenhum: a dor era o próprio processo de design.`,
         'n.h.3':`O que eu construí`,
-        'n.3.1':`A <code>qa-design</code>, uma skill no Claude que faz o design QA que eu fazia na mão, e o trabalho que vem depois dele. A primeira versão funcionou no primeiro dia: comparava os dois links e gerava um relatório. Nos três dias seguintes ela virou o ciclo completo, uma pergunta de cada vez. E se ela também escrevesse as correções? E se já abrisse o ticket?`,
-        'n.3.2':`<strong>O que ela sabe.</strong> Dei a ela uma biblioteca para raciocinar: nossas práticas internas de design, as regras do nosso método de experimentação, o design system e os tokens, as heurísticas e checagens de hierarquia que eu fazia manualmente, e livros de referência como os do Marty Cagan e o <em>Continuous Discovery Habits</em>, da Teresa Torres. É isso que permite que ela julgue se algo vai funcionar, e não só se está igual.`,
+        'n.3.1':`A <code>qa-design</code> é uma skill no Claude que faz o design QA que eu fazia na mão, e o trabalho que vem depois. No primeiro dia ela comparava dois links e gerava um relatório; nos três dias seguintes virou o ciclo completo: escrever as correções e depois abrir o ticket.`,
+        'n.3.2':`<strong>O que ela sabe.</strong> Nossas práticas de design, as regras do método de experimentação, o design system e os tokens, as heurísticas que eu checava na mão, e referências como Marty Cagan e o <em>Continuous Discovery Habits</em>, da Teresa Torres. É isso que permite julgar se algo vai funcionar, e não só se está igual.`,
         'n.3.3':`<strong>O que ela recebe.</strong> Dois links: o arquivo do Figma e o build de staging.`,
         'n.3.4':`<strong>O que ela faz.</strong>`,
         'n.3.s1':`Abre o staging, lê o Figma pelo MCP do Figma e compara os dois: espaçamento, tipografia, cor, posição e uso de tokens.`,
         'n.3.s2':`Monta um <strong>relatório visual</strong> para o dev: o print do staging ao lado do design original, com cada problema marcado e a instrução da correção.`,
-        'n.3.s3':`Escreve um <strong>arquivo de correção</strong>: um markdown com todos os ajustes, pronto para o dev rodar no Claude ou no Cursor dele. Ele não precisa ler o relatório e corrigir um por um; ele roda o arquivo.`,
-        'n.3.s4':`Mantém uma seção de <strong>decisões de design</strong>. Quando algo não dá para resolver só pelo design, a skill me pergunta em vez de chutar. Eu decido, descarto ou acrescento o contexto que faltou. Ela também sugere melhorias quando encontra uma decisão que nunca foi tomada.`,
-        'n.3.s5':`<strong>Registra tudo no Jira</strong>: fecha a minha tarefa de design, abre a tarefa de ajuste para o dev certo, anexa o relatório e o arquivo de correção e marca o responsável. O dev roda a correção e fecha a tarefa, então o ciclo inteiro fica registrado.`,
+        'n.3.s3':`Escreve um <strong>arquivo de correção</strong>: um markdown com todos os ajustes, que o dev roda no Claude ou no Cursor dele em vez de corrigir um por um.`,
+        'n.3.s4':`Mantém uma seção de <strong>decisões de design</strong>: quando algo não dá para resolver só pelo design, ela me pergunta em vez de chutar, e aponta decisões que nunca foram tomadas.`,
+        'n.3.s5':`<strong>Registra no Jira</strong>: fecha a minha tarefa de design e abre a tarefa de ajuste para o dev certo, com o relatório e o arquivo de correção anexados.`,
         'fl.cap':`O ciclo da qa-design, de dois links a uma task fechada.`,
         'fl.1':`Figma + staging`,
         'fl.2':`A qa-design compara`,
@@ -1399,18 +1400,18 @@
         'fl.5':`Task no Jira`,
         'fl.6':`O dev revisa, roda a correção e fecha`,
         'n.h.4':`Chegando no modelo certo`,
-        'n.4.1':`O primeiro teste real foi no experimento de um dev, construído a partir do meu Figma. A skill encontrou mais de 30 inconsistências: componentes refeitos em vez de reaproveitados, tokens fora do design system, espaçamento e tipografia que tinham escorregado. Rodar o arquivo de correção resolveu todas de uma vez, menos uma, e essa era uma decisão de design que precisava de mim, não de um ajuste.`,
-        'n.4.2':`Depois rodei em mais três ou quatro experimentos, com dois devs. Em todos ela pegou pelo menos dez problemas logo na primeira passada, e o arquivo de correção resolveu. A seção de decisões de design nasceu desses testes: a skill era mais útil quando sabia onde terminava o julgamento dela e começava o meu.`,
-        'n.4.3':`O arquivo de correção também não pula ninguém. O dev revisa antes de aplicar, confere se nada quebra e sobe em staging, e eu dou uma última olhada antes de ir para produção. Até agora, nenhuma correção quebrou nada.`,
+        'n.4.1':`No primeiro teste real, num experimento feito a partir do meu Figma, ela encontrou mais de 30 inconsistências: componentes refeitos, tokens fora do design system, espaçamento e tipografia escorregando. O arquivo de correção resolveu todas, menos uma, que era uma decisão de design minha.`,
+        'n.4.2':`Em mais três ou quatro experimentos, com dois devs, ela pegou pelo menos dez problemas em cada primeira passada. A seção de decisões de design nasceu desses testes.`,
+        'n.4.3':`O dev continua revisando cada correção antes de aplicar, e eu dou uma última olhada antes de produção. Até agora, nenhuma correção quebrou nada.`,
         'n.h.5':`O que mudou`,
-        'n.5.1':`A revisão que todo experimento precisava passar continuou existindo, sem a fila que o tech lead previu. O dev não precisa mais parar, me mandar o build e esperar: a skill gera o relatório e o arquivo de correção, e o dev abre a task e resolve. Isso tira duas esperas de uma vez: o tempo que o build fica parado esperando o design, e o tempo que o dev gasta tentando entender o que corrigir. Cada revisão também fica registrada no Jira, então o time enxerga como os ajustes andam, em vez de supor.`,
-        'n.5.2':`A maior mudança foi autonomia. A skill não precisa rodar na minha máquina: qualquer dev roda na própria máquina, contra o próprio build, sem precisar me pedir. Quando o resultado foi compartilhado no canal do time, a reação dos devs foi exatamente essa: ela destravou o time de ficar esperando o design decidir se uma entrega precisava de ajuste.`,
-        'n.5.3':`O projeto foi para uma banca de jurados com a documentação completa da dor, de como a skill funciona e de como foi testada. O desafio recebeu 353 protótipos. A banca aprovou 115, destacou 15 e escolheu quatro campeões, e a <code>qa-design</code> foi um deles, a única feita por um product designer.`,
+        'n.5.1':`A revisão continuou, sem a fila. O dev não precisa mais me mandar o build e esperar: a skill gera o relatório e o arquivo de correção, o que tira duas esperas de uma vez, o build parado esperando o design e o dev tentando entender o que corrigir. Cada revisão fica registrada no Jira.`,
+        'n.5.2':`A maior mudança foi autonomia: qualquer dev roda no próprio build, sem me pedir. Foi a isso que o time reagiu quando o resultado foi compartilhado.`,
+        'n.5.3':`O projeto foi para uma banca com a documentação completa. O desafio recebeu 353 protótipos; a banca aprovou 115, destacou 15 e escolheu quatro campeões. A <code>qa-design</code> foi um deles, a única feita por um product designer.`,
         'n.h.6':`Próximos passos`,
-        'n.6.1':`Depois que o resultado saiu no canal de design da empresa, outros designers vieram perguntar como a skill funciona, porque todo time tem o mesmo problema. O plano agora é compartilhá-la com o time de design e transformá-la em parte de como rodamos experimentos, e não numa ferramenta de um squad só.`,
-        'n.6.2':`Ela também conversa com uma pergunta que a empresa inteira ainda está respondendo: qual é a qualidade mínima viável de um experimento? Com IA nas duas pontas, chegar nessa resposta fica mais barato. O designer cria um protótipo crível rápido com o Claude e o Figma Make, e quando o dev constrói, a <code>qa-design</code> compara a entrega com esse protótipo lado a lado. A IA acelera a criação do design, e a IA confere se o que vai ao ar bate com ele, então andar rápido deixa de custar a qualidade que um experimento precisa.`,
+        'n.6.1':`Depois que o resultado chegou ao canal de design da empresa, outros designers perguntaram como funciona. O plano é compartilhar com o time de design como parte de como rodamos experimentos.`,
+        'n.6.2':`Ela também ajuda numa pergunta que a empresa ainda está respondendo: a qualidade mínima viável de um experimento. O designer prototipa rápido com o Claude e o Figma Make, e a <code>qa-design</code> confere o build contra esse protótipo, então andar rápido deixa de custar qualidade.`,
         'n.h.7':`O que eu aprendi`,
-        'n.7.1':`A parte interessante não foi a comparação; ferramentas conseguem comparar pixels. Foi todo o resto: escrever o meu julgamento bem o bastante para um modelo aplicar, decidir o que a skill nunca deve decidir sozinha, e transformar o resultado em algo que o dev resolve em um passo. Desenhar uma ferramenta para o meu próprio time acabou sendo o mesmo trabalho de desenhar para qualquer outra pessoa: achar onde as pessoas perdem tempo com algo que não é o trabalho de verdade, e transformar isso numa decisão rápida.`,
+        'n.7.1':`A comparação era a parte fácil; ferramentas comparam pixels. O trabalho foi escrever o meu julgamento bem o bastante para um modelo aplicar, decidir o que ela nunca deve decidir sozinha, e fazer do resultado algo que o dev resolve em um passo.`,
         'n.back':`Como eu trabalho com IA`,
         'close.p':`Como a biblioteca da skill é montada, o que ela nunca pode decidir sozinha e como um time poderia adotá-la: tudo isso cabe numa conversa de 30 minutos.`,
         'fn.k':`Desafio de IA da empresa · 2026`,

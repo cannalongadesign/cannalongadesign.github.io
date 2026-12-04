@@ -947,7 +947,7 @@
 .hero-banner{position:relative; overflow:hidden; border-radius:18px; background:#14140f; color:#f7f6f1;
   min-height:clamp(340px,30vw,440px); padding:clamp(28px,4.4vw,56px); display:flex; flex-direction:column; justify-content:center;
   margin-bottom:var(--sp-6);}
-.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/hero-compass.jpg) right center / cover no-repeat;}
+.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v37/hero-compass.jpg) right center / cover no-repeat;}
 .hero-banner > *{position:relative; z-index:1;}
 .hero-banner .kicker{background:transparent; color:rgba(247,246,241,.72); padding:0; border-radius:0; margin-bottom:0;
   font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
@@ -978,6 +978,46 @@
 .article-body{padding-top:0 !important;}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
+<style>
+/* v37: the product inside the cover, so every case opens on a high-fidelity screen */
+.hero-banner{display:grid !important; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); align-items:center; column-gap:clamp(20px,3vw,44px);}
+.hb-text{min-width:0;}
+.article-hero .hero-banner .hb-text h1{font-size:clamp(36px,3.5vw,50px); max-width:none;}
+.hb-shot{margin:0; display:flex; justify-content:center; align-items:center; min-width:0;}
+.hb-shot img{display:block; width:auto; height:auto; max-width:100%; max-height:clamp(250px,28vw,380px); filter:drop-shadow(0 18px 36px rgba(0,0,0,.45));}
+@media (max-width:700px){
+  .hero-banner{grid-template-columns:1fr; row-gap:22px;}
+  .article-hero .hero-banner .hb-text h1{font-size:clamp(30px,8.4vw,38px);}
+  .hb-shot img{max-height:230px;}
+}
+@media print{ .hb-shot{display:none;} }
+</style>
+<style>
+/* v37 round 2: a drawn monitor (crisp at any density) holding the flat product screen */
+.hb-monitor{flex-direction:column; align-items:stretch; width:100%; max-width:440px; margin-inline:auto;}
+.mon{background:#0b0b0a; border-radius:12px; padding:9px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.09), 0 0 0 1px #2b2b28, 0 30px 60px -14px rgba(0,0,0,.7);}
+.mon-screen{position:relative; aspect-ratio:16/10; border-radius:4px; overflow:hidden; background:#fff;}
+.hb-monitor .mon-screen img{display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:top center; filter:none;}
+.mon-screen::after{content:''; position:absolute; inset:0; background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%); pointer-events:none;}
+.mon-neck{width:17%; height:clamp(28px,3.4vw,44px); margin:0 auto; background:linear-gradient(90deg,#6f6f6b 0%,#b9b9b5 20%,#e4e4e1 50%,#b4b4b0 80%,#6c6c68 100%); clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);}
+.mon-foot{width:40%; height:7px; margin:0 auto; border-radius:2px 2px 6px 6px; background:linear-gradient(90deg,#80807c,#e2e2df 50%,#80807c); box-shadow:0 12px 20px -6px rgba(0,0,0,.65);}
+@media (max-width:700px){ .hb-monitor{max-width:300px;} .mon{padding:6px; border-radius:9px;} }
+/* section panels: the light sits in a different place on each one, never louder than the heading */
+.chapter.pv2::before{transform:scaleY(-1);}
+.chapter.pv1::before,.chapter.pv3::before,.chapter.pv4::before{transform:none;}
+.chapter.pv3::before{transform:scale(1.7); transform-origin:100% 0%; opacity:.85;}
+.chapter.pv4::before{transform:scaleY(-1) scale(1.6); transform-origin:100% 50%; opacity:.85;}
+.chapter.pv5::before{transform:scale(1.25); transform-origin:100% 50%; opacity:.7;}
+/* phones: no second bar; a back-to-top button instead */
+.where,.where-list{display:none !important;}
+.to-top{display:none;}
+@media (max-width:700px){
+  .to-top{display:grid; place-items:center; position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:96; width:48px; height:48px; border-radius:50%; border:0; background:#14140f; color:#f7f6f1; box-shadow:0 0 0 1px rgba(247,246,241,.18), 0 10px 24px rgba(20,20,15,.3); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s ease, transform .25s ease; cursor:pointer;}
+  .to-top.on{opacity:1; transform:none; pointer-events:auto;}
+  .to-top:focus-visible{outline:3px solid #d9f24b; outline-offset:3px;}
+}
+@media (prefers-reduced-motion:reduce){ .to-top{transition:none;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1003,9 +1043,12 @@
 <header class="article-hero">
   <div class="col">
     <div class="hero-banner">
+    <div class="hb-text">
     <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Design Systems · Enterprise platform</span></div>
     <h1 data-i18n="hero.h1">Compass: from one-off screens to a system three teams could build on</h1>
     <p class="dek" data-i18n="hero.dek">Before Compass, every screen at Kruzer was rebuilt from zero and nothing quite agreed with anything else. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.</p>
+    </div>
+    <figure class="hb-shot hb-monitor"><div class="mon"><div class="mon-screen"><img src="/assets/v37/screen-compass.webp" width="1600" height="1000" alt="Compass documentation: the color page with the blue scale and contrast ratings" fetchpriority="high" decoding="async"></div></div><div class="mon-neck" aria-hidden="true"></div><div class="mon-foot" aria-hidden="true"></div></figure>
     </div>
     <div class="meta-row">
       <div class="meta-item"><div class="k" data-i18n="meta.role">Role</div><div class="v" data-i18n="meta.v.role">Senior Product Designer</div></div>
@@ -1020,7 +1063,7 @@
 <article class="article-body">
   <div class="case-intro">
   <div class="index reveal">
-    <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">7 min read</span></span>
+    <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">5 min read</span></span>
     <ol>
       <li><a href="#s01" data-i18n="c.ix.1">Why it was hard</a></li>
       <li><a href="#s02" data-i18n="c.ix.2">Decision: only the semantic layer ships</a></li>
@@ -1044,24 +1087,24 @@
   </div>
 
   <div class="col reveal">
-    <p class="lead" data-i18n="c.lead">Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop’s fulfillment operation. It started as a way to stop rebuilding the same status pill for the third time, and ended up as the layer that let three products stay coherent while the platform scaled to 80+ stores.</p>
+    <p class="lead" data-i18n="c.lead">Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop&rsquo;s fulfillment. It started as a way to stop rebuilding the same status pill, and became the layer that kept three products coherent while the platform scaled to 80+ stores.</p>
 
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="c.ix.1">Why it was hard</span></span>
-    <div class="chapter"><div class="ck" data-i18n="c.ix.1">Why it was hard</div><h2 data-i18n="c.h2.before">Before: everything took longer than it should</h2></div>
-    <p data-i18n="c.before.p1">There was no shared foundation. Every new screen started from an empty frame, so the same components were redrawn over and over with small differences nobody had decided on: the primary button was one shade of blue in the queue and another in the order detail. Design took longer because nothing could be reused, engineering took longer because every handoff described a slightly new component, and review cycles took longer because most comments were about inconsistencies, not whether the solution was right.</p>
-    <p data-i18n="c.before.p2">No one funds tidiness, so the pointer I argued for was delivery speed: how long a change takes to get from decision to production, across three products on the same platform. That framing can be proven wrong (if cycle time didn&rsquo;t move, Compass was an expensive preference), and tying it to a number engineering already tracked meant I was accountable to their measurement, not my own.</p>
-    <p data-i18n="c.before.p3">A design system that designers love and engineers route around is a failed one, so the founding conversation was with the people who would consume it: who owns a component once it exists, what a handoff needs to contain to stop being re-negotiated, and who is allowed to say no to a new variant. Settling those before the library had anything in it was the only moment that conversation was cheap.</p>
+    <div class="chapter pv1"><div class="ck" data-i18n="c.ix.1">Why it was hard</div><h2 data-i18n="c.h2.before">Before: everything took longer than it should</h2></div>
+    <p data-i18n="c.before.p1">There was no shared foundation. Every screen started from an empty frame, so the same components were redrawn with small differences nobody had decided on: the primary button was one blue in the queue and another in the order detail. Design, handoffs and reviews all took longer, and most review comments were about inconsistencies instead of whether the solution was right.</p>
+    <p data-i18n="c.before.p2">No one funds tidiness, so I argued for delivery speed: how long a change takes from decision to production. It can be proven wrong, and tying it to a number engineering already tracked made me accountable to their measurement, not my own.</p>
+    <p data-i18n="c.before.p3">A system designers love and engineers route around has failed, so the first conversation was with the people who would use it: who owns a component, what a handoff must contain, and who can say no to a new variant.</p>
     <p class="takeaway" data-i18n="c.tk.pointer">&ldquo;Consistency&rdquo; is not a business case. Delivery speed is, and it can be proven wrong.</p>
+
   </div>
 
   <div class="col reveal">
     <span class="stage-label same" id="s02"><b>02</b> &middot; <span data-i18n="c.ix.2">Decision: only the semantic layer ships</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="c.d1.title">Only the semantic layer is allowed in a design file</h2></div><div class="decision">
+    <div class="chapter flip pv3"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="c.d1.title">Only the semantic layer is allowed in a design file</h2></div><div class="decision">
       
       <div class="decision-body">
-        <div class="decision-row"><span class="dk" data-i18n="c.dk.problem">Problem</span><p class="dv" data-i18n="c.d1.problem">Naming tokens after what they look like (<em>blue-500</em>) tells you nothing about when to use them. People guess, and the guessing is where inconsistency comes back in.</p></div>
+        <div class="decision-row"><span class="dk dk-not" data-i18n="c.dk.not">Not chosen</span><p class="dv" data-i18n="c.d1.problem">Naming tokens after what they look like (<em>blue-500</em>) tells you nothing about when to use them. People guess, and the guessing is where inconsistency comes back in.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="c.dk.decision">Decision</span><p class="dv" data-i18n="c.d1.decision">Split three layers. Primitive: raw values like <em>blue-500</em>, <em>space-4</em>, referenced but never designed with directly. Semantic: what a value means (<em>action-primary</em>, <em>status-success</em>), the only layer a designer or engineer touches. Component: rare, purpose-built overrides.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="c.dk.why">Why</span><p class="dv" data-i18n="c.d1.why">Asking &ldquo;what breaks if we rebrand, or add dark mode&rdquo; early is what forced the token layer to exist before the components. A system that can&rsquo;t survive a color change was never a system.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="c.dk.result">Result</span><p class="dv" data-i18n="c.d1.result">Changing the meaning of &ldquo;success&rdquo; across three products became one edit. Adding a density mode became a token set. A new designer can read a file and understand why a color is there.</p></div>
       </div>
     </div>
@@ -1069,21 +1112,26 @@
 
   <div class="col reveal">
     <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="c.ix.3">Decision: governance is part of the deliverable</span></span>
-    <div class="chapter"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="c.d2.title">Ship governance together with the library</h2></div><div class="decision">
+    <div class="chapter pv2"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="c.d2.title">Ship governance together with the library</h2></div><div class="decision">
       
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="c.dk.problem">Problem</span><p class="dv" data-i18n="c.d2.problem">The part teams skip is the part that decides whether the system is alive in a year. A component nobody owns rots; a library with no rule against &ldquo;just one more variant&rdquo; drifts back into a folder.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="c.dk.decision">Decision</span><p class="dv" data-i18n="c.d2.decision">Ship rules with the files, not after them: a new component has to prove it appears in at least two products, a change to a semantic token goes through review because it moves everything downstream, and anything deprecated gets a removal date instead of sitting there forever. Documentation counts as part of the component: a &ldquo;use this when&rdquo; that doesn&rsquo;t exist is a component that will be misused.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="c.dk.why">Why</span><p class="dv" data-i18n="c.d2.why">I asked engineers what they were actually missing when a spec arrived, and the answers shaped the documentation more than any design-system article did.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="c.dk.result">Result</span><p class="dv" data-i18n="c.d2.result">Componentization is where the rules stop being a document and start being enforced. A button is one component with variants for hierarchy, size, state and icon, spaced by token, not by hand: an engineer opening it receives a rule.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="c.dk.decision">Decision</span><p class="dv" data-i18n="c.d2.decision">Ship rules with the files: a new component must prove it appears in at least two products, a change to a semantic token goes through review, and anything deprecated gets a removal date. A missing &ldquo;use this when&rdquo; counts as a missing part of the component.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="c.dk.ev">Evidence</span><p class="dv" data-i18n="c.d2.why">I asked engineers what they were missing when a spec arrived, and their answers shaped the documentation.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="c.dk.result">Result</span><p class="dv" data-i18n="c.d2.result">The rules became components: a button is one component with variants for hierarchy, size, state and icon, spaced by token, so an engineer opening it receives a rule.</p></div>
       </div>
     </div>
   </div>
 
+  <figure class="shot reveal">
+    <div class="frame"><img decoding="async" src="/assets/compass-variants.webp" alt="Compass buttons: primary and secondary buttons with their states and icon-only variants, all from one component" loading="lazy" width="1200" height="681"></div>
+    <figcaption class="caption" data-i18n="c.fig.variants">The button as one component: hierarchy, state and icon as variants, spaced by token.</figcaption>
+  </figure>
+
   <div class="col reveal">
     <span class="stage-label" id="s04"><b>04</b> &middot; <span data-i18n="c.ix.4">What shipped</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="c.ix.4">What shipped</div><h2 data-i18n="c.h2.job">The user here is the team, and the job is confidence</h2></div>
-    <p data-i18n="c.job.p1">Compass has no end user. Its users are designers and engineers, and what they need from it is the ability to make a decision once and not argue it again. Framed that way, the measure of success stops being how many components exist and becomes how few decisions each screen requires.</p>
+    <div class="chapter flip pv5"><div class="ck" data-i18n="c.ix.4">What shipped</div><h2 data-i18n="c.h2.job">The user here is the team, and the job is confidence</h2></div>
+    <p data-i18n="c.job.p1">Compass has no end user. Its users are designers and engineers, and what they need is to make a decision once and not argue it again. Success is how few decisions each screen requires, not how many components exist.</p>
   </div>
 
   <div class="dsp reveal" id="dsp">
@@ -1144,21 +1192,21 @@
 
   
   <div class="col reveal">
-    <p data-i18n="c.build.p1">The component engineering questioned hardest was the data table. These products carry huge volumes of data, so advanced filters and user-customizable columns were a constant challenge, and the first versions didn&rsquo;t serve every product. Getting to the right model took benchmarking against mature data-heavy products and testing several component variants until one worked for all three.</p>
-    <p data-i18n="c.build.p3">Composition is where the atom-and-molecule distinction stops being vocabulary. A select is not one component; it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting the composition right is what made a new select variant cost minutes instead of an afternoon.</p>
+    <p data-i18n="c.build.p1">The data table was the component engineering questioned hardest: huge volumes, advanced filters and customizable columns. It took benchmarking mature data-heavy products and several variants until one worked for all three products.</p>
+    <p data-i18n="c.build.p3">A select is not one component: it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting that composition right made a new variant cost minutes instead of an afternoon.</p>
   </div>
 
   <figure class="shot wide reveal">
     <div class="frame" tabindex="0" role="region" aria-labelledby="cap-molecules"><img decoding="async" src="/assets/compass-molecules.webp" alt="The Compass select documentation: multi-select variants composed from field, label, tooltip, chips, list and error state" loading="lazy" width="1200" height="561"></div>
-    <figcaption class="caption" id="cap-molecules" data-i18n="c.fig.molecules">Molecules: the select composed from smaller pieces: field, label, tooltip, chip, list, error. Composing instead of redrawing is what makes a new variant cost minutes.</figcaption>
+    <figcaption class="caption" id="cap-molecules" data-i18n="c.fig.molecules">Molecules: the select composed from field, label, tooltip, chip, list and error.</figcaption>
     <span class="hint" data-i18n="c.hint">Drag to see the whole page</span>
   </figure>
 
   <div class="col reveal">
     <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="c.ix.5">Impact</span></span>
-    <div class="chapter"><div class="ck" data-i18n="c.ix.5">Impact</div><h2 data-i18n="c.h2.results">What it changed</h2></div>
-    <p data-i18n="c.test.p2">There’s no usability test for a design system, and no funnel: the evidence came from three places instead. The audit gave a hard before: around twenty blues, seven paddings and four button heights live in production, counted rather than estimated. Pick &amp; Pack was the first consumer, proving the system against a real product before anyone else adopted it. And Jira, which the team already used to track demand, gave the after: the same class of work, measured before and after adoption. A metric I invent to prove my own project is worth roughly nothing in a review; a metric engineering already trusts is much harder to wave away.</p>
-    <p data-i18n="c.results.p">The clearest signal came from the tracker: once teams were building from Compass instead of from scratch, Jira throughput on design demands rose by about 40%, and review comments shifted from spacing and color to whether the flow was right. What that number can’t prove, and I’d say so before anyone asked: ticket throughput is confounded (the team also grew and the sprint cadence changed once), so the 40% is the delta engineering leads read from their own board over the same class of work, the best number available, not a controlled one. The review-comment shift is the softer signal, and honestly the one I trust more, because nobody can game what a colleague chooses to argue about.</p>
+    <div class="chapter pv4"><div class="ck" data-i18n="c.ix.5">Impact</div><h2 data-i18n="c.h2.results">What it changed</h2></div>
+    <p data-i18n="c.test.p2">A design system has no funnel, so the evidence came from three places. The audit gave the before: around twenty blues, seven paddings and four button heights live in production, counted, not estimated. Pick &amp; Pack was the first consumer, proving it on a real product. And Jira, which the team already used, gave the after on the same class of work.</p>
+    <p data-i18n="c.results.p">Once teams built from Compass, Jira throughput on design demands rose by about 40%, and review comments moved from spacing and color to whether the flow was right. The 40% is confounded: the team also grew and the sprint cadence changed once. The shift in review comments is the softer signal, and the one I trust more.</p>
 
     <div class="metrics-strip">
       <div class="m"><div class="num">4.2d &rarr; 2.5d</div><div class="label" data-i18n="c.m0">Cycle time on the same class of design ticket, before and after adoption: the harder number, found late</div></div>
@@ -1166,15 +1214,15 @@
       <div class="m"><div class="num">3</div><div class="label" data-i18n="c.m2">Products on one shared foundation</div></div>
       <div class="m"><div class="num" data-i18n="c.m3n">~20</div><div class="label" data-i18n="c.m3">Near-identical blues counted live in production before the audit, the baseline that turned a feeling into a number</div></div>
     </div>
-    <p class="note" data-i18n="c.note"><strong>How it was measured:</strong> both numbers come from the Jira board engineering already used to track demand, comparing the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall rather than a report I can still pull. The measurement had to belong to someone other than me, or it would have been marketing; the confounds above are named on purpose.</p>
+    <p class="note" data-i18n="c.note"><strong>How it was measured:</strong> both numbers come from engineering&rsquo;s own Jira board, on the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall, not a report I can still pull.</p>
 
     <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="c.ix.6">What I’d do differently</span></span>
-    <div class="chapter flip"><div class="ck" data-i18n="c.ix.6">What I’d do differently</div><h2 data-i18n="c.dif.h">Lead with the harder number</h2></div>
+    <div class="chapter flip pv1"><div class="ck" data-i18n="c.ix.6">What I’d do differently</div><h2 data-i18n="c.dif.h">Lead with the harder number</h2></div>
     <p data-i18n="c.dif.p">I would have led with a different number. Throughput was the easy metric to reach for; cycle time, roughly 4.2 days down to 2.5, is the harder one to argue with, and I only went looking for it after 40% was already the headline.</p>
 
     <h3 class="sub" data-i18n="c.h2.defend">What I’d defend in a design review</h3>
-    <p data-i18n="c.defend.p2">The decision I would defend hardest is refusing to let the component layer grow. Every one-off override was a signal that the semantic layer had a gap, and fixing the gap is slower in the moment and cheaper for everyone after. I also count governance as part of the deliverable: a system nobody owns drifts back to where it started.</p>
-    <p data-i18n="c.defend.p3">The argument I had to win was with engineering, because a system is adopted by people who didn’t ask for it, and this one was about taking something away: only the semantic layer would be published, meaning giving up a naming convention they were comfortable with. What made it land was the audit: twenty near-identical blues live in production is not an opinion, and it moved the conversation from taste to cost in one meeting.</p>
+    <p data-i18n="c.defend.p2">I would defend refusing to let the component layer grow. Every one-off override showed a gap in the semantic layer, and closing the gap is slower now and cheaper for everyone after.</p>
+    <p data-i18n="c.defend.p3">The argument I had to win was with engineering: publishing only the semantic layer meant giving up a naming convention they liked. The audit settled it: twenty near-identical blues in production is not an opinion, and it moved the talk from taste to cost in one meeting.</p>
   </div>
 </article>
 
@@ -1286,9 +1334,9 @@
       en: {
         'footer.resume':`Résumé`, 'footer.colophon':`How this site is built`,
         'c.hint':`Drag to see the whole page`,
-        'c.build.p3':`Composition is where the atom-and-molecule distinction stops being vocabulary. A select is not one component; it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting the composition right is what made a new select variant cost minutes instead of an afternoon.`,
+        'c.build.p3':`A select is not one component: it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting that composition right made a new variant cost minutes instead of an afternoon.`,
         'c.fig.tokens':`The semantic layer, and the only one published to design files. <code>$typography.h1.medium</code> carries intent; <code>60px</code> carries appearance. A designer who reaches for the second one is guessing, and the guessing is where inconsistency comes back in.`,
-        'c.fig.molecules':`Molecules: the select composed from smaller pieces: field, label, tooltip, chip, list, error. Composing instead of redrawing is what makes a new variant cost minutes.`,
+        'c.fig.molecules':`Molecules: the select composed from field, label, tooltip, chip, list and error.`,
         'c.dif.h':`Lead with the harder number`,
         'c.dif.p':`I would have led with a different number. Throughput was the easy metric to reach for; cycle time, roughly 4.2 days down to 2.5, is the harder one to argue with, and I only went looking for it after 40% was already the headline.`,
         'c.tk.embarrass':`Reach for the number that could embarrass you first.`,
@@ -1304,14 +1352,14 @@
         'c.dsp.o1':`Order #48213`,
         'c.dsp.o2':`Order #48219`,
         'c.dsp.search':`Search order or SKU`,
-        'c.build.p1':`The component engineering questioned hardest was the data table. These products carry huge volumes of data, so advanced filters and user-customizable columns were a constant challenge, and the first versions didn&rsquo;t serve every product. Getting to the right model took benchmarking against mature data-heavy products and testing several component variants until one worked for all three.`,
+        'c.build.p1':`The data table was the component engineering questioned hardest: huge volumes, advanced filters and customizable columns. It took benchmarking mature data-heavy products and several variants until one worked for all three products.`,
         'c.tk.build':`A token that exists in Figma and not in code is a token that doesn&rsquo;t exist.`,
-        'ix.time':`7 min read`,
+        'ix.time':`5 min read`,
         'c.demo.1':'Design systems', 'c.demo.2':'Design tokens', 'c.demo.3':'Platform design', 'c.demo.4':'Governance',
         'c.ix.1':`Why it was hard`, 'c.ix.2':`Decision: only the semantic layer ships`, 'c.ix.3':`Decision: governance is part of the deliverable`,
         'c.ix.4':`What shipped`, 'c.ix.5':`Impact`, 'c.ix.6':`What I’d do differently`,
-        'c.before.p3':`A design system that designers love and engineers route around is a failed one, so the founding conversation was with the people who would consume it: who owns a component once it exists, what a handoff needs to contain to stop being re-negotiated, and who is allowed to say no to a new variant. Settling those before the library had anything in it was the only moment that conversation was cheap.`,
-        'c.dk.problem':'Problem', 'c.dk.decision':'Decision', 'c.dk.why':'Why', 'c.dk.result':'Result',
+        'c.before.p3':`A system designers love and engineers route around has failed, so the first conversation was with the people who would use it: who owns a component, what a handoff must contain, and who can say no to a new variant.`,
+        'c.dk.not':`Not chosen`, 'c.dk.problem':'Problem', 'c.dk.decision':'Decision', 'c.dk.why':'Why', 'c.dk.result':'Result',
         'c.d1.title':`Only the semantic layer is allowed in a design file`,
         'c.d1.problem':`Naming tokens after what they look like (<em>blue-500</em>) tells you nothing about when to use them. People guess, and the guessing is where inconsistency comes back in.`,
         'c.d1.decision':`Split three layers. Primitive: raw values like <em>blue-500</em>, <em>space-4</em>, referenced but never designed with directly. Semantic: what a value means (<em>action-primary</em>, <em>status-success</em>), the only layer a designer or engineer touches. Component: rare, purpose-built overrides.`,
@@ -1319,9 +1367,9 @@
         'c.d1.result':`Changing the meaning of &ldquo;success&rdquo; across three products became one edit. Adding a density mode became a token set. A new designer can read a file and understand why a color is there.`,
         'c.d2.title':`Ship governance together with the library`,
         'c.d2.problem':`The part teams skip is the part that decides whether the system is alive in a year. A component nobody owns rots; a library with no rule against &ldquo;just one more variant&rdquo; drifts back into a folder.`,
-        'c.d2.decision':`Ship rules with the files, not after them: a new component has to prove it appears in at least two products, a change to a semantic token goes through review because it moves everything downstream, and anything deprecated gets a removal date instead of sitting there forever. Documentation counts as part of the component: a &ldquo;use this when&rdquo; that doesn&rsquo;t exist is a component that will be misused.`,
-        'c.d2.why':`I asked engineers what they were actually missing when a spec arrived, and the answers shaped the documentation more than any design-system article did.`,
-        'c.d2.result':`Componentization is where the rules stop being a document and start being enforced. A button is one component with variants for hierarchy, size, state and icon, spaced by token, not by hand: an engineer opening it receives a rule.`,
+        'c.d2.decision':`Ship rules with the files: a new component must prove it appears in at least two products, a change to a semantic token goes through review, and anything deprecated gets a removal date. A missing &ldquo;use this when&rdquo; counts as a missing part of the component.`,
+        'c.d2.why':`I asked engineers what they were missing when a spec arrived, and their answers shaped the documentation.`,
+        'c.fig.variants':`The button as one component: hierarchy, state and icon as variants, spaced by token.`, 'c.d2.result':`The rules became components: a button is one component with variants for hierarchy, size, state and icon, spaced by token, so an engineer opening it receives a rule.`,
         'c.tk.pointer':`&ldquo;Consistency&rdquo; is not a business case. Delivery speed is, and it can be proven wrong.`,
         'c.tk.questions':`Governance isn&rsquo;t bureaucracy. It&rsquo;s the answer to &ldquo;can I just add one more variant?&rdquo;`,
         'c.slot1.c':`Counted, not estimated. The audit is what turned &ldquo;things feel inconsistent&rdquo; into a number.`,
@@ -1331,35 +1379,35 @@
         'c.tl.did':`Built the system from scratch: an audit with real counts, a three-layer semantic token scale where only the middle layer is allowed in design files, then migration and governance rules.`,
         'c.tl.out':`Design-ticket cycle time dropped from <b>4.2 to 2.5 days</b>, measured in the Jira the engineering team already used.`,
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
-        'sp.dec':`Decision`, 'hero.kicker':'Design Systems · Enterprise platform',
-        'hero.h1':'Compass: from one-off screens to a system three teams could build on',
+        'c.dk.ev':`Evidence`, 'sp.dec':`Decision`, 'hero.kicker':'Design Systems · Enterprise platform',
+        'totop':`Back to top`, 'hero.h1':'Compass: from one-off screens to a system three teams could build on',
         'hero.dek':`Before Compass, every screen at Kruzer was rebuilt from zero and nothing quite agreed with anything else. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.team.v':'PM · Eng teams · Design',
         'meta.client':'Client', 'meta.timeline':'Timeline', 'meta.outcome':'Outcome',
         'meta.outcome.v':'4.2d &rarr; 2.5d cycle time, measured in Jira',
-        'c.lead':`Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop’s fulfillment operation. It started as a way to stop rebuilding the same status pill for the third time, and ended up as the layer that let three products stay coherent while the platform scaled to 80+ stores.`,
+        'c.lead':`Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop&rsquo;s fulfillment. It started as a way to stop rebuilding the same status pill, and became the layer that kept three products coherent while the platform scaled to 80+ stores.`,
         'c.h2.before':'Before: everything took longer than it should',
-        'c.before.p1':`There was no shared foundation. Every new screen started from an empty frame, so the same components were redrawn over and over with small differences nobody had decided on: the primary button was one shade of blue in the queue and another in the order detail. Design took longer because nothing could be reused, engineering took longer because every handoff described a slightly new component, and review cycles took longer because most comments were about inconsistencies, not whether the solution was right.`,
-        'c.before.p2':`No one funds tidiness, so the pointer I argued for was delivery speed: how long a change takes to get from decision to production, across three products on the same platform. That framing can be proven wrong (if cycle time didn&rsquo;t move, Compass was an expensive preference), and tying it to a number engineering already tracked meant I was accountable to their measurement, not my own.`,
+        'c.before.p1':`There was no shared foundation. Every screen started from an empty frame, so the same components were redrawn with small differences nobody had decided on: the primary button was one blue in the queue and another in the order detail. Design, handoffs and reviews all took longer, and most review comments were about inconsistencies instead of whether the solution was right.`,
+        'c.before.p2':`No one funds tidiness, so I argued for delivery speed: how long a change takes from decision to production. It can be proven wrong, and tying it to a number engineering already tracked made me accountable to their measurement, not my own.`,
         'c.before.pull':'Most of the review time was spent arguing about padding, not about whether the design solved the problem.',
         'c.h2.job':`The user here is the team, and the job is confidence`,
-        'c.job.p1':`Compass has no end user. Its users are designers and engineers, and what they need from it is the ability to make a decision once and not argue it again. Framed that way, the measure of success stops being how many components exist and becomes how few decisions each screen requires.`,
+        'c.job.p1':`Compass has no end user. Its users are designers and engineers, and what they need is to make a decision once and not argue it again. Success is how few decisions each screen requires, not how many components exist.`,
         'c.job.pull':`The job isn&rsquo;t consistency. It&rsquo;s making a decision once and never having to defend it again.`,
-        'c.test.p2':`There’s no usability test for a design system, and no funnel: the evidence came from three places instead. The audit gave a hard before: around twenty blues, seven paddings and four button heights live in production, counted rather than estimated. Pick &amp; Pack was the first consumer, proving the system against a real product before anyone else adopted it. And Jira, which the team already used to track demand, gave the after: the same class of work, measured before and after adoption. A metric I invent to prove my own project is worth roughly nothing in a review; a metric engineering already trusts is much harder to wave away.`,
+        'c.test.p2':`A design system has no funnel, so the evidence came from three places. The audit gave the before: around twenty blues, seven paddings and four button heights live in production, counted, not estimated. Pick &amp; Pack was the first consumer, proving it on a real product. And Jira, which the team already used, gave the after on the same class of work.`,
         'c.dsp.header':'Compass · token playground', 'c.dsp.accent':'Accent', 'c.dsp.radius':'Radius', 'c.dsp.density':'Density',
         'c.dsp.compact':'Compact', 'c.dsp.default':'Default', 'c.dsp.comfy':'Comfy',
         'c.dsp.transit':'In transit', 'c.dsp.meta1':'Distribution center · SLA 1h 42m remaining',
         'c.dsp.assign':'Assign driver', 'c.dsp.history':'View history', 'c.dsp.returning':'Returning to store', 'c.dsp.meta2':'Failed delivery · needs a next step',
         'c.dsp.caption':`A live slice of Compass. Every component here reads from the same three tokens, so changing one keeps the whole set coherent.`,
         'c.h2.results':'What it changed',
-        'c.results.p':`The clearest signal came from the tracker: once teams were building from Compass instead of from scratch, Jira throughput on design demands rose by about 40%, and review comments shifted from spacing and color to whether the flow was right. What that number can’t prove, and I’d say so before anyone asked: ticket throughput is confounded (the team also grew and the sprint cadence changed once), so the 40% is the delta engineering leads read from their own board over the same class of work, the best number available, not a controlled one. The review-comment shift is the softer signal, and honestly the one I trust more, because nobody can game what a colleague chooses to argue about.`,
+        'c.results.p':`Once teams built from Compass, Jira throughput on design demands rose by about 40%, and review comments moved from spacing and color to whether the flow was right. The 40% is confounded: the team also grew and the sprint cadence changed once. The shift in review comments is the softer signal, and the one I trust more.`,
         'c.m0':`Cycle time on the same class of design ticket, before and after adoption: the harder number, found late`, 'c.m1':`Design-ticket throughput in Jira after adoption, same class of work; a tracker delta, not a controlled experiment`,
         'c.m2':'Products on one shared foundation',
         'c.m3':`Near-identical blues counted live in production before the audit, the baseline that turned a feeling into a number`,
-        'c.note':`<strong>How it was measured:</strong> both numbers come from the Jira board engineering already used to track demand, comparing the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall rather than a report I can still pull. The measurement had to belong to someone other than me, or it would have been marketing; the confounds above are named on purpose.`,
+        'c.note':`<strong>How it was measured:</strong> both numbers come from engineering&rsquo;s own Jira board, on the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall, not a report I can still pull.`,
         'c.h2.defend':`What I’d defend in a design review`,
-        'c.defend.p2':`The decision I would defend hardest is refusing to let the component layer grow. Every one-off override was a signal that the semantic layer had a gap, and fixing the gap is slower in the moment and cheaper for everyone after. I also count governance as part of the deliverable: a system nobody owns drifts back to where it started.`,
-        'c.defend.p3':`The argument I had to win was with engineering, because a system is adopted by people who didn’t ask for it, and this one was about taking something away: only the semantic layer would be published, meaning giving up a naming convention they were comfortable with. What made it land was the audit: twenty near-identical blues live in production is not an opinion, and it moved the conversation from taste to cost in one meeting.`,
+        'c.defend.p2':`I would defend refusing to let the component layer grow. Every one-off override showed a gap in the semantic layer, and closing the gap is slower now and cheaper for everyone after.`,
+        'c.defend.p3':`The argument I had to win was with engineering: publishing only the semantic layer meant giving up a naming convention they liked. The audit settled it: twenty near-identical blues in production is not an opinion, and it moved the talk from taste to cost in one meeting.`,
         'close.h2':`Questions this page doesn’t answer?`,
         'close.p':`The token naming decisions, the audit that started it, how long Compass took and what it displaced, and how I handled the components teams did not want to give up: all of it is a 30-minute call away.`,
         'close.cta1':'Get in touch', 'close.cta2':'Read the Pick &amp; Pack case',
@@ -1370,9 +1418,9 @@
       pt: {
         'footer.resume':`Currículo`, 'footer.colophon':`Como este site foi feito`,
         'c.hint':`Arraste para ver a página inteira`,
-        'c.build.p3':`A composição é onde a distinção entre átomo e molécula deixa de ser vocabulário. Um select não é um componente; é campo, rótulo, tooltip, chip, lista e estado de erro compostos juntos. Acertar a composição é o que fez uma variante nova de select custar minutos em vez de uma tarde.`,
+        'c.build.p3':`Um select não é um componente: é campo, rótulo, tooltip, chip, lista e estado de erro compostos juntos. Acertar essa composição fez uma variante nova custar minutos em vez de uma tarde.`,
         'c.fig.tokens':`A camada semântica, e a única publicada para os arquivos de design. <code>$typography.h1.medium</code> carrega intenção; <code>60px</code> carrega aparência. Um designer que pega o segundo está adivinhando, e é na adivinhação que a inconsistência volta.`,
-        'c.fig.molecules':`Moléculas: o select composto a partir de peças menores: campo, rótulo, tooltip, chip, lista, erro. Compor em vez de redesenhar é o que faz uma variante nova custar minutos.`,
+        'c.fig.molecules':`Moléculas: o select composto de campo, rótulo, tooltip, chip, lista e erro.`,
         'c.dif.h':`Começar pelo número mais difícil`,
         'c.dif.p':`Eu teria liderado com outro número. Vazão era a métrica fácil de alcançar; tempo de ciclo, de uns 4,2 dias para 2,5, é a difícil de contestar, e só fui atrás dela quando os 40% já eram a manchete.`,
         'c.tk.embarrass':`Busque primeiro o número que pode te constranger.`,
@@ -1388,14 +1436,14 @@
         'c.dsp.o1':`Pedido #48213`,
         'c.dsp.o2':`Pedido #48219`,
         'c.dsp.search':`Buscar pedido ou SKU`,
-        'c.build.p1':`O componente que a engenharia mais questionou foi a tabela de dados. São produtos com um volume gigante de dados, então filtros avançados e colunas personalizáveis eram um desafio constante, e as primeiras versões não atendiam todos os produtos. Chegar ao modelo certo exigiu benchmarking com produtos maduros e cheios de dados, e testar várias variações do componente até uma servir aos três.`,
+        'c.build.p1':`A tabela de dados foi o componente que a engenharia mais questionou: volume gigante, filtros avançados e colunas personalizáveis. Foi preciso benchmarking com produtos maduros e várias variantes até uma servir aos três produtos.`,
         'c.tk.build':`Um token que existe no Figma e não no código é um token que não existe.`,
-        'ix.time':`7 min de leitura`,
+        'ix.time':`5 min de leitura`,
         'c.demo.1':'Design systems', 'c.demo.2':'Design tokens', 'c.demo.3':'Design de plataforma', 'c.demo.4':'Governança',
         'c.ix.1':`Por que era difícil`, 'c.ix.2':`Decisão: só a camada semântica é publicada`, 'c.ix.3':`Decisão: governança é parte da entrega`,
         'c.ix.4':`O que foi entregue`, 'c.ix.5':`Impacto`, 'c.ix.6':`O que eu faria diferente`,
-        'c.before.p3':`Um design system que os designers amam e os engenheiros contornam é um design system fracassado, então a conversa fundadora foi com quem ia consumi-lo: quem é dono de um componente depois que ele existe, o que um handoff precisa ter para parar de ser renegociado, e quem tem permissão de dizer não a uma variante nova. Resolver isso antes de a biblioteca ter qualquer coisa dentro foi o único momento em que essa conversa saiu barata.`,
-        'c.dk.problem':'Problema', 'c.dk.decision':'Decisão', 'c.dk.why':'Por quê', 'c.dk.result':'Resultado',
+        'c.before.p3':`Um sistema que os designers amam e os engenheiros contornam fracassou, então a primeira conversa foi com quem ia usá-lo: quem é dono de um componente, o que um handoff precisa conter e quem pode dizer não a uma variante nova.`,
+        'c.dk.not':`Descartado`, 'c.dk.problem':'Problema', 'c.dk.decision':'Decisão', 'c.dk.why':'Por quê', 'c.dk.result':'Resultado',
         'c.d1.title':`Só a camada semântica é permitida num arquivo de design`,
         'c.d1.problem':`Nomear tokens pelo que parecem (<em>blue-500</em>) não diz nada sobre quando usá-los. As pessoas adivinham, e é no adivinhar que a inconsistência volta.`,
         'c.d1.decision':`Separar três camadas. Primitiva: valores brutos como <em>blue-500</em>, <em>space-4</em>, referenciados mas nunca usados diretamente no design. Semântica: o que um valor significa (<em>action-primary</em>, <em>status-success</em>), a única camada que designer ou engenheiro toca. Componente: overrides raros, com propósito.`,
@@ -1403,9 +1451,9 @@
         'c.d1.result':`Mudar o significado de &ldquo;sucesso&rdquo; nos três produtos virou uma edição. Adicionar um modo de densidade virou um conjunto de tokens. Um designer novo consegue ler um arquivo e entender por que aquela cor está ali.`,
         'c.d2.title':`Entregar a governança junto com a biblioteca`,
         'c.d2.problem':`A parte que os times pulam é a que decide se o sistema estará vivo daqui a um ano. Um componente sem dono apodrece; uma biblioteca sem regra contra &ldquo;só mais uma variante&rdquo; volta a ser uma pasta.`,
-        'c.d2.decision':`Entregar regras junto com os arquivos, não depois: um componente novo precisa provar que aparece em pelo menos dois produtos, uma mudança em token semântico passa por revisão porque move tudo abaixo dela, e o que é descontinuado ganha data de remoção em vez de ficar ali para sempre. Documentação conta como parte do componente: um &ldquo;use quando&rdquo; que não existe é um componente que vai ser mal usado.`,
-        'c.d2.why':`Perguntei aos engenheiros o que realmente faltava quando uma especificação chegava, e as respostas moldaram a documentação mais do que qualquer artigo sobre design system.`,
-        'c.d2.result':`Componentização é onde as regras deixam de ser documento e passam a ser aplicadas. Um botão é um componente só, com variantes para hierarquia, tamanho, estado e ícone, espaçado por token, não na mão: um engenheiro que abre isso recebe uma regra.`,
+        'c.d2.decision':`Entregar regras junto com os arquivos: um componente novo precisa provar que aparece em pelo menos dois produtos, uma mudança em token semântico passa por revisão, e o que é descontinuado ganha data de remoção. Um &ldquo;use quando&rdquo; que falta conta como parte que falta no componente.`,
+        'c.d2.why':`Perguntei aos engenheiros o que faltava quando uma especificação chegava, e as respostas moldaram a documentação.`,
+        'c.fig.variants':`O botão como um componente só: hierarquia, estado e ícone como variantes, espaçado por token.`, 'c.d2.result':`As regras viraram componentes: um botão é um componente só, com variantes de hierarquia, tamanho, estado e ícone, espaçado por token, então quem abre recebe uma regra.`,
         'c.tk.pointer':`&ldquo;Consistência&rdquo; não é business case. Velocidade de entrega é, e pode ser provada errada.`,
         'c.tk.questions':`Governança não é burocracia. É a resposta para &ldquo;posso só adicionar mais uma variante?&rdquo;`,
         'c.slot1.c':`Contado, não estimado. A auditoria é o que transformou &ldquo;as coisas parecem inconsistentes&rdquo; em número.`,
@@ -1415,35 +1463,35 @@
         'c.tl.did':`Construí o sistema do zero: uma auditoria com contagem real, uma escala semântica de tokens em três camadas onde só a do meio é permitida em arquivo de design, depois migração e regras de governança.`,
         'c.tl.out':`O tempo de ciclo de um ticket de design caiu de <b>4,2 para 2,5 dias</b>, medido no Jira que o time de engenharia já usava.`,
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
-        'sp.dec':`Decisão`, 'hero.kicker':'Design Systems · Plataforma empresarial',
-        'hero.h1':'Compass: de telas avulsas a um sistema que três times conseguiam usar',
+        'c.dk.ev':`Evidência`, 'sp.dec':`Decisão`, 'hero.kicker':'Design Systems · Plataforma empresarial',
+        'totop':`Voltar ao topo`, 'hero.h1':'Compass: de telas avulsas a um sistema que três times conseguiam usar',
         'hero.dek':`Antes do Compass, cada tela da Kruzer era refeita do zero e nada conversava direito com nada. Construir o sistema, e a escala semântica de tokens por baixo dele, reduziu o tempo de ciclo de um ticket de design de 4,2 para 2,5 dias, medido no Jira.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.team.v':'PM · Times de engenharia · Design',
         'meta.client':'Cliente', 'meta.timeline':'Período', 'meta.outcome':'Resultado',
         'meta.outcome.v':'4,2d &rarr; 2,5d de tempo de ciclo, medido no Jira',
-        'c.lead':`O Compass é o design system que construí do zero na Kruzer, a plataforma por trás da operação de fulfillment da Fast Shop. Começou como um jeito de parar de refazer o mesmo status pill pela terceira vez, e terminou como a camada que permitiu três produtos se manterem coerentes enquanto a plataforma escalava para 80+ lojas.`,
+        'c.lead':`O Compass é o design system que construí do zero na Kruzer, a plataforma por trás do fulfillment da Fast Shop. Começou como um jeito de parar de refazer o mesmo status pill, e virou a camada que manteve três produtos coerentes enquanto a plataforma escalava para 80+ lojas.`,
         'c.h2.before':'Antes: tudo demorava mais do que deveria',
-        'c.before.p1':`Não existia base compartilhada. Cada tela nova começava de um frame vazio, então os mesmos componentes eram redesenhados repetidamente com pequenas diferenças que ninguém tinha decidido: o botão primário era um tom de azul na fila e outro no detalhe do pedido. Design demorava mais porque nada podia ser reaproveitado, engenharia demorava mais porque cada handoff descrevia um componente ligeiramente novo, e os ciclos de revisão demoravam mais porque a maioria dos comentários era sobre inconsistência, não sobre a solução estar certa.`,
-        'c.before.p2':`Ninguém financia arrumação, então o ponteiro que defendi foi velocidade de entrega: quanto tempo uma mudança leva da decisão até produção, em três produtos na mesma plataforma. Esse enquadramento pode ser provado errado (se o tempo de ciclo não mexesse, o Compass era uma preferência cara), e amarrar a um número que a engenharia já acompanhava significou que eu respondia pela medição deles, não pela minha.`,
+        'c.before.p1':`Não existia base compartilhada. Cada tela começava de um frame vazio, então os mesmos componentes eram redesenhados com pequenas diferenças que ninguém tinha decidido: o botão primário era um azul na fila e outro no detalhe do pedido. Design, handoffs e revisões demoravam mais, e a maioria dos comentários era sobre inconsistência, não sobre a solução estar certa.`,
+        'c.before.p2':`Ninguém financia arrumação, então defendi velocidade de entrega: quanto tempo uma mudança leva da decisão até produção. Pode ser provada errada, e amarrar a um número que a engenharia já acompanhava me fez responder pela medição deles, não pela minha.`,
         'c.before.pull':'A maior parte do tempo de revisão ia para discutir padding, não para discutir se o design resolvia o problema.',
         'c.h2.job':`O usuário aqui é o time, e o job é confiança`,
-        'c.job.p1':`O Compass não tem usuário final. Os usuários dele são designers e engenheiros, e o que eles precisam dele é a capacidade de tomar uma decisão uma vez e não ter que rediscutir. Enquadrado assim, a medida de sucesso deixa de ser quantos componentes existem e passa a ser quantas decisões cada tela ainda exige.`,
+        'c.job.p1':`O Compass não tem usuário final. Os usuários são designers e engenheiros, e o que eles precisam é tomar uma decisão uma vez e não rediscutir. Sucesso é quão poucas decisões cada tela exige, não quantos componentes existem.`,
         'c.job.pull':`O job não é consistência. É decidir uma vez e nunca mais precisar defender aquilo.`,
-        'c.test.p2':`Não existe teste de usabilidade para design system, nem funil: a evidência veio de três lugares. A auditoria deu um antes duro: uns vinte azuis, sete paddings e quatro alturas de botão vivos em produção, contados em vez de estimados. O Pick &amp; Pack foi o primeiro consumidor, provando o sistema contra um produto real antes de qualquer outro adotar. E o Jira, que o time já usava para acompanhar demanda, deu o depois: a mesma classe de trabalho, medida antes e depois da adoção. Uma métrica que eu invento para provar o meu próprio projeto vale praticamente nada numa review; uma em que engenharia já confia é muito mais difícil de descartar.`,
+        'c.test.p2':`Design system não tem funil, então a evidência veio de três lugares. A auditoria deu o antes: uns vinte azuis, sete paddings e quatro alturas de botão em produção, contados, não estimados. O Pick &amp; Pack foi o primeiro consumidor, provando num produto real. E o Jira, que o time já usava, deu o depois na mesma classe de trabalho.`,
         'c.dsp.header':'Compass · playground de tokens', 'c.dsp.accent':'Cor de destaque', 'c.dsp.radius':'Raio', 'c.dsp.density':'Densidade',
         'c.dsp.compact':'Compacto', 'c.dsp.default':'Padrão', 'c.dsp.comfy':'Confortável',
         'c.dsp.transit':'Em trânsito', 'c.dsp.meta1':'Centro de distribuição · SLA restam 1h 42m',
         'c.dsp.assign':'Atribuir motorista', 'c.dsp.history':'Ver histórico', 'c.dsp.returning':'Retornando à loja', 'c.dsp.meta2':'Entrega falhou · precisa de um próximo passo',
         'c.dsp.caption':`Uma fatia ao vivo do Compass. Todo componente aqui lê dos mesmos três tokens, então mudar um mantém o conjunto inteiro coerente.`,
         'c.h2.results':'O que mudou',
-        'c.results.p':`O sinal mais claro veio do tracker: quando os times passaram a construir a partir do Compass em vez do zero, a vazão de demandas de design no Jira subiu cerca de 40%, e os comentários de review mudaram de espaçamento e cor para se o fluxo estava certo. O que esse número não prova, e eu diria antes de alguém perguntar: vazão de ticket é confundida (o time também cresceu e a cadência de sprint mudou uma vez), então os 40% são o delta que a liderança de engenharia leu do próprio board sobre a mesma classe de trabalho, o melhor número disponível, não um controlado. A mudança no teor dos comentários é o sinal mais mole, e sinceramente o que eu confio mais, porque ninguém consegue maquiar sobre o que um colega escolhe discutir.`,
+        'c.results.p':`Quando os times passaram a construir a partir do Compass, a vazão de demandas de design no Jira subiu cerca de 40%, e os comentários de review saíram de espaçamento e cor para se o fluxo estava certo. Os 40% têm confundidores: o time também cresceu e a cadência de sprint mudou uma vez. A mudança nos comentários é o sinal mais mole, e o que eu confio mais.`,
         'c.m0':`Tempo de ciclo na mesma classe de ticket de design, antes e depois da adoção: o número difícil, encontrado tarde`, 'c.m1':`Vazão de tickets de design no Jira depois da adoção, mesma classe de trabalho; um delta de tracker, não um experimento controlado`,
         'c.m2':'Produtos sobre uma base compartilhada',
         'c.m3':`Azuis quase idênticos contados em produção antes da auditoria, a linha de base que transformou uma sensação em número`,
-        'c.note':`<strong>Como foi medido:</strong> os dois números vêm do board do Jira que a engenharia já usava para acompanhar demanda, comparando a mesma classe de ticket de design antes e depois da adoção: 40% em vazão, 4,2 dias para 2,5 em tempo de ciclo. Nenhum dos dois é experimento controlado, e ambos são leituras que lembro, não um relatório que ainda consigo puxar. A medição tinha que pertencer a outra pessoa que não eu, senão seria marketing; os confundidores acima são nomeados de propósito.`,
+        'c.note':`<strong>Como foi medido:</strong> os dois números vêm do board do Jira da própria engenharia, na mesma classe de ticket de design antes e depois da adoção: 40% em vazão, 4,2 dias para 2,5 em tempo de ciclo. Nenhum é experimento controlado, e ambos são leituras que lembro, não um relatório que ainda consigo puxar.`,
         'c.h2.defend':'O que eu defenderia numa design review',
-        'c.defend.p2':`A decisão que eu defenderia com mais convicção é ter me recusado a deixar a camada de componente crescer. Cada override pontual era sinal de que a camada semântica tinha uma lacuna, e fechar a lacuna é mais lento na hora e mais barato para todo mundo depois. Também conto governança como parte da entrega: um sistema sem dono volta para onde começou.`,
-        'c.defend.p3':`O argumento que eu precisei vencer foi com a engenharia, porque um design system é adotado por gente que não pediu por ele, e este era sobre tirar alguma coisa: só a camada semântica seria publicada, o que significava abrir mão de uma convenção de nomes com que eles já estavam confortáveis. O que fez isso passar foi a auditoria: vinte azuis quase idênticos vivos em produção não é opinião, e moveu a conversa de gosto para custo em uma reunião.`,
+        'c.defend.p2':`Eu defenderia ter recusado o crescimento da camada de componente. Cada override pontual mostrava uma lacuna na camada semântica, e fechar a lacuna é mais lento na hora e mais barato para todo mundo depois.`,
+        'c.defend.p3':`O argumento que precisei vencer foi com a engenharia: publicar só a camada semântica significava abrir mão de uma convenção de nomes de que eles gostavam. A auditoria resolveu: vinte azuis quase idênticos em produção não é opinião, e levou a conversa de gosto para custo em uma reunião.`,
         'close.h2':`Ficou alguma pergunta?`,
         'close.p':`As decisões de nome dos tokens, a auditoria que começou tudo, quanto tempo o Compass levou e o que ele deslocou, e como lidei com os componentes que os times não queriam abrir mão: tudo isso cabe em uma call de 30 minutos.`,
         'close.cta1':'Entrar em contato', 'close.cta2':'Ler o case do Pick &amp; Pack',
@@ -1547,6 +1595,15 @@
     now.textContent=(i>=0 && !panelOn)?links[i].textContent:''; bar.classList.toggle('bare',!now.textContent); [...list.children].forEach((a,k)=>a.classList.toggle('cur',k===i)); };
   fill(); addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
   document.addEventListener('langchange',()=>{ fill(); update(); });
+})();
+</script>
+<button class="to-top" type="button" data-i18n-aria="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){ const b=document.querySelector('.to-top'); if(!b) return;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)');
+  const u=()=>b.classList.toggle('on', scrollY>innerHeight*1.2);
+  addEventListener('scroll',u,{passive:true}); u();
+  b.addEventListener('click',()=>{ scrollTo({top:0, behavior: rm.matches?'auto':'smooth'}); });
 })();
 </script>
 </body>
