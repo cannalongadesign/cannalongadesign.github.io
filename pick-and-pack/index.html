@@ -997,14 +997,6 @@
 </style>
 <style>
 /* v37 round 2: a drawn monitor (crisp at any density) holding the flat product screen */
-.hb-monitor{flex-direction:column; align-items:stretch; width:100%; max-width:440px; margin-inline:auto;}
-.mon{background:#0b0b0a; border-radius:12px; padding:9px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.09), 0 0 0 1px #2b2b28, 0 30px 60px -14px rgba(0,0,0,.7);}
-.mon-screen{position:relative; aspect-ratio:16/10; border-radius:4px; overflow:hidden; background:#fff;}
-.hb-monitor .mon-screen img{display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:top center; filter:none;}
-.mon-screen::after{content:''; position:absolute; inset:0; background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%); pointer-events:none;}
-.mon-neck{width:17%; height:clamp(28px,3.4vw,44px); margin:0 auto; background:linear-gradient(90deg,#6f6f6b 0%,#b9b9b5 20%,#e4e4e1 50%,#b4b4b0 80%,#6c6c68 100%); clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);}
-.mon-foot{width:40%; height:7px; margin:0 auto; border-radius:2px 2px 6px 6px; background:linear-gradient(90deg,#80807c,#e2e2df 50%,#80807c); box-shadow:0 12px 20px -6px rgba(0,0,0,.65);}
-@media (max-width:700px){ .hb-monitor{max-width:300px;} .mon{padding:6px; border-radius:9px;} }
 /* section panels: the light sits in a different place on each one, never louder than the heading */
 .chapter.pv2::before{transform:scaleY(-1);}
 .chapter.pv1::before,.chapter.pv3::before,.chapter.pv4::before{transform:none;}
@@ -1020,6 +1012,121 @@
   .to-top:focus-visible{outline:3px solid #d9f24b; outline-offset:3px;}
 }
 @media (prefers-reduced-motion:reduce){ .to-top{transition:none;} }
+</style>
+<style>
+/* v38: board -> table on the distribution-center queue (same language as the other case animations) */
+.px{margin:20px 0 32px; max-width:720px;}
+.px + .px, .col > p + .px{margin-top:18px;}
+.px-stage{position:relative; border-radius:18px; overflow:hidden; padding:clamp(18px,4vw,34px) clamp(14px,4vw,34px) clamp(16px,3vw,24px); background:#14140f url(/assets/v38/pp/bg-columns.jpg) center / cover no-repeat;}
+.px-win{border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 24px 50px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08);}
+.px-bar{display:flex; gap:6px; padding:8px 10px; background:#ecebe6;}
+.px-bar i{width:8px; height:8px; border-radius:50%; background:#c9c7bf;}
+.px-view{position:relative; aspect-ratio:var(--ar,1800/1460); overflow:hidden;}
+.px-shot{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .6s ease;}
+.px-shot.on{opacity:1;}
+.px-box{position:absolute; box-shadow:0 0 0 2px #d9f24b, 0 0 0 1600px rgba(20,20,15,.34); opacity:0; transition:opacity .5s; z-index:3; pointer-events:none;}
+.px-box.on{opacity:1;}
+.px-box.ring.on::after{content:''; position:absolute; inset:-2px; border-radius:inherit; box-shadow:0 0 0 2px #d9f24b; animation:pxpulse 1.2s ease-out .3s 2;}
+@keyframes pxpulse{0%{opacity:.9; transform:scale(1)} 100%{opacity:0; transform:scale(1.6)}}
+.px-now{display:grid; grid-template-columns:auto 1fr auto; grid-template-areas:"prog prog prog" "n t pause"; align-items:center; gap:12px 14px; margin-top:16px; color:#f7f6f1;}
+.px-prog{grid-area:prog; display:grid; grid-template-columns:repeat(var(--n,2),1fr); gap:5px;}
+.px-prog i{display:block; height:3px; border-radius:2px; background:rgba(247,246,241,.18); overflow:hidden;}
+.px-prog b{display:block; height:100%; width:0; background:var(--acid);}
+.px-prog i.done b{width:100%; background:rgba(247,246,241,.55);}
+.px-prog i.cur b{animation:pxfill var(--d,4200ms) linear forwards;}
+.px.paused .px-prog i.cur b{animation-play-state:paused;}
+@keyframes pxfill{from{width:0} to{width:100%}}
+.px-n{grid-area:n; font-size:clamp(22px,3vw,28px); font-weight:900; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums;}
+.px-ts{grid-area:t; position:relative; min-height:2.6em; font-size:clamp(14px,1.8vw,16px); line-height:1.3; font-weight:500;}
+.px-t{position:absolute; left:0; right:0; top:50%; transform:translateY(calc(-50% + 6px)); opacity:0; transition:opacity .45s, transform .45s;}
+.px-t.on{opacity:1; transform:translateY(-50%);}
+.px-now .vx-pause{grid-area:pause;}
+.vx-pause{flex:none; width:30px; height:30px; border-radius:50%; border:0; display:grid; place-items:center; cursor:pointer; color:#f7f6f1; background:rgba(247,246,241,.12); box-shadow:inset 0 0 0 1px rgba(247,246,241,.22);}
+.vx-pause:hover{background:rgba(247,246,241,.2);}
+.vx-pause:focus-visible{outline:2px solid #d9f24b; outline-offset:2px;}
+.vx-pause .r{display:none;} .vx-pause[aria-pressed="true"] .p{display:none;} .vx-pause[aria-pressed="true"] .r{display:block;}
+.article-body .px-cap{color:var(--ink-2); font-size:14px; line-height:1.5; margin-top:12px;}
+@media (max-width:600px){ .px-ts{min-height:3.9em;} }
+@media (prefers-reduced-motion:reduce){ .px-shot,.px-t,.px-box{transition:none;} .px-box.ring.on::after{animation:none;} }
+</style>
+<style>
+/* v38: a real monitor photo (Gui's export, 2000x1536, screen at x 44-1954, y 43-1120) with the product screen set into it; never a drawn device */
+.hb-real{position:relative; width:100%; max-width:440px; margin-inline:auto; filter:drop-shadow(0 24px 40px rgba(0,0,0,.5));}
+.hb-real .hb-frame{display:block; width:100%; height:auto; max-width:none; max-height:none; filter:none;}
+.hb-real .hb-screen{position:absolute; left:2.15%; top:2.75%; width:95.65%; height:70.3%; overflow:hidden; background:#fff;}
+.hb-real .hb-screen img{display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:top center; filter:none;}
+@media (max-width:700px){ .hb-real{max-width:300px;} }
+</style>
+<style>
+/* v38: laptop glow: a soft coral light behind the laptop and a faint rim on its edge, so it floats off the dark cover */
+.hero-banner .hb-shot{position:relative; isolation:isolate;}
+.hero-banner .hb-shot::before{content:''; position:absolute; left:6%; right:6%; top:12%; bottom:4%; z-index:-1; border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%, rgba(255,176,166,.32) 0%, rgba(232,110,110,.14) 38%, rgba(120,40,40,0) 70%); filter:blur(28px);}
+.hero-banner .hb-shot img{filter:drop-shadow(0 0 1px rgba(255,236,230,.35)) drop-shadow(0 0 14px rgba(255,170,160,.12)) drop-shadow(0 26px 40px rgba(0,0,0,.55));}
+</style>
+<style>
+/* v38: the opening reads in clear layers on desktop: the facts band, the short version, then the story, whose first panel lines up with the index */
+@media (min-width:1100px){
+  .article-hero{padding-bottom:0 !important;}
+  .meta-row{padding-bottom:var(--sp-5); border-bottom:1px solid var(--line);}
+  .article-body{padding-top:56px !important;}
+  .article-body > .index{margin-top:var(--sp-9);}
+}
+/* Detector: the live link lives inside the short version */
+.tldr .tl-live{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(20,20,15,.12); text-decoration:none; color:var(--ink);}
+.tldr .tl-live b{font-weight:700; text-decoration:underline; text-decoration-color:var(--acid); text-decoration-thickness:3px; text-underline-offset:4px;}
+.tldr .tl-live span{color:var(--ink-2); font-size:15px;}
+.tldr .tl-live:hover b{text-decoration-color:var(--ink);}
+.tldr .tl-live:focus-visible{outline:2px solid var(--ink); outline-offset:4px; border-radius:4px;}
+</style>
+<style>
+/* v38: the short version spans the page: the story on the left, the numbers that matter on the right */
+.tldr .sv-main{min-width:0;}
+.tldr .sv-lead{font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink); margin:0 0 22px;}
+.tldr .sv-side{display:flex; flex-direction:column; gap:22px; margin-top:26px;}
+.tldr .sv-stat{display:flex; flex-direction:column; gap:6px; padding-bottom:20px; border-bottom:1px solid rgba(20,20,15,.12);}
+.tldr .sv-num{font-size:clamp(28px,2.6vw,38px); font-weight:900; letter-spacing:-.035em; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums;}
+.tldr .sv-lab{font-size:14.5px; line-height:1.45; color:var(--ink-2); max-width:34ch;}
+.tldr .sv-side .demo-tags{margin-top:2px;}
+.tldr .sv-side .tl-live{margin-top:0; padding-top:0; border-top:0;}
+@media (min-width:1100px){
+  .article-body .case-intro > .col:first-of-type{max-width:none !important; width:100%;}
+  .article-body .tldr{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); grid-template-areas:"k k" "main side"; column-gap:56px; padding:36px 40px;}
+  .article-body .tldr > .k{grid-area:k;}
+  .article-body .tldr .sv-main{grid-area:main;}
+  .article-body .tldr .sv-side{grid-area:side; margin-top:0; padding-left:40px; border-left:1px solid rgba(20,20,15,.12);}
+}
+</style>
+<style>
+/* v38: the facts band holds four plain facts on one line; the results live in the short version below */
+.meta-item:last-child .v, .js .meta-item:last-child .v{display:block; font-weight:500; letter-spacing:0; padding:0; margin:0; background:none; animation:none;}
+@media (min-width:1100px){
+  .meta-row{display:flex !important; justify-content:space-between; align-items:flex-start;}
+  .meta-item{flex:0 1 auto;}
+  .meta-item, .meta-item:nth-child(5n+1), .meta-item:nth-child(3n+1), .meta-item:nth-child(2n+1){border-left:1px solid var(--line); padding-left:24px; padding-right:16px;}
+  .meta-item:first-child{border-left:none; padding-left:0;}
+  .meta-item .v{white-space:nowrap;}
+}
+</style>
+<style>
+/* v38 spacing pass: one rhythm for every case. A section ends, a clear but short pause, the next one starts */
+.article-body .chapter{margin-top:clamp(56px,6vw,72px);}
+.article-body > .index{margin-top:clamp(56px,6vw,72px) !important;}
+.article-body .case-intro .tldr{margin-bottom:0;}
+.article-body h3.card-h{margin-top:48px;}
+/* a card's title starts at the card's own padding, never at the text's sub-heading margin */
+.article-body .callout > h3:first-child, .article-body .callout > h3.card-h:first-child, .article-body .callout > .callout-h:first-child{margin-top:0 !important;}
+.article-body .callout-grid{margin:var(--sp-5) 0;}
+.article-body{padding-bottom:0 !important;}
+/* the last thing in a block carries no margin of its own, so every gap comes from the rhythm above */
+.article-body .col > :last-child, .article-body .col > figure:last-child figcaption, .article-body > figure:last-child{margin-bottom:0 !important;}
+.article-body .col > p:has(+ .stage-label), .article-body .col > .note:has(+ .stage-label), .article-body .col > figure:has(+ .stage-label), .article-body .col > div:has(+ .stage-label){margin-bottom:0 !important;}
+.article-body .chapter{margin-top:96px;}
+.article-body > .index{margin-top:96px !important;}
+.article-body > .shot:has(+ .col > .stage-label:first-child), .article-body > figure:has(+ .col > .stage-label:first-child){margin-bottom:0 !important;}
+.article-body .col > ul:has(+ .stage-label), .article-body .col > ol:has(+ .stage-label), .article-body .col > h3:has(+ .stage-label){margin-bottom:0 !important;}
+@media (max-width:700px){ .article-body .chapter{margin-top:72px;} .article-body > .index{margin-top:72px !important;} }
+.article-close{margin-top:clamp(64px,7vw,88px); padding:clamp(48px,5vw,64px) 0 clamp(56px,6vw,72px);}
 </style>
 </head>
 <body>
@@ -1051,21 +1158,39 @@
     <h1 data-i18n="hero.h1">Pick &amp; Pack: one order, three people, one screen each</h1>
     <p class="dek" data-i18n="hero.dek">Fast Shop sells two-hour delivery, and the process behind that promise ran on phone calls and spreadsheets. I designed the platform that replaced them for the store, the distribution center and the driver at once, with the exceptions treated as first-class screens.</p>
     </div>
-    <figure class="hb-shot hb-monitor"><div class="mon"><div class="mon-screen"><img src="/assets/v37/screen-pp.webp" width="1800" height="1125" alt="Pick &amp; Pack store board: the order queue in columns by status, with late orders flagged" fetchpriority="high" decoding="async"></div></div><div class="mon-neck" aria-hidden="true"></div><div class="mon-foot" aria-hidden="true"></div></figure>
+    <figure class="hb-shot"><img src="/assets/v38/pp/laptop-dashboard.webp" width="2000" height="1498" alt="Pick &amp; Pack dashboard on a laptop: on-time rate, average delivery time and orders per day for the distribution center" fetchpriority="high" decoding="async"></figure>
     </div>
     <div class="meta-row">
       <div class="meta-item"><div class="k" data-i18n="meta.role">Role</div><div class="v" data-i18n="meta.v.role">Sole product designer</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.team">Team</div><div class="v" data-i18n="meta.v.team">PM · Eng teams · Fast Shop ops</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.client">Client</div><div class="v">Fast Shop</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.timeline">Timeline</div><div class="v" data-i18n="meta.v.time">Sep 2024 – Feb 2026</div></div>
-      <div class="meta-item"><div class="k" data-i18n="meta.scope">Scope</div><div class="v">80+ stores · 22,000+ SKUs · web</div></div>
     </div>
   </div>
 </header>
 
 <article class="article-body">
   <div class="case-intro">
-  <div class="index reveal">
+  <div class="col reveal">
+    <div class="tldr">
+      <span class="k" data-i18n="tl.k">The short version</span>
+      <div class="sv-main">
+        <dl>
+          <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="k.tl.problem">Checkout promised delivery in two hours. Behind it, nobody could tell where an order was without a phone call, and a failed delivery had no defined next step.</dd></div>
+          <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="k.tl.did">Designed Pick &amp; Pack for three roles at once instead of one primary user, treated the exception states as first-class screens, and rolled it out store by store.</dd></div>
+          <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="k.tl.out">The two-hour promise held across 80+ stores on more volume than the operation had ever handled; operators stopped keeping parallel spreadsheets; a class of failed deliveries that had no name got a status and a next step.</dd></div>
+        </dl>
+      </div>
+      <div class="sv-side">
+        <div class="sv-stat"><span class="sv-num"><span data-i18n="k.m0n">80+ stores</span></span><span class="sv-lab"><span data-i18n="k.sv.l">Live on the two-hour promise, rolled out in waves</span></span></div>
+        <div class="sv-stat"><span class="sv-num"><span>15</span></span><span class="sv-lab"><span data-i18n="k.m2">Statuses in the shipped taxonomy, four of them exceptions that replaced phone calls</span></span></div>
+        <div class="demo-tags"><span data-i18n="k.demo.1">Enterprise SaaS</span><span data-i18n="k.demo.2">0&rarr;1 platform</span><span data-i18n="k.demo.3">Logistics</span><span data-i18n="k.demo.4">Systems design</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+    <div class="index reveal">
     <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">6 min read</span></span>
     <ol>
       <li><a href="#s01" data-i18n="k.ix.1">Why it was hard</a></li>
@@ -1076,18 +1201,6 @@
       <li><a href="#s06" data-i18n="k.ix.6">Impact</a></li>
       <li><a href="#s07" data-i18n="k.ix.7">What I’d do differently</a></li>
     </ol>
-  </div>
-  <div class="col reveal">
-    <div class="tldr">
-      <span class="k" data-i18n="tl.k">The short version</span>
-      <dl>
-        <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="k.tl.problem">Checkout promised delivery in two hours. Behind it, nobody could tell where an order was without a phone call, and a failed delivery had no defined next step.</dd></div>
-        <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="k.tl.did">Designed Pick &amp; Pack for three roles at once instead of one primary user, treated the exception states as first-class screens, and rolled it out store by store.</dd></div>
-        <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="k.tl.out">The two-hour promise held across 80+ stores on more volume than the operation had ever handled; operators stopped keeping parallel spreadsheets; a class of failed deliveries that had no name got a status and a next step.</dd></div>
-      </dl>
-      <div class="demo-tags"><span data-i18n="k.demo.1">Enterprise SaaS</span><span data-i18n="k.demo.2">0&rarr;1 platform</span><span data-i18n="k.demo.3">Logistics</span><span data-i18n="k.demo.4">Systems design</span></div>
-    </div>
-  </div>
   </div>
 
   <div class="col reveal">
@@ -1165,12 +1278,26 @@
     <p data-i18n="k.s05.p3">Every hour the distribution center asks which of 104 orders has waited longest, so the same queue toggles into a sortable table.</p>
   </div>
 
-  <figure class="shot reveal">
-    <div class="frame">
-      <img decoding="async" src="/assets/pp-dc-table.webp" alt="Pick &amp; Pack distribution-center table view: one row per order with a severity dot, store, modality, stage, status pill, carrier, creation time and time in queue, sortable by any column" loading="lazy" width="1800" height="1460">
-    </div>
-    <figcaption class="caption" data-i18n="k.an3.c">The same queue as a sortable table, for &ldquo;what has waited longest.&rdquo;</figcaption>
-  </figure>
+  <div class="col reveal">
+    <figure class="px" style="--n:2; --ar:1800/1460" aria-label="The distribution-center queue switching from a board to a table">
+      <div class="px-stage">
+        <div class="px-win"><div class="px-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="px-view" role="img" aria-label="The board: every store’s orders by stage, one toggle away from a table"><img class="px-shot on" src="/assets/pp-dc-board-allocation.webp" width="1800" height="1455" alt="" loading="lazy" decoding="async" data-hl="ring,85.39,21.24,2.83,2.82,6px"><img class="px-shot" src="/assets/pp-dc-table.webp" width="1800" height="1460" alt="" loading="lazy" decoding="async" data-hl="box,86.61,29.4,9.39,54.2,6px"><span class="px-box" aria-hidden="true"></span></div></div>
+        <div class="px-now"><div class="px-prog" aria-hidden="true"><i><b></b></i><i><b></b></i></div><span class="px-n">1/2</span><span class="px-ts"><span class="px-t on" data-i18n="k.px.1">The board: every store&rsquo;s orders by stage, one toggle away from a table</span><span class="px-t" data-i18n="k.px.2">The table: the same queue, sorted by how long each order has waited</span></span><button type="button" class="vx-pause" data-i18n-aria="k.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
+      </div>
+      <figcaption class="px-cap" data-i18n="k.an3.c">The same queue as a sortable table, for &ldquo;what has waited longest.&rdquo;</figcaption>
+    </figure>
+  </div>
+
+  <div class="col reveal">
+    <h3 class="card-h" data-i18n="k.dx.h">The dashboard: how the day is going</h3>
+    <p data-i18n="k.dx.p">The board answers which order needs a hand now; the dashboard answers how the day is going. On-time rate, average delivery time, carrier overflow and cancellations, each against the previous period and filtered by delivery strategy. Choosing Click &amp; Collect reshapes the page around its own question: how long an order waits between ready for pickup and handed over.</p>
+    <figure class="px" style="--n:4; --ar:1800/1228" aria-label="The distribution-center dashboard, filtered by delivery strategy">
+      <div class="px-stage">
+        <div class="px-win"><div class="px-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="px-view" role="img" aria-label="The numbers load into the same layout, so nothing jumps"><img class="px-shot on" src="/assets/v38/pp/dash-0.webp" width="1800" height="1228" alt="" loading="lazy" decoding="async" data-hl=""><img class="px-shot" src="/assets/v38/pp/dash-1.webp" width="1800" height="1228" alt="" loading="lazy" decoding="async" data-hl="ring,6.67,12.94,17,2.69,4px"><img class="px-shot" src="/assets/v38/pp/dash-2.webp" width="1800" height="1228" alt="" loading="lazy" decoding="async" data-hl="box,6.75,16.24,20.67,17.58,4px"><img class="px-shot" src="/assets/v38/pp/dash-3.webp" width="1800" height="1228" alt="" loading="lazy" decoding="async" data-hl="box,66.67,46.52,28.83,12.45,3px"><span class="px-box" aria-hidden="true"></span></div></div>
+        <div class="px-now"><div class="px-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span class="px-n">1/4</span><span class="px-ts"><span class="px-t on" data-i18n="k.dx.1">The numbers load into the same layout, so nothing jumps</span><span class="px-t" data-i18n="k.dx.2">On time, average delivery and carrier overflow, against the previous period</span><span class="px-t" data-i18n="k.dx.3">Filtered by delivery strategy</span><span class="px-t" data-i18n="k.dx.4">Click &amp; Collect gets its own metric: from ready for pickup to handed over</span></span><button type="button" class="vx-pause" data-i18n-aria="k.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
+      </div>
+    </figure>
+  </div>
 
   <div class="col reveal">
     <h3 class="card-h" data-i18n="k.h2.s05c">When an order becomes a phone call</h3>
@@ -1212,6 +1339,28 @@
   </figure>
 
   <div class="col reveal">
+    <h3 class="card-h" data-i18n="k.pk.h">Pickup at the counter, signed and filed</h3>
+    <p data-i18n="k.pk.p">For Click &amp; Collect, the buyer signs a digital pickup receipt at the counter: who collected, what they took, and a statement that it arrived undamaged. The signed file is attached to the order&rsquo;s comments, so the store keeps proof without paper.</p>
+    <figure class="px" style="--n:2; --ar:1800/1450" aria-label="A Click &amp; Collect pickup, signed and filed on the order">
+      <div class="px-stage">
+        <div class="px-win"><div class="px-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="px-view" role="img" aria-label="The buyer signs the digital pickup receipt at the counter"><img class="px-shot on" src="/assets/v38/pp/pick-0.webp" width="1800" height="1450" alt="" loading="lazy" decoding="async" data-hl="box,26.8,65.7,44.8,18.6,6px"><img class="px-shot" src="/assets/v38/pp/pick-1.webp" width="1800" height="1450" alt="" loading="lazy" decoding="async" data-hl="box,8.33,85,56.7,6,6px"><span class="px-box" aria-hidden="true"></span></div></div>
+        <div class="px-now"><div class="px-prog" aria-hidden="true"><i><b></b></i><i><b></b></i></div><span class="px-n">1/2</span><span class="px-ts"><span class="px-t on" data-i18n="k.pk.1">The buyer signs the digital pickup receipt at the counter</span><span class="px-t" data-i18n="k.pk.2">The signed receipt is filed on the order</span></span><button type="button" class="vx-pause" data-i18n-aria="k.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="col reveal">
+    <h3 class="card-h" data-i18n="k.dr.h">Drivers, on the platform&rsquo;s own record</h3>
+    <p data-i18n="k.dr.p">Stores hand orders to drivers from courier apps, so the platform keeps its own driver registry: name, tax ID, plate, phone and courier app, plus an incident flag (&ldquo;sinistro&rdquo;) that stays visible in the list and can be filtered.</p>
+    <figure class="px" style="--n:4; --ar:1800/1185" aria-label="Registering a driver and flagging an incident">
+      <div class="px-stage">
+        <div class="px-win"><div class="px-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="px-view" role="img" aria-label="An empty state that says what the page is for, and the first step"><img class="px-shot on" src="/assets/v38/pp/drv-0.webp" width="1800" height="1185" alt="" loading="lazy" decoding="async" data-hl="ring,44.2,39.7,13.9,3.4,3px"><img class="px-shot" src="/assets/v38/pp/drv-1.webp" width="1800" height="1185" alt="" loading="lazy" decoding="async" data-hl="box,35.75,78.6,20.1,5.8,3px"><img class="px-shot" src="/assets/v38/pp/drv-2.webp" width="1800" height="1185" alt="" loading="lazy" decoding="async" data-hl="ring,88.5,95.2,10,3.3,3px"><img class="px-shot" src="/assets/v38/pp/drv-3.webp" width="1800" height="1185" alt="" loading="lazy" decoding="async" data-hl="box,67.1,27.2,5.8,45.6,4px"><span class="px-box" aria-hidden="true"></span></div></div>
+        <div class="px-now"><div class="px-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span class="px-n">1/4</span><span class="px-ts"><span class="px-t on" data-i18n="k.dr.1">An empty state that says what the page is for, and the first step</span><span class="px-t" data-i18n="k.dr.2">Who the driver is, and whether they carry an incident flag</span><span class="px-t" data-i18n="k.dr.3">Saved in one step</span><span class="px-t" data-i18n="k.dr.4">The list shows each driver&rsquo;s incident status, and filters by it</span></span><button type="button" class="vx-pause" data-i18n-aria="k.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="col reveal">
     <span class="stage-label same" id="s05"><b>05</b> &middot; <span data-i18n="k.ix.5">Rollout, store by store</span></span>
     <div class="chapter pv4"><div class="ck" data-i18n="k.ix.5">Rollout, store by store</div><h2 data-i18n="k.h2.s06">We released it store by store</h2></div>
     <p data-i18n="k.s06.p1">The flagship store went first, alone, until a full week passed without a new corner case. Then waves of about twenty stores every two weeks: three months of rollout with daily hypercare.</p>
@@ -1222,8 +1371,8 @@
     <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="k.ix.6">Impact</span></span>
     <div class="chapter flip pv1"><div class="ck" data-i18n="k.ix.6">Impact</div><h2 data-i18n="k.h2.s07">The operation didn’t slow down as the load went up</h2></div>
     <div class="metrics-strip">
-      <div class="m"><div class="num">80+ stores</div><div class="label" data-i18n="k.m0">Rolled out in waves over three months, running the two-hour promise on top of Fast Shop&rsquo;s existing 22,000+ SKU catalog</div></div>
-      <div class="m"><div class="num">Chased &rarr; flagged</div><div class="label" data-i18n="k.m1">Time to detect an at-risk order: before, whenever someone happened to notice; after, the moment it enters &ldquo;Late&rdquo;</div></div>
+      <div class="m"><div class="num" data-i18n="k.m0n">80+ stores</div><div class="label" data-i18n="k.m0">Rolled out in waves over three months, running the two-hour promise on top of Fast Shop&rsquo;s existing 22,000+ SKU catalog</div></div>
+      <div class="m"><div class="num" data-i18n="k.m1n">Chased &rarr; flagged</div><div class="label" data-i18n="k.m1">Time to detect an at-risk order: before, whenever someone happened to notice; after, the moment it enters &ldquo;Late&rdquo;</div></div>
       <div class="m"><div class="num">15</div><div class="label" data-i18n="k.m2">Statuses in the shipped taxonomy, four of them exceptions that replaced phone calls</div></div>
     </div>
     <p class="note" data-i18n="k.note"><strong>How it was measured:</strong> the operation never produced an on-time figure before the platform, so there is no verified baseline, and I don&rsquo;t present an estimate as one. Causality isn&rsquo;t proven either: Fast Shop changed processes in the same months. The staged rollout, stores on the platform next to stores not yet on it, is the closest thing to a control.</p>
@@ -1370,7 +1519,7 @@
         'tl.problem.k':'Problem', 'tl.did.k':'What I did', 'tl.out.k':'Outcome',
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
         'sp.dec':`Decision`, 'hero.kicker':`Enterprise logistics · B2B`,
-        'totop':`Back to top`, 'hero.h1':`Pick &amp; Pack: one order, three people, one screen each`,
+        'totop':`Back to top`, 'meta.v.scope':`80+ stores · 22,000+ SKUs · web`, 'k.m0n':`80+ stores`, 'k.m1n':`Chased &rarr; flagged`, 'k.vx.pause':`Pause or play the animation`, 'k.px.1':`The board: every store&rsquo;s orders by stage, one toggle away from a table`, 'k.px.2':`The table: the same queue, sorted by how long each order has waited`, 'k.dx.1':`The numbers load into the same layout, so nothing jumps`, 'k.dx.2':`On time, average delivery and carrier overflow, against the previous period`, 'k.dx.3':`Filtered by delivery strategy`, 'k.dx.4':`Click &amp; Collect gets its own metric: from ready for pickup to handed over`, 'k.dx.h':`The dashboard: how the day is going`, 'k.dx.p':`The board answers which order needs a hand now; the dashboard answers how the day is going. On-time rate, average delivery time, carrier overflow and cancellations, each against the previous period and filtered by delivery strategy. Choosing Click &amp; Collect reshapes the page around its own question: how long an order waits between ready for pickup and handed over.`, 'k.pk.1':`The buyer signs the digital pickup receipt at the counter`, 'k.pk.2':`The signed receipt is filed on the order`, 'k.pk.h':`Pickup at the counter, signed and filed`, 'k.pk.p':`For Click &amp; Collect, the buyer signs a digital pickup receipt at the counter: who collected, what they took, and a statement that it arrived undamaged. The signed file is attached to the order&rsquo;s comments, so the store keeps proof without paper.`, 'k.dr.1':`An empty state that says what the page is for, and the first step`, 'k.dr.2':`Who the driver is, and whether they carry an incident flag`, 'k.dr.3':`Saved in one step`, 'k.dr.4':`The list shows each driver&rsquo;s incident status, and filters by it`, 'k.dr.h':`Drivers, on the platform&rsquo;s own record`, 'k.dr.p':`Stores hand orders to drivers from courier apps, so the platform keeps its own driver registry: name, tax ID, plate, phone and courier app, plus an incident flag (&ldquo;sinistro&rdquo;) that stays visible in the list and can be filtered.`, 'k.sv.l':`Live on the two-hour promise, rolled out in waves`, 'hero.h1':`Pick &amp; Pack: one order, three people, one screen each`,
         'hero.dek':`Fast Shop sells two-hour delivery, and the process behind that promise ran on phone calls and spreadsheets. I designed the platform that replaced them for the store, the distribution center and the driver at once, with the exceptions treated as first-class screens.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.client':'Client', 'meta.timeline':'Timeline', 'meta.scope':'Scope',
         'stage.pain':'The pain', 'stage.pointer':'The pointer', 'stage.questions':'The questions',
@@ -1488,7 +1637,7 @@
         'tl.problem.k':'Problema', 'tl.did.k':'O que eu fiz', 'tl.out.k':'Resultado',
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
         'sp.dec':`Decisão`, 'hero.kicker':`Logística empresarial · B2B`,
-        'totop':`Voltar ao topo`, 'hero.h1':`Pick &amp; Pack: um pedido, três pessoas, uma tela para cada`,
+        'totop':`Voltar ao topo`, 'meta.v.scope':`80+ lojas · 22.000+ SKUs · web`, 'k.m0n':`80+ lojas`, 'k.m1n':`Correr atrás &rarr; sinalizado`, 'k.vx.pause':`Pausar ou continuar a animação`, 'k.px.1':`O quadro: os pedidos de todas as lojas por etapa, a um clique de virar tabela`, 'k.px.2':`A tabela: a mesma fila, ordenada por quanto tempo cada pedido esperou`, 'k.dx.1':`Os números carregam no mesmo layout, sem nada pular`, 'k.dx.2':`No prazo, tempo médio de entrega e transbordo entre transportadoras, contra o período anterior`, 'k.dx.3':`Filtrado por estratégia de entrega`, 'k.dx.4':`Click &amp; Collect ganha a métrica dele: de pronto para retirada a entregue`, 'k.dx.h':`A dashboard: como o dia está indo`, 'k.dx.p':`O quadro responde qual pedido precisa de ajuda agora; a dashboard responde como o dia está indo. Taxa de entrega no prazo, tempo médio de entrega, transbordo entre transportadoras e cancelamentos, cada um comparado ao período anterior e filtrado por estratégia de entrega. Ao escolher Click &amp; Collect, a página muda em volta da pergunta dele: quanto tempo o pedido espera entre ficar pronto para retirada e ser entregue ao cliente.`, 'k.pk.1':`O comprador assina o comprovante digital de retirada no balcão`, 'k.pk.2':`O comprovante assinado fica anexado ao pedido`, 'k.pk.h':`Retirada no balcão, assinada e arquivada`, 'k.pk.p':`No Click &amp; Collect, o comprador assina um comprovante digital de retirada no balcão: quem retirou, o que levou e a declaração de que recebeu sem avarias. O arquivo assinado fica anexado aos comentários do pedido, e a loja guarda a prova sem papel.`, 'k.dr.1':`Um estado vazio que diz para que serve a página, e o primeiro passo`, 'k.dr.2':`Quem é o entregador, e se ele tem marcação de sinistro`, 'k.dr.3':`Salvo num passo só`, 'k.dr.4':`A lista mostra o sinistro de cada entregador, e filtra por ele`, 'k.dr.h':`Entregadores, no cadastro da própria plataforma`, 'k.dr.p':`As lojas entregam pedidos a entregadores de aplicativos de entrega, então a plataforma mantém o próprio cadastro de entregadores: nome, CPF, placa, celular e aplicativo, mais uma marcação de sinistro que fica visível na lista e pode ser filtrada.`, 'k.sv.l':`No ar com a promessa de duas horas, liberadas em ondas`, 'hero.h1':`Pick &amp; Pack: um pedido, três pessoas, uma tela para cada`,
         'hero.dek':`A Fast Shop vende entrega em duas horas, e o processo por trás dessa promessa rodava em telefonemas e planilhas. Desenhei a plataforma que substituiu isso para a loja, o centro de distribuição e o motorista ao mesmo tempo, com as exceções tratadas como telas de primeira classe.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.client':'Cliente', 'meta.timeline':'Período', 'meta.scope':'Escopo',
         'stage.pain':'A dor', 'stage.pointer':'O ponteiro', 'stage.questions':'As perguntas',
@@ -1705,6 +1854,34 @@
   const u=()=>b.classList.toggle('on', scrollY>innerHeight*1.2);
   addEventListener('scroll',u,{passive:true}); u();
   b.addEventListener('click',()=>{ scrollTo({top:0, behavior: rm.matches?'auto':'smooth'}); });
+})();
+</script>
+<script>
+/* v38: Pick & Pack flows (board/table, dashboard, pickup, drivers); each plays while in view, a small button pauses it */
+(function(){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.px').forEach(fig=>{
+    const shots=[...fig.querySelectorAll('.px-shot')], ts=[...fig.querySelectorAll('.px-t')], segs=[...fig.querySelectorAll('.px-prog i')];
+    const box=fig.querySelector('.px-box'), num=fig.querySelector('.px-n'), view=fig.querySelector('.px-view'), btn=fig.querySelector('.vx-pause');
+    const N=shots.length, D=N>2?3600:4200; let i=0, timer=null, fx=null, visible=false, paused=RM;
+    fig.style.setProperty('--d',D+'ms');
+    const set=n=>{ i=n; num.textContent=(n+1)+'/'+N;
+      shots.forEach((x,k)=>x.classList.toggle('on',k===n)); ts.forEach((x,k)=>x.classList.toggle('on',k===n));
+      segs.forEach((x,k)=>{ x.classList.remove('cur'); x.classList.toggle('done',k<n); }); void fig.offsetWidth; if(!RM) segs[n].classList.add('cur');
+      view.setAttribute('aria-label', ts[n].textContent);
+      box.classList.remove('on'); clearTimeout(fx);
+      const hl=shots[n].dataset.hl; if(!hl) return;
+      const [kind,l,t,w,h,rad]=hl.split(',');
+      Object.assign(box.style,{left:`calc(${l}% - 4px)`,top:`calc(${t}% - 4px)`,width:`calc(${w}% + 8px)`,height:`calc(${h}% + 8px)`,borderRadius:rad});
+      box.classList.toggle('ring',kind==='ring'); fx=setTimeout(()=>box.classList.add('on'),RM?0:900); };
+    const stop=()=>{ clearInterval(timer); timer=null; clearTimeout(fx); };
+    const run=()=>{ stop(); if(visible && !paused){ set(i); timer=setInterval(()=>set((i+1)%N),D); } };
+    set(0);
+    btn.addEventListener('click',()=>{ paused=!paused; btn.setAttribute('aria-pressed',String(paused)); fig.classList.toggle('paused',paused); paused?stop():run(); });
+    document.addEventListener('langchange',()=>view.setAttribute('aria-label', ts[i].textContent));
+    if(RM){ btn.hidden=true; return; }
+    new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; visible?run():stop(); }),{threshold:.4}).observe(fig);
+  });
 })();
 </script>
 </body>

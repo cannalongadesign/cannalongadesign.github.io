@@ -1306,8 +1306,9 @@
       const h=hex(tok(li.dataset.token)), on=hex(tok(li.dataset.on)); if(!h) return;
       li.style.setProperty('--sw',h);
       li.querySelector('.hex').textContent=h;
-      if(on) li.querySelector('.ratio').textContent=ratio(h,on).toFixed(2)+':1';
+      if(on){ const r=li.querySelector('.ratio'); r.dataset.v=ratio(h,on).toFixed(2); r.textContent=(document.documentElement.lang.startsWith('pt')? r.dataset.v.replace('.',','):r.dataset.v)+':1'; }
     });
+    document.addEventListener('langchange',()=>document.querySelectorAll('.sys-swatches .ratio[data-v]').forEach(r=>{ r.textContent=(document.documentElement.lang.startsWith('pt')? r.dataset.v.replace('.',','):r.dataset.v)+':1'; }));
     document.querySelectorAll('.sys-space li').forEach(li=>{
       const v=tok(li.dataset.token); if(!v) return;
       li.style.setProperty('--w',v); li.querySelector('.px').textContent=v;

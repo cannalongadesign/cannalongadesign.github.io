@@ -898,7 +898,7 @@
 /* the section's own heading sits on the panel: one title, no repeats */
 .chapter{position:relative; overflow:hidden; border-radius:18px; margin:var(--sp-9) 0 var(--sp-5); padding:clamp(24px,3.4vw,36px);
   min-height:150px; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; background:#14140f; color:#f7f6f1;}
-.chapter::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v36/luz-compass.jpg) right center / cover no-repeat;}
+.chapter::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v38/compass/luz-arc.jpg) right center / cover no-repeat;}
 .chapter.flip::before{transform:scaleY(-1);}
 .chapter > *{position:relative; z-index:1;}
 .chapter .ck{font-size:13.5px; font-weight:500; color:rgba(247,246,241,.72);}
@@ -947,7 +947,7 @@
 .hero-banner{position:relative; overflow:hidden; border-radius:18px; background:#14140f; color:#f7f6f1;
   min-height:clamp(340px,30vw,440px); padding:clamp(28px,4.4vw,56px); display:flex; flex-direction:column; justify-content:center;
   margin-bottom:var(--sp-6);}
-.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v37/hero-compass.jpg) right center / cover no-repeat;}
+.hero-banner::before{content:''; position:absolute; inset:0; z-index:0; background:url(/assets/v38/compass/hero-arc.jpg) right center / cover no-repeat;}
 .hero-banner > *{position:relative; z-index:1;}
 .hero-banner .kicker{background:transparent; color:rgba(247,246,241,.72); padding:0; border-radius:0; margin-bottom:0;
   font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
@@ -994,14 +994,6 @@
 </style>
 <style>
 /* v37 round 2: a drawn monitor (crisp at any density) holding the flat product screen */
-.hb-monitor{flex-direction:column; align-items:stretch; width:100%; max-width:440px; margin-inline:auto;}
-.mon{background:#0b0b0a; border-radius:12px; padding:9px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.09), 0 0 0 1px #2b2b28, 0 30px 60px -14px rgba(0,0,0,.7);}
-.mon-screen{position:relative; aspect-ratio:16/10; border-radius:4px; overflow:hidden; background:#fff;}
-.hb-monitor .mon-screen img{display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:top center; filter:none;}
-.mon-screen::after{content:''; position:absolute; inset:0; background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%); pointer-events:none;}
-.mon-neck{width:17%; height:clamp(28px,3.4vw,44px); margin:0 auto; background:linear-gradient(90deg,#6f6f6b 0%,#b9b9b5 20%,#e4e4e1 50%,#b4b4b0 80%,#6c6c68 100%); clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);}
-.mon-foot{width:40%; height:7px; margin:0 auto; border-radius:2px 2px 6px 6px; background:linear-gradient(90deg,#80807c,#e2e2df 50%,#80807c); box-shadow:0 12px 20px -6px rgba(0,0,0,.65);}
-@media (max-width:700px){ .hb-monitor{max-width:300px;} .mon{padding:6px; border-radius:9px;} }
 /* section panels: the light sits in a different place on each one, never louder than the heading */
 .chapter.pv2::before{transform:scaleY(-1);}
 .chapter.pv1::before,.chapter.pv3::before,.chapter.pv4::before{transform:none;}
@@ -1017,6 +1009,120 @@
   .to-top:focus-visible{outline:3px solid #d9f24b; outline-offset:3px;}
 }
 @media (prefers-reduced-motion:reduce){ .to-top{transition:none;} }
+</style>
+<style>
+/* v38: the playground's tokens ease between values so the auto-demo reads as one system changing */
+.dsp-preview, .dsp-preview *{transition:background-color .45s ease, color .45s ease, border-color .45s ease, border-radius .45s ease, padding .45s ease, gap .45s ease;}
+@media (prefers-reduced-motion:reduce){ .dsp-preview, .dsp-preview *{transition:none;} }
+</style>
+<style>
+/* v38: a real monitor photo (Gui's export, 2000x1536, screen at x 44-1954, y 43-1120) with the product screen set into it; never a drawn device */
+.hb-real{position:relative; width:100%; max-width:440px; margin-inline:auto; filter:drop-shadow(0 24px 40px rgba(0,0,0,.5));}
+.hb-real .hb-frame{display:block; width:100%; height:auto; max-width:none; max-height:none; filter:none;}
+.hb-real .hb-screen{position:absolute; left:2.15%; top:2.75%; width:95.65%; height:70.3%; overflow:hidden; background:#fff;}
+.hb-real .hb-screen img{display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:top center; filter:none;}
+@media (max-width:700px){ .hb-real{max-width:300px;} }
+</style>
+<style>
+/* v38: board -> table on the distribution-center queue (same language as the other case animations) */
+.px{margin:20px 0 32px; max-width:720px;}
+.px + .px, .col > p + .px{margin-top:18px;}
+.px-stage{position:relative; border-radius:18px; overflow:hidden; padding:clamp(18px,4vw,34px) clamp(14px,4vw,34px) clamp(16px,3vw,24px); background:#14140f url(/assets/v38/compass/bg-grid.jpg) center / cover no-repeat;}
+.px-win{border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 24px 50px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08);}
+.px-bar{display:flex; gap:6px; padding:8px 10px; background:#ecebe6;}
+.px-bar i{width:8px; height:8px; border-radius:50%; background:#c9c7bf;}
+.px-view{position:relative; aspect-ratio:var(--ar,1800/1460); overflow:hidden;}
+.px-shot{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .6s ease;}
+.px-shot.on{opacity:1;}
+.px-box{position:absolute; box-shadow:0 0 0 2px #d9f24b, 0 0 0 1600px rgba(20,20,15,.34); opacity:0; transition:opacity .5s; z-index:3; pointer-events:none;}
+.px-box.on{opacity:1;}
+.px-box.ring.on::after{content:''; position:absolute; inset:-2px; border-radius:inherit; box-shadow:0 0 0 2px #d9f24b; animation:pxpulse 1.2s ease-out .3s 2;}
+@keyframes pxpulse{0%{opacity:.9; transform:scale(1)} 100%{opacity:0; transform:scale(1.6)}}
+.px-now{display:grid; grid-template-columns:auto 1fr auto; grid-template-areas:"prog prog prog" "n t pause"; align-items:center; gap:12px 14px; margin-top:16px; color:#f7f6f1;}
+.px-prog{grid-area:prog; display:grid; grid-template-columns:repeat(var(--n,2),1fr); gap:5px;}
+.px-prog i{display:block; height:3px; border-radius:2px; background:rgba(247,246,241,.18); overflow:hidden;}
+.px-prog b{display:block; height:100%; width:0; background:var(--acid);}
+.px-prog i.done b{width:100%; background:rgba(247,246,241,.55);}
+.px-prog i.cur b{animation:pxfill var(--d,4200ms) linear forwards;}
+.px.paused .px-prog i.cur b{animation-play-state:paused;}
+@keyframes pxfill{from{width:0} to{width:100%}}
+.px-n{grid-area:n; font-size:clamp(22px,3vw,28px); font-weight:900; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums;}
+.px-ts{grid-area:t; position:relative; min-height:2.6em; font-size:clamp(14px,1.8vw,16px); line-height:1.3; font-weight:500;}
+.px-t{position:absolute; left:0; right:0; top:50%; transform:translateY(calc(-50% + 6px)); opacity:0; transition:opacity .45s, transform .45s;}
+.px-t.on{opacity:1; transform:translateY(-50%);}
+.px-now .vx-pause{grid-area:pause;}
+.vx-pause{flex:none; width:30px; height:30px; border-radius:50%; border:0; display:grid; place-items:center; cursor:pointer; color:#f7f6f1; background:rgba(247,246,241,.12); box-shadow:inset 0 0 0 1px rgba(247,246,241,.22);}
+.vx-pause:hover{background:rgba(247,246,241,.2);}
+.vx-pause:focus-visible{outline:2px solid #d9f24b; outline-offset:2px;}
+.vx-pause .r{display:none;} .vx-pause[aria-pressed="true"] .p{display:none;} .vx-pause[aria-pressed="true"] .r{display:block;}
+.article-body .px-cap{color:var(--ink-2); font-size:14px; line-height:1.5; margin-top:12px;}
+@media (max-width:600px){ .px-ts{min-height:3.9em;} }
+@media (prefers-reduced-motion:reduce){ .px-shot,.px-t,.px-box{transition:none;} .px-box.ring.on::after{animation:none;} }
+.px + .px, .col > p + .px{margin-top:18px;}
+</style>
+<style>
+/* v38: the opening reads in clear layers on desktop: the facts band, the short version, then the story, whose first panel lines up with the index */
+@media (min-width:1100px){
+  .article-hero{padding-bottom:0 !important;}
+  .meta-row{padding-bottom:var(--sp-5); border-bottom:1px solid var(--line);}
+  .article-body{padding-top:56px !important;}
+  .article-body > .index{margin-top:var(--sp-9);}
+}
+/* Detector: the live link lives inside the short version */
+.tldr .tl-live{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(20,20,15,.12); text-decoration:none; color:var(--ink);}
+.tldr .tl-live b{font-weight:700; text-decoration:underline; text-decoration-color:var(--acid); text-decoration-thickness:3px; text-underline-offset:4px;}
+.tldr .tl-live span{color:var(--ink-2); font-size:15px;}
+.tldr .tl-live:hover b{text-decoration-color:var(--ink);}
+.tldr .tl-live:focus-visible{outline:2px solid var(--ink); outline-offset:4px; border-radius:4px;}
+</style>
+<style>
+/* v38: the short version spans the page: the story on the left, the numbers that matter on the right */
+.tldr .sv-main{min-width:0;}
+.tldr .sv-lead{font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink); margin:0 0 22px;}
+.tldr .sv-side{display:flex; flex-direction:column; gap:22px; margin-top:26px;}
+.tldr .sv-stat{display:flex; flex-direction:column; gap:6px; padding-bottom:20px; border-bottom:1px solid rgba(20,20,15,.12);}
+.tldr .sv-num{font-size:clamp(28px,2.6vw,38px); font-weight:900; letter-spacing:-.035em; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums;}
+.tldr .sv-lab{font-size:14.5px; line-height:1.45; color:var(--ink-2); max-width:34ch;}
+.tldr .sv-side .demo-tags{margin-top:2px;}
+.tldr .sv-side .tl-live{margin-top:0; padding-top:0; border-top:0;}
+@media (min-width:1100px){
+  .article-body .case-intro > .col:first-of-type{max-width:none !important; width:100%;}
+  .article-body .tldr{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); grid-template-areas:"k k" "main side"; column-gap:56px; padding:36px 40px;}
+  .article-body .tldr > .k{grid-area:k;}
+  .article-body .tldr .sv-main{grid-area:main;}
+  .article-body .tldr .sv-side{grid-area:side; margin-top:0; padding-left:40px; border-left:1px solid rgba(20,20,15,.12);}
+}
+</style>
+<style>
+/* v38: the facts band holds four plain facts on one line; the results live in the short version below */
+.meta-item:last-child .v, .js .meta-item:last-child .v{display:block; font-weight:500; letter-spacing:0; padding:0; margin:0; background:none; animation:none;}
+@media (min-width:1100px){
+  .meta-row{display:flex !important; justify-content:space-between; align-items:flex-start;}
+  .meta-item{flex:0 1 auto;}
+  .meta-item, .meta-item:nth-child(5n+1), .meta-item:nth-child(3n+1), .meta-item:nth-child(2n+1){border-left:1px solid var(--line); padding-left:24px; padding-right:16px;}
+  .meta-item:first-child{border-left:none; padding-left:0;}
+  .meta-item .v{white-space:nowrap;}
+}
+</style>
+<style>
+/* v38 spacing pass: one rhythm for every case. A section ends, a clear but short pause, the next one starts */
+.article-body .chapter{margin-top:clamp(56px,6vw,72px);}
+.article-body > .index{margin-top:clamp(56px,6vw,72px) !important;}
+.article-body .case-intro .tldr{margin-bottom:0;}
+.article-body h3.card-h{margin-top:48px;}
+/* a card's title starts at the card's own padding, never at the text's sub-heading margin */
+.article-body .callout > h3:first-child, .article-body .callout > h3.card-h:first-child, .article-body .callout > .callout-h:first-child{margin-top:0 !important;}
+.article-body .callout-grid{margin:var(--sp-5) 0;}
+.article-body{padding-bottom:0 !important;}
+/* the last thing in a block carries no margin of its own, so every gap comes from the rhythm above */
+.article-body .col > :last-child, .article-body .col > figure:last-child figcaption, .article-body > figure:last-child{margin-bottom:0 !important;}
+.article-body .col > p:has(+ .stage-label), .article-body .col > .note:has(+ .stage-label), .article-body .col > figure:has(+ .stage-label), .article-body .col > div:has(+ .stage-label){margin-bottom:0 !important;}
+.article-body .chapter{margin-top:96px;}
+.article-body > .index{margin-top:96px !important;}
+.article-body > .shot:has(+ .col > .stage-label:first-child), .article-body > figure:has(+ .col > .stage-label:first-child){margin-bottom:0 !important;}
+.article-body .col > ul:has(+ .stage-label), .article-body .col > ol:has(+ .stage-label), .article-body .col > h3:has(+ .stage-label){margin-bottom:0 !important;}
+@media (max-width:700px){ .article-body .chapter{margin-top:72px;} .article-body > .index{margin-top:72px !important;} }
+.article-close{margin-top:clamp(64px,7vw,88px); padding:clamp(48px,5vw,64px) 0 clamp(56px,6vw,72px);}
 </style>
 </head>
 <body>
@@ -1048,20 +1154,40 @@
     <h1 data-i18n="hero.h1">Compass: from one-off screens to a system three teams could build on</h1>
     <p class="dek" data-i18n="hero.dek">Before Compass, every screen at Kruzer was rebuilt from zero and nothing quite agreed with anything else. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.</p>
     </div>
-    <figure class="hb-shot hb-monitor"><div class="mon"><div class="mon-screen"><img src="/assets/v37/screen-compass.webp" width="1600" height="1000" alt="Compass documentation: the color page with the blue scale and contrast ratings" fetchpriority="high" decoding="async"></div></div><div class="mon-neck" aria-hidden="true"></div><div class="mon-foot" aria-hidden="true"></div></figure>
+    <figure class="hb-shot"><img src="/assets/v38/compass/monitor-cores.webp" width="2000" height="1673" alt="Compass documentation on a desktop monitor: the color page with the primary blue scale and contrast ratings" fetchpriority="high" decoding="async"></figure>
     </div>
     <div class="meta-row">
       <div class="meta-item"><div class="k" data-i18n="meta.role">Role</div><div class="v" data-i18n="meta.v.role">Senior Product Designer</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.team">Team</div><div class="v" data-i18n="meta.team.v">PM · Eng teams · Design</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.client">Client</div><div class="v">Kruzer · Fast Shop</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.timeline">Timeline</div><div class="v" data-i18n="meta.v.time">Sep 2024 – Feb 2026</div></div>
-      <div class="meta-item"><div class="k" data-i18n="meta.outcome">Outcome</div><div class="v" data-i18n="meta.outcome.v">4.2d &rarr; 2.5d cycle time, measured in Jira</div></div>
     </div>
   </div>
 </header>
 
 <article class="article-body">
   <div class="case-intro">
+  <div class="col reveal">
+    <div class="tldr">
+      <span class="k" data-i18n="tl.k">The short version</span>
+      <div class="sv-main">
+        <p class="sv-lead" data-i18n="c.lead">Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop&rsquo;s fulfillment. It started as a way to stop rebuilding the same status pill, and became the layer that kept three products coherent while the platform scaled to 80+ stores.</p>
+        <dl>
+          <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="c.tl.problem">Every screen started from an empty frame, so the same component was redrawn with small differences nobody had decided on.</dd></div>
+          <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="c.tl.did">Built the system from scratch: an audit with real counts, a three-layer semantic token scale where only the middle layer is allowed in design files, then migration and governance rules.</dd></div>
+          <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="c.tl.out">Design-ticket cycle time dropped from <b>4.2 to 2.5 days</b>, measured in the Jira the engineering team already used.</dd></div>
+        </dl>
+      </div>
+      <div class="sv-side">
+        <div class="sv-stat"><span class="sv-num"><span data-i18n="c.m0n">4.2d &rarr; 2.5d</span></span><span class="sv-lab"><span data-i18n="c.sv.l">Design-ticket cycle time, measured in Jira</span></span></div>
+        <div class="sv-stat"><span class="sv-num"><span data-i18n="c.m3n">~20</span></span><span class="sv-lab"><span data-i18n="c.sv.l2">Near-identical blues counted in production before the audit</span></span></div>
+        <div class="demo-tags"><span data-i18n="c.demo.1">Design systems</span><span data-i18n="c.demo.2">Design tokens</span><span data-i18n="c.demo.3">Platform design</span><span data-i18n="c.demo.4">Governance</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+
   <div class="index reveal">
     <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">5 min read</span></span>
     <ol>
@@ -1073,22 +1199,8 @@
       <li><a href="#s06" data-i18n="c.ix.6">What I’d do differently</a></li>
     </ol>
   </div>
-  <div class="col reveal">
-    <div class="tldr">
-      <span class="k" data-i18n="tl.k">The short version</span>
-      <dl>
-        <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="c.tl.problem">Every screen started from an empty frame, so the same component was redrawn with small differences nobody had decided on.</dd></div>
-        <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="c.tl.did">Built the system from scratch: an audit with real counts, a three-layer semantic token scale where only the middle layer is allowed in design files, then migration and governance rules.</dd></div>
-        <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="c.tl.out">Design-ticket cycle time dropped from <b>4.2 to 2.5 days</b>, measured in the Jira the engineering team already used.</dd></div>
-      </dl>
-      <div class="demo-tags"><span data-i18n="c.demo.1">Design systems</span><span data-i18n="c.demo.2">Design tokens</span><span data-i18n="c.demo.3">Platform design</span><span data-i18n="c.demo.4">Governance</span></div>
-    </div>
-  </div>
-  </div>
 
   <div class="col reveal">
-    <p class="lead" data-i18n="c.lead">Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop&rsquo;s fulfillment. It started as a way to stop rebuilding the same status pill, and became the layer that kept three products coherent while the platform scaled to 80+ stores.</p>
-
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="c.ix.1">Why it was hard</span></span>
     <div class="chapter pv1"><div class="ck" data-i18n="c.ix.1">Why it was hard</div><h2 data-i18n="c.h2.before">Before: everything took longer than it should</h2></div>
     <p data-i18n="c.before.p1">There was no shared foundation. Every screen started from an empty frame, so the same components were redrawn with small differences nobody had decided on: the primary button was one blue in the queue and another in the order detail. Design, handoffs and reviews all took longer, and most review comments were about inconsistencies instead of whether the solution was right.</p>
@@ -1123,72 +1235,12 @@
     </div>
   </div>
 
-  <figure class="shot reveal">
-    <div class="frame"><img decoding="async" src="/assets/compass-variants.webp" alt="Compass buttons: primary and secondary buttons with their states and icon-only variants, all from one component" loading="lazy" width="1200" height="681"></div>
-    <figcaption class="caption" data-i18n="c.fig.variants">The button as one component: hierarchy, state and icon as variants, spaced by token.</figcaption>
-  </figure>
-
   <div class="col reveal">
     <span class="stage-label" id="s04"><b>04</b> &middot; <span data-i18n="c.ix.4">What shipped</span></span>
     <div class="chapter flip pv5"><div class="ck" data-i18n="c.ix.4">What shipped</div><h2 data-i18n="c.h2.job">The user here is the team, and the job is confidence</h2></div>
     <p data-i18n="c.job.p1">Compass has no end user. Its users are designers and engineers, and what they need is to make a decision once and not argue it again. Success is how few decisions each screen requires, not how many components exist.</p>
   </div>
 
-  <div class="dsp reveal" id="dsp">
-    <div class="dsp-shell">
-      <div class="dsp-bar">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span data-i18n="c.dsp.header">Compass · token playground</span>
-      </div>
-      <div class="dsp-body">
-        <div class="dsp-tokens">
-          <div class="grp">
-            <span class="lab" data-i18n="c.dsp.accent">Accent</span>
-            <div class="dsp-swatches" id="dspAccent">
-              <button data-c="#2f5fbf" aria-pressed="true"  style="background:#2f5fbf" aria-label="Blue accent"></button>
-              <button data-c="#14140f" aria-pressed="false" style="background:#14140f" aria-label="Ink accent"></button>
-              <button data-c="#2f6f4e" aria-pressed="false" style="background:#2f6f4e" aria-label="Green accent"></button>
-              <button data-c="#b0431f" aria-pressed="false" style="background:#b0431f" aria-label="Terracotta accent"></button>
-            </div>
-          </div>
-          <div class="grp">
-            <span class="lab"><span data-i18n="c.dsp.radius">Radius</span> <em class="val" id="dspRadVal">10px</em></span>
-            <input type="range" id="dspRadius" min="0" max="22" value="10" aria-label="Corner radius token">
-          </div>
-          <div class="grp">
-            <span class="lab" data-i18n="c.dsp.density">Density</span>
-            <div class="dsp-seg" id="dspDensity">
-              <button data-p="10" aria-pressed="false" data-i18n="c.dsp.compact">Compact</button>
-              <button data-p="14" aria-pressed="true" data-i18n="c.dsp.default">Default</button>
-              <button data-p="20" aria-pressed="false" data-i18n="c.dsp.comfy">Comfy</button>
-            </div>
-          </div>
-        </div>
-        <div class="dsp-preview">
-          <div class="dsp-card">
-            <div class="row">
-              <span class="title"data-i18n="c.dsp.o1">Order #48213</span>
-              <span class="dsp-pill"><span class="d"></span><span data-i18n="c.dsp.transit">In transit</span></span>
-            </div>
-            <span class="dsp-meta" data-i18n="c.dsp.meta1">Distribution center · SLA 1h 42m remaining</span>
-            <input class="dsp-input" type="text" value="Search order or SKU" readonly aria-label="Example input" data-i18n-value="c.dsp.search">
-            <div class="dsp-actions">
-              <button class="dsp-btn primary" type="button" data-i18n="c.dsp.assign">Assign driver</button>
-              <button class="dsp-btn ghost" type="button" data-i18n="c.dsp.history">View history</button>
-            </div>
-          </div>
-          <div class="dsp-card">
-            <div class="row">
-              <span class="title"data-i18n="c.dsp.o2">Order #48219</span>
-              <span class="dsp-pill"><span class="d"></span><span data-i18n="c.dsp.returning">Returning to store</span></span>
-            </div>
-            <span class="dsp-meta" data-i18n="c.dsp.meta2">Failed delivery · needs a next step</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="dsp-caption" data-i18n="c.dsp.caption">A live slice of Compass. Every component here reads from the same three tokens, so changing one keeps the whole set coherent.</p>
-  </div>
 
   
   <div class="col reveal">
@@ -1196,11 +1248,17 @@
     <p data-i18n="c.build.p3">A select is not one component: it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting that composition right made a new variant cost minutes instead of an afternoon.</p>
   </div>
 
-  <figure class="shot wide reveal">
-    <div class="frame" tabindex="0" role="region" aria-labelledby="cap-molecules"><img decoding="async" src="/assets/compass-molecules.webp" alt="The Compass select documentation: multi-select variants composed from field, label, tooltip, chips, list and error state" loading="lazy" width="1200" height="561"></div>
-    <figcaption class="caption" id="cap-molecules" data-i18n="c.fig.molecules">Molecules: the select composed from field, label, tooltip, chip, list and error.</figcaption>
-    <span class="hint" data-i18n="c.hint">Drag to see the whole page</span>
-  </figure>
+  <div class="col reveal">
+    <p data-i18n="c.doc.p">Every foundation and component got its own page in the same format, from type and its semantic tokens to the select, so a decision could be checked instead of argued again.</p>
+    <figure class="px" style="--n:5; --ar:1600/1067" aria-label="The Compass documentation, page by page">
+      <div class="px-stage">
+        <div class="px-win"><div class="px-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="px-view" role="img" aria-label="Type: two families, one scale, documented"><img class="px-shot on" src="/assets/v38/compass/tour-tipografia.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" data-hl=""><img class="px-shot" src="/assets/v38/compass/tour-tokens.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" data-hl=""><img class="px-shot" src="/assets/v38/compass/tour-espacamento.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" data-hl=""><img class="px-shot" src="/assets/v38/compass/tour-botoes.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" data-hl=""><img class="px-shot" src="/assets/v38/compass/tour-select.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" data-hl=""><span class="px-box" aria-hidden="true"></span></div></div>
+        <div class="px-now"><div class="px-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span class="px-n">1/5</span><span class="px-ts"><span class="px-t on" data-i18n="c.doc.1">Type: two families, one scale, documented</span><span class="px-t" data-i18n="c.doc.2">Type tokens named by role, never by size</span><span class="px-t" data-i18n="c.doc.3">Spacing: 16 options, so nobody guesses a padding</span><span class="px-t" data-i18n="c.doc.5">Buttons: one component, every hierarchy and state</span><span class="px-t" data-i18n="c.doc.6">The select, composed from field, label, tooltip, chip and list</span></span><button type="button" class="vx-pause" data-i18n-aria="c.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
+      </div>
+      <figcaption class="px-cap" data-i18n="c.doc.cap">The Compass documentation, page by page.</figcaption>
+    </figure>
+  </div>
+
 
   <div class="col reveal">
     <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="c.ix.5">Impact</span></span>
@@ -1209,7 +1267,7 @@
     <p data-i18n="c.results.p">Once teams built from Compass, Jira throughput on design demands rose by about 40%, and review comments moved from spacing and color to whether the flow was right. The 40% is confounded: the team also grew and the sprint cadence changed once. The shift in review comments is the softer signal, and the one I trust more.</p>
 
     <div class="metrics-strip">
-      <div class="m"><div class="num">4.2d &rarr; 2.5d</div><div class="label" data-i18n="c.m0">Cycle time on the same class of design ticket, before and after adoption: the harder number, found late</div></div>
+      <div class="m"><div class="num" data-i18n="c.m0n">4.2d &rarr; 2.5d</div><div class="label" data-i18n="c.m0">Cycle time on the same class of design ticket, before and after adoption: the harder number, found late</div></div>
       <div class="m"><div class="num">40%</div><div class="label" data-i18n="c.m1">Design-ticket throughput in Jira after adoption, same class of work; a tracker delta, not a controlled experiment</div></div>
       <div class="m"><div class="num">3</div><div class="label" data-i18n="c.m2">Products on one shared foundation</div></div>
       <div class="m"><div class="num" data-i18n="c.m3n">~20</div><div class="label" data-i18n="c.m3">Near-identical blues counted live in production before the audit, the baseline that turned a feeling into a number</div></div>
@@ -1313,6 +1371,19 @@
       root.style.setProperty('--dsp-pad',b.dataset.p+'px');
       root.style.setProperty('--dsp-gap',(Math.round(b.dataset.p*0.85))+'px');
     });
+    /* dsp auto-demo: while in view, the tokens change by themselves; the first touch hands control to the reader */
+    const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const steps=[[0,10,1],[2,10,1],[2,18,1],[2,18,2],[3,4,0],[1,4,0],[0,10,1]];
+    let k=0, timer=null, mine=false, handed=RM;
+    const apply=([a,r,d])=>{ mine=true;
+      accentWrap.querySelectorAll('button')[a].click();
+      radius.value=r; radius.dispatchEvent(new Event('input'));
+      densityWrap.querySelectorAll('button')[d].click(); mine=false; };
+    const stop=()=>{ clearInterval(timer); timer=null; };
+    const play=()=>{ if(timer||handed) return; timer=setInterval(()=>{ k=(k+1)%steps.length; apply(steps[k]); },2200); };
+    const takeOver=e=>{ if(mine) return; handed=true; stop(); };
+    root.addEventListener('pointerdown',takeOver,true); root.addEventListener('keydown',takeOver,true);
+    if(!RM) new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play():stop()),{threshold:.5}).observe(root);
   })();
 
   /* contact modal */
@@ -1380,7 +1451,7 @@
         'c.tl.out':`Design-ticket cycle time dropped from <b>4.2 to 2.5 days</b>, measured in the Jira the engineering team already used.`,
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
         'c.dk.ev':`Evidence`, 'sp.dec':`Decision`, 'hero.kicker':'Design Systems · Enterprise platform',
-        'totop':`Back to top`, 'hero.h1':'Compass: from one-off screens to a system three teams could build on',
+        'totop':`Back to top`, 'c.m0n':`4.2d &rarr; 2.5d`, 'c.doc.1':`Type: two families, one scale, documented`, 'c.doc.2':`Type tokens named by role, never by size`, 'c.doc.3':`Spacing: 16 options, so nobody guesses a padding`, 'c.doc.4':`Grids: 12 columns at 1440`, 'c.doc.5':`Buttons: one component, every hierarchy and state`, 'c.doc.6':`The select, composed from field, label, tooltip, chip and list`, 'c.doc.p':`Every foundation and component got its own page in the same format, from type and its semantic tokens to the select, so a decision could be checked instead of argued again.`, 'c.doc.cap':`The Compass documentation, page by page.`, 'c.vx.pause':`Pause or play the animation`, 'c.sv.l':`Design-ticket cycle time, measured in Jira`, 'c.sv.l2':`Near-identical blues counted in production before the audit`, 'hero.h1':'Compass: from one-off screens to a system three teams could build on',
         'hero.dek':`Before Compass, every screen at Kruzer was rebuilt from zero and nothing quite agreed with anything else. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.team.v':'PM · Eng teams · Design',
         'meta.client':'Client', 'meta.timeline':'Timeline', 'meta.outcome':'Outcome',
@@ -1464,7 +1535,7 @@
         'c.tl.out':`O tempo de ciclo de um ticket de design caiu de <b>4,2 para 2,5 dias</b>, medido no Jira que o time de engenharia já usava.`,
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
         'c.dk.ev':`Evidência`, 'sp.dec':`Decisão`, 'hero.kicker':'Design Systems · Plataforma empresarial',
-        'totop':`Voltar ao topo`, 'hero.h1':'Compass: de telas avulsas a um sistema que três times conseguiam usar',
+        'totop':`Voltar ao topo`, 'c.m0n':`4,2d &rarr; 2,5d`, 'c.doc.1':`Tipografia: duas famílias, uma escala, documentadas`, 'c.doc.2':`Tokens de tipografia nomeados pelo papel, nunca pelo tamanho`, 'c.doc.3':`Espaçamento: 16 opções, ninguém chuta um padding`, 'c.doc.4':`Grids: 12 colunas em 1440`, 'c.doc.5':`Botões: um componente, toda hierarquia e estado`, 'c.doc.6':`O select, composto de campo, rótulo, tooltip, chip e lista`, 'c.doc.p':`Cada fundamento e componente ganhou uma página no mesmo formato, da tipografia e seus tokens semânticos ao select, para que uma decisão fosse consultada em vez de discutida de novo.`, 'c.doc.cap':`A documentação do Compass, página por página.`, 'c.vx.pause':`Pausar ou continuar a animação`, 'c.sv.l':`Tempo de ciclo de um ticket de design, medido no Jira`, 'c.sv.l2':`Azuis quase idênticos contados em produção antes da auditoria`, 'hero.h1':'Compass: de telas avulsas a um sistema que três times conseguiam usar',
         'hero.dek':`Antes do Compass, cada tela da Kruzer era refeita do zero e nada conversava direito com nada. Construir o sistema, e a escala semântica de tokens por baixo dele, reduziu o tempo de ciclo de um ticket de design de 4,2 para 2,5 dias, medido no Jira.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.team.v':'PM · Times de engenharia · Design',
         'meta.client':'Cliente', 'meta.timeline':'Período', 'meta.outcome':'Resultado',
@@ -1604,6 +1675,34 @@
   const u=()=>b.classList.toggle('on', scrollY>innerHeight*1.2);
   addEventListener('scroll',u,{passive:true}); u();
   b.addEventListener('click',()=>{ scrollTo({top:0, behavior: rm.matches?'auto':'smooth'}); });
+})();
+</script>
+<script>
+/* v38: Pick & Pack flows (board/table, dashboard, pickup, drivers); each plays while in view, a small button pauses it */
+(function(){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.px').forEach(fig=>{
+    const shots=[...fig.querySelectorAll('.px-shot')], ts=[...fig.querySelectorAll('.px-t')], segs=[...fig.querySelectorAll('.px-prog i')];
+    const box=fig.querySelector('.px-box'), num=fig.querySelector('.px-n'), view=fig.querySelector('.px-view'), btn=fig.querySelector('.vx-pause');
+    const N=shots.length, D=N>2?3600:4200; let i=0, timer=null, fx=null, visible=false, paused=RM;
+    fig.style.setProperty('--d',D+'ms');
+    const set=n=>{ i=n; num.textContent=(n+1)+'/'+N;
+      shots.forEach((x,k)=>x.classList.toggle('on',k===n)); ts.forEach((x,k)=>x.classList.toggle('on',k===n));
+      segs.forEach((x,k)=>{ x.classList.remove('cur'); x.classList.toggle('done',k<n); }); void fig.offsetWidth; if(!RM) segs[n].classList.add('cur');
+      view.setAttribute('aria-label', ts[n].textContent);
+      box.classList.remove('on'); clearTimeout(fx);
+      const hl=shots[n].dataset.hl; if(!hl) return;
+      const [kind,l,t,w,h,rad]=hl.split(',');
+      Object.assign(box.style,{left:`calc(${l}% - 4px)`,top:`calc(${t}% - 4px)`,width:`calc(${w}% + 8px)`,height:`calc(${h}% + 8px)`,borderRadius:rad});
+      box.classList.toggle('ring',kind==='ring'); fx=setTimeout(()=>box.classList.add('on'),RM?0:900); };
+    const stop=()=>{ clearInterval(timer); timer=null; clearTimeout(fx); };
+    const run=()=>{ stop(); if(visible && !paused){ set(i); timer=setInterval(()=>set((i+1)%N),D); } };
+    set(0);
+    btn.addEventListener('click',()=>{ paused=!paused; btn.setAttribute('aria-pressed',String(paused)); fig.classList.toggle('paused',paused); paused?stop():run(); });
+    document.addEventListener('langchange',()=>view.setAttribute('aria-label', ts[i].textContent));
+    if(RM){ btn.hidden=true; return; }
+    new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; visible?run():stop(); }),{threshold:.4}).observe(fig);
+  });
 })();
 </script>
 </body>

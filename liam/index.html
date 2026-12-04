@@ -963,7 +963,8 @@
 }
 @media print{ .hb-shot{display:none;} }
 /* the tablet photo ends at the hand: fade it out instead of a hard cut */
-.hb-shot img{-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%); mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);}
+/* the fade clips at the image box, so a drop shadow would leave a straight edge: no shadow here */
+.hb-shot img{filter:none; -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%); mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);}
 </style>
 <style>
 /* v37 round 2: a drawn monitor (crisp at any density) holding the flat product screen */
@@ -990,6 +991,115 @@
   .to-top:focus-visible{outline:3px solid #d9f24b; outline-offset:3px;}
 }
 @media (prefers-reduced-motion:reduce){ .to-top{transition:none;} }
+</style>
+<style>
+/* v38: LIAM from recording to draft, screen by screen (same language as the Detector and Genial animations) */
+.gx{margin:20px 0 32px; max-width:720px;}
+.gx-stage{position:relative; display:grid; grid-template-columns:auto 1fr; align-items:center; gap:clamp(20px,4vw,40px); aspect-ratio:16/10; padding:0 clamp(20px,5vw,48px); border-radius:18px; overflow:hidden; background:#14140f url(/assets/v38/liam/bg-voice.jpg) center / cover no-repeat;}
+.lx-win{width:clamp(230px,40vw,330px); border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 24px 50px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08); display:flex; flex-direction:column;}
+.lx-bar{display:flex; gap:6px; padding:8px 10px; background:#ecebe6; flex:none;}
+.lx-bar i{width:8px; height:8px; border-radius:50%; background:#c9c7bf;}
+.lx-screen{position:relative; flex:none; aspect-ratio:1200/1267; overflow:hidden;}
+.gx-shot{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transform:translateX(4%); transition:opacity .5s ease, transform .5s ease;}
+.gx-shot.on{opacity:1; transform:none;}
+.gx-shot.out{opacity:0; transform:translateX(-4%);}
+.lx-tall{height:auto; bottom:auto; transition:opacity .5s ease, transform .5s ease;}
+.lx-tall.scroll{transform:translateY(-38%); transition:opacity .5s ease, transform 2.4s cubic-bezier(.5,0,.3,1) .5s;}
+.gx-tap{position:absolute; width:16%; aspect-ratio:1; margin:-8% 0 0 -8%; border-radius:50%; border:2px solid #d9f24b; box-shadow:0 0 0 3px rgba(217,242,75,.25); opacity:0; transform:scale(.5); z-index:3; pointer-events:none;}
+.gx-tap.go{animation:gxtap 1.1s ease-out 2;}
+@keyframes gxtap{0%{opacity:0; transform:scale(.45)} 25%{opacity:1} 100%{opacity:0; transform:scale(1.15)}}
+.gx-box{position:absolute; box-shadow:0 0 0 2px #d9f24b, 0 0 0 1600px rgba(20,20,15,.34); opacity:0; transition:opacity .5s; z-index:3; pointer-events:none;}
+.gx-box.ring.on::after{content:''; position:absolute; inset:-2px; border-radius:inherit; box-shadow:0 0 0 2px #d9f24b; animation:lxpulse 1.2s ease-out .3s 2;}
+@keyframes lxpulse{0%{opacity:.9; transform:scale(1)} 100%{opacity:0; transform:scale(1.6)}}
+.gx-box.on{opacity:1;}
+.gx-side{display:grid; grid-template-columns:1fr auto; grid-template-areas:"prog prog" "n pause" "t t"; align-items:end; gap:12px; color:#f7f6f1; min-width:0;}
+.gx-prog{grid-area:prog; display:grid; grid-template-columns:repeat(5,1fr); gap:5px;}
+.gx-prog i{display:block; height:3px; border-radius:2px; background:rgba(247,246,241,.18); overflow:hidden;}
+.gx-prog b{display:block; height:100%; width:0; background:var(--acid);}
+.gx-prog i.done b{width:100%; background:rgba(247,246,241,.55);}
+.gx-prog i.cur b{animation:gxfill var(--d,3400ms) linear forwards;}
+.gx.paused .gx-prog i.cur b{animation-play-state:paused;}
+@keyframes gxfill{from{width:0} to{width:100%}}
+.gx-n{grid-area:n; font-size:clamp(30px,4.4vw,44px); font-weight:900; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums;}
+.gx-side .vx-pause{grid-area:pause;}
+.gx-ts{grid-area:t; position:relative; min-height:3.9em; font-size:clamp(15px,1.9vw,18px); line-height:1.3; font-weight:500;}
+.gx-t{position:absolute; left:0; top:0; right:0; opacity:0; transform:translateY(6px); transition:opacity .45s, transform .45s;}
+.gx-t.on{opacity:1; transform:none;}
+.vx-pause{flex:none; width:30px; height:30px; border-radius:50%; border:0; display:grid; place-items:center; cursor:pointer; color:#f7f6f1; background:rgba(247,246,241,.12); box-shadow:inset 0 0 0 1px rgba(247,246,241,.22);}
+.vx-pause:hover{background:rgba(247,246,241,.2);}
+.vx-pause:focus-visible{outline:2px solid #d9f24b; outline-offset:2px;}
+.vx-pause .r{display:none;} .vx-pause[aria-pressed="true"] .p{display:none;} .vx-pause[aria-pressed="true"] .r{display:block;}
+.article-body .gx-cap{color:var(--ink-2); font-size:14px; line-height:1.5; margin-top:12px;}
+@media (max-width:600px){
+  .gx-stage{grid-template-columns:1fr; aspect-ratio:auto; padding:22px 18px 18px; gap:18px; justify-items:center;}
+  .lx-win{width:100%;}
+  .gx-side{width:100%;}
+}
+@media (prefers-reduced-motion:reduce){ .gx-shot,.gx-t,.gx-box,.lx-tall{transition:none;} .gx-tap{display:none;} }
+</style>
+<style>
+/* v38: the opening reads in clear layers on desktop: the facts band, the short version, then the story, whose first panel lines up with the index */
+@media (min-width:1100px){
+  .article-hero{padding-bottom:0 !important;}
+  .meta-row{padding-bottom:var(--sp-5); border-bottom:1px solid var(--line);}
+  .article-body{padding-top:56px !important;}
+  .article-body > .index{margin-top:var(--sp-9);}
+}
+/* Detector: the live link lives inside the short version */
+.tldr .tl-live{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(20,20,15,.12); text-decoration:none; color:var(--ink);}
+.tldr .tl-live b{font-weight:700; text-decoration:underline; text-decoration-color:var(--acid); text-decoration-thickness:3px; text-underline-offset:4px;}
+.tldr .tl-live span{color:var(--ink-2); font-size:15px;}
+.tldr .tl-live:hover b{text-decoration-color:var(--ink);}
+.tldr .tl-live:focus-visible{outline:2px solid var(--ink); outline-offset:4px; border-radius:4px;}
+</style>
+<style>
+/* v38: the short version spans the page: the story on the left, the numbers that matter on the right */
+.tldr .sv-main{min-width:0;}
+.tldr .sv-lead{font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink); margin:0 0 22px;}
+.tldr .sv-side{display:flex; flex-direction:column; gap:22px; margin-top:26px;}
+.tldr .sv-stat{display:flex; flex-direction:column; gap:6px; padding-bottom:20px; border-bottom:1px solid rgba(20,20,15,.12);}
+.tldr .sv-num{font-size:clamp(28px,2.6vw,38px); font-weight:900; letter-spacing:-.035em; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums;}
+.tldr .sv-lab{font-size:14.5px; line-height:1.45; color:var(--ink-2); max-width:34ch;}
+.tldr .sv-side .demo-tags{margin-top:2px;}
+.tldr .sv-side .tl-live{margin-top:0; padding-top:0; border-top:0;}
+@media (min-width:1100px){
+  .article-body .case-intro > .col:first-of-type{max-width:none !important; width:100%;}
+  .article-body .tldr{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); grid-template-areas:"k k" "main side"; column-gap:56px; padding:36px 40px;}
+  .article-body .tldr > .k{grid-area:k;}
+  .article-body .tldr .sv-main{grid-area:main;}
+  .article-body .tldr .sv-side{grid-area:side; margin-top:0; padding-left:40px; border-left:1px solid rgba(20,20,15,.12);}
+}
+</style>
+<style>
+/* v38: the facts band holds four plain facts on one line; the results live in the short version below */
+.meta-item:last-child .v, .js .meta-item:last-child .v{display:block; font-weight:500; letter-spacing:0; padding:0; margin:0; background:none; animation:none;}
+@media (min-width:1100px){
+  .meta-row{display:flex !important; justify-content:space-between; align-items:flex-start;}
+  .meta-item{flex:0 1 auto;}
+  .meta-item, .meta-item:nth-child(5n+1), .meta-item:nth-child(3n+1), .meta-item:nth-child(2n+1){border-left:1px solid var(--line); padding-left:24px; padding-right:16px;}
+  .meta-item:first-child{border-left:none; padding-left:0;}
+  .meta-item .v{white-space:nowrap;}
+}
+</style>
+<style>
+/* v38 spacing pass: one rhythm for every case. A section ends, a clear but short pause, the next one starts */
+.article-body .chapter{margin-top:clamp(56px,6vw,72px);}
+.article-body > .index{margin-top:clamp(56px,6vw,72px) !important;}
+.article-body .case-intro .tldr{margin-bottom:0;}
+.article-body h3.card-h{margin-top:48px;}
+/* a card's title starts at the card's own padding, never at the text's sub-heading margin */
+.article-body .callout > h3:first-child, .article-body .callout > h3.card-h:first-child, .article-body .callout > .callout-h:first-child{margin-top:0 !important;}
+.article-body .callout-grid{margin:var(--sp-5) 0;}
+.article-body{padding-bottom:0 !important;}
+/* the last thing in a block carries no margin of its own, so every gap comes from the rhythm above */
+.article-body .col > :last-child, .article-body .col > figure:last-child figcaption, .article-body > figure:last-child{margin-bottom:0 !important;}
+.article-body .col > p:has(+ .stage-label), .article-body .col > .note:has(+ .stage-label), .article-body .col > figure:has(+ .stage-label), .article-body .col > div:has(+ .stage-label){margin-bottom:0 !important;}
+.article-body .chapter{margin-top:96px;}
+.article-body > .index{margin-top:96px !important;}
+.article-body > .shot:has(+ .col > .stage-label:first-child), .article-body > figure:has(+ .col > .stage-label:first-child){margin-bottom:0 !important;}
+.article-body .col > ul:has(+ .stage-label), .article-body .col > ol:has(+ .stage-label), .article-body .col > h3:has(+ .stage-label){margin-bottom:0 !important;}
+@media (max-width:700px){ .article-body .chapter{margin-top:72px;} .article-body > .index{margin-top:72px !important;} }
+.article-close{margin-top:clamp(64px,7vw,88px); padding:clamp(48px,5vw,64px) 0 clamp(56px,6vw,72px);}
 </style>
 </head>
 <body>
@@ -1028,13 +1138,32 @@
       <div class="meta-item"><div class="k" data-i18n="meta.team">Team</div><div class="v" data-i18n="meta.v.team">PM · AI eng squad · Clinical</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.company">Company</div><div class="v">Genial Care</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.timeline">Timeline</div><div class="v">2023 – 2024</div></div>
-      <div class="meta-item"><div class="k" data-i18n="meta.outcome">Outcome</div><div class="v" data-i18n="meta.v.out">Up to 2h &rarr; 25min per session</div></div>
     </div>
   </div>
 </header>
 
 <article class="article-body">
   <div class="case-intro">
+  <div class="col reveal">
+    <div class="tldr">
+      <span class="k" data-i18n="tl.k">The short version</span>
+      <div class="sv-main">
+        <p class="sv-lead" data-i18n="l.lead">LIAM lives inside the clinical panel I designed for Genial Care, where behavior analysts, speech therapists and occupational therapists record every session against the same program for each child. Every session at Genial Care generates a clinical record. Therapists were writing it from memory, hours later, at the end of a full day of sessions. LIAM&rsquo;s job was to move that work into the moment the session happens.</p>
+        <dl>
+          <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="l.tl.problem">Therapists were losing up to two hours after every session reconstructing clinical records from memory, at the end of a full day.</dd></div>
+          <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="l.tl.did">Designed an AI assistant that lives inside the session screen: the therapist narrates, LIAM drafts, and the clinician reviews and signs. Most of the design time went into the failure states.</dd></div>
+          <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="l.tl.out">Documentation went from <b>up to 2 hours to a 25-minute review</b> per session, as reported by the clinical team a quarter after rollout.</dd></div>
+        </dl>
+      </div>
+      <div class="sv-side">
+        <div class="sv-stat"><span class="sv-num"><span data-i18n="l.sv.n">Up to 2h &rarr; ~25min</span></span><span class="sv-lab"><span data-i18n="l.sv.l">Documentation per session</span></span></div>
+        <div class="sv-stat"><span class="sv-num"><span>~80</span></span><span class="sv-lab"><span data-i18n="l.m2">Therapists on the clinical team: the before-and-after covers all of them, not a sample</span></span></div>
+        <div class="demo-tags"><span data-i18n="l.demo.1">AI product design</span><span data-i18n="l.demo.2">Human-in-the-loop</span><span data-i18n="l.demo.3">Healthcare</span><span data-i18n="l.demo.4">Trust &amp; safety</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
   <div class="index reveal">
     <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">5 min read</span></span>
     <ol>
@@ -1046,23 +1175,8 @@
       <li><a href="#s06" data-i18n="l.ix.6">What I&rsquo;d do differently</a></li>
     </ol>
   </div>
+
   <div class="col reveal">
-    <div class="tldr">
-      <span class="k" data-i18n="tl.k">The short version</span>
-      <dl>
-        <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="l.tl.problem">Therapists were losing up to two hours after every session reconstructing clinical records from memory, at the end of a full day.</dd></div>
-        <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="l.tl.did">Designed an AI assistant that lives inside the session screen: the therapist narrates, LIAM drafts, and the clinician reviews and signs. Most of the design time went into the failure states.</dd></div>
-        <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="l.tl.out">Documentation went from <b>up to 2 hours to a 25-minute review</b> per session, as reported by the clinical team a quarter after rollout.</dd></div>
-      </dl>
-      <div class="demo-tags"><span data-i18n="l.demo.1">AI product design</span><span data-i18n="l.demo.2">Human-in-the-loop</span><span data-i18n="l.demo.3">Healthcare</span><span data-i18n="l.demo.4">Trust &amp; safety</span></div>
-    </div>
-  </div>
-  </div>
-
-
-    <div class="col reveal">
-    <p class="lead" data-i18n="l.lead">Every session at Genial Care generates a clinical record. Therapists were writing it from memory, hours later, at the end of a full day of sessions. LIAM&rsquo;s job was to move that work into the moment the session happens.</p>
-
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="l.ix.1">Why it was hard</span></span>
     <div class="chapter pv1"><div class="ck" data-i18n="l.ix.1">Why it was hard</div><h2 data-i18n="l.h2.hard">Two hours of reconstruction, and the constraint underneath it</h2></div>
     <p data-i18n="l.hard.2">The number worth moving was documentation time per session: every hour spent reconstructing a session is an hour not spent in one, which caps how many sessions a therapist can carry. Unpaid evening paperwork is also a retention risk.</p>
@@ -1102,48 +1216,43 @@
   <div class="col reveal">
     <span class="stage-label same" id="s04"><b>04</b> &middot; <span data-i18n="l.ix.4">What shipped</span></span>
     <div class="chapter flip pv5"><div class="ck" data-i18n="l.h2.shipped">What shipped</div><h2 data-i18n="l.shipped.intro">Three pieces carried the two decisions above into a working product.</h2></div>
+    <figure class="gx lx" aria-label="LIAM, from the recording to the draft, screen by screen">
+      <div class="gx-stage">
+        <div class="lx-win"><div class="lx-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="gx-screen lx-screen" role="img" aria-label="Recording starts from one control, on the session screen"><img class="gx-shot on" src="/assets/liam-1.webp" width="1200" height="1267" alt="" loading="lazy" decoding="async"><img class="gx-shot" src="/assets/liam-2.webp" width="1200" height="1267" alt="" loading="lazy" decoding="async"><img class="gx-shot" src="/assets/liam-3.webp" width="1200" height="1267" alt="" loading="lazy" decoding="async"><img class="gx-shot lx-tall" src="/assets/liam-4.webp" width="1200" height="2181" alt="" loading="lazy" decoding="async"><img class="gx-shot" src="/assets/v38/liam/liam-5-frame.webp" width="1200" height="1267" alt="" loading="lazy" decoding="async"><span class="gx-box" aria-hidden="true"></span></div></div>
+        <div class="gx-side">
+          <div class="gx-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+          <span class="gx-n">1/5</span>
+          <span class="gx-ts"><span class="gx-t on" data-i18n="l.lx.1">Recording starts from one control, on the session screen</span><span class="gx-t" data-i18n="l.lx.2">The therapist narrates; only their voice is recorded</span><span class="gx-t" data-i18n="l.lx.3">If the upload fails, the screen says so and offers a retry</span><span class="gx-t" data-i18n="l.lx.4">The draft: every field a suggestion to review and copy in</span><span class="gx-t" data-i18n="l.lx.5">One question in the flow keeps trust visible</span></span>
+          <button type="button" class="vx-pause" data-i18n-aria="l.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <figcaption class="gx-cap" data-i18n="l.lx.cap">From the therapist&rsquo;s narration to a draft they review and sign, inside the clinical panel. Screens show illustrative data.</figcaption>
+    </figure>
+
 
 
     <h3 class="card-h" data-i18n="l.ship1.h">Recording, inside the work already happening</h3>
     <p data-i18n="l.recording.p">A single mic control sits in the corner of the intervention screen where the therapist already spends the session. Only the therapist is recorded, narrating what they do and how the child responds; the child is never the input. If an upload fails, the screen says &ldquo;your voice note wasn&rsquo;t sent&rdquo; and offers a retry.</p>
   </div>
 
-  <figure class="shot reveal">
-    <div class="frame">
-      <img loading="lazy" decoding="async" src="/assets/liam-1.webp" alt="LIAM intervention screen with progress-tracking targets and an idle voice-recording control in the corner" width="1200" height="1267">
-    </div>
-    <figcaption class="caption" data-i18n="l.cap1">The intervention screen: recording starts from a single control.</figcaption>
-  </figure>
 
   <div class="col reveal">
     <h3 class="card-h" data-i18n="l.ship2.h">The draft, a form the therapist edits instead of writing</h3>
     <p data-i18n="l.payoff.p1">LIAM turns the audio into a first draft of every required field (health check-in, reinforcers, challenges, session summary, discussion points), each marked as a suggestion with a one-click copy. The therapist&rsquo;s job changes from writing the report to editing it, and &ldquo;Save&rdquo; stays with them.</p>
   </div>
 
-  <figure class="shot reveal">
-    <div class="frame">
-      <img loading="lazy" decoding="async" src="/assets/liam-4.webp" alt="LIAM session note form with each field pre-filled with an AI-drafted suggestion and a copy action" width="1200" height="2181">
-    </div>
-    <figcaption class="caption" data-i18n="l.cap4">Every field carries a suggestion the therapist reviews and copies in.</figcaption>
-  </figure>
 
   <div class="col reveal">
     <h3 class="card-h" data-i18n="l.ship3.h">A feedback loop that keeps trust visible</h3>
     <p data-i18n="l.trustloop.p">A yes-or-no prompt in the flow asks whether LIAM&rsquo;s suggestions are good right now, with room to say why, so quality drift shows up in usage instead of months later.</p>
   </div>
 
-  <figure class="shot reveal">
-    <div class="frame">
-      <img loading="lazy" decoding="async" src="/assets/liam-5.webp" alt="LIAM feedback modal asking whether the therapist likes the suggestions LIAM is generating, with a comment field" width="1200" height="800">
-    </div>
-    <figcaption class="caption" data-i18n="l.cap5">Feedback on the suggestions themselves, so quality stays visible.</figcaption>
-  </figure>
 
   <div class="col reveal">
     <span class="stage-label same" id="s05"><b>05</b> &middot; <span data-i18n="l.ix.5">Impact</span></span>
     <div class="chapter pv4"><h2 data-i18n="l.h2.impact">Impact</h2></div>
     <div class="metrics-strip">
-      <div class="m"><div class="num">Up to 2h</div><div class="label" data-i18n="l.m0">Writing the record from memory after a full day, per session, before LIAM (self-reported)</div></div>
+      <div class="m"><div class="num" data-i18n="l.m0n">Up to 2h</div><div class="label" data-i18n="l.m0">Writing the record from memory after a full day, per session, before LIAM (self-reported)</div></div>
       <div class="m"><div class="num">~25min</div><div class="label" data-i18n="l.m1">Reviewing and submitting LIAM’s draft, per session, after</div></div>
       <div class="m"><div class="num">~80</div><div class="label" data-i18n="l.m2">Therapists on the clinical team: the before-and-after covers all of them, not a sample</div></div>
     </div>
@@ -1290,12 +1399,12 @@
         'l.demo.1':'AI product design', 'l.demo.2':'Human-in-the-loop', 'l.demo.3':'Healthcare', 'l.demo.4':'Trust &amp; safety',
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
         'hero.kicker':'Healthcare · AI Design',
-        'totop':`Back to top`, 'hero.h1':`LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review`,
+        'totop':`Back to top`, 'l.m0n':`Up to 2h`, 'l.lx.1':`Recording starts from one control, on the session screen`, 'l.lx.2':`The therapist narrates; only their voice is recorded`, 'l.lx.3':`If the upload fails, the screen says so and offers a retry`, 'l.lx.4':`The draft: every field a suggestion to review and copy in`, 'l.lx.5':`One question in the flow keeps trust visible`, 'l.lx.cap':`From the therapist&rsquo;s narration to a draft they review and sign, inside the clinical panel. Screens show illustrative data.`, 'l.vx.pause':`Pause or play the animation`, 'l.sv.n':`Up to 2h &rarr; ~25min`, 'l.sv.l':`Documentation per session`, 'hero.h1':`LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review`,
         'hero.dek':`Therapists at Genial Care were losing up to two hours after every session reconstructing it from memory for mandatory clinical reports. LIAM lets them narrate instead, and hands back a draft they review and sign.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.company':'Company', 'meta.timeline':'Timeline', 'meta.outcome':'Outcome',
         'l.cover':`LIAM lives inside the screen therapists already use during a session, on the tablet they already have in their hand. Screens show illustrative data.`,
         'l.cover':`LIAM lives inside the screen therapists already use during a session, on the tablet they already have in their hand. Screens show illustrative data.`,
-        'l.lead':`Every session at Genial Care generates a clinical record. Therapists were writing it from memory, hours later, at the end of a full day of sessions. LIAM&rsquo;s job was to move that work into the moment the session happens.`,
+        'l.lead':`LIAM lives inside the clinical panel I designed for Genial Care, where behavior analysts, speech therapists and occupational therapists record every session against the same program for each child. Every session at Genial Care generates a clinical record. Therapists were writing it from memory, hours later, at the end of a full day of sessions. LIAM&rsquo;s job was to move that work into the moment the session happens.`,
         'l.ix.1':`Why it was hard`, 'l.ix.2':`Decision: LIAM proposes, the clinician decides`, 'l.ix.3':`Decision: how I read trust`,
         'l.ix.4':`What shipped`, 'l.ix.5':`Impact`, 'l.ix.6':`What I&rsquo;d do differently`,
         'l.h2.hard':`Two hours of reconstruction, and the constraint underneath it`,
@@ -1369,11 +1478,11 @@
         'l.demo.1':'Design de produto de IA', 'l.demo.2':'Humano no loop', 'l.demo.3':'Saúde', 'l.demo.4':'Confiança e segurança',
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
         'hero.kicker':'Saúde · Design de IA',
-        'totop':`Voltar ao topo`, 'hero.h1':`LIAM: transformando até 2 horas de papelada clínica em uma revisão de 25 minutos`,
+        'totop':`Voltar ao topo`, 'l.m0n':`Até 2h`, 'l.lx.1':`A gravação começa num só controle, na tela da sessão`, 'l.lx.2':`A terapeuta narra; só a voz dela é gravada`, 'l.lx.3':`Se o envio falha, a tela avisa e oferece tentar de novo`, 'l.lx.4':`O rascunho: cada campo é uma sugestão para revisar e copiar`, 'l.lx.5':`Uma pergunta no fluxo mantém a confiança visível`, 'l.lx.cap':`Da narração da terapeuta a um rascunho que ela revisa e assina, dentro do painel clínico. As telas mostram dados ilustrativos.`, 'l.vx.pause':`Pausar ou continuar a animação`, 'l.sv.n':`Até 2h &rarr; ~25min`, 'l.sv.l':`Documentação por sessão`, 'hero.h1':`LIAM: transformando até 2 horas de papelada clínica em uma revisão de 25 minutos`,
         'hero.dek':`Terapeutas na Genial Care perdiam até duas horas depois de cada sessão reconstruindo tudo de memória para relatórios clínicos obrigatórios. O LIAM deixa eles narrarem em vez disso, e devolve um rascunho que eles revisam e assinam.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.company':'Empresa', 'meta.timeline':'Período', 'meta.outcome':'Resultado',
         'l.cover':`O LIAM vive dentro da tela que o terapeuta já usa durante a sessão, no tablet que ele já tem na mão. As telas mostram dados ilustrativos.`,
-        'l.lead':`Toda sessão na Genial Care gera um registro clínico. Terapeutas escreviam esse registro de memória, horas depois, no fim de um dia cheio de sessões. O trabalho do LIAM era levar esse registro para o momento em que a sessão acontece.`,
+        'l.lead':`O LIAM vive dentro do painel clínico que desenhei para a Genial Care, onde analistas do comportamento, fonoaudiólogas e terapeutas ocupacionais registram cada sessão no mesmo programa de cada criança. Toda sessão na Genial Care gera um registro clínico. Terapeutas escreviam esse registro de memória, horas depois, no fim de um dia cheio de sessões. O trabalho do LIAM era levar esse registro para o momento em que a sessão acontece.`,
         'l.ix.1':`Por que era difícil`, 'l.ix.2':`Decisão: o LIAM propõe, a clínica decide`, 'l.ix.3':`Decisão: como eu li a confiança`,
         'l.ix.4':`O que foi lançado`, 'l.ix.5':`Impacto`, 'l.ix.6':`O que eu faria diferente`,
         'l.h2.hard':`Duas horas de reconstrução, e a restrição por trás disso`,
@@ -1528,6 +1637,34 @@
   const u=()=>b.classList.toggle('on', scrollY>innerHeight*1.2);
   addEventListener('scroll',u,{passive:true}); u();
   b.addEventListener('click',()=>{ scrollTo({top:0, behavior: rm.matches?'auto':'smooth'}); });
+})();
+</script>
+<script>
+/* v38: LIAM flow; plays while in view, a small button pauses it */
+(function(){
+  const fig=document.querySelector('.lx'); if(!fig) return;
+  const D=3400, RM=matchMedia('(prefers-reduced-motion: reduce)').matches, T=[["ring",82.75,92.42,6.25,5.92,"50%"],["box",55.42,92.42,33.58,5.92,"999px"],["box",55.42,92.42,33.5,5.84,"999px"],["scroll"],["box",23,28.33,53.92,43.33,"8px"]];
+  const shots=[...fig.querySelectorAll('.gx-shot')], ts=[...fig.querySelectorAll('.gx-t')], segs=[...fig.querySelectorAll('.gx-prog i')];
+  const box=fig.querySelector('.gx-box'), num=fig.querySelector('.gx-n'), scr=fig.querySelector('.gx-screen'), btn=fig.querySelector('.vx-pause');
+  let i=0, timer=null, fx=null, visible=false, paused=RM;
+  fig.style.setProperty('--d',D+'ms');
+  const set=n=>{ const prev=i; i=n; num.textContent=(n+1)+'/5';
+    shots.forEach((x,k)=>{ x.classList.toggle('on',k===n); x.classList.toggle('out',k===prev && k!==n && n!==0); x.classList.remove('scroll'); });
+    ts.forEach((x,k)=>x.classList.toggle('on',k===n));
+    segs.forEach((x,k)=>{ x.classList.remove('cur'); x.classList.toggle('done',k<n); }); void fig.offsetWidth; if(!RM) segs[n].classList.add('cur');
+    scr.setAttribute('aria-label', ts[n].textContent);
+    box.classList.remove('on'); clearTimeout(fx);
+    const t=T[n];
+    if(t[0]==='scroll'){ if(!RM) fx=setTimeout(()=>shots[n].classList.add('scroll'),300); }
+    else { Object.assign(box.style,{left:`calc(${t[1]}% - 4px)`,top:`calc(${t[2]}% - 4px)`,width:`calc(${t[3]}% + 8px)`,height:`calc(${t[4]}% + 8px)`,borderRadius:t[5]});
+      box.classList.toggle('ring',t[0]==='ring'); fx=setTimeout(()=>box.classList.add('on'),RM?0:700); } };
+  const stop=()=>{ clearInterval(timer); timer=null; clearTimeout(fx); };
+  const run=()=>{ stop(); if(visible && !paused){ set(i); timer=setInterval(()=>set((i+1)%5),D); } };
+  set(0);
+  btn.addEventListener('click',()=>{ paused=!paused; btn.setAttribute('aria-pressed',String(paused)); fig.classList.toggle('paused',paused); paused?stop():run(); });
+  document.addEventListener('langchange',()=>scr.setAttribute('aria-label', ts[i].textContent));
+  if(RM){ btn.hidden=true; return; }
+  new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; visible?run():stop(); }),{threshold:.4}).observe(fig);
 })();
 </script>
 </body>
