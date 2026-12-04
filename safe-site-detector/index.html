@@ -1131,6 +1131,70 @@
 .lvx-cap{color:var(--ink-2); font-size:14px; line-height:1.5; margin-top:12px;}
 @media (prefers-reduced-motion:reduce){ .lvx-shot{transition:none;} }
 </style>
+<style>
+/* v38: the opening reads in clear layers on desktop: the facts band, the short version, then the story, whose first panel lines up with the index */
+@media (min-width:1100px){
+  .article-hero{padding-bottom:0 !important;}
+  .meta-row{padding-bottom:var(--sp-5); border-bottom:1px solid var(--line);}
+  .article-body{padding-top:56px !important;}
+  .article-body > .index{margin-top:var(--sp-9);}
+}
+/* Detector: the live link lives inside the short version */
+.tldr .tl-live{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(20,20,15,.12); text-decoration:none; color:var(--ink);}
+.tldr .tl-live b{font-weight:700; text-decoration:underline; text-decoration-color:var(--acid); text-decoration-thickness:3px; text-underline-offset:4px;}
+.tldr .tl-live span{color:var(--ink-2); font-size:15px;}
+.tldr .tl-live:hover b{text-decoration-color:var(--ink);}
+.tldr .tl-live:focus-visible{outline:2px solid var(--ink); outline-offset:4px; border-radius:4px;}
+</style>
+<style>
+/* v38: the short version spans the page: the story on the left, the numbers that matter on the right */
+.tldr .sv-main{min-width:0;}
+.tldr .sv-lead{font-size:var(--fs-body); line-height:var(--lh-body); color:var(--ink); margin:0 0 22px;}
+.tldr .sv-side{display:flex; flex-direction:column; gap:22px; margin-top:26px;}
+.tldr .sv-stat{display:flex; flex-direction:column; gap:6px; padding-bottom:20px; border-bottom:1px solid rgba(20,20,15,.12);}
+.tldr .sv-num{font-size:clamp(28px,2.6vw,38px); font-weight:900; letter-spacing:-.035em; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums;}
+.tldr .sv-lab{font-size:14.5px; line-height:1.45; color:var(--ink-2); max-width:34ch;}
+.tldr .sv-side .demo-tags{margin-top:2px;}
+.tldr .sv-side .tl-live{margin-top:0; padding-top:0; border-top:0;}
+@media (min-width:1100px){
+  .article-body .case-intro > .col:first-of-type{max-width:none !important; width:100%;}
+  .article-body .tldr{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); grid-template-areas:"k k" "main side"; column-gap:56px; padding:36px 40px;}
+  .article-body .tldr > .k{grid-area:k;}
+  .article-body .tldr .sv-main{grid-area:main;}
+  .article-body .tldr .sv-side{grid-area:side; margin-top:0; padding-left:40px; border-left:1px solid rgba(20,20,15,.12);}
+}
+</style>
+<style>
+/* v38: the facts band holds four plain facts on one line; the results live in the short version below */
+.meta-item:last-child .v, .js .meta-item:last-child .v{display:block; font-weight:500; letter-spacing:0; padding:0; margin:0; background:none; animation:none;}
+@media (min-width:1100px){
+  .meta-row{display:flex !important; justify-content:space-between; align-items:flex-start;}
+  .meta-item{flex:0 1 auto;}
+  .meta-item, .meta-item:nth-child(5n+1), .meta-item:nth-child(3n+1), .meta-item:nth-child(2n+1){border-left:1px solid var(--line); padding-left:24px; padding-right:16px;}
+  .meta-item:first-child{border-left:none; padding-left:0;}
+  .meta-item .v{white-space:nowrap;}
+}
+</style>
+<style>
+/* v38 spacing pass: one rhythm for every case. A section ends, a clear but short pause, the next one starts */
+.article-body .chapter{margin-top:clamp(56px,6vw,72px);}
+.article-body > .index{margin-top:clamp(56px,6vw,72px) !important;}
+.article-body .case-intro .tldr{margin-bottom:0;}
+.article-body h3.card-h{margin-top:48px;}
+/* a card's title starts at the card's own padding, never at the text's sub-heading margin */
+.article-body .callout > h3:first-child, .article-body .callout > h3.card-h:first-child, .article-body .callout > .callout-h:first-child{margin-top:0 !important;}
+.article-body .callout-grid{margin:var(--sp-5) 0;}
+.article-body{padding-bottom:0 !important;}
+/* the last thing in a block carries no margin of its own, so every gap comes from the rhythm above */
+.article-body .col > :last-child, .article-body .col > figure:last-child figcaption, .article-body > figure:last-child{margin-bottom:0 !important;}
+.article-body .col > p:has(+ .stage-label), .article-body .col > .note:has(+ .stage-label), .article-body .col > figure:has(+ .stage-label), .article-body .col > div:has(+ .stage-label){margin-bottom:0 !important;}
+.article-body .chapter{margin-top:96px;}
+.article-body > .index{margin-top:96px !important;}
+.article-body > .shot:has(+ .col > .stage-label:first-child), .article-body > figure:has(+ .col > .stage-label:first-child){margin-bottom:0 !important;}
+.article-body .col > ul:has(+ .stage-label), .article-body .col > ol:has(+ .stage-label), .article-body .col > h3:has(+ .stage-label){margin-bottom:0 !important;}
+@media (max-width:700px){ .article-body .chapter{margin-top:72px;} .article-body > .index{margin-top:72px !important;} }
+.article-close{margin-top:clamp(64px,7vw,88px); padding:clamp(48px,5vw,64px) 0 clamp(56px,6vw,72px);}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1168,13 +1232,32 @@
       <div class="meta-item"><div class="k" data-i18n="meta.team">Team</div><div class="v" data-i18n="meta.v.team">PM · Head of Product · Engineering</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.company">Company</div><div class="v">Reclame AQUI</div></div>
       <div class="meta-item"><div class="k" data-i18n="meta.timeline">Timeline</div><div class="v" data-i18n="meta.v.time">Jun 2026 &ndash; ongoing</div></div>
-      <div class="meta-item"><div class="k" data-i18n="meta.outcome">Outcome</div><div class="v" data-i18n="meta.v.out">Decision rate <span class="nw">45.1% &rarr; 72.4%</span> · <span class="nw">99.9% lower</span> monthly cost</div></div>
     </div>
   </div>
 </header>
 <article class="article-body">
   <div class="case-intro">
-  <div class="index reveal">
+  <div class="col reveal">
+    <div class="tldr">
+      <span class="k" data-i18n="tl.k">The short version</span>
+      <div class="sv-main">
+        <dl>
+          <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="s.tl.problem">The partner behind the site detector would start charging per query, and the detector had no way to show whether it helped anyone decide. A verdict about a company is also a heavy claim to make on a public page.</dd></div>
+          <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="s.tl.did">Led data discovery and design: an AI-first experiment live in about six weeks, a comprehension test inside the product, and a V2 whose verdict is built on shields and worded to state only what was verified. Three months from first conversation to 100% of users.</dd></div>
+          <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="s.tl.out">People who said the detector helped them decide went from <b>45.1% to 72.4%</b>. In the comprehension test the refined version was read correctly by <b>74% of people, against 29%</b>. Monthly cost is 99.9% lower than the partner&rsquo;s projection. Across 30 companies, citations in Google AI Overviews rose 138%.</dd></div>
+        </dl>
+      </div>
+      <div class="sv-side">
+        <div class="sv-stat"><span class="sv-num"><span data-i18n="s.m.n1">45.1% &rarr; 72.4%</span></span><span class="sv-lab"><span data-i18n="s.m1">People who said the detector helped them decide, experiment vs V2</span></span></div>
+        <div class="sv-stat"><span class="sv-num"><span data-i18n="s.m.n0">-99.9%</span></span><span class="sv-lab"><span data-i18n="s.m0">Monthly cost, against the partner&rsquo;s projection</span></span></div>
+        <div class="demo-tags"><span data-i18n="s.demo.1">AI product design</span><span data-i18n="s.demo.2">Trust &amp; safety</span><span data-i18n="s.demo.3">In-product research</span><span data-i18n="s.demo.4">LLM-ready content</span></div>
+        <a class="tl-live" href="https://www.reclameaqui.com.br/detector-site-confiavel/" target="_blank" rel="noopener"><b data-i18n="s.live.h">Try the detector live</b> <span data-i18n="s.live.p">It&rsquo;s public and free: paste any store&rsquo;s address and see the shields.</span></a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+      <div class="index reveal">
     <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">6 min read</span></span>
     <ol>
       <li><a href="#s01" data-i18n="s.ix.1">Why it was hard</a></li>
@@ -1185,26 +1268,8 @@
       <li><a href="#s07" data-i18n="s.ix.7">What I&rsquo;d do differently</a></li>
     </ol>
   </div>
+
   <div class="col reveal">
-    <div class="tldr">
-      <span class="k" data-i18n="tl.k">The short version</span>
-      <dl>
-        <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="s.tl.problem">The partner behind the site detector would start charging per query, and the detector had no way to show whether it helped anyone decide. A verdict about a company is also a heavy claim to make on a public page.</dd></div>
-        <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="s.tl.did">Led data discovery and design: an AI-first experiment live in about six weeks, a comprehension test inside the product, and a V2 whose verdict is built on shields and worded to state only what was verified. Three months from first conversation to 100% of users.</dd></div>
-        <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="s.tl.out">People who said the detector helped them decide went from <b>45.1% to 72.4%</b>. In the comprehension test the refined version was read correctly by <b>74% of people, against 29%</b>. Monthly cost is 99.9% lower than the partner&rsquo;s projection.</dd></div>
-      </dl>
-      <div class="demo-tags"><span data-i18n="s.demo.1">AI product design</span><span data-i18n="s.demo.2">Trust &amp; safety</span><span data-i18n="s.demo.3">In-product research</span><span data-i18n="s.demo.4">LLM-ready content</span></div>
-    </div>
-  </div>
-  </div>
-
-    <div class="col reveal">
-    <a class="callout" href="https://www.reclameaqui.com.br/detector-site-confiavel/" target="_blank" rel="noopener">
-      <strong class="callout-h" data-i18n="s.live.h">Try the detector live</strong>
-      <p data-i18n="s.live.p">It&rsquo;s public and free: paste any store&rsquo;s address and see the shields.</p>
-      <span class="go" data-i18n="s.live.go">Open the detector &rarr;</span>
-    </a>
-
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="s.ix.1">Why it was hard</span></span>
     <div class="chapter pv1"><div class="ck" data-i18n="s.ix.1">Why it was hard</div><h2 data-i18n="s.h2.ctx">A trust product that had to be rebuilt without losing trust</h2></div>
     <p data-i18n="s.ctx.1">Reclame AQUI is where Brazilian shoppers check a company&rsquo;s reputation before buying. Its site detector tells people whether a store&rsquo;s website looks safe. It ran on a partner&rsquo;s engine that would soon charge per query, and calling a company&rsquo;s site unreliable is a strong public statement.</p>
@@ -1220,7 +1285,7 @@
     <h3 class="card-h" data-i18n="s.h3.problem">More data, harder decisions</h3>
     <p data-i18n="s.exp.3">The experiment showed far more data but never said what it concluded, so a tool built to help people decide handed the decision back to them.</p>
 
-    <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="s.ix.3">Decision: test comprehension</span></span>
+    <span class="stage-label" id="s03"><b>02</b> &middot; <span data-i18n="s.ix.3">Decision: test comprehension</span></span>
     <div class="chapter flip pv3"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d1.title">Test whether people read the result correctly</h2></div><div class="decision">
       
       <div class="decision-body">
@@ -1264,7 +1329,7 @@
     </ul>
     <p data-i18n="s.qual.dir">A MaxDiff then ranked which questions about a company deserve space. Each finding became a V2 direction: the verdict before the detail, the site at the top, a seal that explains itself and traffic-light colors.</p>
 
-    <span class="stage-label" id="s04"><b>04</b> &middot; <span data-i18n="s.ix.4">Decision: a verdict built on evidence</span></span>
+    <span class="stage-label" id="s04"><b>03</b> &middot; <span data-i18n="s.ix.4">Decision: a verdict built on evidence</span></span>
     <div class="chapter pv2"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d2.title">A clear verdict, worded to state only what was verified</h2></div><div class="decision">
       
       <div class="decision-body">
@@ -1294,12 +1359,12 @@
       <li><svg class="shield-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V5.5z"/><path class="tick" d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg><b data-i18n="s.sh.5.k">Reputation and seal</b><span data-i18n="s.sh.5.v">the company&rsquo;s reputation on Reclame AQUI and its verification seal.</span></li>
     </ul>
 
-    <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="s.ix.5">Designing for AI readers</span></span>
+    <span class="stage-label" id="s05"><b>04</b> &middot; <span data-i18n="s.ix.5">Designing for AI readers</span></span>
     <div class="chapter flip pv5"><div class="ck" data-i18n="s.ix.5">Designing for AI readers</div><h2 data-i18n="s.h2.ai">A second reader: the AI answering for the shopper</h2></div>
     <p data-i18n="s.ai.1">More people now ask an AI assistant whether a store is trustworthy before they open any website. Engineering structured the data with JSON-LD, and I reshaped the page so it opens with the question people ask and answers four short ones first: is it trustworthy, does the company exist, what is its reputation, does it have the seal.</p>
     <p class="takeaway" data-i18n="s.takeaway">Across 30 companies, citations in Google AI Overviews rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.</p>
 
-    <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="s.ix.6">Impact</span></span>
+    <span class="stage-label" id="s06"><b>05</b> &middot; <span data-i18n="s.ix.6">Impact</span></span>
     <div class="chapter pv4"><div class="ck" data-i18n="s.ix.6">Impact</div><h2 data-i18n="s.h2.impact">Cheaper, live, and easier to decide with</h2></div>
   </div>
 
@@ -1322,18 +1387,18 @@
     <p data-i18n="s.imp.1">V2 went live in stages: 20% of users, then 50%, then 100% in September 2026. At each step we checked errors and user reports before widening, so a wrong answer about a company would reach as few people as possible.</p>
     <div class="metrics-strip">
       <div class="m"><div class="num" data-i18n="s.m.n1">45.1% &rarr; 72.4%</div><div class="label" data-i18n="s.m1">People who said the detector helped them decide, experiment vs V2</div></div>
-      <div class="m"><div class="num">-99.9%</div><div class="label" data-i18n="s.m0">Monthly cost, against the partner&rsquo;s projection</div></div>
+      <div class="m"><div class="num" data-i18n="s.m.n0">-99.9%</div><div class="label" data-i18n="s.m0">Monthly cost, against the partner&rsquo;s projection</div></div>
     </div>
     <table class="data-table">
       <thead><tr><th scope="col" data-i18n="s.tbl.metric">Metric</th><th scope="col" data-i18n="s.tbl.before">Before</th><th scope="col" data-i18n="s.tbl.after">V2</th><th scope="col" data-i18n="s.tbl.change">Change</th></tr></thead>
       <tbody>
         <tr><th scope="row" data-i18n="s.tbl.r1.m">Monthly cost</th><td data-i18n="s.tbl.r1.b">Partner&rsquo;s projection</td><td data-i18n="s.tbl.r1.a">In-house V2</td><td data-i18n="s.tbl.r1.c">-99.9%</td></tr><tr><th scope="row" data-i18n="s.tbl.r3.m">Decision rate</th><td data-i18n="s.tbl.r3.b">45.1% (experiment)</td><td data-i18n="s.tbl.r3.a">72.4%</td><td data-i18n="s.tbl.r3.c">+27.3 pp</td></tr>
-      </tbody>
+      <tr><th scope="row" data-i18n="s.tbl.r4.m">AI Overviews citations, 30 companies</th><td data-i18n="s.tbl.r4.b">Before structured data</td><td data-i18n="s.tbl.r4.a">With structured data</td><td data-i18n="s.tbl.r4.c">+138%</td></tr></tbody>
     </table>
     <p data-i18n="s.imp.2">The loop is still running: when a corner case appears, we check whether the cause is ours or the company&rsquo;s own Reclame AQUI profile, and fix it at the right end.</p>
     <p class="note" data-i18n="s.imp.note"><strong>How it was measured:</strong> the 99.9% compares the partner&rsquo;s per-query price applied to our volume, not an invoice we paid, with V2&rsquo;s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overviews citations in Search Console for the 30 companies in the experiment.</p>
 
-    <span class="stage-label" id="s07"><b>07</b> &middot; <span data-i18n="s.ix.7">What I&rsquo;d do differently</span></span>
+    <span class="stage-label" id="s07"><b>06</b> &middot; <span data-i18n="s.ix.7">What I&rsquo;d do differently</span></span>
     <div class="chapter flip pv1"><div class="ck" data-i18n="s.ix.7">What I&rsquo;d do differently</div><h2 data-i18n="s.h2.dif">Hold the screen to its job, and align earlier</h2></div>
     <ul>
       <li><span data-i18n="s.dif.1"><strong>Hold every version to the job from day one.</strong> The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered &ldquo;is this a scam?&rdquo;</span></li>
@@ -1472,7 +1537,7 @@
         'nav.back':`Back to portfolio`,
         'nav.cta':`Let’s talk`,
         's.dk.ev':`Evidence`, 'sp.dec':`Decision`, 'hero.kicker':`Consumer trust · AI product`,
-        'totop':`Back to top`, 'hero.h1':`Safe Site Detector: from more data to a decision people can act on`,
+        'totop':`Back to top`, 's.m.n0':`-99.9%`, 'hero.h1':`Safe Site Detector: from more data to a decision people can act on`,
         'hero.dek':`Reclame AQUI&rsquo;s site detector had to be rebuilt in-house, fast. I led design for the AI-powered replacement and reframed it around one question: does the person understand the result well enough to decide whether to buy?`,
         'meta.role':`Role`,
         'meta.team':`Team`,
@@ -1513,6 +1578,7 @@
         's.tbl.r1.b':`Partner&rsquo;s projection`,
         's.tbl.r1.a':`In-house V2`,
         's.tbl.r1.c':`-99.9%`,
+        's.tbl.r4.m':`AI Overviews citations, 30 companies`, 's.tbl.r4.b':`Before structured data`, 's.tbl.r4.a':`With structured data`, 's.tbl.r4.c':`+138%`,
         's.tbl.r3.m':`Decision rate`,
         's.tbl.r3.b':`45.1% (experiment)`,
         's.tbl.r3.a':`72.4%`,
@@ -1539,7 +1605,7 @@
         's.ix.7':`What I&rsquo;d do differently`,
         's.tl.problem':`The partner behind the site detector would start charging per query, and the detector had no way to show whether it helped anyone decide. A verdict about a company is also a heavy claim to make on a public page.`,
         's.tl.did':`Led data discovery and design: an AI-first experiment live in about six weeks, a comprehension test inside the product, and a V2 whose verdict is built on shields and worded to state only what was verified. Three months from first conversation to 100% of users.`,
-        's.tl.out':`People who said the detector helped them decide went from <b>45.1% to 72.4%</b>. In the comprehension test the refined version was read correctly by <b>74% of people, against 29%</b>. Monthly cost is 99.9% lower than the partner&rsquo;s projection.`,
+        's.tl.out':`People who said the detector helped them decide went from <b>45.1% to 72.4%</b>. In the comprehension test the refined version was read correctly by <b>74% of people, against 29%</b>. Monthly cost is 99.9% lower than the partner&rsquo;s projection. Across 30 companies, citations in Google AI Overviews rose 138%.`,
         's.demo.1':`AI product design`,
         's.demo.2':`Trust &amp; safety`,
         's.demo.3':`In-product research`,
@@ -1646,7 +1712,7 @@
         'a11y.lang':`Idioma`,
         'footer.rights':`© 2026 Guilherme Cannalonga. Todos os direitos reservados.`,
         'meta.v.out':`Taxa de decisão <span class="nw">45,1% &rarr; 72,4%</span> · custo mensal <span class="nw">99,9% menor</span>`,
-        'meta.v.role':`Senior Product Designer`,
+        'meta.v.role':`Product Designer Sênior`,
         'meta.v.team':`PM · Head of Product · Engenharia`,
         'ix.time':`6 min de leitura`,
         'ix.k':`Neste case`,
@@ -1657,7 +1723,7 @@
         'nav.back':`Voltar ao portfólio`,
         'nav.cta':`Vamos conversar`,
         's.dk.ev':`Evidência`, 'sp.dec':`Decisão`, 'hero.kicker':`Confiança do consumidor · Produto de IA`,
-        'totop':`Voltar ao topo`, 'hero.h1':`Detector de Site Confiável: de mais dados a uma decisão que as pessoas conseguem tomar`,
+        'totop':`Voltar ao topo`, 's.m.n0':`-99,9%`, 'hero.h1':`Detector de Site Confiável: de mais dados a uma decisão que as pessoas conseguem tomar`,
         'hero.dek':`O detector de sites do Reclame AQUI precisava ser reconstruído internamente, e rápido. Liderei o design do substituto com IA e reorganizei o trabalho em torno de uma pergunta: a pessoa entende o resultado bem o bastante para decidir se compra?`,
         'meta.role':`Papel`,
         'meta.team':`Time`,
@@ -1698,6 +1764,7 @@
         's.tbl.r1.b':`Projetado pelo parceiro`,
         's.tbl.r1.a':`V2 própria`,
         's.tbl.r1.c':`-99,9%`,
+        's.tbl.r4.m':`Citações no AI Overviews, 30 empresas`, 's.tbl.r4.b':`Antes dos dados estruturados`, 's.tbl.r4.a':`Com dados estruturados`, 's.tbl.r4.c':`+138%`,
         's.tbl.r3.m':`Taxa de decisão`,
         's.tbl.r3.b':`45,1% (experimento)`,
         's.tbl.r3.a':`72,4%`,
@@ -1724,7 +1791,7 @@
         's.ix.7':`O que eu faria diferente`,
         's.tl.problem':`O parceiro por trás do detector de sites passaria a cobrar por consulta, e o detector não tinha como mostrar se ajudava alguém a decidir. Um veredito sobre uma empresa também é uma afirmação pesada numa página pública.`,
         's.tl.did':`Liderei a descoberta de dados e o design: um experimento com IA no centro, no ar em cerca de seis semanas, um teste de entendimento dentro do produto e uma V2 com um veredito construído sobre escudos e escrito para afirmar só o que foi verificado. Três meses entre a primeira conversa e 100% dos usuários.`,
-        's.tl.out':`As pessoas que disseram que o detector ajudou a decidir foram de <b>45,1% para 72,4%</b>. No teste de entendimento, a versão refinada foi lida corretamente por <b>74% das pessoas, contra 29%</b>. O custo mensal ficou 99,9% menor que o projetado pelo parceiro.`,
+        's.tl.out':`As pessoas que disseram que o detector ajudou a decidir foram de <b>45,1% para 72,4%</b>. No teste de entendimento, a versão refinada foi lida corretamente por <b>74% das pessoas, contra 29%</b>. O custo mensal ficou 99,9% menor que o projetado pelo parceiro. Em 30 empresas, as citações no Google AI Overviews subiram 138%.`,
         's.demo.1':`Design de produto com IA`,
         's.demo.2':`Confiança e segurança`,
         's.demo.3':`Pesquisa no produto`,

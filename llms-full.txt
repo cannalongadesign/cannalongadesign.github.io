@@ -202,9 +202,27 @@ Timeline
 
 2022 – 2024
 
-Outcome
+The short version
 
-8% → 62% DAU
+I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer: the Atípico design system, the family app and the clinical panel therapists use, where LIAM would later live. This case is the family app.
+
+Problem:
+
+A content app families liked but rarely opened, on top of an operations team building every family’s weekly schedule by hand.
+
+What I did:
+
+Found the real bottleneck in scheduling, shipped a one-month MVP that let families see and cancel sessions, then ran a continuous loop of small bets read against a weekly behavior curve.
+
+Outcome:
+
+Daily active families went from **8.59% to 62.3%** in 13 months, in a staircase that tracks releases rather than one redesign spike.
+
+8.59% → 62.3% Families opening the app daily, in 13 months
+
+1 month Discovery, prototype and build for the first release
+
+Product strategy 0→1 Consumer healthcare Growth
 
 In this case 5 min read
 
@@ -219,24 +237,6 @@ In this case 5 min read
 - Impact
 
 - What I’d do differently
-
-The short version
-
-Problem:
-
-A content app families liked but rarely opened, on top of an operations team building every family’s weekly schedule by hand.
-
-What I did:
-
-Found the real bottleneck in scheduling, shipped a one-month MVP that let families see and cancel sessions, then ran a continuous loop of small bets read against a weekly behavior curve.
-
-Outcome:
-
-Daily active families went from **8.59% to 62.3%** in 13 months, in a staircase that tracks releases rather than one redesign spike.
-
-Product strategy 0→1 Consumer healthcare Growth
-
-I joined Genial Care, an ABA therapy platform for autism care, as its first Senior Product Designer: the Atípico design system, the family app and the clinical panel therapists use, where LIAM would later live. This case is the family app.
 
 **01** · Why it was hard Why it was hard
 
@@ -306,9 +306,9 @@ Once sessions worked, the app stopped being something to read and became where a
 
 ### Sessions + cancel: the MVP
 
-1/5 The next session, on the home screen Session details, with cancel one tap away A heads-up on the cancellation policy Pick a reason, and say more if you want Back on the home: cancelled by the caregiver
+1/5 The next session, on the home screen Session details, with cancel one tap away A heads-up on the cancellation policy Pick a reason, and say more if you want Back on the home: canceled by the caregiver
 
-The MVP’s second action. Cancelling used to be a phone call that operations handled by hand; now a caregiver does it in the app, from the home screen to the confirmation. Screens show illustrative data.
+The MVP’s second action. Canceling used to be a phone call that operations handled by hand; now a caregiver does it in the app, from the home screen to the confirmation. Screens show illustrative data.
 
 ### The PEI, translated
 
@@ -406,9 +406,27 @@ Timeline
 
 2023 – 2024
 
-Outcome
+The short version
 
-Up to 2h → 25min per session
+LIAM lives inside the clinical panel I designed for Genial Care, where behavior analysts, speech therapists and occupational therapists record every session against the same program for each child. Every session at Genial Care generates a clinical record. Therapists were writing it from memory, hours later, at the end of a full day of sessions. LIAM’s job was to move that work into the moment the session happens.
+
+Problem:
+
+Therapists were losing up to two hours after every session reconstructing clinical records from memory, at the end of a full day.
+
+What I did:
+
+Designed an AI assistant that lives inside the session screen: the therapist narrates, LIAM drafts, and the clinician reviews and signs. Most of the design time went into the failure states.
+
+Outcome:
+
+Documentation went from **up to 2 hours to a 25-minute review** per session, as reported by the clinical team a quarter after rollout.
+
+Up to 2h → ~25min Documentation per session
+
+~80 Therapists on the clinical team: the before-and-after covers all of them, not a sample
+
+AI product design Human-in-the-loop Healthcare Trust & safety
 
 In this case 5 min read
 
@@ -423,24 +441,6 @@ In this case 5 min read
 - Impact
 
 - What I’d do differently
-
-The short version
-
-Problem:
-
-Therapists were losing up to two hours after every session reconstructing clinical records from memory, at the end of a full day.
-
-What I did:
-
-Designed an AI assistant that lives inside the session screen: the therapist narrates, LIAM drafts, and the clinician reviews and signs. Most of the design time went into the failure states.
-
-Outcome:
-
-Documentation went from **up to 2 hours to a 25-minute review** per session, as reported by the clinical team a quarter after rollout.
-
-AI product design Human-in-the-loop Healthcare Trust & safety
-
-Every session at Genial Care generates a clinical record. Therapists were writing it from memory, hours later, at the end of a full day of sessions. LIAM’s job was to move that work into the moment the session happens.
 
 **01** · Why it was hard Why it was hard
 
@@ -498,29 +498,21 @@ The prompt shipped with LIAM. I left Genial Care before there was a quarter of d
 
 ## Three pieces carried the two decisions above into a working product.
 
+1/5 Recording starts from one control, on the session screen The therapist narrates; only their voice is recorded If the upload fails, the screen says so and offers a retry The draft: every field a suggestion to review and copy in One question in the flow keeps trust visible
+
+From the therapist’s narration to a draft they review and sign, inside the clinical panel. Screens show illustrative data.
+
 ### Recording, inside the work already happening
 
 A single mic control sits in the corner of the intervention screen where the therapist already spends the session. Only the therapist is recorded, narrating what they do and how the child responds; the child is never the input. If an upload fails, the screen says “your voice note wasn’t sent” and offers a retry.
-
-[Image: LIAM intervention screen with progress-tracking targets and an idle voice-recording control in the corner]
-
-The intervention screen: recording starts from a single control.
 
 ### The draft, a form the therapist edits instead of writing
 
 LIAM turns the audio into a first draft of every required field (health check-in, reinforcers, challenges, session summary, discussion points), each marked as a suggestion with a one-click copy. The therapist’s job changes from writing the report to editing it, and “Save” stays with them.
 
-[Image: LIAM session note form with each field pre-filled with an AI-drafted suggestion and a copy action]
-
-Every field carries a suggestion the therapist reviews and copies in.
-
 ### A feedback loop that keeps trust visible
 
 A yes-or-no prompt in the flow asks whether LIAM’s suggestions are good right now, with room to say why, so quality drift shows up in usage instead of months later.
-
-[Image: LIAM feedback modal asking whether the therapist likes the suggestions LIAM is generating, with a comment field]
-
-Feedback on the suggestions themselves, so quality stays visible.
 
 **05** · Impact
 
@@ -570,7 +562,7 @@ Enterprise logistics · B2B
 
 Fast Shop sells two-hour delivery, and the process behind that promise ran on phone calls and spreadsheets. I designed the platform that replaced them for the store, the distribution center and the driver at once, with the exceptions treated as first-class screens.
 
-[Image: Pick & Pack store board: the order queue in columns by status, with late orders flagged]
+[Image: Pick & Pack dashboard on a laptop: on-time rate, average delivery time and orders per day for the distribution center]
 
 Role
 
@@ -588,9 +580,25 @@ Timeline
 
 Sep 2024 – Feb 2026
 
-Scope
+The short version
 
-80+ stores · 22,000+ SKUs · web
+Problem:
+
+Checkout promised delivery in two hours. Behind it, nobody could tell where an order was without a phone call, and a failed delivery had no defined next step.
+
+What I did:
+
+Designed Pick & Pack for three roles at once instead of one primary user, treated the exception states as first-class screens, and rolled it out store by store.
+
+Outcome:
+
+The two-hour promise held across 80+ stores on more volume than the operation had ever handled; operators stopped keeping parallel spreadsheets; a class of failed deliveries that had no name got a status and a next step.
+
+80+ stores Live on the two-hour promise, rolled out in waves
+
+15 Statuses in the shipped taxonomy, four of them exceptions that replaced phone calls
+
+Enterprise SaaS 0→1 platform Logistics Systems design
 
 In this case 6 min read
 
@@ -607,22 +615,6 @@ In this case 6 min read
 - Impact
 
 - What I’d do differently
-
-The short version
-
-Problem:
-
-Checkout promised delivery in two hours. Behind it, nobody could tell where an order was without a phone call, and a failed delivery had no defined next step.
-
-What I did:
-
-Designed Pick & Pack for three roles at once instead of one primary user, treated the exception states as first-class screens, and rolled it out store by store.
-
-Outcome:
-
-The two-hour promise held across 80+ stores on more volume than the operation had ever handled; operators stopped keeping parallel spreadsheets; a class of failed deliveries that had no name got a status and a next step.
-
-Enterprise SaaS 0→1 platform Logistics Systems design
 
 **01** · Why it was hard Why it was hard
 
@@ -698,9 +690,15 @@ The distribution-center board: the store’s cards plus ownership.
 
 Every hour the distribution center asks which of 104 orders has waited longest, so the same queue toggles into a sortable table.
 
-[Image: Pick & Pack distribution-center table view: one row per order with a severity dot, store, modality, stage, status pill, carrier, creation time and time in queue, sortable by any column]
+1/2 The board: every store’s orders by stage, one toggle away from a table The table: the same queue, sorted by how long each order has waited
 
 The same queue as a sortable table, for “what has waited longest.”
+
+### The dashboard: how the day is going
+
+The board answers which order needs a hand now; the dashboard answers how the day is going. On-time rate, average delivery time, carrier overflow and cancellations, each against the previous period and filtered by delivery strategy. Choosing Click & Collect reshapes the page around its own question: how long an order waits between ready for pickup and handed over.
+
+1/4 The numbers load into the same layout, so nothing jumps On time, average delivery and carrier overflow, against the previous period Filtered by delivery strategy Click & Collect gets its own metric: from ready for pickup to handed over
 
 ### When an order becomes a phone call
 
@@ -731,6 +729,18 @@ In logistics, the exceptions decide whether operators trust the screen. Each of 
 **Someone still needs a spreadsheet** Exports stayed, with a warning that all 104 orders will go out when nothing is selected. Parallel spreadsheets falling out of use became our adoption signal.
 
 Four of the 15 statuses in the shipped platform: the ones that replaced the most phone calls.
+
+### Pickup at the counter, signed and filed
+
+For Click & Collect, the buyer signs a digital pickup receipt at the counter: who collected, what they took, and a statement that it arrived undamaged. The signed file is attached to the order’s comments, so the store keeps proof without paper.
+
+1/2 The buyer signs the digital pickup receipt at the counter The signed receipt is filed on the order
+
+### Drivers, on the platform’s own record
+
+Stores hand orders to drivers from courier apps, so the platform keeps its own driver registry: name, tax ID, plate, phone and courier app, plus an incident flag (“sinistro”) that stays visible in the list and can be filtered.
+
+1/4 An empty state that says what the page is for, and the first step Who the driver is, and whether they carry an incident flag Saved in one step The list shows each driver’s incident status, and filters by it
 
 **05** · Rollout, store by store Rollout, store by store
 
@@ -796,7 +806,7 @@ Design Systems · Enterprise platform
 
 Before Compass, every screen at Kruzer was rebuilt from zero and nothing quite agreed with anything else. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.
 
-[Image: Compass documentation: the color page with the blue scale and contrast ratings]
+[Image: Compass documentation on a desktop monitor: the color page with the primary blue scale and contrast ratings]
 
 Role
 
@@ -814,9 +824,27 @@ Timeline
 
 Sep 2024 – Feb 2026
 
-Outcome
+The short version
 
-4.2d → 2.5d cycle time, measured in Jira
+Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop’s fulfillment. It started as a way to stop rebuilding the same status pill, and became the layer that kept three products coherent while the platform scaled to 80+ stores.
+
+Problem:
+
+Every screen started from an empty frame, so the same component was redrawn with small differences nobody had decided on.
+
+What I did:
+
+Built the system from scratch: an audit with real counts, a three-layer semantic token scale where only the middle layer is allowed in design files, then migration and governance rules.
+
+Outcome:
+
+Design-ticket cycle time dropped from **4.2 to 2.5 days**, measured in the Jira the engineering team already used.
+
+4.2d → 2.5d Design-ticket cycle time, measured in Jira
+
+~20 Near-identical blues counted in production before the audit
+
+Design systems Design tokens Platform design Governance
 
 In this case 5 min read
 
@@ -831,24 +859,6 @@ In this case 5 min read
 - Impact
 
 - What I’d do differently
-
-The short version
-
-Problem:
-
-Every screen started from an empty frame, so the same component was redrawn with small differences nobody had decided on.
-
-What I did:
-
-Built the system from scratch: an audit with real counts, a three-layer semantic token scale where only the middle layer is allowed in design files, then migration and governance rules.
-
-Outcome:
-
-Design-ticket cycle time dropped from **4.2 to 2.5 days**, measured in the Jira the engineering team already used.
-
-Design systems Design tokens Platform design Governance
-
-Compass is the design system I built from scratch at Kruzer, the platform behind Fast Shop’s fulfillment. It started as a way to stop rebuilding the same status pill, and became the layer that kept three products coherent while the platform scaled to 80+ stores.
 
 **01** · Why it was hard Why it was hard
 
@@ -898,43 +908,21 @@ Result
 
 The rules became components: a button is one component with variants for hierarchy, size, state and icon, spaced by token, so an engineer opening it receives a rule.
 
-[Image: Compass buttons: primary and secondary buttons with their states and icon-only variants, all from one component]
-
-The button as one component: hierarchy, state and icon as variants, spaced by token.
-
 **04** · What shipped What shipped
 
 ## The user here is the team, and the job is confidence
 
 Compass has no end user. Its users are designers and engineers, and what they need is to make a decision once and not argue it again. Success is how few decisions each screen requires, not how many components exist.
 
-Compass · token playground
-
-Accent
-
-Radius 10px
-
-Density
-
-Order #48213 In transit
-
-Distribution center · SLA 1h 42m remaining
-
-Order #48219 Returning to store
-
-Failed delivery · needs a next step
-
-A live slice of Compass. Every component here reads from the same three tokens, so changing one keeps the whole set coherent.
-
 The data table was the component engineering questioned hardest: huge volumes, advanced filters and customizable columns. It took benchmarking mature data-heavy products and several variants until one worked for all three products.
 
 A select is not one component: it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting that composition right made a new variant cost minutes instead of an afternoon.
 
-[Image: The Compass select documentation: multi-select variants composed from field, label, tooltip, chips, list and error state]
+Every foundation and component got its own page in the same format, from type and its semantic tokens to the select, so a decision could be checked instead of argued again.
 
-Molecules: the select composed from field, label, tooltip, chip, list and error.
+1/5 Type: two families, one scale, documented Type tokens named by role, never by size Spacing: 16 options, so nobody guesses a padding Buttons: one component, every hierarchy and state The select, composed from field, label, tooltip, chip and list
 
-Drag to see the whole page
+The Compass documentation, page by page.
 
 **05** · Impact Impact
 
@@ -1010,9 +998,27 @@ Timeline
 
 Jun 2026 – ongoing
 
-Outcome
+The short version
 
-Decision rate 45.1% → 72.4% · 99.9% lower monthly cost
+Problem:
+
+The partner behind the site detector would start charging per query, and the detector had no way to show whether it helped anyone decide. A verdict about a company is also a heavy claim to make on a public page.
+
+What I did:
+
+Led data discovery and design: an AI-first experiment live in about six weeks, a comprehension test inside the product, and a V2 whose verdict is built on shields and worded to state only what was verified. Three months from first conversation to 100% of users.
+
+Outcome:
+
+People who said the detector helped them decide went from **45.1% to 72.4%**. In the comprehension test the refined version was read correctly by **74% of people, against 29%**. Monthly cost is 99.9% lower than the partner’s projection. Across 30 companies, citations in Google AI Overviews rose 138%.
+
+45.1% → 72.4% People who said the detector helped them decide, experiment vs V2
+
+-99.9% Monthly cost, against the partner’s projection
+
+AI product design Trust & safety In-product research LLM-ready content
+
+**Try the detector live** It’s public and free: paste any store’s address and see the shields.
 
 In this case 6 min read
 
@@ -1028,27 +1034,7 @@ In this case 6 min read
 
 - What I’d do differently
 
-The short version
-
-Problem:
-
-The partner behind the site detector would start charging per query, and the detector had no way to show whether it helped anyone decide. A verdict about a company is also a heavy claim to make on a public page.
-
-What I did:
-
-Led data discovery and design: an AI-first experiment live in about six weeks, a comprehension test inside the product, and a V2 whose verdict is built on shields and worded to state only what was verified. Three months from first conversation to 100% of users.
-
-Outcome:
-
-People who said the detector helped them decide went from **45.1% to 72.4%**. In the comprehension test the refined version was read correctly by **74% of people, against 29%**. Monthly cost is 99.9% lower than the partner’s projection.
-
-AI product design Trust & safety In-product research LLM-ready content
-
-**Try the detector live**
-
-It’s public and free: paste any store’s address and see the shields.
-
-Open the detector → **01** · Why it was hard Why it was hard
+**01** · Why it was hard Why it was hard
 
 ## A trust product that had to be rebuilt without losing trust
 
@@ -1072,7 +1058,7 @@ Engineering built the first version AI-first: a crawler gathers public signals (
 
 The experiment showed far more data but never said what it concluded, so a tool built to help people decide handed the decision back to them.
 
-**03** · Decision: test comprehension Decision
+**02** · Decision: test comprehension Decision
 
 ## Test whether people read the result correctly
 
@@ -1128,7 +1114,7 @@ Volunteers from the test were interviewed, without screens side by side, so we m
 
 A MaxDiff then ranked which questions about a company deserve space. Each finding became a V2 direction: the verdict before the detail, the site at the top, a seal that explains itself and traffic-light colors.
 
-**04** · Decision: a verdict built on evidence Decision
+**03** · Decision: a verdict built on evidence Decision
 
 ## A clear verdict, worded to state only what was verified
 
@@ -1160,7 +1146,7 @@ Each level has its own report: what was checked, which shield the site didn’t 
 
 - **Reputation and seal** the company’s reputation on Reclame AQUI and its verification seal.
 
-**05** · Designing for AI readers Designing for AI readers
+**04** · Designing for AI readers Designing for AI readers
 
 ## A second reader: the AI answering for the shopper
 
@@ -1168,7 +1154,7 @@ More people now ask an AI assistant whether a store is trustworthy before they o
 
 Across 30 companies, citations in Google AI Overviews rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.
 
-**06** · Impact Impact
+**05** · Impact Impact
 
 ## Cheaper, live, and easier to decide with
 
@@ -1206,11 +1192,13 @@ Monthly cost Partner’s projection In-house V2 -99.9%
 
 Decision rate 45.1% (experiment) 72.4% +27.3 pp
 
+AI Overviews citations, 30 companies Before structured data With structured data +138%
+
 The loop is still running: when a corner case appears, we check whether the cause is ours or the company’s own Reclame AQUI profile, and fix it at the right end.
 
 **How it was measured:** the 99.9% compares the partner’s per-query price applied to our volume, not an invoice we paid, with V2’s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overviews citations in Search Console for the 30 companies in the experiment.
 
-**07** · What I’d do differently What I’d do differently
+**06** · What I’d do differently What I’d do differently
 
 ## Hold the screen to its job, and align earlier
 
