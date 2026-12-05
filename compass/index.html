@@ -1254,6 +1254,8 @@
   </div>
 
   <div class="col reveal">
+    <h3 class="card-h" data-i18n="c.code.h">From design file to code</h3>
+    <p data-i18n="c.code.p">The semantic layer is the contract between design and engineering. The token names in the design files are the names engineering consumes, which is why publishing only that layer meant engineering giving up a naming convention it liked. A spec arrives as token names and component variants, not hex values and pixel measurements, so a change to a semantic token is one edit on both sides.</p>
     <p data-i18n="c.doc.p">Every foundation and component got its own page in the same format, from type and its semantic tokens to the select, so a decision could be checked instead of argued again.</p>
     <figure class="px" style="--n:5; --ar:1600/1067" aria-label="The Compass documentation, page by page">
       <div class="px-stage">
@@ -1272,16 +1274,16 @@
     <p data-i18n="c.results.p">Once teams built from Compass, Jira throughput on design demands rose by about 40%, and review comments moved from spacing and color to whether the flow was right. The 40% is confounded: the team also grew and the sprint cadence changed once. The shift in review comments is the softer signal, and the one I trust more.</p>
 
     <div class="metrics-strip">
-      <div class="m"><div class="num" data-i18n="c.m0n">4.2d &rarr; 2.5d</div><div class="label" data-i18n="c.m0">Cycle time on the same class of design ticket, before and after adoption: the harder number, found late</div></div>
+      <div class="m"><div class="num" data-i18n="c.m0n">4.2d &rarr; 2.5d</div><div class="label" data-i18n="c.m0">Cycle time on the same class of design ticket, before and after adoption</div></div>
       <div class="m"><div class="num">40%</div><div class="label" data-i18n="c.m1">Design-ticket throughput in Jira after adoption, same class of work; a tracker delta, not a controlled experiment</div></div>
       <div class="m"><div class="num">3</div><div class="label" data-i18n="c.m2">Products on one shared foundation</div></div>
       <div class="m"><div class="num" data-i18n="c.m3n">~20</div><div class="label" data-i18n="c.m3">Near-identical blues counted live in production before the audit, the baseline that turned a feeling into a number</div></div>
     </div>
-    <p class="note" data-i18n="c.note"><strong>How it was measured:</strong> both numbers come from engineering&rsquo;s own Jira board, on the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall, not a report I can still pull.</p>
+    <p class="note" data-i18n="c.note"><strong>How it was measured:</strong> both numbers come from engineering&rsquo;s own Jira board, on the same class of design ticket before and after adoption: about 40% more throughput, and cycle time down from 4.2 days to 2.5. They are directional before-and-after deltas, not a controlled experiment.</p>
 
     <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="c.ix.6">What I’d do differently</span></span>
-    <div class="chapter flip pv1"><div class="ck" data-i18n="c.ix.6">What I’d do differently</div><h2 data-i18n="c.dif.h">Lead with the harder number</h2></div>
-    <p data-i18n="c.dif.p">I would have led with a different number. Throughput was the easy metric to reach for; cycle time, roughly 4.2 days down to 2.5, is the harder one to argue with, and I only went looking for it after 40% was already the headline.</p>
+    <div class="chapter flip pv1"><div class="ck" data-i18n="c.ix.6">What I’d do differently</div><h2 data-i18n="c.dif.h">Agree on the metric before the first component</h2></div>
+    <p data-i18n="c.dif.p">I would have agreed with engineering on how to measure the system before shipping the first component. Cycle time is the number this page leads with, but we settled on it after adoption had started, so the early months were read on throughput, the easier metric to move.</p>
 
     <h3 class="sub" data-i18n="c.h2.defend">What I’d defend in a design review</h3>
     <p data-i18n="c.defend.p2">I would defend refusing to let the component layer grow. Every one-off override showed a gap in the semantic layer, and closing the gap is slower now and cheaper for everyone after.</p>
@@ -1291,8 +1293,8 @@
 
 <section class="article-close reveal">
   <div class="col">
-    <h2 data-i18n="close.h2">Questions this page doesn’t answer?</h2>
-    <p data-i18n="close.p">The token naming decisions, the audit that started it, how long Compass took and what it displaced, and how I handled the components teams did not want to give up: all of it is a 30-minute call away.</p>
+    <h2 data-i18n="close.h2">Need a system engineering will actually use?</h2>
+    <p data-i18n="close.p">I build systems around a metric engineering already trusts, with governance shipped alongside the library. Happy to look at where yours stands.</p>
     <div class="close-ctas">
       <a class="btn btn-primary" href="/#contact" data-contact-trigger data-i18n="close.cta1">Get in touch</a>
       <a class="btn btn-ghost" href="/pick-and-pack/" data-i18n="close.cta2">Read the Pick &amp; Pack case</a>
@@ -1411,10 +1413,12 @@
         'footer.resume':`Résumé`, 'footer.colophon':`How this site is built`,
         'c.hint':`Drag to see the whole page`,
         'c.build.p3':`A select is not one component: it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting that composition right made a new variant cost minutes instead of an afternoon.`,
+        'c.code.h':`From design file to code`,
+        'c.code.p':`The semantic layer is the contract between design and engineering. The token names in the design files are the names engineering consumes, which is why publishing only that layer meant engineering giving up a naming convention it liked. A spec arrives as token names and component variants, not hex values and pixel measurements, so a change to a semantic token is one edit on both sides.`,
         'c.fig.tokens':`The semantic layer, and the only one published to design files. <code>$typography.h1.medium</code> carries intent; <code>60px</code> carries appearance. A designer who reaches for the second one is guessing, and the guessing is where inconsistency comes back in.`,
         'c.fig.molecules':`Molecules: the select composed from field, label, tooltip, chip, list and error.`,
-        'c.dif.h':`Lead with the harder number`,
-        'c.dif.p':`I would have led with a different number. Throughput was the easy metric to reach for; cycle time, roughly 4.2 days down to 2.5, is the harder one to argue with, and I only went looking for it after 40% was already the headline.`,
+        'c.dif.h':`Agree on the metric before the first component`,
+        'c.dif.p':`I would have agreed with engineering on how to measure the system before shipping the first component. Cycle time is the number this page leads with, but we settled on it after adoption had started, so the early months were read on throughput, the easier metric to move.`,
         'c.tk.embarrass':`Reach for the number that could embarrass you first.`,
         'nav.back.genial':`Back to Genial App`, 'nav.back.ssd':`Back to Safe Site Detector`, 'nav.back.ai':`Back to How I work with AI`, 'nav.back.qa':`Back to qa-design`,
         'nav.back.liam':`Back to LIAM`,
@@ -1477,15 +1481,15 @@
         'c.dsp.caption':`A live slice of Compass. Every component here reads from the same three tokens, so changing one keeps the whole set coherent.`,
         'c.h2.results':'What it changed',
         'c.results.p':`Once teams built from Compass, Jira throughput on design demands rose by about 40%, and review comments moved from spacing and color to whether the flow was right. The 40% is confounded: the team also grew and the sprint cadence changed once. The shift in review comments is the softer signal, and the one I trust more.`,
-        'c.m0':`Cycle time on the same class of design ticket, before and after adoption: the harder number, found late`, 'c.m1':`Design-ticket throughput in Jira after adoption, same class of work; a tracker delta, not a controlled experiment`,
+        'c.m0':`Cycle time on the same class of design ticket, before and after adoption`, 'c.m1':`Design-ticket throughput in Jira after adoption, same class of work; a tracker delta, not a controlled experiment`,
         'c.m2':'Products on one shared foundation',
         'c.m3':`Near-identical blues counted live in production before the audit, the baseline that turned a feeling into a number`,
-        'c.note':`<strong>How it was measured:</strong> both numbers come from engineering&rsquo;s own Jira board, on the same class of design ticket before and after adoption: 40% on throughput, 4.2 days down to 2.5 on cycle time. Neither is a controlled experiment, and both are readings I recall, not a report I can still pull.`,
+        'c.note':`<strong>How it was measured:</strong> both numbers come from engineering&rsquo;s own Jira board, on the same class of design ticket before and after adoption: about 40% more throughput, and cycle time down from 4.2 days to 2.5. They are directional before-and-after deltas, not a controlled experiment.`,
         'c.h2.defend':`What I’d defend in a design review`,
         'c.defend.p2':`I would defend refusing to let the component layer grow. Every one-off override showed a gap in the semantic layer, and closing the gap is slower now and cheaper for everyone after.`,
         'c.defend.p3':`The argument I had to win was with engineering: publishing only the semantic layer meant giving up a naming convention they liked. The audit settled it: twenty near-identical blues in production is not an opinion, and it moved the talk from taste to cost in one meeting.`,
-        'close.h2':`Questions this page doesn’t answer?`,
-        'close.p':`The token naming decisions, the audit that started it, how long Compass took and what it displaced, and how I handled the components teams did not want to give up: all of it is a 30-minute call away.`,
+        'close.h2':`Need a system engineering will actually use?`,
+        'close.p':`I build systems around a metric engineering already trusts, with governance shipped alongside the library. Happy to look at where yours stands.`,
         'close.cta1':'Get in touch', 'close.cta2':'Read the Pick &amp; Pack case',
         'footer.portfolio':'Portfolio', 'footer.email':'Email',
         'modal.label':`Let’s talk`, 'modal.h3':'How would you like to connect?', 'modal.p':`Pick whichever’s faster for you.`,
@@ -1495,10 +1499,12 @@
         'footer.resume':`Currículo`, 'footer.colophon':`Como este site foi feito`,
         'c.hint':`Arraste para ver a página inteira`,
         'c.build.p3':`Um select não é um componente: é campo, rótulo, tooltip, chip, lista e estado de erro compostos juntos. Acertar essa composição fez uma variante nova custar minutos em vez de uma tarde.`,
+        'c.code.h':`Do arquivo de design ao código`,
+        'c.code.p':`A camada semântica é o contrato entre design e engenharia. Os nomes de token nos arquivos de design são os nomes que a engenharia consome, e por isso publicar só essa camada significou a engenharia abrir mão de uma convenção de nomes de que gostava. Uma especificação chega como nomes de token e variantes de componente, não como hexadecimais e medidas em pixels, então uma mudança num token semântico é uma edição dos dois lados.`,
         'c.fig.tokens':`A camada semântica, e a única publicada para os arquivos de design. <code>$typography.h1.medium</code> carrega intenção; <code>60px</code> carrega aparência. Um designer que pega o segundo está adivinhando, e é na adivinhação que a inconsistência volta.`,
         'c.fig.molecules':`Moléculas: o select composto de campo, rótulo, tooltip, chip, lista e erro.`,
-        'c.dif.h':`Começar pelo número mais difícil`,
-        'c.dif.p':`Eu teria liderado com outro número. Vazão era a métrica fácil de alcançar; tempo de ciclo, de uns 4,2 dias para 2,5, é a difícil de contestar, e só fui atrás dela quando os 40% já eram a manchete.`,
+        'c.dif.h':`Combinar a métrica antes do primeiro componente`,
+        'c.dif.p':`Eu teria combinado com a engenharia como medir o sistema antes de entregar o primeiro componente. O tempo de ciclo é o número que abre esta página, mas só chegamos nele depois que a adoção tinha começado, então os primeiros meses foram lidos pela vazão, a métrica mais fácil de mover.`,
         'c.tk.embarrass':`Busque primeiro o número que pode te constranger.`,
         'nav.back.genial':`Voltar ao Genial App`, 'nav.back.ssd':`Voltar ao Detector de Site Confiável`, 'nav.back.ai':`Voltar a Como eu trabalho com IA`, 'nav.back.qa':`Voltar à qa-design`,
         'nav.back.liam':`Voltar ao LIAM`,
@@ -1561,15 +1567,15 @@
         'c.dsp.caption':`Uma fatia ao vivo do Compass. Todo componente aqui lê dos mesmos três tokens, então mudar um mantém o conjunto inteiro coerente.`,
         'c.h2.results':'O que mudou',
         'c.results.p':`Quando os times passaram a construir a partir do Compass, a vazão de demandas de design no Jira subiu cerca de 40%, e os comentários de review saíram de espaçamento e cor para se o fluxo estava certo. Os 40% têm confundidores: o time também cresceu e a cadência de sprint mudou uma vez. A mudança nos comentários é o sinal mais mole, e o que eu confio mais.`,
-        'c.m0':`Tempo de ciclo na mesma classe de ticket de design, antes e depois da adoção: o número difícil, encontrado tarde`, 'c.m1':`Vazão de tickets de design no Jira depois da adoção, mesma classe de trabalho; um delta de tracker, não um experimento controlado`,
+        'c.m0':`Tempo de ciclo na mesma classe de ticket de design, antes e depois da adoção`, 'c.m1':`Vazão de tickets de design no Jira depois da adoção, mesma classe de trabalho; um delta de tracker, não um experimento controlado`,
         'c.m2':'Produtos sobre uma base compartilhada',
         'c.m3':`Azuis quase idênticos contados em produção antes da auditoria, a linha de base que transformou uma sensação em número`,
-        'c.note':`<strong>Como foi medido:</strong> os dois números vêm do board do Jira da própria engenharia, na mesma classe de ticket de design antes e depois da adoção: 40% em vazão, 4,2 dias para 2,5 em tempo de ciclo. Nenhum é experimento controlado, e ambos são leituras que lembro, não um relatório que ainda consigo puxar.`,
+        'c.note':`<strong>Como foi medido:</strong> os dois números vêm do próprio board de Jira da engenharia, na mesma classe de ticket de design antes e depois da adoção: cerca de 40% a mais de vazão, e o tempo de ciclo caindo de 4,2 para 2,5 dias. São deltas direcionais de antes e depois, não um experimento controlado.`,
         'c.h2.defend':'O que eu defenderia numa design review',
         'c.defend.p2':`Eu defenderia ter recusado o crescimento da camada de componente. Cada override pontual mostrava uma lacuna na camada semântica, e fechar a lacuna é mais lento na hora e mais barato para todo mundo depois.`,
         'c.defend.p3':`O argumento que precisei vencer foi com a engenharia: publicar só a camada semântica significava abrir mão de uma convenção de nomes de que eles gostavam. A auditoria resolveu: vinte azuis quase idênticos em produção não é opinião, e levou a conversa de gosto para custo em uma reunião.`,
-        'close.h2':`Ficou alguma pergunta?`,
-        'close.p':`As decisões de nome dos tokens, a auditoria que começou tudo, quanto tempo o Compass levou e o que ele deslocou, e como lidei com os componentes que os times não queriam abrir mão: tudo isso cabe em uma call de 30 minutos.`,
+        'close.h2':`Precisa de um sistema que a engenharia use de verdade?`,
+        'close.p':`Construo sistemas em torno de uma métrica em que a engenharia já confia, com a governança entregue junto com a biblioteca. Topo olhar onde o seu está.`,
         'close.cta1':'Entrar em contato', 'close.cta2':'Ler o case do Pick &amp; Pack',
         'footer.portfolio':'Portfólio', 'footer.email':'Email',
         'modal.label':'Vamos conversar', 'modal.h3':'Como você prefere falar comigo?', 'modal.p':'Escolha o que for mais rápido pra você.',
