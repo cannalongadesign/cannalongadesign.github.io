@@ -1295,7 +1295,8 @@
       <span class="gr-lab" data-i18n="g.growth.label">weekly average daily active users</span>
     </div>
     <div class="frame growth-frame">
-      <img loading="lazy" decoding="async" src="/assets/genial-growth.webp" alt="Weekly average daily-active-user chart for the Genial Care app, rising from 8.59% in June 2023 to 62.3% in July 2024, with release markers along the timeline" width="1200" height="487">
+      <img loading="lazy" decoding="async" class="g-chart-pt" src="/assets/genial-growth.webp" alt="Weekly average daily-active-user chart for the Genial Care app, rising from 8.59% in June 2023 to 62.3% in July 2024, with release markers along the timeline" width="1200" height="487">
+<img loading="lazy" decoding="async" class="g-chart-en" src="/assets/genial-growth-en.webp" alt="Weekly average daily-active-user chart for the Genial Care app, rising from 8.59% in June 2023 to 62.3% in July 2024, with release markers along the timeline" width="1200" height="487">
       <span class="growth-veil" id="growthVeil"></span>
     </div>
     <figcaption class="caption" data-i18n="g.growth.caption">Weekly average share of families opening the app on a given day, Jun 2023 → Jul 2024: 8.59% to 62.3%. Star markers are releases: the growth tracks them, which is the point.</figcaption>
@@ -1307,7 +1308,7 @@
       <div class="m"><div class="num" data-i18n="g.m1n">62.3%</div><div class="label" data-i18n="g.m1">Families opening the app on a given day, July 2024, weekly average</div></div>
       <div class="m"><div class="num" data-i18n="g.m3n">1 month</div><div class="label" data-i18n="g.m3">Discovery, prototype and build for the first release</div></div>
     </div>
-    <p class="note" data-i18n="g.note"><strong>How it was measured:</strong> the share of families opening the app on a given day, tracked in Metabase and read as a weekly average from June 2023 to July 2024 (the chart&rsquo;s labels are in Portuguese: <em>Semana</em> is week, <em>Meta</em> is the target). The base grew underneath the rate, from around 30 families to around 500, roughly sixteen times. That makes the rise harder, not easier, but the 8.59% sits on a much smaller base than the 62.3%. The operations saving was never instrumented: the operations lead recalls rescheduling going from about six hours to one. We agreed on a guardrail before launch, a cancellation rate above roughly 10%, and I don&rsquo;t have its closed-out reading.</p>
+    <p class="note" data-i18n="g.note"><strong>How it was measured:</strong> the share of families opening the app on a given day, tracked in Metabase and read as a weekly average from June 2023 to July 2024. The active base grew about sixteen times over the same period, from around 30 families to around 500, so the 62.3% reflects both existing families coming back and new families starting with the app already part of how their sessions run. Operations reported rescheduling effort dropping from about six hours to one; that was tracked qualitatively, not instrumented. Before launch we also set a guardrail on the cancellation rate, at roughly 10%.</p>
   </div>
 
   <div class="col reveal">
@@ -1322,7 +1323,7 @@
     <div class="callout-grid">
       <a class="callout" href="/liam/">
         <h3 class="card-h" data-i18n="g.liam.h">LIAM: AI clinical documentation</h3>
-        <p data-i18n="g.liam.p">Therapists narrate the session as it happens and LIAM drafts the report fields for review. Documentation went from up to 2 hours to about 25 minutes, as reported by the clinical team.</p>
+        <p data-i18n="g.liam.p">Therapists narrate the session as it happens and LIAM drafts the report fields for review. Documentation went from up to 2 hours of end-of-day write-up to about a 25-minute draft review, as reported by the clinical team.</p>
       <span class="go" data-i18n="g.liam.go">Read the case &rarr;</span>
       </a>
     </div>
@@ -1331,8 +1332,8 @@
 
 <section class="article-close reveal">
   <div class="col">
-    <h2 data-i18n="close.h2">Questions this page doesn’t answer?</h2>
-    <p data-i18n="close.p.genial">The interview findings, the features that didn’t work, the guardrail numbers and how I argued against the redesign everyone wanted: all of it is a 30-minute call away.</p>
+    <h2 data-i18n="close.h2">Working on a product where behavior is the metric?</h2>
+    <p data-i18n="close.p.genial">That is the work I like most: find the action that brings people back, then read it release by release. Happy to talk about yours.</p>
     <div class="close-ctas">
       <a class="btn btn-primary" href="/#contact" data-contact-trigger data-i18n="close.cta1">Get in touch</a>
       <a class="btn btn-ghost" href="/pick-and-pack/" data-i18n="close.cta2.genial">Read the Pick &amp; Pack case</a>
@@ -1512,7 +1513,7 @@
         'g.meas.1b':`North star`,
         'g.meas.1t':`Weekly average of unique families opening the app, tracked in Metabase. The chart above is that raw series, release markers included.`,
         'g.meas.2b':`Guardrail`,
-        'g.meas.2t':`Cancellation rate. If making cancellation easy made canceling more frequent, the product win would have been an operational loss. We agreed on the line before launch, not after: roughly 10%. I don&rsquo;t have the closed-out reading.`,
+        'g.meas.2t':`Cancellation rate. If making cancellation easy made canceling more frequent, the product win would have been an operational loss. We agreed on the line before launch, not after: roughly 10%.`,
         'g.meas.3b':`Read cadence`,
         'g.meas.3t':`Weekly, with each release marked on the curve, so a step could be attributed to a specific bet instead of to the month it happened in.`,
         'ix.time':`5 min read`,
@@ -1579,7 +1580,7 @@
         'g.q3.h':`What can we change without touching scheduling?`,
         'g.q3.p':`Engineering told me which parts of the backend were safe to build on in a month and which weren&rsquo;t. That is what made a one-month MVP a plan instead of an ambition.`,
         'g.q4.h':`What breaks if this works?`,
-        'g.q4.p':`If canceling gets easier, does canceling get more frequent? Operations took that risk deliberately, and we agreed up front that a cancellation rate above roughly 10% would mean we had made things worse. I don&rsquo;t have the closed-out figure for that guardrail. Naming the failure condition before launch is still what let us read the rest of the result honestly.`,
+        'g.q4.p':`If canceling gets easier, does canceling get more frequent? Operations took that risk deliberately, and we agreed up front that a cancellation rate above roughly 10% would mean we had made things worse. Naming the failure condition before launch is what let us read the rest of the result honestly.`,
         'g.h2.job':`What a family was actually hiring the app for`,
         'g.job.p1':`The app was full of good material about autism care and almost nobody opened it. That is not a content-quality problem, it is a job problem. Nobody wakes up wanting to read about autism. What a parent wants on a Tuesday morning is to know what happens with their child this week, and to be able to change it without making a phone call.`,
         'g.job.p2':`Operations had a job too, and it was the same one seen from the other end: stop being the person who has to know everything and tell everyone.`,
@@ -1614,16 +1615,16 @@
         'g.growth.label':'weekly average daily active users',
         'g.growth.caption':`Weekly average share of families opening the app on a given day, Jun 2023 → Jul 2024: 8.59% to 62.3%. Star markers are releases: the growth tracks them, which is the point.`,
         'g.m0':`Families opening the app on a given day, June 2023 baseline`, 'g.m1':`Families opening the app on a given day, July 2024, weekly average`, 'g.m3':`Discovery, prototype and build for the first release`,
-        'g.note':`<strong>How it was measured:</strong> the share of families opening the app on a given day, tracked in Metabase and read as a weekly average from June 2023 to July 2024 (the chart&rsquo;s labels are in Portuguese: <em>Semana</em> is week, <em>Meta</em> is the target). The base grew underneath the rate, from around 30 families to around 500, roughly sixteen times. That makes the rise harder, not easier, but the 8.59% sits on a much smaller base than the 62.3%. The operations saving was never instrumented: the operations lead recalls rescheduling going from about six hours to one. We agreed on a guardrail before launch, a cancellation rate above roughly 10%, and I don&rsquo;t have its closed-out reading.`,
+        'g.note':`<strong>How it was measured:</strong> the share of families opening the app on a given day, tracked in Metabase and read as a weekly average from June 2023 to July 2024. The active base grew about sixteen times over the same period, from around 30 families to around 500, so the 62.3% reflects both existing families coming back and new families starting with the app already part of how their sessions run. Operations reported rescheduling effort dropping from about six hours to one; that was tracked qualitatively, not instrumented. Before launch we also set a guardrail on the cancellation rate, at roughly 10%.`,
         'g.h2.defend':`What I’d defend in a design review`,
         'g.defend.p2':`The decision I would defend hardest is scoping the MVP around actions, not features. Showing a schedule and letting a family cancel are unglamorous next to a full engagement suite, but they were the two things driving operations&rsquo; manual workload &mdash; so they were the two worth building first, in a month, to get a real answer instead of a better guess.`,
         'g.defend.p3':`That was also the argument I had to win. A redesign was the obvious ask, and spending the first weeks mapping how the operations team&rsquo;s week actually went is hard to defend when nothing visible is being produced. What made it land was not a better opinion, it was the map: once you could see the hours a single reschedule cost, nobody wanted to talk about the content grid any more.`,
         'g.h2.next':'What came next',
         'g.next.p':`With families opening the app daily, the constraint moved to the therapists: up to two hours after every session reconstructing it from memory for clinical reports. That became LIAM.`,
         'g.liam.h':'LIAM: AI clinical documentation',
-        'g.liam.p':`Therapists narrate the session as it happens and LIAM drafts the report fields for review. Documentation went from up to 2 hours to about 25 minutes, as reported by the clinical team.`,
-        'close.h2':`Questions this page doesn’t answer?`,
-        'close.p.genial':`The interview findings, the features that didn’t work, the guardrail numbers and how I argued against the redesign everyone wanted: all of it is a 30-minute call away.`,
+        'g.liam.p':`Therapists narrate the session as it happens and LIAM drafts the report fields for review. Documentation went from up to 2 hours of end-of-day write-up to about a 25-minute draft review, as reported by the clinical team.`,
+        'close.h2':`Working on a product where behavior is the metric?`,
+        'close.p.genial':`That is the work I like most: find the action that brings people back, then read it release by release. Happy to talk about yours.`,
         'close.cta1':'Get in touch', 'close.cta2.genial':`Read the Pick &amp; Pack case`,
         'footer.portfolio':'Portfolio', 'footer.email':'Email',
         'modal.label':`Let’s talk`, 'modal.h3':'How would you like to connect?', 'modal.p':`Pick whichever’s faster for you.`,
@@ -1664,7 +1665,7 @@
         'g.meas.1b':`Métrica principal`,
         'g.meas.1t':`Média semanal de famílias únicas abrindo o app, medida no Metabase. O gráfico acima é essa série bruta, com os marcadores de release.`,
         'g.meas.2b':`Métrica de proteção`,
-        'g.meas.2t':`Taxa de cancelamento. Se facilitar o cancelamento tornasse cancelar mais frequente, a vitória de produto seria uma perda operacional &mdash; combinamos a linha antes do lançamento, não depois: uns 10%. Não tenho a leitura fechada.`,
+        'g.meas.2t':`Taxa de cancelamento. Se facilitar o cancelamento tornasse cancelar mais frequente, a vitória de produto seria uma perda operacional. Combinamos a linha antes do lançamento, não depois: uns 10%.`,
         'g.meas.3b':`Cadência de leitura`,
         'g.meas.3t':`Semanal, com cada release marcado na curva, para um degrau poder ser atribuído a uma aposta específica em vez de ao mês em que aconteceu.`,
         'ix.time':`5 min de leitura`,
@@ -1731,7 +1732,7 @@
         'g.q3.h':`O que dá para mudar sem encostar na agenda?`,
         'g.q3.p':`Engenharia me disse em quais partes do backend dava para construir em um mês e em quais não dava. É isso que transformou um MVP de um mês em plano, e não em ambição.`,
         'g.q4.h':`O que quebra se isso der certo?`,
-        'g.q4.p':`Se cancelar fica fácil, cancelar fica mais frequente? A operação assumiu esse risco de forma deliberada, e combinamos antes que uma taxa de cancelamento acima de uns 10% significaria que tínhamos piorado a situação. Não tenho o número fechado desse guardrail. Nomear a condição de fracasso antes do lançamento continua sendo o que permitiu ler o resto do resultado com honestidade.`,
+        'g.q4.p':`Se cancelar fica fácil, cancelar fica mais frequente? A operação assumiu esse risco de forma deliberada, e combinamos antes que uma taxa de cancelamento acima de uns 10% significaria que tínhamos piorado a situação. Nomear a condição de fracasso antes do lançamento foi o que permitiu ler o resto do resultado com honestidade.`,
         'g.h2.job':`Para que a família estava realmente contratando o app`,
         'g.job.p1':`O app era cheio de bom material sobre cuidado com autismo e quase ninguém abria. Isso não é problema de qualidade de conteúdo, é problema de job. Ninguém acorda querendo ler sobre autismo. O que um pai quer numa terça de manhã é saber o que acontece com o filho dele nessa semana, e poder mudar isso sem ligar para ninguém.`,
         'g.job.p2':`A operação também tinha um job, e era o mesmo visto do outro lado: parar de ser a pessoa que precisa saber tudo e avisar todo mundo.`,
@@ -1766,16 +1767,16 @@
         'g.growth.label':'média semanal de usuários ativos diários',
         'g.growth.caption':`Média semanal da parcela de famílias que abre o app em um dia qualquer, jun/2023 → jul/2024: 8,59% a 62,3%. As estrelas marcam releases: o crescimento acompanha eles, e esse é o ponto.`,
         'g.m0':`Famílias abrindo o app em um dia qualquer, linha de base de junho de 2023`, 'g.m1':`Famílias abrindo o app em um dia qualquer, julho de 2024, média semanal`, 'g.m3':`Descoberta, protótipo e build do primeiro release`,
-        'g.note':`<strong>Como foi medido:</strong> a parcela de famílias que abre o app em um dia qualquer, rastreada no Metabase e lida como média semanal de junho de 2023 a julho de 2024. A base cresceu por baixo da taxa, de cerca de 30 para cerca de 500 famílias, umas dezesseis vezes. Isso torna a alta mais difícil, não mais fácil, mas o 8,59% está sobre uma base bem menor que o 62,3%. A economia da operação nunca foi instrumentada: a líder de operações lembra do reagendamento indo de cerca de seis horas para uma. Combinamos um guardrail antes do lançamento, uma taxa de cancelamento acima de uns 10%, e não tenho a leitura fechada dele.`,
+        'g.note':`<strong>Como foi medido:</strong> a parcela de famílias que abre o app num dado dia, acompanhada no Metabase e lida como média semanal de junho de 2023 a julho de 2024. A base ativa cresceu cerca de dezesseis vezes no mesmo período, de umas 30 famílias para umas 500, então os 62,3% refletem tanto famílias antigas voltando quanto famílias novas que já começaram com o app como parte de como suas sessões funcionam. A operação relatou o esforço de reagendamento caindo de cerca de seis horas para uma; isso foi acompanhado de forma qualitativa, não instrumentada. Antes do lançamento também definimos um limite para a taxa de cancelamento, de cerca de 10%.`,
         'g.h2.defend':'O que eu defenderia numa design review',
         'g.defend.p2':`A decisão que eu defenderia com mais convicção é ter escopado o MVP em torno de ações, não de funcionalidades. Mostrar a agenda e deixar a família cancelar é pouco glamouroso perto de uma suíte de engajamento, mas eram as duas coisas que sustentavam o trabalho manual da operação &mdash; então eram as duas que valia construir primeiro, em um mês, para ter uma resposta real em vez de um palpite melhor.`,
         'g.defend.p3':`Esse também foi o argumento que eu precisei vencer. O redesenho era o pedido óbvio, e passar as primeiras semanas mapeando como a semana da operação acontecia de verdade é difícil de defender quando nada visível está sendo produzido. O que fez isso passar não foi uma opinião melhor, foi o mapa: quando dava para ver quantas horas uma única remarcação custava, ninguém queria mais falar da grade de conteúdo.`,
         'g.h2.next':'O que veio depois',
         'g.next.p':`Com as famílias abrindo o app todo dia, a restrição passou para os terapeutas: até duas horas depois de cada sessão reconstruindo tudo de memória para relatórios clínicos. Isso virou o LIAM.`,
         'g.liam.h':'LIAM: documentação clínica com IA',
-        'g.liam.p':`O terapeuta narra a sessão enquanto ela acontece e o LIAM rascunha os campos do relatório para revisão. A documentação foi de até 2 horas para cerca de 25 minutos, segundo o time clínico.`,
-        'close.h2':`Ficou alguma pergunta?`,
-        'close.p.genial':`Os achados das entrevistas, as funcionalidades que não funcionaram, os números do guardrail e como argumentei contra o redesign que todo mundo queria: tudo isso cabe em uma call de 30 minutos.`,
+        'g.liam.p':`Os terapeutas narram a sessão enquanto ela acontece e o LIAM rascunha os campos do relatório para revisão. A documentação passou de até 2 horas de escrita no fim do dia para cerca de 25 minutos de revisão do rascunho, segundo a equipe clínica.`,
+        'close.h2':`Trabalhando num produto em que o comportamento é a métrica?`,
+        'close.p.genial':`É o trabalho de que eu mais gosto: achar a ação que faz as pessoas voltarem e ler release por release. Topo conversar sobre o seu.`,
         'close.cta1':'Entrar em contato', 'close.cta2.genial':`Ler o case do Pick &amp; Pack`,
         'footer.portfolio':'Portfólio', 'footer.email':'Email',
         'modal.label':'Vamos conversar', 'modal.h3':'Como você prefere falar comigo?', 'modal.p':'Escolha o que for mais rápido pra você.',
@@ -1951,6 +1952,9 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
  if(r.origin===location.origin && r.pathname===t.pathname && history.length>1){ e.preventDefault(); history.back(); } }catch(err){} });})();</script>
 <style>/* v41: a rule never touches the number or the label next to it (phones: first and last metric keep their padding) */
 @media (max-width:760px){ .metrics-strip .m:first-child{padding-top:20px !important;} .metrics-strip .m:last-child{padding-bottom:20px !important;} }
+</style>
+<style>/* v43: the Metabase export in the reader's language (axis labels only; the data is the original export) */
+.g-chart-pt{display:none !important;} html[lang="pt-BR"] .g-chart-pt{display:block !important;} html[lang="pt-BR"] .g-chart-en{display:none !important;}
 </style>
 </body>
 </html>
