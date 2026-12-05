@@ -1367,7 +1367,8 @@
       <a class="card reveal" href="/genial/">
         <div class="card-fig">
           <div style="view-transition-name:shot-genial" class="card-media peri">
-            <img decoding="async" class="card-shot" src="/assets/v42/card-genial-dark.webp" alt="Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note" loading="lazy" width="1080" height="1400">
+            <img decoding="async" class="card-shot" src="/assets/v42/card-genial-phone-a.webp" alt="Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note" loading="lazy" width="478" height="1105">
+            <img decoding="async" class="card-shot shot-b" src="/assets/v42/card-genial-phone-b.webp" alt="" loading="lazy" width="477" height="1105">
           </div>
           <div class="card-met">
             <span class="met-c" data-i18n="card.genial.cat">Consumer healthcare</span>
@@ -2082,6 +2083,25 @@ a.card .card-media.coral::after{background:var(--paper);}
   .card-media.mint .card-shot{scale:.82 !important; translate:-5% -5% !important;}
   .card-media.indigo .card-shot{scale:.82 !important; translate:-5% -5% !important;}
   .card-media.coral .card-shot{scale:.86 !important; translate:-9% -7% !important;}
+}
+</style>
+<style>/* v45 Figma positions (Gui's file, 2026-12-05): every device is placed by its own box, as a % of the card,
+   measured from the 4x exports (desktop 1440, phone 375). Same proportions at any width; hover and reveal still apply. */
+#work .card-media .card-shot{inset:auto !important; left:var(--l) !important; top:var(--t) !important; width:var(--w) !important; height:auto !important;
+  max-width:none !important; object-fit:fill !important; scale:1 !important; translate:none !important; transform-origin:50% 50% !important;}
+#work .card-media.mint{--l:12.69%; --t:7.82%; --w:72.95%;}
+#work .card-media.peri{--l:12.50%; --t:9.48%; --w:25.93%;}
+#work .card-media.peri .shot-b{--l:45.34%; --t:29.86%; --w:25.93%;}
+#work .card-media.sky{--l:8.77%; --t:7.82%; --w:71.08%;}
+#work .card-media.coral{--l:8.40%; --t:12.80%; --w:77.05%;}
+#work .card-media.indigo{--l:15.10%; --t:11.44%; --w:69.41%;}
+@media (max-width:820px){
+  #work .card-media.mint{--l:17.31%; --t:17.80%; --w:65.97%;}
+  #work .card-media.peri{--l:22.69%; --t:20.83%; --w:23.88%;}
+  #work .card-media.peri .shot-b{--l:53.43%; --t:39.39%; --w:23.88%;}
+  #work .card-media.sky{--l:16.12%; --t:11.74%; --w:68.06%;}
+  #work .card-media.coral{--l:11.64%; --t:19.32%; --w:77.01%;}
+  #work .card-media.indigo{--l:14.63%; --t:12.50%; --w:71.04%;}
 }
 </style>
 </body>
