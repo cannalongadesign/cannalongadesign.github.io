@@ -6,6 +6,8 @@ Source: https://cannalongadesign.github.io/ · Last updated: 2026-12-05
 
 # Product design for systems where the wrong screen is expensive.
 
+Results
+
 45.1% to 72.4%: Said the detector helped them decide Safe Site Detector
 
 8.6% to 62.3%: Families opening the app daily Genial App
@@ -46,7 +48,7 @@ Clinical AI Up to 2h → 25min Documentation per session reported by the clinica
 
 Drafts the clinical record from the therapist’s narration, for the therapist to review and sign.
 
-[Image: Pick & Pack order queue on a desktop monitor: every order with status, carrier and waiting time]
+[Image: Pick & Pack operations dashboard on a laptop: orders, delays and delivery metrics across stores]
 
 Enterprise logistics 80+ Stores live counted · staged rollout
 
