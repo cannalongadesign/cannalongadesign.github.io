@@ -1226,6 +1226,16 @@ My team ships fast experiments with nine developers and one product designer: me
 
 One of 4 champions out of 353 prototypes · Company-wide AI challenge · Reclame AQUI · 2026
 
+On this page 4 min read
+
+- The challenge
+
+- What I built
+
+- Getting it right
+
+- What changed
+
 ## The tension: speed or quality
 
 My team owns most of Reclame AQUI’s consumer product: the home page, complaint reading and most of what a shopper touches. It is the company’s biggest team, with around nine developers and one product designer.
