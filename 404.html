@@ -150,7 +150,7 @@
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
 <nav>
-  <a class="nav-mark" href="/">cannalonga</a>
+  <a class="nav-mark" href="/">cannalonga<span class="pt" aria-hidden="true"></span></a>
   <div class="nav-side">
     <div class="lang" role="group" aria-label="Language" data-i18n-aria="a11y.lang">
       <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
@@ -290,5 +290,10 @@
   })();
 </script>
 
+<style>/* v41 brand: the square point of the gc. mark closes the wordmark and the closing headline */
+.pt{display:inline-block; width:.2em; height:.2em; margin-left:.06em; border-radius:max(1px,.035em); background:var(--acid); vertical-align:baseline;}
+.nav-mark .pt{width:6px; height:6px; margin-left:2px; border-radius:1.5px; background:var(--acid);}
+.close-panel h2 .pt{background:var(--acid);}
+</style>
 </body>
 </html>

@@ -1286,7 +1286,7 @@
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
 <nav>
-  <a class="nav-mark" href="#top">cannalonga</a>
+  <a class="nav-mark" href="#top">cannalonga<span class="pt" aria-hidden="true"></span></a>
   <div class="nav-pill" id="navPill">
     <a href="#work" data-i18n="nav.work">Work</a>
     <a href="#method" data-i18n="nav.method">How I decide</a>
@@ -1553,7 +1553,7 @@
   <div class="wrap">
    <div class="close-panel">
     <span class="label" data-i18n="contact.label">Get in touch</span>
-    <h2 data-i18n="contact.h2">Let’s talk.</h2>
+    <h2 data-i18n="contact.h2">Let’s talk<span class="pt" aria-hidden="true"></span></h2>
     <div class="closing-actions">
       <div class="mail-split">
         <a class="btn btn-acid" href="mailto:cannalongadesign@gmail.com">cannalongadesign@gmail.com</a>
@@ -1812,7 +1812,7 @@
         'tl.4':`Senior Product Designer (freelance, after hours) · Shock Tecnologia · white-label banking (Matri)`,
         'tl.5':`7COMm &middot; intern to Senior UX/UI Designer: from support, through front-end, to helping lead the UX design team`,
         'about.book':'Book 30 minutes', 'about.resume':`Full résumé`, 'tl.4.d':`2023 – 25`, 'tl.5.d':`2015 – 21`,
-        'contact.label':`Get in touch`, 'contact.h2':`Let’s talk.`,
+        'contact.label':`Get in touch`, 'contact.h2':`Let’s talk<span class="pt" aria-hidden="true"></span>`,
         'foot.made':'Made by Guilherme Cannalonga', 'footer.email':'Email',
         'modal.label':`Let’s talk`, 'modal.h3':'How would you like to connect?', 'modal.p':`Pick whichever’s faster for you.`,
         'modal.email.title':'Send an email', 'modal.resume.title':`See my résumé`, 'modal.resume.sub':`Web page, also as PDF`, 'modal.call.title':'Book a 30-min call', 'modal.call.sub':`Pick a time that works for you (ET)`, 'modal.li.title':'Connect on LinkedIn'
@@ -1881,7 +1881,7 @@
         'tl.4':`Senior Product Designer (freelance, fora do horário) · Shock Tecnologia · banking white-label (Matri)`,
         'tl.5':`7COMm &middot; de estagiário a Senior UX/UI Designer: do suporte, passando pelo front-end, até apoiar a liderança do time de UX design`,
         'about.book':'Agendar 30 minutos', 'about.resume':`Currículo completo`, 'tl.4.d':`2023 – 25`, 'tl.5.d':`2015 – 21`,
-        'contact.label':`Fale comigo`, 'contact.h2':'Vamos conversar.',
+        'contact.label':`Fale comigo`, 'contact.h2':'Vamos conversar<span class="pt" aria-hidden="true"></span>',
         'foot.made':'Feito por Guilherme Cannalonga', 'footer.email':'Email',
         'modal.label':'Vamos conversar', 'modal.h3':'Como você prefere falar comigo?', 'modal.p':'Escolha o que for mais rápido pra você.',
         'modal.email.title':'Mandar um email', 'modal.resume.title':`Ver meu currículo`, 'modal.resume.sub':`Página web, também em PDF`, 'modal.call.title':'Agendar uma call de 30 min', 'modal.call.sub':`Escolha um horário (ET)`, 'modal.li.title':'Conectar no LinkedIn'
@@ -2011,6 +2011,11 @@ a.card:hover .card-media.coral::after,a.card:focus-visible .card-media.coral::af
 @media (max-width:700px){ .about-photo,.li-card{max-width:none;} .about-photo img{aspect-ratio:4/4.2; object-fit:cover; object-position:50% 22%;} }
 /* phone closing: the green horizon stays under the buttons */
 @media (max-width:700px){ .close-panel{background-size:auto 70%; background-position:center bottom; background-color:#14140f; padding-bottom:120px;} }
+</style>
+<style>/* v41 brand: the square point of the gc. mark closes the wordmark and the closing headline */
+.pt{display:inline-block; width:.2em; height:.2em; margin-left:.06em; border-radius:max(1px,.035em); background:var(--acid); vertical-align:baseline;}
+.nav-mark .pt{width:6px; height:6px; margin-left:2px; border-radius:1.5px; background:var(--acid);}
+.close-panel h2 .pt{background:var(--acid);}
 </style>
 </body>
 </html>
