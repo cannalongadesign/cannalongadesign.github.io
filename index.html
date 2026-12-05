@@ -1402,7 +1402,7 @@
       <a class="card reveal" href="/pick-and-pack/">
         <div class="card-fig">
           <div style="view-transition-name:shot-pp" class="card-media coral">
-            <img decoding="async" class="card-shot" src="/assets/card-kruzer.webp" alt="Pick &amp; Pack order queue on a desktop monitor: every order with status, carrier and waiting time" loading="lazy" width="1096" height="864">
+            <img decoding="async" class="card-shot" src="/assets/v42/card-pp-laptop.webp" alt="Pick &amp; Pack operations dashboard on a laptop: orders, delays and delivery metrics across stores" loading="lazy" width="1400" height="1049">
           </div>
           <div class="card-met">
             <span class="met-c" data-i18n="card.kruzer.cat">Enterprise logistics</span>
@@ -1552,6 +1552,7 @@
 <section class="closing" id="contact">
   <div class="wrap">
    <div class="close-panel">
+    <img class="gc-mark" src="/assets/brand/mark-r9.svg" alt="" aria-hidden="true" width="36" height="36">
     <span class="label" data-i18n="contact.label">Get in touch</span>
     <h2 data-i18n="contact.h2">Let’s talk<span class="pt" aria-hidden="true"></span></h2>
     <div class="closing-actions">
@@ -2016,6 +2017,16 @@ a.card:hover .card-media.coral::after,a.card:focus-visible .card-media.coral::af
 .pt{display:inline-block; width:.2em; height:.2em; margin-left:.06em; border-radius:max(1px,.035em); background:var(--acid); vertical-align:baseline;}
 .nav-mark .pt{width:6px; height:6px; margin-left:2px; border-radius:1.5px; background:var(--acid);}
 .close-panel h2 .pt{background:var(--acid);}
+</style>
+<style>/* v42: Pick & Pack card shows the laptop dashboard from the case cover, on the card color */
+.card-media.coral{background:var(--coral) !important;}
+.card-media.coral .card-shot{object-fit:contain; scale:.84 !important; translate:-5% -5% !important; transform-origin:50% 50%;}
+@media (max-width:820px){ .card-media.coral .card-shot{scale:.9 !important; translate:0 -2% !important;} }
+/* the wordmark's point is ink: acid on paper disappeared */
+.nav-mark .pt{background:var(--ink) !important;}
+/* the gc. mark signs the closing panel, small, in its top corner */
+.close-panel .gc-mark{position:absolute; top:24px; left:24px; width:36px; height:36px; display:block; opacity:.92;}
+@media (max-width:700px){ .close-panel .gc-mark{top:18px; left:18px; width:30px; height:30px;} }
 </style>
 </body>
 </html>
