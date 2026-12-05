@@ -933,7 +933,7 @@
     "@id": "https://cannalongadesign.com/#person"
    },
    "datePublished": "2026-11-24",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-12-05",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://cannalongadesign.com/ai/#webpage"
@@ -1100,6 +1100,11 @@
     </ol>
     <figcaption data-i18n="fl.cap">The qa-design loop, from two links to a closed task.</figcaption>
     </figure>
+    <!-- v53: slot for the real report. Save the screenshot as /assets/v53/qa-design-report.webp and it appears; until then the figure stays hidden. -->
+    <figure class="qa-shot" hidden>
+      <img src="/assets/v53/qa-design-report.webp" width="1600" height="1000" decoding="async" alt="A qa-design visual report: the staging screenshot beside the Figma design, with each mismatch marked and an instruction for the fix" onload="this.closest('figure').hidden=false">
+      <figcaption data-i18n="qa.shot.cap">A qa-design report: the staging build next to the original design, each problem marked with the fix to apply.</figcaption>
+    </figure>
     <div id="s03" class="chapter"><h2 data-i18n="n.h.4">Getting it right</h2></div>
     <p data-i18n="n.4.1">On the first real run, on an experiment built from my Figma file, it found more than 30 inconsistencies: rebuilt components, tokens off the design system, drifted spacing and type. The fix file resolved all of them except one, which was a design decision for me to make.</p>
     <p data-i18n="n.4.2">On three or four more experiments with two developers, it caught at least ten issues on each first pass. The design-decisions section came from those rounds.</p>
@@ -1164,7 +1169,7 @@
 <text x="254" y="648" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="20" fill="#14140F">● qa-design · o único de um product designer</text>
 <text x="80" y="712" font-family="'DM Mono', ui-monospace, Menlo, monospace" font-size="16" letter-spacing="1" fill="#8A877F">FONTE  Anúncio interno dos resultados</text>
 </svg>
-      <p class="note" data-i18n="fn.src"><strong>Source:</strong> internal announcement of results. <code>qa-design</code> was the only champion built by a product designer.</p>
+      <p class="note" data-i18n="fn.src"><strong>Source:</strong> internal announcement of results.</p>
     </figure>
 
     <div class="chapter"><h2 data-i18n="n.h.6">What’s next</h2></div>
@@ -1327,6 +1332,7 @@
         'n.3.s4':`Keeps a <strong>design decisions</strong> section: when something can&rsquo;t be resolved from the design alone, it asks me instead of guessing, and it flags decisions that were never made.`,
         'n.3.s5':`<strong>Logs it in Jira</strong>: closes my design task and opens an adjustment task for the right developer, with the report and the fix file attached.`,
         'fl.cap':`The qa-design loop, from two links to a closed task.`,
+        'qa.shot.cap':`A qa-design report: the staging build next to the original design, each problem marked with the fix to apply.`,
         'fl.1':`Figma + staging`,
         'fl.2':`qa-design compares`,
         'fl.3':`Side-by-side report`,
@@ -1353,7 +1359,7 @@
         'fn.2':`Approved by the jury`,
         'fn.3':`Highlighted`,
         'fn.4':`Champions`,
-        'fn.src':`<strong>Source:</strong> internal announcement of results. <code>qa-design</code> was the only champion built by a product designer.`,
+        'fn.src':`<strong>Source:</strong> internal announcement of results.`,
         'close.h2':`Thinking about AI in design QA?`,
         'close.cta.all':`See all cases`
       },
@@ -1408,6 +1414,7 @@
         'n.3.s4':`Mantém uma seção de <strong>decisões de design</strong>: quando algo não dá para resolver só pelo design, ela me pergunta em vez de chutar, e aponta decisões que nunca foram tomadas.`,
         'n.3.s5':`<strong>Registra no Jira</strong>: fecha a minha tarefa de design e abre a tarefa de ajuste para o dev certo, com o relatório e o arquivo de correção anexados.`,
         'fl.cap':`O ciclo da qa-design, de dois links a uma task fechada.`,
+        'qa.shot.cap':`Um relatório da qa-design: o build de staging ao lado do design original, cada problema marcado com a correção a aplicar.`,
         'fl.1':`Figma + staging`,
         'fl.2':`A qa-design compara`,
         'fl.3':`Relatório lado a lado`,
@@ -1434,7 +1441,7 @@
         'fn.2':`Aprovados pela banca`,
         'fn.3':`Destaques`,
         'fn.4':`Campeões`,
-        'fn.src':`<strong>Fonte:</strong> anúncio interno dos resultados. A <code>qa-design</code> foi a única campeã feita por um product designer.`,
+        'fn.src':`<strong>Fonte:</strong> anúncio interno dos resultados.`,
         'close.h2':`Pensando em IA no QA de design?`,
         'close.cta.all':`Ver todos os cases`
       }
@@ -1526,6 +1533,11 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 <style>/* v47: same side index as the cases and the colophon: four anchors, sticky rail on desktop, list on top on phones */
 #s01,#s02,#s03,#s04{scroll-margin-top:112px;}
 @media (max-width:1099px){ .article-body > .index{margin:0 auto 56px !important;} }
+</style>
+<style>/* v53: the real qa-design report, on the one box surface used across the site */
+.qa-shot{margin:var(--sp-6) 0 var(--sp-7);}
+.qa-shot img{display:block; width:100%; height:auto; border-radius:18px; background:var(--paper-2);}
+.qa-shot figcaption{font-size:13.5px; font-weight:500; color:var(--ink-2); margin-top:var(--sp-2);}
 </style>
 </body>
 </html>

@@ -2,6 +2,8 @@
 
 Source: https://cannalongadesign.com/ · Last updated: 2026-12-05
 
+[Image: Portrait of Guilherme Cannalonga]
+
 **Guilherme Cannalonga** Senior Product Designer · Greater Boston, MA
 
 # Product design for systems where the wrong screen is expensive.
@@ -300,6 +302,16 @@ Once sessions worked, the app stopped being something to read and became where a
 
 ### Sessions + cancel: the MVP
 
+[Image: The next session, on the home screen]
+
+[Image: Session details, with cancel one tap away]
+
+[Image: A heads-up on the cancellation policy]
+
+[Image: Pick a reason, and say more if you want]
+
+[Image: Back on the home: canceled by the caregiver]
+
 1/5 The next session, on the home screen Session details, with cancel one tap away A heads-up on the cancellation policy Pick a reason, and say more if you want Back on the home: canceled by the caregiver
 
 The MVP’s second action. Canceling used to be a phone call that operations handled by hand; now a caregiver does it in the app, from the home screen to the confirmation. Screens show illustrative data.
@@ -414,7 +426,7 @@ Designed an AI assistant that lives inside the session screen: the therapist nar
 
 Outcome:
 
-Documentation went from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, self-reported by the ~80 therapists on the clinical team about a quarter after rollout.
+Documentation went from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, as reported by the ~80 therapists on the clinical team three months after rollout.
 
 Up to 2h → ~25min Worst-case end-of-day write-up vs. post-session draft review, self-reported by ~80 therapists
 
@@ -470,6 +482,16 @@ Mapping the existing clinical panel, section by section, to find where a voice n
 
 ## Three pieces carried the decision above into a working product.
 
+[Image: Recording starts from one control, on the session screen]
+
+[Image: The therapist narrates; only their voice is recorded]
+
+[Image: If the upload fails, the screen says so and offers a retry]
+
+[Image: The draft: every field a suggestion to review and copy in]
+
+[Image: One question in the flow keeps trust visible]
+
 1/5 Recording starts from one control, on the session screen The therapist narrates; only their voice is recorded If the upload fails, the screen says so and offers a retry The draft: every field a suggestion to review and copy in One question in the flow keeps trust visible
 
 From the therapist’s narration to a draft they review and sign, inside the clinical panel. Screens show illustrative data.
@@ -494,7 +516,7 @@ With ~80 therapists on staff, the real risk, a therapist quietly losing trust in
 
 Up to 2h
 
-Writing the record from memory after a full day, per session, before LIAM (self-reported)
+Writing the record from memory after a full day, per session, before LIAM
 
 ~25min
 
@@ -504,7 +526,7 @@ Reviewing and submitting LIAM’s draft, per session, after
 
 Therapists on the clinical team: the before-and-after covers all of them, not a sample
 
-**How it was measured:** the two hours are the upper end of the therapists’ self-reported time to write a report from memory before LIAM, not the typical session. The ~25 minutes are their self-reported time to review and submit LIAM’s draft, collected by the clinical team about a quarter after rollout; the brief narration during the session is not included. The clinical lead assessed record quality as improved.
+**How it was measured:** the two hours are the upper end of the therapists’ self-reported time to write a report from memory before LIAM, not the typical session. The ~25 minutes are their self-reported time to review and submit LIAM’s draft, collected by the clinical team three months after rollout; the brief narration during the session is not included. The clinical lead assessed record quality as improved.
 
 The pressure on an AI feature is to make it do more. I held that LIAM proposes and never submits, even when signing a draft unread would be tempting. It cost us the most impressive demo, and it is why the clinical side let the feature exist.
 
@@ -514,7 +536,7 @@ The pressure on an AI feature is to make it do more. I held that LIAM proposes a
 
 I would bring the clinical lead into the interface decisions, not only the review of the output. And I under-designed the moment a therapist corrects a field: editing never asks what was wrong, so the most precise signal in the feature goes unrecorded.
 
-LIAM came after the family app went from 8% to 62% daily use. With families engaged, the constraint moved to the therapists producing what they read.
+LIAM came after the family app went from 8.59% to 62.3% daily use. With families engaged, the constraint moved to the therapists producing what they read.
 
 ## Shipping AI where a wrong answer has a cost?
 
@@ -652,7 +674,7 @@ The store and distribution-center homes, and the exceptions they share. The driv
 
 - **2** Allocation on the card: take an order off someone or hand it over in two clicks.
 
-- **3** “Allocated to” on every card ends the shout across the floor.
+- **3** “Allocated to” on every card ends the back-and-forth across the floor.
 
 - **4** Someone else’s card fades back: visible, not grabbable.
 
@@ -662,6 +684,10 @@ The distribution-center board: the store’s cards plus ownership.
 
 Every hour the distribution center asks which of 104 orders has waited longest, so the same queue toggles into a sortable table.
 
+[Image: The board: every store’s orders by stage, one toggle away from a table]
+
+[Image: The table: the same queue, sorted by how long each order has waited]
+
 1/2 The board: every store’s orders by stage, one toggle away from a table The table: the same queue, sorted by how long each order has waited
 
 The same queue as a sortable table, for “what has waited longest.”
@@ -669,6 +695,14 @@ The same queue as a sortable table, for “what has waited longest.”
 ### The dashboard: how the day is going
 
 The board answers which order needs a hand now; the dashboard answers how the day is going. On-time rate, average delivery time, carrier overflow and cancellations, each against the previous period and filtered by delivery strategy. Choosing Click & Collect reshapes the page around its own question: how long an order waits between ready for pickup and handed over.
+
+[Image: The numbers load into the same layout, so nothing jumps]
+
+[Image: On time, average delivery and carrier overflow, against the previous period]
+
+[Image: Filtered by delivery strategy]
+
+[Image: Click & Collect gets its own metric: from ready for pickup to handed over]
 
 1/4 The numbers load into the same layout, so nothing jumps On time, average delivery and carrier overflow, against the previous period Filtered by delivery strategy Click & Collect gets its own metric: from ready for pickup to handed over
 
@@ -706,11 +740,23 @@ Four of the 15 statuses in the shipped platform: the ones that replaced the most
 
 For Click & Collect, the buyer signs a digital pickup receipt at the counter: who collected, what they took, and a statement that it arrived undamaged. The signed file is attached to the order’s comments, so the store keeps proof without paper.
 
+[Image: The buyer signs the digital pickup receipt at the counter]
+
+[Image: The signed receipt is filed on the order]
+
 1/2 The buyer signs the digital pickup receipt at the counter The signed receipt is filed on the order
 
 ### Drivers, on the platform’s own record
 
 Stores hand orders to drivers from courier apps, so the platform keeps its own driver registry: name, tax ID, plate, phone and courier app, plus an incident flag (shown as “sinistro” in the Portuguese interface) that stays visible in the list and can be filtered.
+
+[Image: An empty state that says what the page is for, and the first step]
+
+[Image: Who the driver is, and whether they carry an incident flag]
+
+[Image: Saved in one step]
+
+[Image: The list shows each driver’s incident status, and filters by it]
 
 1/4 An empty state that says what the page is for, and the first step Who the driver is, and whether they carry an incident flag Saved in one step The list shows each driver’s incident status, and filters by it
 
@@ -812,7 +858,7 @@ Built the system from scratch: an audit with real counts, a three-layer semantic
 
 Outcome:
 
-Design-ticket cycle time dropped from **4.2 to 2.5 days**, measured in the Jira the engineering team already used.
+Design-ticket cycle time dropped from **4.2 to 2.5 days** across 3 products, measured in the Jira the engineering team already used.
 
 4.2d → 2.5d Design-ticket cycle time, measured in Jira
 
@@ -914,6 +960,16 @@ One semantic token changes, and the button, the link, the focus ring and the act
 
 Every foundation and component got its own page in the same format, from type and its semantic tokens to the select, so a decision could be checked instead of argued again.
 
+[Image: Type: two families, one scale, documented]
+
+[Image: Type tokens named by role, never by size]
+
+[Image: Spacing: 16 options, so nobody guesses a padding]
+
+[Image: Buttons: one component, every hierarchy and state]
+
+[Image: The select, composed from field, label, tooltip, chip and list]
+
 1/5 Type: two families, one scale, documented Type tokens named by role, never by size Spacing: 16 options, so nobody guesses a padding Buttons: one component, every hierarchy and state The select, composed from field, label, tooltip, chip and list
 
 The Compass documentation, page by page.
@@ -1004,11 +1060,11 @@ Led data discovery and design: an AI-first experiment live in about six weeks, a
 
 Outcome:
 
-People who said the detector helped them decide went from 45.1% to 72.4%. In the comprehension test (n=55, directional), the refined version was read correctly by 74% of people, against 29%. Across 30 companies, citations in Google AI Overviews rose 138%.
+People who said the detector helped them decide went from 45.1% to 72.4%. In the comprehension test, the refined version was read correctly by 74% of people, against 29%. Across 30 companies, citations in Google AI Overviews rose 138%.
 
 45.1% → 72.4% People who said the detector helped them decide, experiment vs V2
 
-74% vs 29% Read a safe site correctly: refined version vs the experiment (n=55, directional)
+74% vs 29% Read a safe site correctly: refined version vs the experiment
 
 AI product design Trust & safety In-product research LLM-ready content
 
@@ -1096,7 +1152,7 @@ Two sites with serious warning signs. The experiment listed every signal and lef
 
 ### What the interviews added
 
-Volunteers from the test were interviewed, without screens side by side, so we measured the screen and not my explanation. Four findings:
+Volunteers from the test were interviewed, without screens side by side, so we tested the interface itself, not my explanation of it. Four findings:
 
 - **Reputation decides; the shields support it.** The analysis matters most where a company has no reputation yet.
 
@@ -1123,6 +1179,18 @@ Every analysis ends in a verdict from 0 to 5 shields, each showing the signal be
 Result
 
 A verdict people can act on in seconds, and that the company can check signal by signal.
+
+[Image: Signs of imitation]
+
+[Image: High risk]
+
+[Image: Low trust]
+
+[Image: Partial trust]
+
+[Image: Probably trustworthy]
+
+[Image: Trustworthy]
 
 0/5 Signs of imitation High risk Low trust Partial trust Probably trustworthy Trustworthy
 
@@ -1178,7 +1246,7 @@ People who said the detector helped them decide, experiment vs V2
 
 74% vs 29%
 
-Read a safe site correctly: refined version vs the experiment (n=55, directional)
+Read a safe site correctly: refined version vs the experiment
 
 Metric Before V2 Change
 
@@ -1300,7 +1368,7 @@ The bigger change was autonomy: any developer runs it on their own build, withou
 
 The project went to a jury with full documentation. The challenge received 353 prototypes; the jury approved 115, highlighted 15 and picked four champions. qa-design was one of them, the only one built by a product designer.
 
-**Source:** internal announcement of results. qa-design was the only champion built by a product designer.
+**Source:** internal announcement of results.
 
 ## What’s next
 
@@ -1378,9 +1446,9 @@ Reclame AQUI Feb 2026 – Present Remote (Boston, MA)
 
 Consumer-complaint and reputation platform: consumers file complaints, companies respond and resolve them in public. 30M+ monthly visitors, 750K+ registered companies.
 
-- Led UX for the Safe Site Detector, a fraud-prevention feature that tells consumers whether a website is safe to buy from. Users who said it helped them decide rose from 45.1% to 72.4%.
+- Lead UX for the Safe Site Detector, a fraud-prevention feature that tells consumers whether a website is safe to buy from. Users who said it helped them decide rose from 45.1% to 72.4%.
 
-- Designed how the verdict is explained: the interface states only what was actually verified, so users can trust it or question it. Shipped an experiment in about six weeks, then a V2 rolled out to 100% of users.
+- Design how the verdict is explained: the interface states only what was actually verified, so users can trust it or question it. The experiment shipped in about six weeks; V2 now reaches 100% of users.
 
 - Translate complex reputation signals (response rate, resolution index, would-buy-again) into interfaces people read in seconds, running discovery, research, prototyping and validation with Product, Data and Engineering.
 
@@ -1398,7 +1466,7 @@ Enterprise commerce platform (order management, product information) for large r
 
 - Designed 15 operational statuses and the exception states first; 4 of them replaced recurring phone calls between stores and operations. Replaced a manual cancel-and-rebook loop with an automated, tracked return flow.
 
-- Built the Compass design system (components, tokens, accessibility guidelines, governance), cutting design-ticket cycle time from ~4.2 to ~2.5 days across 3 products.
+- Built the Compass design system (components, tokens, accessibility guidelines, governance), cutting design-ticket cycle time from 4.2 to 2.5 days across 3 products.
 
 ### Senior Product Designer
 
