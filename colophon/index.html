@@ -962,34 +962,31 @@
 </header>
 
 <article class="article-body">
+  <div class="col co-lead reveal">
+    <p class="lead" data-i18n="co.intro">Seven things make that work:</p>
+  </div>
+
   <div class="index reveal">
     <span class="k"><span data-i18n="co.ix.k">On this page</span><span class="rt" data-i18n="co.ix.time">3 min read</span></span>
     <ol>
-      <li><a href="#s01" data-i18n="co.1h">The same me, everywhere</a></li>
-      <li><a href="#s02" data-i18n="co.2h">A label for machines on every page</a></li>
-      <li><a href="#s03" data-i18n="co.3h">The answer comes first</a></li>
-      <li><a href="#s04" data-i18n="co.4h">Works even without JavaScript</a></li>
-      <li><a href="#s05" data-i18n="co.5h">A summary written for AI</a></li>
-      <li><a href="#s06" data-i18n="co.6h">AI search tools are welcome</a></li>
-      <li><a href="#s07" data-i18n="co.7h">Every number says where it comes from</a></li>
-      <li><a href="#s08" data-i18n="sys.h2">The system behind it</a></li>
+      <li><a href="#s01" data-i18n="co.ix.1">Seven things that make it work</a></li>
+      <li><a href="#s02" data-i18n="sys.h2">The system behind it</a></li>
     </ol>
   </div>
 
-  <div class="col reveal">
-    <p class="lead" data-i18n="co.intro">Seven things make that work:</p>
+  <div class="col reveal" id="s01">
     <ol class="process">
-      <li id="s01"><h2 data-i18n="co.1h">The same me, everywhere</h2><p data-i18n="co.1p">My name, title and location are written exactly the same way here, on my résumé and on LinkedIn, and the pages tell search engines that these profiles belong to one person. That way an AI does not mix me up with someone else.</p></li>
-      <li id="s02"><h2 data-i18n="co.2h">A label for machines on every page</h2><p data-i18n="co.2p">Behind each page there is a small block of structured data, called JSON-LD, a standard format that search engines read. It says who I am, what each case is about and what it achieved. People never see it; search engines and AI tools rely on it.</p></li>
-      <li id="s03"><h2 data-i18n="co.3h">The answer comes first</h2><p data-i18n="co.3p">Every case starts with a short version: the problem, what I did and the result, with the numbers written as plain sentences. Anyone skimming, person or machine, gets the point in seconds.</p></li>
-      <li id="s04"><h2 data-i18n="co.4h">Works even without JavaScript</h2><p data-i18n="co.4p">All the English text is in the page itself; the EN/PT switch only swaps the language. Tools that do not run scripts read the same content you do.</p></li>
-      <li id="s05"><h2 data-i18n="co.5h">A summary written for AI</h2><p data-i18n="co.5p"><a href="/llms.txt">llms.txt</a> is a short plain-text summary of the site made for language models, and <a href="/llms-full.txt">llms-full.txt</a> has the full text of every case.</p></li>
-      <li id="s06"><h2 data-i18n="co.6h">AI search tools are welcome</h2><p data-i18n="co.6p">The site&rsquo;s rules for crawlers explicitly let search engines and AI assistants read it, from OpenAI, Anthropic and Perplexity to Google, Apple and Microsoft, and a sitemap lists every page with its last update.</p></li>
-      <li id="s07"><h2 data-i18n="co.7h">Every number says where it comes from</h2><p data-i18n="co.7p">Every metric states its source and scope, separating instrumented analytics from self-reported or directional readings, so neither a reader nor an AI overstates the claim.</p></li>
+      <li><h2 data-i18n="co.1h">The same me, everywhere</h2><p data-i18n="co.1p">My name, title and location are written exactly the same way here, on my résumé and on LinkedIn, and the pages tell search engines that these profiles belong to one person. That way an AI does not mix me up with someone else.</p></li>
+      <li><h2 data-i18n="co.2h">A label for machines on every page</h2><p data-i18n="co.2p">Behind each page there is a small block of structured data, called JSON-LD, a standard format that search engines read. It says who I am, what each case is about and what it achieved. People never see it; search engines and AI tools rely on it.</p></li>
+      <li><h2 data-i18n="co.3h">The answer comes first</h2><p data-i18n="co.3p">Every case starts with a short version: the problem, what I did and the result, with the numbers written as plain sentences. Anyone skimming, person or machine, gets the point in seconds.</p></li>
+      <li><h2 data-i18n="co.4h">Works even without JavaScript</h2><p data-i18n="co.4p">All the English text is in the page itself; the EN/PT switch only swaps the language. Tools that do not run scripts read the same content you do.</p></li>
+      <li><h2 data-i18n="co.5h">A summary written for AI</h2><p data-i18n="co.5p"><a href="/llms.txt">llms.txt</a> is a short plain-text summary of the site made for language models, and <a href="/llms-full.txt">llms-full.txt</a> has the full text of every case.</p></li>
+      <li><h2 data-i18n="co.6h">AI search tools are welcome</h2><p data-i18n="co.6p">The site&rsquo;s rules for crawlers explicitly let search engines and AI assistants read it, from OpenAI, Anthropic and Perplexity to Google, Apple and Microsoft, and a sitemap lists every page with its last update.</p></li>
+      <li><h2 data-i18n="co.7h">Every number says where it comes from</h2><p data-i18n="co.7p">Every metric states its source and scope, separating instrumented analytics from self-reported or directional readings, so neither a reader nor an AI overstates the claim.</p></li>
     </ol>
     <p class="takeaway" data-i18n="co.outro">It is the same principle as my product work: decide what the reader needs, then make it impossible to miss.</p>
 
-    <section class="system" id="s08" aria-labelledby="sysTitle">
+    <section class="system" id="s02" aria-labelledby="sysTitle">
       <h2 id="sysTitle" data-i18n="sys.h2">The system behind it</h2>
       <p data-i18n="sys.p">Three colors, two typefaces and one spacing scale. The values below are read from this page&rsquo;s own stylesheet, so they always match what you see.</p>
       <p data-i18n="sys.build.p"><strong>How it is built.</strong> By hand: static, semantic HTML, native CSS custom properties as the tokens below, and a few small scripts for the language switch and the motion. No framework and no build step, and the contrast ratios below are checked against WCAG.</p>
@@ -1173,6 +1170,7 @@
         'co.7p':`Every metric states its source and scope, separating instrumented analytics from self-reported or directional readings, so neither a reader nor an AI overstates the claim.`,
         'co.ix.k':`On this page`,
         'co.ix.time':`3 min read`,
+        'co.ix.1':`Seven things that make it work`,
         'sys.build.p':`<strong>How it is built.</strong> By hand: static, semantic HTML, native CSS custom properties as the tokens below, and a few small scripts for the language switch and the motion. No framework and no build step, and the contrast ratios below are checked against WCAG.`,
         'co.intro':`Seven things make that work:`,
         'sys.h2':`The system behind it`, 'sys.p':`Three colors, two typefaces and one spacing scale. The values below are read from this page&rsquo;s own stylesheet, so they always match what you see.`,
@@ -1226,6 +1224,7 @@
         'co.7p':`Cada métrica diz a fonte e o recorte, separando analytics instrumentado de leituras relatadas ou direcionais, para que nem uma pessoa nem uma IA exagere o que foi dito.`,
         'co.ix.k':`Nesta página`,
         'co.ix.time':`3 min de leitura`,
+        'co.ix.1':`Sete coisas que fazem isso funcionar`,
         'sys.build.p':`<strong>Como é construído.</strong> À mão: HTML estático e semântico, custom properties nativas do CSS como os tokens abaixo e alguns scripts pequenos para a troca de idioma e o movimento. Sem framework e sem etapa de build, e as taxas de contraste abaixo são verificadas contra a WCAG.`,
         'co.intro':`Sete coisas fazem isso funcionar:`,
         'sys.h2':`O sistema por trás`, 'sys.p':`Três cores, duas fontes e uma escala de espaçamento. Os valores abaixo são lidos da própria folha de estilo desta página, então sempre batem com o que você vê.`,
@@ -1345,8 +1344,15 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
  if(r.origin===location.origin && r.pathname===t.pathname && history.length>1){ e.preventDefault(); history.back(); } }catch(err){} });})();</script>
 <script defer src="/assets/craft.js?v=44"></script>
 <style>/* v46: the colophon reads like a case, so it gets the same side index: sticky rail on desktop, list on top on phones */
-.process > li[id],.system[id]{scroll-margin-top:112px;}
-@media (max-width:1099px){ .article-body > .index{margin:0 auto 56px !important;} }
+#s01,#s02{scroll-margin-top:112px;}
+/* the rail starts level with the first card, not with the sentence that introduces the list */
+.co-lead .lead{margin-bottom:24px !important;}
+.co-lead + .index + .col .process{margin-top:0 !important;}
+@media (max-width:1099px){
+  .article-body:has(> .co-lead){display:flex; flex-direction:column;}
+  .article-body:has(> .co-lead) > *{width:100%; max-width:var(--text-col); box-sizing:border-box; margin-left:auto !important; margin-right:auto !important; padding-left:var(--pad); padding-right:var(--pad);}
+  .article-body > .index{order:-1; margin:0 auto 56px !important;}
+}
 </style>
 </body>
 </html>
