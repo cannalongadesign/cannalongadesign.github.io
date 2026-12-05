@@ -1549,5 +1549,9 @@
     window.addEventListener('beforeprint',()=>{ if(!fromButton) track('resume-print'); });
   })();
 </script>
+<style>/* v40: the back-to-top button steps aside when the footer is on screen, so it never covers its links */
+body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !important; pointer-events:none !important;}
+</style>
+<script>(()=>{const fs=document.querySelectorAll('footer'), f=fs[fs.length-1]; if(!f||!('IntersectionObserver' in window)) return; new IntersectionObserver(e=>document.body.classList.toggle('foot-in',e[0].isIntersecting)).observe(f);})();</script>
 </body>
 </html>
