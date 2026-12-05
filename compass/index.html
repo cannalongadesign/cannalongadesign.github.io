@@ -1256,6 +1256,39 @@
   <div class="col reveal">
     <h3 class="card-h" data-i18n="c.code.h">From design file to code</h3>
     <p data-i18n="c.code.p">The semantic layer is the contract between design and engineering. The token names in the design files are the names engineering consumes, which is why publishing only that layer meant engineering giving up a naming convention it liked. A spec arrives as token names and component variants, not hex values and pixel measurements, so a change to a semantic token is one edit on both sides.</p>
+    <figure class="tk-demo reveal" aria-labelledby="tkCap">
+      <div class="tk-ui">
+        <div class="tk-ctrl">
+          <p class="tk-k" id="tkA"><code>action-primary</code> <span data-i18n="c.tk.points">points to</span></p>
+          <div class="tk-opts" role="radiogroup" aria-labelledby="tkA" data-set="action">
+            <button type="button" role="radio" aria-checked="true" data-v="blue-600"><span class="tk-dot" style="background:#1D4ED8"></span>blue-600</button>
+            <button type="button" role="radio" aria-checked="false" data-v="teal-700"><span class="tk-dot" style="background:#0F766E"></span>teal-700</button>
+            <button type="button" role="radio" aria-checked="false" data-v="indigo-600"><span class="tk-dot" style="background:#4338CA"></span>indigo-600</button>
+          </div>
+          <p class="tk-k" id="tkD" data-i18n="c.tk.density">Density</p>
+          <div class="tk-opts" role="radiogroup" aria-labelledby="tkD" data-set="density">
+            <button type="button" role="radio" aria-checked="true" data-v="default" data-i18n="c.tk.default">Default</button>
+            <button type="button" role="radio" aria-checked="false" data-v="compact" data-i18n="c.tk.compact">Compact</button>
+          </div>
+          <pre class="tk-code" aria-live="polite"><code><span class="tk-c1">--action-primary: var(--blue-600);</span>
+<span class="tk-c2">--space-control-y: var(--sp-3);</span>
+<span class="tk-c3">--space-card: var(--sp-4);</span></code></pre>
+        </div>
+        <div class="tk-prev" aria-label="Pick &amp; Pack components using the tokens" data-i18n-aria="c.tk.prev.aria">
+          <div class="tk-card">
+            <div class="tk-row"><strong data-i18n="c.tk.order">Order #4821</strong><span class="tk-pill">UltraFast · 1h</span></div>
+            <p class="tk-meta" data-i18n="c.tk.meta">Store 01 · 3 items · In transit</p>
+            <div class="tk-filters"><span class="tk-tag on" data-i18n="c.tk.late">Late</span><span class="tk-tag" data-i18n="c.tk.transit">In transit</span><span class="tk-tag" data-i18n="c.tk.pickup">Pickup</span></div>
+          </div>
+          <div class="tk-actions">
+            <button type="button" class="tk-btn" data-i18n="c.tk.dispatch">Dispatch order</button>
+            <a href="#tkCap" class="tk-link" data-i18n="c.tk.track">View tracking &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption" id="tkCap" data-i18n="c.tk.cap">One semantic token changes, and the button, the link, the focus ring and the active filter follow, without touching a single hardcoded value. Illustrative values.</figcaption>
+    </figure>
+
     <p data-i18n="c.doc.p">Every foundation and component got its own page in the same format, from type and its semantic tokens to the select, so a decision could be checked instead of argued again.</p>
     <figure class="px" style="--n:5; --ar:1600/1067" aria-label="The Compass documentation, page by page">
       <div class="px-stage">
@@ -1415,6 +1448,19 @@
         'c.build.p3':`A select is not one component: it is a field, a label, a tooltip, a chip, a list and an error state composed together. Getting that composition right made a new variant cost minutes instead of an afternoon.`,
         'c.code.h':`From design file to code`,
         'c.code.p':`The semantic layer is the contract between design and engineering. The token names in the design files are the names engineering consumes, which is why publishing only that layer meant engineering giving up a naming convention it liked. A spec arrives as token names and component variants, not hex values and pixel measurements, so a change to a semantic token is one edit on both sides.`,
+        'c.tk.points':`points to`,
+        'c.tk.density':`Density`,
+        'c.tk.default':`Default`,
+        'c.tk.compact':`Compact`,
+        'c.tk.prev.aria':`Pick &amp; Pack components using the tokens`,
+        'c.tk.order':`Order #4821`,
+        'c.tk.meta':`Store 01 · 3 items · In transit`,
+        'c.tk.late':`Late`,
+        'c.tk.transit':`In transit`,
+        'c.tk.pickup':`Pickup`,
+        'c.tk.dispatch':`Dispatch order`,
+        'c.tk.track':`View tracking &rarr;`,
+        'c.tk.cap':`One semantic token changes, and the button, the link, the focus ring and the active filter follow, without touching a single hardcoded value. Illustrative values.`,
         'c.fig.tokens':`The semantic layer, and the only one published to design files. <code>$typography.h1.medium</code> carries intent; <code>60px</code> carries appearance. A designer who reaches for the second one is guessing, and the guessing is where inconsistency comes back in.`,
         'c.fig.molecules':`Molecules: the select composed from field, label, tooltip, chip, list and error.`,
         'c.dif.h':`Agree on the metric before the first component`,
@@ -1501,6 +1547,19 @@
         'c.build.p3':`Um select não é um componente: é campo, rótulo, tooltip, chip, lista e estado de erro compostos juntos. Acertar essa composição fez uma variante nova custar minutos em vez de uma tarde.`,
         'c.code.h':`Do arquivo de design ao código`,
         'c.code.p':`A camada semântica é o contrato entre design e engenharia. Os nomes de token nos arquivos de design são os nomes que a engenharia consome, e por isso publicar só essa camada significou a engenharia abrir mão de uma convenção de nomes de que gostava. Uma especificação chega como nomes de token e variantes de componente, não como hexadecimais e medidas em pixels, então uma mudança num token semântico é uma edição dos dois lados.`,
+        'c.tk.points':`aponta para`,
+        'c.tk.density':`Densidade`,
+        'c.tk.default':`Padrão`,
+        'c.tk.compact':`Compacta`,
+        'c.tk.prev.aria':`Componentes do Pick &amp; Pack usando os tokens`,
+        'c.tk.order':`Pedido #4821`,
+        'c.tk.meta':`Loja 01 · 3 itens · Em trânsito`,
+        'c.tk.late':`Atrasados`,
+        'c.tk.transit':`Em trânsito`,
+        'c.tk.pickup':`Retirada`,
+        'c.tk.dispatch':`Despachar pedido`,
+        'c.tk.track':`Ver rastreio &rarr;`,
+        'c.tk.cap':`Um token semântico muda, e o botão, o link, o anel de foco e o filtro ativo acompanham, sem tocar em nenhum valor fixo. Valores ilustrativos.`,
         'c.fig.tokens':`A camada semântica, e a única publicada para os arquivos de design. <code>$typography.h1.medium</code> carrega intenção; <code>60px</code> carrega aparência. Um designer que pega o segundo está adivinhando, e é na adivinhação que a inconsistência volta.`,
         'c.fig.molecules':`Moléculas: o select composto de campo, rótulo, tooltip, chip, lista e erro.`,
         'c.dif.h':`Combinar a métrica antes do primeiro componente`,
@@ -1720,5 +1779,68 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 @media (max-width:760px){ .metrics-strip .m:first-child{padding-top:20px !important;} .metrics-strip .m:last-child{padding-bottom:20px !important;} }
 </style>
 <script defer src="/assets/craft.js?v=44"></script>
+<style>/* v45: live semantic-token demo. JS only swaps custom properties on .tk-demo; every component reads them */
+.tk-demo{--blue-600:#1D4ED8; --teal-700:#0F766E; --indigo-600:#4338CA; --action-primary:var(--blue-600);
+  --space-control-y:16px; --space-card:24px; margin:32px 0 0;}
+.tk-ui{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border:1px solid rgba(20,20,15,.12); border-radius:16px; overflow:hidden; background:#fff;}
+.tk-ctrl{padding:24px; border-right:1px solid rgba(20,20,15,.12); display:flex; flex-direction:column; gap:10px; background:var(--paper);}
+.tk-k{margin:0 !important; font-size:13px !important; line-height:1.3 !important; color:var(--ink-2) !important;}
+.tk-k code{font-family:var(--mono); font-size:12.5px; color:var(--ink);}
+.tk-opts{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+.tk-opts button{display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border:1px solid rgba(20,20,15,.16); border-radius:100px; background:#fff;
+  font:500 13px/1 var(--mono); color:var(--ink); cursor:pointer; transition:background-color .2s cubic-bezier(.2,0,0,1), border-color .2s cubic-bezier(.2,0,0,1), color .2s cubic-bezier(.2,0,0,1);}
+.tk-opts[data-set="density"] button{font-family:'DM Sans',sans-serif; font-weight:700;}
+.tk-opts button:hover{border-color:var(--ink);}
+.tk-opts button[aria-checked="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+.tk-opts button:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+.tk-dot{width:14px; height:14px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);}
+.tk-code{margin:auto 0 0 !important; padding:14px 16px; border-radius:10px; background:var(--ink); color:#e9e7df; font:500 11.5px/1.75 var(--mono); white-space:pre; overflow-x:auto;}
+.tk-code .tk-c1{color:var(--acid);}
+.tk-prev{padding:28px; display:flex; flex-direction:column; justify-content:center; gap:20px; background:#fff;}
+.tk-card{border:1px solid rgba(20,20,15,.12); border-radius:12px; padding:var(--space-card); transition:padding .2s cubic-bezier(.2,0,0,1); background:#fff;}
+.tk-row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.tk-row strong{font-size:16px; letter-spacing:-.02em;}
+.tk-pill{font-size:12px; font-weight:700; padding:4px 10px; border-radius:100px; background:#14140f; color:#fff; white-space:nowrap;}
+.tk-meta{margin:6px 0 calc(var(--space-card) * .6) !important; font-size:13px !important; line-height:1.4 !important; color:var(--ink-2) !important; transition:margin .2s cubic-bezier(.2,0,0,1);}
+.tk-filters{display:flex; flex-wrap:wrap; gap:6px;}
+.tk-tag{font-size:12.5px; font-weight:700; padding:calc(var(--space-control-y) * .35) 12px; border-radius:100px; border:1px solid rgba(20,20,15,.16); color:var(--ink-2); transition:all .2s cubic-bezier(.2,0,0,1);}
+.tk-tag.on{border-color:var(--action-primary); color:var(--action-primary); background:color-mix(in srgb, var(--action-primary) 8%, #fff);}
+.tk-actions{display:flex; align-items:center; flex-wrap:wrap; gap:18px;}
+.tk-btn{border:0; border-radius:10px; padding:var(--space-control-y) 20px; background:var(--action-primary); color:#fff; font:700 15px/1 'DM Sans',sans-serif; cursor:pointer;
+  transition:background-color .2s cubic-bezier(.2,0,0,1), padding .2s cubic-bezier(.2,0,0,1);}
+.tk-btn:focus-visible,.tk-link:focus-visible{outline:3px solid var(--action-primary); outline-offset:3px;}
+.tk-btn:focus{box-shadow:0 0 0 3px #fff, 0 0 0 6px color-mix(in srgb, var(--action-primary) 45%, transparent);}
+.tk-link{font-size:15px; font-weight:700; color:var(--action-primary) !important; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; transition:color .2s cubic-bezier(.2,0,0,1);}
+.tk-demo{margin-bottom:48px !important;}
+.tk-demo .caption{margin-top:14px; font-size:14px !important; line-height:1.5 !important; color:var(--ink-2) !important; max-width:62ch;}
+.tk-demo[data-density="compact"]{--space-control-y:8px; --space-card:16px;}
+@media (max-width:760px){
+  .tk-ui{grid-template-columns:1fr;}
+  .tk-ctrl{border-right:0; border-bottom:1px solid rgba(20,20,15,.12); padding:20px;}
+  .tk-prev{padding:20px;}
+  .tk-code{font-size:11px;}
+}
+@media (prefers-reduced-motion:reduce){ .tk-demo *{transition:none !important;} }
+@media print{ .tk-demo{display:none;} }
+</style>
+<script>
+/* v45: token demo. Radios move with arrows (one tab stop per group); a choice only rewrites custom properties and the readout */
+(()=>{const demo=document.querySelector('.tk-demo'); if(!demo) return;
+  const SP={default:{y:['--sp-3','16px'],c:['--sp-4','24px']},compact:{y:['--sp-2','8px'],c:['--sp-3','16px']}};
+  const st={action:'blue-600',density:'default'};
+  const c1=demo.querySelector('.tk-c1'),c2=demo.querySelector('.tk-c2'),c3=demo.querySelector('.tk-c3');
+  const paint=()=>{ demo.style.setProperty('--action-primary','var(--'+st.action+')'); demo.dataset.density=st.density;
+    const d=SP[st.density]; c1.textContent='--action-primary: var(--'+st.action+');';
+    c2.textContent='--space-control-y: var('+d.y[0]+');'; c3.textContent='--space-card: var('+d.c[0]+');'; };
+  demo.querySelectorAll('[role="radiogroup"]').forEach(g=>{ const rs=[...g.querySelectorAll('[role="radio"]')];
+    const pick=r=>{ rs.forEach(x=>{ const on=x===r; x.setAttribute('aria-checked',on); x.tabIndex=on?0:-1; }); st[g.dataset.set]=r.dataset.v; paint(); };
+    rs.forEach((r,i)=>{ r.tabIndex=r.getAttribute('aria-checked')==='true'?0:-1;
+      r.addEventListener('click',()=>pick(r));
+      r.addEventListener('keydown',e=>{ const k=e.key; let n=null;
+        if(k==='ArrowRight'||k==='ArrowDown') n=rs[(i+1)%rs.length]; if(k==='ArrowLeft'||k==='ArrowUp') n=rs[(i-1+rs.length)%rs.length];
+        if(n){ e.preventDefault(); n.focus(); pick(n); } }); }); });
+  demo.querySelector('.tk-link').addEventListener('click',e=>e.preventDefault());
+  paint();})();
+</script>
 </body>
 </html>
