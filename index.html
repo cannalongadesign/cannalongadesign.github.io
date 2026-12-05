@@ -1258,6 +1258,28 @@
 </script>
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants (llms.txt)">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
+<style>
+/* v39: the cases' dark panels with light, brought to the home (AI block and closing) */
+#ai .ai-panel{position:relative; overflow:hidden; isolation:isolate; background:#14140f url(/assets/v39/home-arc.jpg?v=2) right center / cover no-repeat; color:var(--paper);}
+#ai .ai-panel .label{color:rgba(247,246,241,.62);}
+#ai .ai-panel h2{color:var(--paper);}
+#ai .ai-tiles{border-top-color:rgba(247,246,241,.16);}
+#ai .ai-tile{border-bottom-color:rgba(247,246,241,.16) !important; color:var(--paper);}
+#ai .ai-tile h3{color:var(--paper);}
+#ai .ai-tile p{color:rgba(247,246,241,.72);}
+#ai .ai-tile code{color:var(--acid);}
+#ai mark.hl{background-size:100% 100% !important; background-position:0 0 !important; color:var(--ink); padding:0 .2em; border-radius:3px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+#ai .ai-tile .go{color:var(--paper); text-decoration-color:rgba(247,246,241,.4);}
+#ai .ai-tile:hover .go,#ai .ai-tile:focus-visible .go{text-decoration-color:var(--acid);}
+.closing{padding:var(--s6) 0;}
+.close-panel{position:relative; overflow:hidden; border-radius:18px; background:#14140f url(/assets/v39/home-horizon.jpg) center bottom / cover no-repeat; color:var(--paper); padding:clamp(56px,7vw,96px) clamp(20px,4vw,48px) clamp(72px,9vw,128px);}
+.close-panel .label{color:rgba(247,246,241,.62);}
+.close-panel h2{color:var(--paper);}
+.close-panel .btn-line{color:var(--paper); border-color:rgba(247,246,241,.34); background:rgba(20,20,15,.35);}
+.close-panel .btn-line:hover,.close-panel .btn-line:focus-visible{border-color:var(--paper); background:rgba(247,246,241,.08);}
+.close-panel :focus-visible{outline-color:var(--acid);}
+@media (max-width:700px){ .close-panel{border-radius:14px;} #ai .ai-panel{background-size:1000px auto; background-position:right -70px;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1523,6 +1545,7 @@
 
 <section class="closing" id="contact">
   <div class="wrap">
+   <div class="close-panel">
     <span class="label" data-i18n="contact.label">Get in touch</span>
     <h2 data-i18n="contact.h2">Let’s talk.</h2>
     <div class="closing-actions">
@@ -1538,6 +1561,7 @@
       <a class="btn btn-line" href="https://www.linkedin.com/in/guilhermecannalonga" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&nearr;</span></a>
     </div>
     <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
+   </div>
   </div>
 </section>
 

@@ -1101,6 +1101,10 @@
 @media (max-width:700px){ .article-body .chapter{margin-top:72px;} .article-body > .index{margin-top:72px !important;} }
 .article-close{margin-top:clamp(64px,7vw,88px); padding:clamp(48px,5vw,64px) 0 clamp(56px,6vw,72px);}
 </style>
+<style>/* v39 fix: a sub-heading opening a new block keeps its gap from the block above */
+.article-body .col + .col > h3.card-h:first-child, .article-body figure + .col > h3.card-h:first-child, .article-body .shot + .col > h3.card-h:first-child{margin-top:48px;}
+.article-body .col + .col > p:first-child, .article-body .col + .col > ul:first-child, .article-body .col + .col > ol:first-child{margin-top:24px;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
