@@ -9,6 +9,7 @@
 <meta name="description" content="How Guilherme Cannalonga, Senior Product Designer, works with AI: in the products he designs, in his design process, including qa-design, one of 4 champions out of 353 prototypes in Reclame AQUI’s AI challenge, and for AI readers.">
 
 <!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#f7f6f1">
@@ -37,7 +38,7 @@
      ============================================================ */
   :root{
     --paper:#f7f6f1; --paper-2:#edeae1; --ink:#14140f; --ink-2:#605e56;
-    --paper-3:#e4dfd3; --acid:#d9f24b; --peri:#c9cbf5; --sky:#d3e9ff; --coral:#ff8d8f; --indigo:#8ea5ff; --mint:#aae1cc; --line:rgba(20,20,15,0.14); --line-strong:rgba(20,20,15,0.28); --line-control:rgba(20,20,15,0.48);
+    --paper-3:#e4dfd3; --acid:#daec51; --peri:#c9cbf5; --sky:#d3e9ff; --coral:#ff8d8f; --indigo:#8ea5ff; --mint:#aae1cc; --line:rgba(20,20,15,0.14); --line-strong:rgba(20,20,15,0.28); --line-control:rgba(20,20,15,0.48);
     --max:1200px; --text-col:648px; --pad:24px;
 
     /* Spacing scale. Every margin and padding in this file is one of these
@@ -992,7 +993,7 @@
 .article-hero .hero-banner h1{color:#f7f6f1; max-width:22ch; margin-bottom:var(--sp-4);}
 .article-hero .hero-banner .dek{color:rgba(247,246,241,.8); max-width:60ch; margin-bottom:0;}
 .hero-banner .award{background:transparent !important; border:0 !important; padding:0 !important; margin:var(--sp-4) 0 0 !important; color:rgba(247,246,241,.8) !important; box-shadow:none !important;}
-.hero-banner .award svg{color:#d9f24b;}
+.hero-banner .award svg{color:#daec51;}
 @media (max-width:700px){
   .article-hero{padding-top:92px !important;}
   .hero-banner{--band:104px; padding:calc(var(--band) + 22px) 22px 26px;}
@@ -1432,12 +1433,15 @@
 <script>
   /* for whoever opens the console */
   console.log('%ccannalonga%c\nHi. You inspect things too.\nThis site is plain HTML, CSS and a little JavaScript: no framework, no build step, built with Claude Code.',
-    'font:900 20px "DM Sans",sans-serif;letter-spacing:-0.06em;color:#14140f;background:#d9f24b;padding:4px 10px;border-radius:6px',
+    'font:900 20px "DM Sans",sans-serif;letter-spacing:-0.06em;color:#14140f;background:#daec51;padding:4px 10px;border-radius:6px',
     'font:12px "DM Mono",ui-monospace,monospace;color:#605e56;line-height:1.6');
 </script>
 <style>/* v40: the back-to-top button steps aside when the footer is on screen, so it never covers its links */
 body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !important; pointer-events:none !important;}
 </style>
 <script>(()=>{const fs=document.querySelectorAll('footer'), f=fs[fs.length-1]; if(!f||!('IntersectionObserver' in window)) return; new IntersectionObserver(e=>document.body.classList.toggle('foot-in',e[0].isIntersecting)).observe(f);})();</script>
+<script>/* v41: "back" returns to where the reader was on the previous page (same scroll, no reload jump) */
+(()=>{const l=document.querySelector('.back-link'); if(!l) return; l.addEventListener('click',e=>{ try{ const r=new URL(document.referrer), t=new URL(l.href, location.href);
+ if(r.origin===location.origin && r.pathname===t.pathname && history.length>1){ e.preventDefault(); history.back(); } }catch(err){} });})();</script>
 </body>
 </html>

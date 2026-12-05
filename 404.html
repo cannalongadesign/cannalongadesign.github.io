@@ -6,6 +6,7 @@
 <title>Page not found · Guilherme Cannalonga</title>
 <meta name="robots" content="noindex">
 
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#f7f6f1">
@@ -26,7 +27,7 @@
     --paper-2:#eeebe4;
     --ink:#14140f;
     --ink-2:#605e56;
-    --acid:#d9f24b;
+    --acid:#daec51;
     --peri:#c9cbf5;    /* Genial */
     --sky:#d3e9ff;     /* LIAM */
     --coral:#ff8d8f;   /* Pick & Pack */
@@ -149,7 +150,7 @@
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
 <nav>
-  <a class="nav-mark" href="/">cannalonga</a>
+  <a class="nav-mark" href="/">cannalonga<span class="pt" aria-hidden="true"></span></a>
   <div class="nav-side">
     <div class="lang" role="group" aria-label="Language" data-i18n-aria="a11y.lang">
       <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
@@ -289,5 +290,10 @@
   })();
 </script>
 
+<style>/* v41 brand: the square point of the gc. mark closes the wordmark and the closing headline */
+.pt{display:inline-block; width:.2em; height:.2em; margin-left:.06em; border-radius:max(1px,.035em); background:var(--acid); vertical-align:baseline;}
+.nav-mark .pt{width:6px; height:6px; margin-left:2px; border-radius:1.5px; background:var(--acid);}
+.close-panel h2 .pt{background:var(--acid);}
+</style>
 </body>
 </html>
