@@ -10,11 +10,11 @@ Source: https://cannalongadesign.com/ · Last updated: 2026-12-05
 
 Results
 
-45.1% to 72.4%: Said the detector helped them decide Safe Site Detector
+29% to 74%: Read the verdict correctly, in testing Safe Site Detector
 
-8.59% to 62.3%: Families opening the app daily Genial App
+8.59% to 62.3%: Daily active families in 13 months Genial App
 
-Up to 2 hours to 25 minutes: Per session, now a draft review LIAM
+About 25 minutes: Per clinical note, down from up to 2h LIAM
 
 See the work
 
@@ -28,7 +28,7 @@ Consumer trust, healthcare, logistics and design systems. In all of them I start
 
 [Image: Safe Site Detector home page on a desktop monitor: paste a link and check whether a site is trustworthy]
 
-Consumer trust 45.1% → 72.4% Said the detector helped them decide self-reported · in-product question
+Consumer trust 29% → 74% Read the verdict correctly, in testing comprehension test · in-product survey
 
 ### Safe Site Detector
 
@@ -36,7 +36,7 @@ An in-house AI detector rebuilt around one question: does the shopper read the v
 
 [Image: Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note]
 
-Consumer healthcare 8.59% → 62.3% Families opening the app daily measured · Metabase
+Consumer healthcare 8.59% → 62.3% Daily active families in 13 months measured · Metabase · few hundred families
 
 ### Genial App
 
@@ -44,7 +44,7 @@ Started from the scheduling bottleneck: a one-month MVP, then small releases tha
 
 [Image: LIAM running on a tablet held in one hand: the intervention screen a therapist works in during a session]
 
-Clinical AI Up to 2h → ~25min Per session, now a draft review self-reported · ~80 therapists
+Clinical AI ~25 min Per clinical note, down from up to 2h self-reported · ~80 therapists
 
 ### LIAM
 
@@ -52,7 +52,7 @@ Drafts the clinical record from the therapist’s narration, for the therapist t
 
 [Image: Pick & Pack operations dashboard on a laptop: orders, delays and delivery metrics across stores]
 
-Enterprise logistics 80+ Stores running the 2-hour promise counted · staged rollout
+Enterprise logistics 80+ stores Off phone calls and spreadsheets staged rollout · ~2,500 orders/day
 
 ### Pick & Pack
 
@@ -62,7 +62,7 @@ Also shipped
 
 [Image: Compass design system documentation on a desktop monitor: the color palette page with primitive and semantic tokens]
 
-Design system 4.2d → 2.5d Design-ticket cycle time measured · Jira
+Design system 4.2d → 2.5d Design-ticket cycle time, 3 products before/after delta · engineering’s Jira
 
 ### Compass
 
