@@ -70,9 +70,12 @@ a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
   /* layered: first the highlight draws, then, after a beat, the results change one by one */
   .js .hero-d h1 .mk{animation:v27-mk 1s var(--ease-out) 350ms both !important;}
   /* 2. before stays, the arrow and the after value arrive: the change, not a count */
-  .js .hero-d .after-in{display:inline-block; animation:v27-after 600ms var(--ease-out) 1550ms both;}
-  .js .hero-d .stat:nth-child(2) .after-in{animation-delay:1750ms;}
-  .js .hero-d .stat:nth-child(3) .after-in{animation-delay:1950ms;}
+  /* v50: the marker under "the wrong screen" draws first (0.35s → 1.35s), then the results arrive left to right
+     (top to bottom on phones): Detector, Genial, LIAM. Counted among the results only, so the "Results" label
+     added before them on phones and tablets can't shift the order again. */
+  .js .hero-d .after-in{display:inline-block; animation:v27-after 600ms var(--ease-out) 1500ms both;}
+  .js .hero-d a.stat:nth-of-type(2) .after-in{animation-delay:1750ms;}
+  .js .hero-d a.stat:nth-of-type(3) .after-in{animation-delay:2000ms;}
   /* then, as the page scrolls, each block comes in once: a short rise and fade */
   .js .reveal{opacity:0; transform:translateY(24px); transition:opacity 800ms var(--ease-out), transform 800ms var(--ease-out);}
   .js .reveal.in{opacity:1; transform:none;}
