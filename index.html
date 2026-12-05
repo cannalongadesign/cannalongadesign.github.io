@@ -2043,12 +2043,14 @@ a.card .card-media.coral::after{background:var(--paper);}
   .hero-d a.stat .bar,.hero-d a.stat .src{display:none !important;}
 }
 /* short phones (SE class): same order, tighter, so the first screen still ends on the two actions */
+/* v52: iPhone Safari's usable height (≈640–760px with the browser bars) always landed here, and this block
+   used to hide the "Results" label and its rule. The label and the dividers stay; the room comes from tighter
+   spacing instead, so the first screen still ends on both actions. */
 @media (max-width:600px) and (max-height:760px){
-  .hero-d .stats-k{display:none;}
-  .hero-d .who{margin-bottom:12px !important;}
-  .hero-d h1{margin-bottom:14px !important;}
-  .hero-d a.stat{padding:6px 0 !important;}
-  .hero-d a.stat:first-child,.hero-d .stats-k + a.stat{border-top:1px solid var(--line);}
+  .hero-d .stats-k{display:block; font-size:12px; padding-bottom:5px;}
+  .hero-d .who{margin-bottom:10px !important;}
+  .hero-d h1{margin-bottom:12px !important;}
+  .hero-d a.stat{padding:5px 0 !important;}
   .hero-d a.stat .n{font-size:15px;}
   .hero-d a.stat .l{font-size:12px !important; margin-top:0;}
 }
