@@ -46,7 +46,7 @@
     --paper-2:#eeebe4;
     --ink:#14140f;
     --ink-2:#605e56;
-    --acid:#d9f24b;
+    --acid:#daec51;
     --peri:#c9cbf5;    /* Genial */
     --sky:#d3e9ff;     /* LIAM */
     --coral:#ff8d8f;   /* Pick & Pack */
@@ -177,7 +177,7 @@
      is a different component on purpose: a chooser must not rank its
      options. Re-check with: two .btn-primary as siblings is a bug. */
   .btn-acid{background:var(--acid); color:var(--ink);}
-  .btn-acid:hover{background:#cbe63c;}
+  .btn-acid:hover{background:#cddd44;}
 
   /* ================= HERO ================= */
   .hero{padding:144px 0 var(--s4);}
@@ -214,7 +214,7 @@
     padding:16px 24px; border-radius:100px; margin-left:clamp(14px,2.6vw,38px);
     transform:translateY(-0.16em); transition:background .2s ease;
   }
-  .hero-pill:hover{background:#cbe63c;}
+  .hero-pill:hover{background:#cddd44;}
   .hero-info{
     display:grid; grid-template-columns:1fr 1.7fr; gap:var(--s5);
     padding-bottom:var(--s5); border-bottom:1px solid var(--line);
@@ -936,7 +936,7 @@
   .mail-split{display:inline-flex; align-items:stretch; border-radius:100px; background:var(--acid);}
   .mail-split .btn{border-radius:100px 0 0 100px; padding-right:22px;}
   .copy-btn{display:inline-flex; align-items:center; gap:8px; padding:0 24px 0 20px; border:none; border-left:1px solid rgba(20,20,15,.2); border-radius:0 100px 100px 0; background:var(--acid); color:var(--ink); font:inherit; font-size:14px; font-weight:500; cursor:pointer; transition:background .2s ease;}
-  .copy-btn:hover{background:#cbe63c;}
+  .copy-btn:hover{background:#cddd44;}
   .copy-btn svg{flex-shrink:0;}
   .copy-btn .i-done{display:none;}
   .copy-btn.done .i-copy{display:none;}
@@ -1524,6 +1524,11 @@
       <div>
         <div class="about-photo"><img decoding="async" src="/assets/about-portrait.webp" alt="Guilherme Cannalonga" loading="lazy" width="780" height="892"></div>
         <p class="about-loc" data-i18n="about.location">Based in Greater Boston, MA</p>
+        <a class="li-card" href="https://www.linkedin.com/in/guilhermecannalonga" target="_blank" rel="noopener">
+          <span class="li-mark" aria-hidden="true">in</span>
+          <span class="li-txt"><strong>LinkedIn</strong><span data-i18n="about.li">Full history and recommendations</span></span>
+          <span class="li-go" aria-hidden="true">&nearr;</span>
+        </a>
       </div>
       <div class="about-text">
         <span class="label" style="margin-bottom:18px" data-i18n="about.label">About</span>
@@ -1558,7 +1563,6 @@
         </button>
       </div>
       <a class="btn btn-line" href="https://calendar.app.google/ud4eadh3CyBDhbUQ9" target="_blank" rel="noopener"><span data-i18n="contact.call">Book a 30-min call</span> <span aria-hidden="true">&nearr;</span></a>
-      <a class="btn btn-line" href="https://www.linkedin.com/in/guilhermecannalonga" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&nearr;</span></a>
     </div>
     <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
    </div>
@@ -1648,7 +1652,17 @@
       window.scrollTo({top:y(el), behavior:reduce?'auto':'smooth'});
       /* no pushState: Umami counts every URL change as a new page view, and a jump inside the page is not one */
     });
-    window.addEventListener('load',()=>{ const id=location.hash.slice(1); const el=id&&target(id); if(el) window.scrollTo({top:y(el)}); });
+    /* v41: coming back from a case lands on the card the reader opened, in one jump (no smooth drag) */
+    document.addEventListener('click',e=>{ const c=e.target.closest('a.card'); if(!c) return;
+      try{ sessionStorage.setItem('home-return', JSON.stringify({href:c.getAttribute('href'), off:c.getBoundingClientRect().top})); }catch(err){} }, true);
+    const jump=top=>{ const h=document.documentElement, b=h.style.scrollBehavior; h.style.scrollBehavior='auto'; window.scrollTo({top, behavior:'instant'}); h.style.scrollBehavior=b; };
+    const land=()=>{ const id=location.hash.slice(1); if(!id) return;
+      let r=null; try{ r=JSON.parse(sessionStorage.getItem('home-return')||'null'); }catch(err){}
+      const card=r&&id==='work'&&document.querySelector('a.card[href="'+r.href+'"]');
+      if(card){ jump(Math.max(0, card.getBoundingClientRect().top+window.scrollY-Math.max(r.off, navH()+16))); return; }
+      const el=target(id); if(el) jump(y(el)); };
+    if(document.readyState!=='loading') land(); else document.addEventListener('DOMContentLoaded', land);
+    window.addEventListener('load',()=>{ land(); try{ sessionStorage.removeItem('home-return'); }catch(err){} });
   })();
 
   /* highlights draw as their text reaches the screen, the same way the hero's does.
@@ -1788,7 +1802,7 @@
         'tst.2.role':'Product Manager · Genial Care',
         'tst.3.quote':`Working with Guilherme was incredible. He has an exceptional ability to <strong>translate user pain into effective solutions</strong>, backing the team with concrete deliverables at every step.`,
         'tst.3.role':'Developer · Modal, client project at 7COMm',
-        'about.location':'Based in Greater Boston, MA', 'about.label':'About',
+        'about.location':'Based in Greater Boston, MA', 'about.li':'Full history and recommendations', 'about.label':'About',
         'about.p1':`10+ years in technology, 8 of them in UX, UI and product design. I started in enterprise support, moved into front-end development, and found in design the work I wanted to do for life. I began with interface, then went deeper into usability to understand the people using it. From there I moved into product, to understand how those screens earn their place in the business at the end of the month and which number they move. Two postgraduate specializations later, the path has been more and more metrics, strategy and business.`,
         'about.p2':`I have been <mark class="hl">the first or only designer</mark> more often than not: first Senior Product Designer at Genial Care, later leading design across two teams; sole designer for four products at Kruzer; now at Reclame AQUI, a consumer-trust platform more than 30 million people visit every month.`,
         'tl.1':`Senior Product Designer · Reclame AQUI · consumer trust and purchase decisions, Brazil&rsquo;s closest equivalent to Trustpilot`,
@@ -1857,7 +1871,7 @@
         'tst.2.role':'Product Manager · Genial Care',
         'tst.3.quote':`Trabalhar com o Guilherme foi incrível. Ele tem uma habilidade excepcional de <strong>traduzir a dor do usuário em soluções eficazes</strong>, sustentando o time com entregas concretas em cada etapa.`,
         'tst.3.role':'Desenvolvedor · Modal, projeto de cliente na 7COMm',
-        'about.location':'Moro na Grande Boston, MA', 'about.label':'Sobre',
+        'about.location':'Moro na Grande Boston, MA', 'about.li':'Histórico completo e recomendações', 'about.label':'Sobre',
         'about.p1':`Mais de 10 anos em tecnologia, 8 deles em UX, UI e product design. Comecei no suporte a sistemas corporativos, passei pelo front-end e encontrei no design o trabalho que eu queria para a vida. Comecei pela interface e fui para a usabilidade, para entender quem usa. Daí fui para produto, para entender como aquelas telas fazem sentido para a empresa no fim do mês e qual ponteiro elas mexem. Duas pós-graduações depois, o caminho tem sido cada vez mais métricas, estratégia e negócio.`,
         'about.p2':`Fui <mark class="hl">o primeiro ou o único designer</mark> mais vezes do que não: primeiro Senior Product Designer da Genial Care, depois liderando design em dois times; designer único de quatro produtos na Kruzer; agora no Reclame AQUI, uma plataforma de confiança do consumidor que mais de 30 milhões de pessoas acessam todos os meses.`,
         'tl.1':`Senior Product Designer · Reclame AQUI · confiança e decisão de compra do consumidor`,
@@ -1967,12 +1981,35 @@
 <script>
   /* for whoever opens the console */
   console.log('%ccannalonga%c\nHi. You inspect things too.\nThis site is plain HTML, CSS and a little JavaScript: no framework, no build step, built with Claude Code.\nHow it is built: https://cannalongadesign.github.io/colophon/',
-    'font:900 20px "DM Sans",sans-serif;letter-spacing:-0.06em;color:#14140f;background:#d9f24b;padding:4px 10px;border-radius:6px',
+    'font:900 20px "DM Sans",sans-serif;letter-spacing:-0.06em;color:#14140f;background:#daec51;padding:4px 10px;border-radius:6px',
     'font:12px "DM Mono",ui-monospace,monospace;color:#605e56;line-height:1.6');
 </script>
 <style>/* v40: the back-to-top button steps aside when the footer is on screen, so it never covers its links */
 body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !important; pointer-events:none !important;}
 </style>
 <script>(()=>{const fs=document.querySelectorAll('footer'), f=fs[fs.length-1]; if(!f||!('IntersectionObserver' in window)) return; new IntersectionObserver(e=>document.body.classList.toggle('foot-in',e[0].isIntersecting)).observe(f);})();</script>
+<style>/* v41: Gui's review of 2026-12-05 */
+/* hero: the first screen leaves a hint of the work below instead of a band of empty paper */
+@media (min-width:1041px) and (min-height:620px){ .hero-d{min-height:min(calc(100svh - 200px), 780px); padding-bottom:8px;} }
+/* Pick & Pack card behaves like the others: the monitor moves, the arrow turns acid */
+@media (prefers-reduced-motion:no-preference){ .js a.card.reveal:hover .card-media.coral .card-shot,.js a.card.reveal:focus-visible .card-media.coral .card-shot{transform:translateY(-3%);} }
+a.card:hover .card-media.coral::after,a.card:focus-visible .card-media.coral::after{background:var(--acid); color:var(--ink);}
+/* card metric: the category and the number get air around their rule */
+@media (min-width:821px){ .card-met .met-c{padding-bottom:8px; margin-bottom:10px;} }
+/* LinkedIn lives in About, as a card, so the closing keeps two actions */
+.li-card{display:flex; align-items:center; gap:14px; margin-top:20px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; color:var(--ink); text-decoration:none; transition:border-color .2s ease, background-color .2s ease;}
+.li-card:hover,.li-card:focus-visible{border-color:var(--ink); background:var(--paper-2);}
+.li-mark{width:40px; height:40px; flex-shrink:0; border-radius:9px; background:#0a66c2; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:19px; letter-spacing:-0.04em;}
+.li-txt{display:flex; flex-direction:column; min-width:0; flex:1;}
+.li-txt strong{font-size:15px; line-height:1.3;}
+.li-txt span{font-size:13.5px; line-height:1.35; color:var(--ink-2);}
+.li-go{width:32px; height:32px; flex-shrink:0; border-radius:50%; background:var(--paper-2); display:flex; align-items:center; justify-content:center; font-weight:700; transition:background-color .2s ease;}
+.li-card:hover .li-go,.li-card:focus-visible .li-go{background:var(--acid);}
+@media (max-width:900px){ .li-card{max-width:390px;} }
+/* phone: the portrait and the card run the full column, like the text */
+@media (max-width:700px){ .about-photo,.li-card{max-width:none;} .about-photo img{aspect-ratio:4/4.2; object-fit:cover; object-position:50% 22%;} }
+/* phone closing: the green horizon stays under the buttons */
+@media (max-width:700px){ .close-panel{background-size:auto 70%; background-position:center bottom; background-color:#14140f; padding-bottom:120px;} }
+</style>
 </body>
 </html>

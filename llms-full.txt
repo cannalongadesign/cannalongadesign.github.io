@@ -134,6 +134,8 @@ Developer · Modal, client project at 7COMm
 
 Based in Greater Boston, MA
 
+**LinkedIn** Full history and recommendations
+
 About
 
 10+ years in technology, 8 of them in UX, UI and product design. I started in enterprise support, moved into front-end development, and found in design the work I wanted to do for life. I began with interface, then went deeper into usability to understand the people using it. From there I moved into product, to understand how those screens earn their place in the business at the end of the month and which number they move. Two postgraduate specializations later, the path has been more and more metrics, strategy and business.
@@ -171,8 +173,6 @@ Get in touch
 cannalongadesign@gmail.com
 
 Book a 30-min call
-
-LinkedIn
 
 ---
 
@@ -549,8 +549,6 @@ How the model was chosen, how we handled clinical-language accuracy, how the rol
 Get in touch
 
 Read the Genial App case
-
-Read the Pick & Pack case
 
 ---
 
@@ -1221,8 +1219,6 @@ The rules behind each shield, how the test was built and how each number was mea
 Get in touch
 
 See all cases
-
-Try the detector live
 
 ---
 
