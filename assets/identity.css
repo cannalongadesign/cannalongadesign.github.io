@@ -183,6 +183,10 @@ html,body{overflow-x:clip;}
 /* ================= v45: the case cover arrives =================
    On the home the device moves under the cursor; opening the case, it rises into place.
    The light settles behind it a beat earlier, then the device lifts from below. Runs once per page load. */
+/* Some engines (Safari, and Chrome while a layer animates) stop clipping a scaled child to the parent's
+   rounded corners: the light, scaled from a point on the right, leaked past the left corners and squared them.
+   The clip-path draws the same 18px round on its own, and isolation keeps the animated layers inside it. */
+.hero-banner{isolation:isolate; clip-path:inset(0 round 18px); -webkit-clip-path:inset(0 round 18px);}
 @keyframes hb-rise{from{opacity:0; transform:translateY(56px) scale(.965);} to{opacity:1; transform:none;}}
 @keyframes hb-light{from{opacity:.35; transform:scale(1.06);} to{opacity:1; transform:none;}}
 @keyframes hb-copy{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}

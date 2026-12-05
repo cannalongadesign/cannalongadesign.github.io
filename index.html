@@ -1094,7 +1094,7 @@
   .card-static .card-call:hover,.card-static .card-call:focus-visible{text-decoration-color:var(--ink);}
 
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=45">
+<link rel="stylesheet" href="/assets/identity.css?v=45b">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -2072,6 +2072,16 @@ a.card .card-media.coral::after{background:var(--paper);}
   /* monitors and the laptop sat on the bottom edge: a touch smaller and higher, same air above and below */
   .card-media.mint .card-shot,.card-media.indigo .card-shot{scale:.68 !important; translate:0 5% !important;}
   .card-media.coral .card-shot{scale:.72 !important; translate:0 4% !important;}
+}
+</style>
+<style>/* v45: desktop cards. Devices read at about the same size, and none runs under the metric box (bottom right):
+   the phones and the tablet move left so the hand and the second phone stay in clear space */
+@media (min-width:821px){
+  .card-media.peri .card-shot{scale:.9 !important; translate:-17% 2% !important;}
+  .card-media.sky .card-shot{scale:.92 !important; translate:-11% -1% !important;}
+  .card-media.mint .card-shot{scale:.82 !important; translate:-5% -5% !important;}
+  .card-media.indigo .card-shot{scale:.82 !important; translate:-5% -5% !important;}
+  .card-media.coral .card-shot{scale:.86 !important; translate:-9% -7% !important;}
 }
 </style>
 </body>
