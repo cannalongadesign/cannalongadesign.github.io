@@ -10,7 +10,7 @@ Results
 
 45.1% to 72.4%: Said the detector helped them decide Safe Site Detector
 
-8.6% to 62.3%: Families opening the app daily Genial App
+8.59% to 62.3%: Families opening the app daily Genial App
 
 Up to 2 hours to 25 minutes: Per session, now a draft review LIAM
 
@@ -34,7 +34,7 @@ An in-house AI detector rebuilt around one question: does the shopper read the v
 
 [Image: Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note]
 
-Consumer healthcare 8.6% → 62.3% Families opening the app daily measured · Metabase
+Consumer healthcare 8.59% → 62.3% Families opening the app daily measured · Metabase
 
 ### Genial App
 
@@ -42,7 +42,7 @@ Started from the scheduling bottleneck: a one-month MVP, then small releases tha
 
 [Image: LIAM running on a tablet held in one hand: the intervention screen a therapist works in during a session]
 
-Clinical AI Up to 2h → ~25min Per session, now a draft review reported by the clinical team
+Clinical AI Up to 2h → ~25min Per session, now a draft review self-reported · ~80 therapists
 
 ### LIAM
 
