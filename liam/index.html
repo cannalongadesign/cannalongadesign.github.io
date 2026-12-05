@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LIAM: AI clinical documentation case study · Guilherme Cannalonga</title>
 <meta name="author" content="Guilherme Cannalonga">
-<meta name="description" content="Case study by Guilherme Cannalonga, Senior Product Designer: LIAM, a human-in-the-loop AI assistant that drafts clinical records from a therapist’s narration, cutting documentation from up to 2 hours to about 25 minutes per session.">
+<meta name="description" content="Case study by Guilherme Cannalonga, Senior Product Designer: LIAM, a human-in-the-loop AI assistant that drafts clinical records from a therapist’s narration, cutting documentation from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session.">
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
@@ -807,7 +807,7 @@
     .article-body p a[href^="http"]::after,.article-body li a[href^="http"]::after{content:" (" attr(href) ")"; font-size:8.5pt; color:#555; word-break:break-all;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css">
+<link rel="stylesheet" href="/assets/identity.css?v=44">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -816,7 +816,7 @@
    "@type": "Article",
    "@id": "https://cannalongadesign.github.io/liam/#article",
    "headline": "LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review",
-   "description": "LIAM, a human-in-the-loop AI assistant that drafts clinical session records from a therapist’s narration. The clinician reviews and signs every field. Documentation went from up to 2 hours to about 25 minutes per session.",
+   "description": "LIAM, a human-in-the-loop AI assistant that drafts clinical session records from a therapist’s narration. The clinician reviews and signs every field. Documentation went from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, self-reported by the clinical team.",
    "url": "https://cannalongadesign.github.io/liam/",
    "mainEntityOfPage": "https://cannalongadesign.github.io/liam/",
    "author": {
@@ -1591,13 +1591,6 @@
   })();
 </script>
 <script>
-  /* index: mark the section being read */
-  (function(){
-    const links=[...document.querySelectorAll('.index a[href^="#"]')]; if(!links.length||!('IntersectionObserver' in window)) return;
-    const map=new Map(links.map(a=>[document.querySelector(a.getAttribute('href')),a]));
-    const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const a=map.get(e.target); if(a) a.classList.add('active'); } });},{rootMargin:'-20% 0px -70% 0px'});
-    map.forEach((a,el)=>{ if(el) io.observe(el); });
-  })();
 </script>
 <div class="where" aria-hidden="true"><span class="now"></span><button type="button" aria-expanded="false" aria-controls="whereList"></button></div>
 <nav class="where-list" id="whereList"></nav>
@@ -1669,5 +1662,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 <style>/* v41: a rule never touches the number or the label next to it (phones: first and last metric keep their padding) */
 @media (max-width:760px){ .metrics-strip .m:first-child{padding-top:20px !important;} .metrics-strip .m:last-child{padding-bottom:20px !important;} }
 </style>
+<script defer src="/assets/craft.js?v=44"></script>
 </body>
 </html>

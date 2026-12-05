@@ -1094,7 +1094,7 @@
   .card-static .card-call:hover,.card-static .card-call:focus-visible{text-decoration-color:var(--ink);}
 
 </style>
-<link rel="stylesheet" href="/assets/identity.css">
+<link rel="stylesheet" href="/assets/identity.css?v=44">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1952,7 +1952,7 @@
       const txt=btn.querySelector('.copy-txt'); if(txt) txt.textContent=say('contact.copied')||'Copied';
       if(status) status.textContent=say('contact.copied.sr')||'Email address copied';
       clearTimeout(timer);
-      timer=setTimeout(()=>{ btn.classList.remove('done'); if(txt) txt.textContent=say('contact.copy')||'Copy'; if(status) status.textContent=''; },2000);
+      timer=setTimeout(()=>{ btn.classList.remove('done'); if(txt) txt.textContent=say('contact.copy')||'Copy'; if(status) status.textContent=''; },1800);
     }
     function fallback(text){
       const t=document.createElement('textarea'); t.value=text; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
@@ -2059,5 +2059,6 @@ a.card .card-media.coral::after{background:var(--paper);}
   #work .sec-head.sub + .grid > .card:only-child .card-cap{margin-top:0;}
 }
 </style>
+<script defer src="/assets/craft.js?v=44"></script>
 </body>
 </html>
