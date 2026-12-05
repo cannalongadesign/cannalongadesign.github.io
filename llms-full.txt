@@ -896,6 +896,22 @@ A select is not one component: it is a field, a label, a tooltip, a chip, a list
 
 The semantic layer is the contract between design and engineering. The token names in the design files are the names engineering consumes, which is why publishing only that layer meant engineering giving up a naming convention it liked. A spec arrives as token names and component variants, not hex values and pixel measurements, so a change to a semantic token is one edit on both sides.
 
+action-primary points to
+
+Density
+
+--action-primary: var(--blue-600); --space-control-y: var(--sp-3); --space-card: var(--sp-4);
+
+**Order #4821** UltraFast · 1h
+
+Store 01 · 3 items · In transit
+
+Late In transit Pickup
+
+View tracking →
+
+One semantic token changes, and the button, the link, the focus ring and the active filter follow, without touching a single hardcoded value. Illustrative values.
+
 Every foundation and component got its own page in the same format, from type and its semantic tokens to the select, so a decision could be checked instead of argued again.
 
 1/5 Type: two families, one scale, documented Type tokens named by role, never by size Spacing: 16 options, so nobody guesses a padding Buttons: one component, every hierarchy and state The select, composed from field, label, tooltip, chip and list

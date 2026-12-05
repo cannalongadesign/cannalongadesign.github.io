@@ -179,3 +179,22 @@ html,body{overflow-x:clip;}
 .demo-toggle::before{content:''; width:10px; height:12px; border-left:3px solid currentColor; border-right:3px solid currentColor; box-sizing:border-box;}
 .demo-toggle[data-state="paused"]::before{width:0; height:0; border:0; border-left:11px solid currentColor; border-top:7px solid transparent; border-bottom:7px solid transparent; margin-left:3px;}
 @media (hover:none){ .demo-toggle{opacity:1;} }
+
+/* ================= v45: the case cover arrives =================
+   On the home the device moves under the cursor; opening the case, it rises into place.
+   The light settles behind it a beat earlier, then the device lifts from below. Runs once per page load. */
+/* Some engines (Safari, and Chrome while a layer animates) stop clipping a scaled child to the parent's
+   rounded corners: the light, scaled from a point on the right, leaked past the left corners and squared them.
+   The clip-path draws the same 18px round on its own, and isolation keeps the animated layers inside it. */
+.hero-banner{isolation:isolate; clip-path:inset(0 round 18px); -webkit-clip-path:inset(0 round 18px);}
+@keyframes hb-rise{from{opacity:0; transform:translateY(56px) scale(.965);} to{opacity:1; transform:none;}}
+@keyframes hb-light{from{opacity:.35; transform:scale(1.06);} to{opacity:1; transform:none;}}
+@keyframes hb-copy{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-banner .hb-shot img{animation:hb-rise .95s cubic-bezier(.16,1,.3,1) .22s both; will-change:transform,opacity;}
+  .hero-banner::before{animation:hb-light 1.3s cubic-bezier(.16,1,.3,1) both; transform-origin:70% 60%;}
+  .hero-banner .hb-text > *{animation:hb-copy .6s cubic-bezier(.16,1,.3,1) both;}
+  .hero-banner .hb-text > :nth-child(2){animation-delay:.06s;}
+  .hero-banner .hb-text > :nth-child(3){animation-delay:.12s;}
+  .hero-banner .hb-text > :nth-child(n+4){animation-delay:.18s;}
+}

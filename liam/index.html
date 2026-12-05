@@ -807,7 +807,7 @@
     .article-body p a[href^="http"]::after,.article-body li a[href^="http"]::after{content:" (" attr(href) ")"; font-size:8.5pt; color:#555; word-break:break-all;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=44">
+<link rel="stylesheet" href="/assets/identity.css?v=45b">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1663,5 +1663,8 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 @media (max-width:760px){ .metrics-strip .m:first-child{padding-top:20px !important;} .metrics-strip .m:last-child{padding-bottom:20px !important;} }
 </style>
 <script defer src="/assets/craft.js?v=44"></script>
+<style>/* v45: the cover keeps the whole hand: the fade starts lower than on the other covers */
+.hb-shot img{-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%) !important; mask-image:linear-gradient(to bottom,#000 90%,transparent 100%) !important;}
+</style>
 </body>
 </html>
