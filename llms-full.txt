@@ -1,6 +1,6 @@
 # Guilherme Cannalonga · Portfolio (full text)
 
-Source: https://cannalongadesign.github.io/ · Last updated: 2026-12-05
+Source: https://cannalongadesign.com/ · Last updated: 2026-12-05
 
 **Guilherme Cannalonga** Senior Product Designer · Greater Boston, MA
 
@@ -170,7 +170,7 @@ Book a 30-min call
 
 ---
 
-URL: https://cannalongadesign.github.io/genial/
+URL: https://cannalongadesign.com/genial/
 
 Healthcare · Product Growth
 
@@ -374,7 +374,7 @@ Read the Pick & Pack case
 
 ---
 
-URL: https://cannalongadesign.github.io/liam/
+URL: https://cannalongadesign.com/liam/
 
 Healthcare · AI Design
 
@@ -526,7 +526,7 @@ Read the Genial App case
 
 ---
 
-URL: https://cannalongadesign.github.io/pick-and-pack/
+URL: https://cannalongadesign.com/pick-and-pack/
 
 Enterprise logistics · B2B
 
@@ -772,7 +772,7 @@ See all cases
 
 ---
 
-URL: https://cannalongadesign.github.io/compass/
+URL: https://cannalongadesign.com/compass/
 
 Design Systems · Enterprise platform
 
@@ -966,7 +966,7 @@ Read the Pick & Pack case
 
 ---
 
-URL: https://cannalongadesign.github.io/safe-site-detector/
+URL: https://cannalongadesign.com/safe-site-detector/
 
 Consumer trust · AI product
 
@@ -1216,7 +1216,7 @@ See all cases
 
 ---
 
-URL: https://cannalongadesign.github.io/ai/qa-design/
+URL: https://cannalongadesign.com/ai/qa-design/
 
 Note · AI in my process · 2026 4 min read
 
@@ -1322,7 +1322,7 @@ How I work with AI
 
 ---
 
-URL: https://cannalongadesign.github.io/resume/
+URL: https://cannalongadesign.com/resume/
 
 Résumé
 
@@ -1330,7 +1330,7 @@ Résumé
 
 Senior Product Designer · UX · AI Products · Complex B2B · Design Systems
 
-Greater Boston · cannalongadesign@gmail.com · www.linkedin.com/in/guilhermecannalonga · cannalongadesign.github.io
+Greater Boston · cannalongadesign@gmail.com · www.linkedin.com/in/guilhermecannalonga · cannalongadesign.com
 
 Location
 
@@ -1346,7 +1346,7 @@ LinkedIn
 
 Portfolio
 
-cannalongadesign.github.io
+cannalongadesign.com
 
 Languages
 
@@ -1356,7 +1356,7 @@ Get in touch
 
 ## Summary
 
-Senior Product Designer with 10+ years in technology, 8 of them in UX, UI and product design, focused on complex B2B platforms, healthcare and AI-powered products. First or only designer on most of my teams, owning research, interaction design and design systems from discovery through launch, inside squads with Product and Engineering. I design for operational teams under pressure and for consumers deciding whom to trust. Case studies at cannalongadesign.github.io.
+Senior Product Designer with 10+ years in technology, 8 of them in UX, UI and product design, focused on complex B2B platforms, healthcare and AI-powered products. First or only designer on most of my teams, owning research, interaction design and design systems from discovery through launch, inside squads with Product and Engineering. I design for operational teams under pressure and for consumers deciding whom to trust. Case studies at cannalongadesign.com.
 
 ## Selected outcomes
 
