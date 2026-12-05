@@ -148,7 +148,7 @@ Senior Product Designer · Kruzer · enterprise logistics platform for Fast Shop
 
 2023 – 25:
 
-Senior Product Designer (freelance, after hours) · Shock Tecnologia · white-label banking (Matri)
+Product Design Consultant (contract) · Shock Tecnologia · white-label banking (Matri)
 
 2022 – 24:
 
@@ -1330,7 +1330,7 @@ Get in touch
 
 ## Summary
 
-Senior Product Designer with 10+ years in technology, 8 of them in UX, UI and product design, focused on complex B2B platforms, healthcare and AI-powered products. First or only designer on most of my teams, owning research, interaction design and design systems from discovery through launch with Product and Engineering. Daily active families from 8.59% to 62.3% in 13 months; clinical documentation from ~2 hours to ~25 minutes with an AI assistant that clinicians review and sign; credit-journey completion from 18% to 63%. I design for operational teams under pressure and for consumers deciding whom to trust. Case studies at cannalongadesign.github.io.
+Senior Product Designer with 10+ years in technology, 8 of them in UX, UI and product design, focused on complex B2B platforms, healthcare and AI-powered products. First or only designer on most of my teams, owning research, interaction design and design systems from discovery through launch, inside squads with Product and Engineering. I design for operational teams under pressure and for consumers deciding whom to trust. Case studies at cannalongadesign.github.io.
 
 ## Selected outcomes
 
@@ -1338,13 +1338,11 @@ Senior Product Designer with 10+ years in technology, 8 of them in UX, UI and pr
 
 - 8.59% to 62.3% Daily active families in 13 months, Genial Care app Case study
 
-- Up to 2h to ~25min Clinical documentation per session, LIAM AI assistant, ~80 therapists Case study
+- Up to 2h to ~25min Per session, end-of-day write-up to draft review, LIAM AI assistant, ~80 therapists Case study
 
 - 80+ stores 2-hour delivery promise, 22,000+ SKUs, Pick & Pack rollout Case study
 
 - 4.2 to 2.5 days Design-ticket cycle time after the Compass design system Case study
-
-18% to 63% Credit-journey completion, regulated fintech product, a 45-point gain, reported by the client
 
 ## Experience
 
@@ -1359,8 +1357,6 @@ Consumer-complaint and reputation platform: consumers file complaints, companies
 - Designed how the verdict is explained: the interface states only what was actually verified, so users can trust it or question it. Shipped an experiment in about six weeks, then a V2 rolled out to 100% of users.
 
 - Translate complex reputation signals (response rate, resolution index, would-buy-again) into interfaces people read in seconds, running discovery, research, prototyping and validation with Product, Data and Engineering.
-
-- Plan and run user interviews and usability tests, map user flows, and build wireframes and high-fidelity prototypes in Figma; write interface copy, hand off specs to engineering and review the build before release.
 
 - Use AI-assisted research and prototyping to test concepts with users before they take engineering time.
 
@@ -1378,22 +1374,6 @@ Enterprise commerce platform (order management, product information) for large r
 
 - Built the Compass design system (components, tokens, accessibility guidelines, governance), cutting design-ticket cycle time from ~4.2 to ~2.5 days across 3 products.
 
-- Talked with store operators to map how orders move through a store, then designed user flows, information architecture, wireframes and prototypes for web panels, documenting specs and working daily with engineering.
-
-### Senior Product Designer, Contract
-
-Shock Tecnologia Oct 2023 – Dec 2025 São Paulo, Brazil · Remote
-
-White-label digital banking for financial institutions across Brazil. Held alongside the full-time roles above.
-
-- Redesigned the credit journey for a regulated financial product: completion rose from 18% to 63%, as reported by the client.
-
-- Built the Matri design system so two banks could launch full banking products on shared, consistent patterns.
-
-- Turned regulatory and financial constraints into clear web and mobile flows that multiple banks launch under their own brand.
-
-- Mapped end-to-end journeys and designed flows, wireframes and prototypes for web and mobile banking; reviewed them with business and engineering stakeholders.
-
 ### Senior Product Designer
 
 Genial Care May 2022 – Aug 2024 São Paulo, Brazil · Remote
@@ -1402,13 +1382,11 @@ Healthcare platform for autism therapy (ABA). First senior designer; later led d
 
 - Found through research that the real problem was a scheduling bottleneck, not content. Daily active families rose from 8.59% to 62.3% in 13 months through a 1-month MVP and small, measured iterations.
 
-- Designed the UX of LIAM, an AI assistant that turns a therapist’s narration into a structured clinical record they review, correct and sign. Documentation dropped from up to 2 hours to ~25 minutes per session.
+- Designed the UX of LIAM, an AI assistant that turns a therapist’s narration into a structured clinical record they review, correct and sign. Documentation went from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session.
 
 - Tested LIAM with therapists and added a step that turns literal transcription into readable clinical notes; built the Atípico design system for iOS, Android and web.
 
-- Redesigned the operations team’s scheduling workflow, cutting manual work from ~6 hours a week to ~1.
-
-- Ran interviews and usability tests with families, therapists and operations, then designed and prototyped iOS, Android and web experiences in Figma, partnering with product and engineering from discovery to release.
+- Redesigned the operations team’s scheduling workflow; operations estimated manual rescheduling work dropping from ~6 hours a week to ~1.
 
 ### Senior UX/UI Designer, Programmer Analyst, Support Analyst, Intern
 
@@ -1420,9 +1398,17 @@ B2B technology consultancy. Started in customer and IT support, moved into front
 
 - **Programmer Analyst, UI/UX and front-end (2019 – 2021):** designed pages, flows and prototypes in Figma, validated them with stakeholders and built them in code; led the redesign of the company website, improving its structure and usability.
 
-- **Support Analyst (2016 – 2019):** supported N2/N3 incident resolution for enterprise systems at Grupo Pão de Açúcar, one of Brazil’s largest retail groups. From late 2018, started taking on UI and UX design work before moving into a design-focused role.
+### Product Design Consultant, Contract
 
-- **Intern, customer support (2015 – 2016):** handled customer requests by chat, phone and email and delivered training sessions to client teams. First-hand experience of the agent side of a support operation.
+Shock Tecnologia Oct 2023 – Dec 2025 São Paulo, Brazil · Remote
+
+White-label digital banking for financial institutions across Brazil. Independent contract work.
+
+- Redesigned the credit journey for a regulated financial product: completion rose from 18% to 63%, as reported by the client.
+
+- Built the Matri design system so two banks could launch full banking products on shared, consistent patterns.
+
+- Turned regulatory and financial constraints into clear web and mobile flows that multiple banks launch under their own brand.
 
 ## Skills
 
@@ -1448,13 +1434,13 @@ Figma, FigJam, prototyping, Jira, HTML, CSS, JavaScript, Claude, Claude Code, Ge
 
 Languages:
 
-Portuguese, native. English, professional working proficiency
+Portuguese (native), English
 
 ## Education & certifications
 
-- **TheStarter** Postgraduate, Product Design (Advanced UX) 2024
+- **TheStarter** Specialization certificate, Product Design (Advanced UX) 2024
 
-- **Universidade Anhembi Morumbi** Postgraduate Specialization, UX Design 2021 – 2022
+- **Universidade Anhembi Morumbi** Graduate specialization certificate, UX Design 2021 – 2022
 
 - **Universidade Presbiteriana Mackenzie** BSc, Information Technology 2017 – 2020
 
@@ -1462,11 +1448,9 @@ Portuguese, native. English, professional working proficiency
 
 - **Product Analytics** PM3
 
-- **Design Thinking** FIAP
-
 ## Want the story behind these numbers?
 
-Every outcome above has a case study that says how it was measured. Happy to walk you through any of them in a 30-minute call.
+Every outcome above links to a case study that says how it was measured.
 
 Get in touch
 

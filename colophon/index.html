@@ -956,7 +956,7 @@
     <div class="hero-banner">
     <div class="kicker-row"><span class="kicker" data-i18n="hero.kicker">Behind the site</span></div>
     <h1 data-i18n="hero.h1">Built to be read by people, and by the AI tools they ask</h1>
-    <p class="dek" data-i18n="hero.dek">More and more recruiters ask an AI assistant about a candidate before they open a portfolio. This site is set up so that, when they do, the answer is correct and points back here.</p>
+    <p class="dek" data-i18n="hero.dek">Search and discovery are shifting to AI-assisted answers, the same shift I designed for in the Safe Site Detector. This site follows the same principles: semantic HTML, structured data and plain summaries, so people and AI tools read it accurately.</p>
     </div>
   </div>
 </header>
@@ -971,13 +971,14 @@
       <li><h2 data-i18n="co.4h">Works even without JavaScript</h2><p data-i18n="co.4p">All the English text is in the page itself; the EN/PT switch only swaps the language. Tools that do not run scripts read the same content you do.</p></li>
       <li><h2 data-i18n="co.5h">A summary written for AI</h2><p data-i18n="co.5p"><a href="/llms.txt">llms.txt</a> is a short plain-text summary of the site made for language models, and <a href="/llms-full.txt">llms-full.txt</a> has the full text of every case.</p></li>
       <li><h2 data-i18n="co.6h">AI search tools are welcome</h2><p data-i18n="co.6p">The site&rsquo;s rules for crawlers explicitly let search engines and AI assistants read it, from OpenAI, Anthropic and Perplexity to Google, Apple and Microsoft, and a sitemap lists every page with its last update.</p></li>
-      <li><h2 data-i18n="co.7h">Only numbers I can back up</h2><p data-i18n="co.7p">Every result says how it was measured, and anything I could not verify is left out. An AI repeats what it finds, so the page has to be right first.</p></li>
+      <li><h2 data-i18n="co.7h">Every number says where it comes from</h2><p data-i18n="co.7p">Every metric states its source and scope, separating instrumented analytics from self-reported or directional readings, so neither a reader nor an AI overstates the claim.</p></li>
     </ol>
     <p class="takeaway" data-i18n="co.outro">It is the same principle as my product work: decide what the reader needs, then make it impossible to miss.</p>
 
     <section class="system" aria-labelledby="sysTitle">
       <h2 id="sysTitle" data-i18n="sys.h2">The system behind it</h2>
       <p data-i18n="sys.p">Three colors, two typefaces and one spacing scale. The values below are read from this page&rsquo;s own stylesheet, so they always match what you see.</p>
+      <p data-i18n="sys.build.p"><strong>How it is built.</strong> By hand: static, semantic HTML, native CSS custom properties as the tokens below, and a few small scripts for the language switch and the motion. No framework and no build step, and the contrast ratios below are checked against WCAG.</p>
 
       <h3 class="sys-k" data-i18n="sys.color">Color</h3>
       <ul class="sys-swatches">
@@ -1015,7 +1016,7 @@
 <section class="article-close reveal">
   <div class="col">
     <h2 data-i18n="close.h2.co">Want to know how I use AI and structured data in product work?</h2>
-    <p data-i18n="close.p.co">From JSON-LD and llms.txt to designing screens an AI assistant can quote correctly, like the Safe Site Detector: I am happy to walk you through it in a 30-minute call.</p>
+    <p data-i18n="close.p.co">From JSON-LD and llms.txt to screens an AI assistant can quote correctly, like the Safe Site Detector. Happy to show how I bring this into product work.</p>
     <div class="close-ctas">
       <a class="btn btn-primary" href="/#contact" data-contact-trigger data-i18n="close.cta1">Get in touch</a>
       <a class="btn btn-ghost" href="/#work" data-i18n="close.cta.all">See all cases</a>
@@ -1127,7 +1128,7 @@
         'nav.cta':`Let’s talk`,
         'hero.kicker':`Behind the site`,
         'hero.h1':`Built to be read by people, and by the AI tools they ask`,
-        'hero.dek':`More and more recruiters ask an AI assistant about a candidate before they open a portfolio. This site is set up so that, when they do, the answer is correct and points back here.`,
+        'hero.dek':`Search and discovery are shifting to AI-assisted answers, the same shift I designed for in the Safe Site Detector. This site follows the same principles: semantic HTML, structured data and plain summaries, so people and AI tools read it accurately.`,
         'close.cta1':`Get in touch`,
         'footer.portfolio':`Portfolio`,
         'footer.email':`Email`,
@@ -1140,7 +1141,7 @@
         'modal.call.title':`Book a 30-min call`,
         'modal.call.sub':`Pick a time that works for you (ET)`,
         'close.h2.co':`Want to know how I use AI and structured data in product work?`,
-        'close.p.co':`From JSON-LD and llms.txt to designing screens an AI assistant can quote correctly, like the Safe Site Detector: I am happy to walk you through it in a 30-minute call.`,
+        'close.p.co':`From JSON-LD and llms.txt to screens an AI assistant can quote correctly, like the Safe Site Detector. Happy to show how I bring this into product work.`,
         'close.cta.all':`See all cases`,
         'co.1h':`The same me, everywhere`,
         'co.1p':`My name, title and location are written exactly the same way here, on my résumé and on LinkedIn, and the pages tell search engines that these profiles belong to one person. That way an AI does not mix me up with someone else.`,
@@ -1154,8 +1155,9 @@
         'co.5p':`<a href="/llms.txt">llms.txt</a> is a short plain-text summary of the site made for language models, and <a href="/llms-full.txt">llms-full.txt</a> has the full text of every case.`,
         'co.6h':`AI search tools are welcome`,
         'co.6p':`The site&rsquo;s rules for crawlers explicitly let search engines and AI assistants read it, from OpenAI, Anthropic and Perplexity to Google, Apple and Microsoft, and a sitemap lists every page with its last update.`,
-        'co.7h':`Only numbers I can back up`,
-        'co.7p':`Every result says how it was measured, and anything I could not verify is left out. An AI repeats what it finds, so the page has to be right first.`,
+        'co.7h':`Every number says where it comes from`,
+        'co.7p':`Every metric states its source and scope, separating instrumented analytics from self-reported or directional readings, so neither a reader nor an AI overstates the claim.`,
+        'sys.build.p':`<strong>How it is built.</strong> By hand: static, semantic HTML, native CSS custom properties as the tokens below, and a few small scripts for the language switch and the motion. No framework and no build step, and the contrast ratios below are checked against WCAG.`,
         'co.intro':`Seven things make that work:`,
         'sys.h2':`The system behind it`, 'sys.p':`Three colors, two typefaces and one spacing scale. The values below are read from this page&rsquo;s own stylesheet, so they always match what you see.`,
         'sys.color':`Color`, 'sys.type':`Type`, 'sys.space':`Spacing`, 'sys.space.aria':`Spacing scale`,
@@ -1177,7 +1179,7 @@
         'nav.cta':`Vamos conversar`,
         'hero.kicker':`Por trás do site`,
         'hero.h1':`Feito para ser lido por pessoas, e pelas IAs que elas consultam`,
-        'hero.dek':`Cada vez mais recrutadores perguntam a um assistente de IA sobre um candidato antes de abrir o portfólio. Este site foi preparado para que, quando isso acontecer, a resposta esteja certa e aponte para cá.`,
+        'hero.dek':`A busca está migrando para respostas mediadas por IA, a mesma mudança para a qual desenhei no Safe Site Detector. Este site segue os mesmos princípios: HTML semântico, dados estruturados e resumos claros, para que pessoas e ferramentas de IA o leiam corretamente.`,
         'close.cta1':`Entrar em contato`,
         'footer.portfolio':`Portfólio`,
         'footer.email':`Email`,
@@ -1190,7 +1192,7 @@
         'modal.call.title':`Agendar uma call de 30 min`,
         'modal.call.sub':`Escolha um horário (ET)`,
         'close.h2.co':`Quer saber como uso IA e dados estruturados no trabalho de produto?`,
-        'close.p.co':`De JSON-LD e llms.txt a telas que um assistente de IA consegue citar corretamente, como no Detector de Site Confiável: mostro tudo com prazer numa call de 30 minutos.`,
+        'close.p.co':`Do JSON-LD e do llms.txt a telas que um assistente de IA consegue citar corretamente, como o Safe Site Detector. Topo mostrar como levo isso para o trabalho de produto.`,
         'close.cta.all':`Ver todos os cases`,
         'co.1h':`O mesmo eu, em todo lugar`,
         'co.1p':`Meu nome, cargo e localização estão escritos exatamente do mesmo jeito aqui, no currículo e no LinkedIn, e as páginas dizem aos buscadores que esses perfis são da mesma pessoa. Assim uma IA não me confunde com outra pessoa.`,
@@ -1204,8 +1206,9 @@
         'co.5p':`O <a href="/llms.txt">llms.txt</a> é um resumo curto do site, em texto simples, feito para modelos de linguagem, e o <a href="/llms-full.txt">llms-full.txt</a> traz o texto completo de todos os cases.`,
         'co.6h':`Ferramentas de busca com IA são bem-vindas`,
         'co.6p':`As regras do site para robôs deixam explicitamente buscadores e assistentes de IA lerem o conteúdo, de OpenAI, Anthropic e Perplexity a Google, Apple e Microsoft, e um mapa do site lista cada página com a última atualização.`,
-        'co.7h':`Só números que eu consigo sustentar`,
-        'co.7p':`Todo resultado diz como foi medido, e o que eu não consegui verificar fica de fora. Uma IA repete o que encontra, então a página precisa estar certa primeiro.`,
+        'co.7h':`Cada número diz de onde vem`,
+        'co.7p':`Cada métrica diz a fonte e o recorte, separando analytics instrumentado de leituras relatadas ou direcionais, para que nem uma pessoa nem uma IA exagere o que foi dito.`,
+        'sys.build.p':`<strong>Como é construído.</strong> À mão: HTML estático e semântico, custom properties nativas do CSS como os tokens abaixo e alguns scripts pequenos para a troca de idioma e o movimento. Sem framework e sem etapa de build, e as taxas de contraste abaixo são verificadas contra a WCAG.`,
         'co.intro':`Sete coisas fazem isso funcionar:`,
         'sys.h2':`O sistema por trás`, 'sys.p':`Três cores, duas fontes e uma escala de espaçamento. Os valores abaixo são lidos da própria folha de estilo desta página, então sempre batem com o que você vê.`,
         'sys.color':`Cor`, 'sys.type':`Tipografia`, 'sys.space':`Espaçamento`, 'sys.space.aria':`Escala de espaçamento`,
