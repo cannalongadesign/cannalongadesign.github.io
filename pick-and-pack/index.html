@@ -830,7 +830,7 @@
     .article-body p a[href^="http"]::after,.article-body li a[href^="http"]::after{content:" (" attr(href) ")"; font-size:8.5pt; color:#555; word-break:break-all;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css">
+<link rel="stylesheet" href="/assets/identity.css?v=44">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1824,13 +1824,6 @@
   })();
 </script>
 <script>
-  /* index: mark the section being read */
-  (function(){
-    const links=[...document.querySelectorAll('.index a[href^="#"]')]; if(!links.length||!('IntersectionObserver' in window)) return;
-    const map=new Map(links.map(a=>[document.querySelector(a.getAttribute('href')),a]));
-    const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const a=map.get(e.target); if(a) a.classList.add('active'); } });},{rootMargin:'-20% 0px -70% 0px'});
-    map.forEach((a,el)=>{ if(el) io.observe(el); });
-  })();
 </script>
 <div class="where" aria-hidden="true"><span class="now"></span><button type="button" aria-expanded="false" aria-controls="whereList"></button></div>
 <nav class="where-list" id="whereList"></nav>
@@ -1902,5 +1895,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 <style>/* v41: a rule never touches the number or the label next to it (phones: first and last metric keep their padding) */
 @media (max-width:760px){ .metrics-strip .m:first-child{padding-top:20px !important;} .metrics-strip .m:last-child{padding-bottom:20px !important;} }
 </style>
+<script defer src="/assets/craft.js?v=44"></script>
 </body>
 </html>

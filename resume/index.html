@@ -978,7 +978,7 @@
     .article-body a[href^="http"]::after,.article-body p a[href^="http"]::after,.article-body li a[href^="http"]::after{content:"" !important;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css">
+<link rel="stylesheet" href="/assets/identity.css?v=44">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1134,6 +1134,8 @@
       <div class="job">
         <div class="what"><h3 data-i18n="r.j4.t">Senior UX/UI Designer, Programmer Analyst, Support Analyst, Intern</h3><span class="co">7COMm</span><span class="when" data-i18n="r.j4.w">Dec 2015 &ndash; Aug 2021</span><span class="loc" data-i18n="r.j4.l">São Paulo, Brazil · On-site</span><p class="ctx" data-i18n="r.j4.d">B2B technology consultancy. Started in customer and IT support, moved into front-end development, and was doing UI and UX design work from late 2018, before the title caught up: formally promoted to Senior UX/UI Designer in 2021.</p><ul><li data-i18n="r.j4.b0"><strong>Senior UX/UI Designer (2021):</strong> delivered end-to-end web and mobile flows and high-fidelity prototypes; ran stakeholder interviews, usability tests and information-architecture analysis; took over an abandoned agency project mid-flight and shipped it; mentored interns.</li><li data-i18n="r.j4.b1"><strong>Programmer Analyst, UI/UX and front-end (2019 &ndash; 2021):</strong> designed pages, flows and prototypes in Figma, validated them with stakeholders and built them in code; led the redesign of the company website, improving its structure and usability.</li></ul></div>
       </div>
+    </section>
+    <section class="res-sec reveal"><h2 class="res-k" data-i18n="r.h.cons">Selected consulting</h2>
       <div class="job">
         <div class="what"><h3 data-i18n="r.j2.t">Product Design Consultant, Contract</h3><span class="co">Shock Tecnologia</span><span class="when" data-i18n="r.j2.w">Oct 2023 &ndash; Dec 2025</span><span class="loc" data-i18n="r.j2.l">São Paulo, Brazil · Remote</span><p class="ctx" data-i18n="r.j2.d">White-label digital banking for financial institutions across Brazil. Independent contract work.</p><ul><li data-i18n="r.j2.b0">Redesigned the credit journey for a regulated financial product: completion rose from 18% to 63%, as reported by the client.</li><li data-i18n="r.j2.b1">Built the Matri design system so two banks could launch full banking products on shared, consistent patterns.</li><li data-i18n="r.j2.b2">Turned regulatory and financial constraints into clear web and mobile flows that multiple banks launch under their own brand.</li></ul></div>
       </div>
@@ -1313,6 +1315,7 @@
         'r.j2.b2':`Turned regulatory and financial constraints into clear web and mobile flows that multiple banks launch under their own brand.`,
         'r.j2.b3':`Mapped end-to-end journeys and designed flows, wireframes and prototypes for web and mobile banking; reviewed them with business and engineering stakeholders.`,
         'r.j2.t':`Product Design Consultant, Contract`,
+        'r.h.cons':`Selected consulting`,
         'r.j2.w':`Oct 2023 &ndash; Dec 2025`,
         'r.j2.l':`São Paulo, Brazil · Remote`,
         'r.j2.d':`White-label digital banking for financial institutions across Brazil. Independent contract work.`,
@@ -1425,6 +1428,7 @@
         'r.j2.b2':`Transformei restrições regulatórias e financeiras em fluxos web e mobile claros, que vários bancos lançam com a própria marca.`,
         'r.j2.b3':`Mapeei jornadas de ponta a ponta e desenhei fluxos, wireframes e protótipos para banco web e mobile; revisei tudo com as áreas de negócio e engenharia.`,
         'r.j2.t':`Product Design Consultant, contrato`,
+        'r.h.cons':`Consultoria`,
         'r.j2.w':`out 2023 &ndash; dez 2025`,
         'r.j2.l':`São Paulo, Brasil · Remoto`,
         'r.j2.d':`Banco digital white-label para instituições financeiras no Brasil. Trabalho independente sob contrato.`,
@@ -1540,13 +1544,6 @@
   })();
 </script>
 <script>
-  /* index: mark the section being read */
-  (function(){
-    const links=[...document.querySelectorAll('.index a[href^="#"]')]; if(!links.length||!('IntersectionObserver' in window)) return;
-    const map=new Map(links.map(a=>[document.querySelector(a.getAttribute('href')),a]));
-    const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const a=map.get(e.target); if(a) a.classList.add('active'); } });},{rootMargin:'-20% 0px -70% 0px'});
-    map.forEach((a,el)=>{ if(el) io.observe(el); });
-  })();
 </script>
 <script>
   /* for whoever opens the console */
@@ -1571,5 +1568,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 <script>/* v41: "back" returns to where the reader was on the previous page (same scroll, no reload jump) */
 (()=>{const l=document.querySelector('.back-link'); if(!l) return; l.addEventListener('click',e=>{ try{ const r=new URL(document.referrer), t=new URL(l.href, location.href);
  if(r.origin===location.origin && r.pathname===t.pathname && history.length>1){ e.preventDefault(); history.back(); } }catch(err){} });})();</script>
+<script defer src="/assets/craft.js?v=44"></script>
 </body>
 </html>

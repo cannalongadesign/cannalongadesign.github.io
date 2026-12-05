@@ -139,3 +139,43 @@ html,body{overflow-x:clip;}
 /* the marker in running text: always there on these pages, and it draws when its block comes in */
 .js .article-body mark.hl{background-size:100% .38em;}
 @media (prefers-reduced-motion:no-preference){ .js .article-body .reveal.in mark.hl{animation:hl-draw 1s cubic-bezier(.2,.7,.2,1) .45s both;} }
+
+/* ================= v44 craft: micro-interactions =================
+   Fast and functional: 150–250ms on one easing, nothing that moves without a reason. */
+:root{--ease-out:cubic-bezier(.2,0,0,1);}
+
+/* case index: the section being read gets an ink underline, not only the weight (acid disappears on paper) */
+.index li a{transition:color .2s var(--ease-out), text-decoration-color .2s var(--ease-out);
+  text-decoration-line:underline; text-decoration-color:transparent; text-decoration-thickness:2px; text-underline-offset:5px;}
+.index li a.active{text-decoration-color:var(--ink);}
+
+/* home cards: the picture settles a little closer, the corner arrow slides 4px toward where it goes */
+@media (prefers-reduced-motion:no-preference){
+  .card-shot{transition:transform .25s var(--ease-out) !important;}
+  .js a.card.reveal:hover .card-shot,.js a.card.reveal:focus-visible .card-shot,
+  .js a.card.reveal:hover .card-media.coral .card-shot,.js a.card.reveal:focus-visible .card-media.coral .card-shot{transform:scale(1.015) !important;}
+  a.card .card-media::after{transition:opacity .2s var(--ease-out), transform .2s var(--ease-out), background-color .2s var(--ease-out), color .2s var(--ease-out) !important;}
+  a.card:hover .card-media::after,a.card:focus-visible .card-media::after{transform:translate(4px,-4px) !important;}
+}
+
+/* copy feedback: the email button flips to ink with an acid label for 1.8s */
+.copy-btn{transition:background-color .2s var(--ease-out), color .2s var(--ease-out);}
+.copy-btn.done,.copy-btn.done:hover{background:var(--ink); color:var(--acid);}
+
+/* anything copyable (colophon hex values and tokens) */
+.copyable{cursor:copy; border-radius:4px; outline-offset:2px; position:relative; transition:background-color .2s var(--ease-out), color .2s var(--ease-out);}
+.copyable:hover{background:rgba(20,20,15,.06);}
+.copyable:focus-visible{outline:2px solid var(--ink);}
+.copyable.copied{background:var(--acid); color:var(--ink);}
+.copyable.copied::after{content:attr(data-copied-label); position:absolute; left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); white-space:nowrap;
+  font:700 11px/1 'DM Sans',sans-serif; letter-spacing:0; text-transform:none; background:var(--ink); color:var(--acid); padding:6px 8px; border-radius:6px; pointer-events:none;}
+
+/* product demos recorded as video (MP4/WebM): framed like the rest of the case, with a quiet play/pause */
+.demo{position:relative; margin:0; border:1px solid rgba(20,20,15,.08); border-radius:14px; overflow:hidden; background:var(--paper-2);}
+.demo video{display:block; width:100%; height:auto;}
+.demo-toggle{position:absolute; right:12px; bottom:12px; width:36px; height:36px; border:0; border-radius:50%; background:rgba(20,20,15,.72); color:var(--paper);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:opacity .2s var(--ease-out);}
+.demo:hover .demo-toggle,.demo-toggle:focus-visible,.demo-toggle[data-state="paused"]{opacity:1;}
+.demo-toggle::before{content:''; width:10px; height:12px; border-left:3px solid currentColor; border-right:3px solid currentColor; box-sizing:border-box;}
+.demo-toggle[data-state="paused"]::before{width:0; height:0; border:0; border-left:11px solid currentColor; border-top:7px solid transparent; border-bottom:7px solid transparent; margin-left:3px;}
+@media (hover:none){ .demo-toggle{opacity:1;} }
