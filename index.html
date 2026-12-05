@@ -1207,7 +1207,7 @@
    "mainEntity": {
     "@id": "https://cannalongadesign.com/#person"
    },
-   "dateModified": "2026-11-24",
+   "dateModified": "2026-12-05",
    "inLanguage": "en",
    "about": {
     "@id": "https://cannalongadesign.com/#person"
@@ -1316,7 +1316,7 @@
   <div class="wrap">
     <div class="hero-copy">
       <div class="who">
-        <img decoding="async" src="/assets/hero-portrait.jpg" alt="" width="240" height="240">
+        <img decoding="async" src="/assets/hero-portrait.jpg" alt="Portrait of Guilherme Cannalonga" width="240" height="240">
         <div><strong>Guilherme Cannalonga</strong><span data-i18n="hero.role">Senior Product Designer<span class="loc"> · Greater Boston, MA</span></span></div>
       </div>
       <h1 data-i18n="hero.h1">Product design for systems where <mark class="mk">the wrong screen</mark> is expensive.</h1>
@@ -1368,7 +1368,7 @@
         <div class="card-fig">
           <div style="view-transition-name:shot-genial" class="card-media peri">
             <img decoding="async" class="card-shot" src="/assets/v42/card-genial-phone-a.webp" alt="Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note" loading="lazy" width="478" height="1105">
-            <img decoding="async" class="card-shot shot-b" src="/assets/v42/card-genial-phone-b.webp" alt="" loading="lazy" width="477" height="1105">
+            <img decoding="async" class="card-shot shot-b" src="/assets/v42/card-genial-phone-b.webp" alt="" aria-hidden="true" loading="lazy" width="477" height="1105">
           </div>
           <div class="card-met">
             <span class="met-c" data-i18n="card.genial.cat">Consumer healthcare</span>
@@ -2046,13 +2046,37 @@ a.card .card-media.coral::after{background:var(--paper);}
 /* v52: iPhone Safari's usable height (≈640–760px with the browser bars) always landed here, and this block
    used to hide the "Results" label and its rule. The label and the dividers stay; the room comes from tighter
    spacing instead, so the first screen still ends on both actions. */
+/* v53: the results block was packed tight. The air now comes from the headline (a few px smaller) and from
+   less paper above the name, so the title, the label and each result breathe and the screen still ends on both actions. */
 @media (max-width:600px) and (max-height:760px){
-  .hero-d .stats-k{display:block; font-size:12px; padding-bottom:5px;}
-  .hero-d .who{margin-bottom:10px !important;}
-  .hero-d h1{margin-bottom:12px !important;}
-  .hero-d a.stat{padding:5px 0 !important;}
+  .hero-d{padding-top:clamp(60px, calc(60px + var(--x) * .12), 78px);}
+  .hero-d h1{font-size:min(11.9vw, clamp(36px, calc(36px + var(--x) * .088), 58px));}
+  .hero-d .who{margin-bottom:clamp(10px, calc(10px + var(--x) * .04), 16px) !important;}
+  .hero-d h1{margin-bottom:clamp(16px, calc(16px + var(--x) * .12), 30px) !important;}
+  .hero-d .stats-k{display:block; font-size:12px; padding-bottom:10px;}
+  .hero-d a.stat{padding:clamp(7px, calc(7px + var(--x) * .05), 13px) 0 !important;}
   .hero-d a.stat .n{font-size:15px;}
-  .hero-d a.stat .l{font-size:12px !important; margin-top:0;}
+  .hero-d a.stat .l{font-size:12px !important; margin-top:2px;}
+}
+/* taller of those phones (Pro Max class): the spare paper above the buttons goes to the headline and the gaps */
+@media (max-width:600px) and (min-height:700px) and (max-height:760px){
+  .hero-d .who{margin-bottom:22px !important;}
+  .hero-d h1{margin-bottom:40px !important;}
+  .hero-d .stats-k{padding-bottom:12px;}
+  .hero-d a.stat{padding:16px 0 !important;}
+}
+/* any spare height (a wide phone where the headline takes 3 lines, a tall one) is shared: half above the results,
+   half above the buttons, so the title never sits on the results with an empty band under them. When there is
+   no spare height, both spacers are 0 and nothing moves. */
+@media (max-width:600px){
+  .hero-d .hero-foot::before,.hero-d .hero-foot::after{content:''; flex:1 1 0; min-height:0; margin-bottom:-14px;}
+  .hero-d .hero-foot::before{max-height:72px;}
+  .hero-d .hero-foot::after{order:1;}
+  .hero-d .hero-foot .hero-actions{order:2; margin-top:0;}
+}
+/* wide phones and narrow windows (480–600px): the headline has the width for more size */
+@media (min-width:480px) and (max-width:600px){
+  .hero-d h1{font-size:min(11.9vw, clamp(36px, calc(36px + var(--x) * .12), 64px));}
 }
 </style>
 <style>/* v43: one case under "Also shipped": a wide card, picture left and text right, so the row has no empty half */
