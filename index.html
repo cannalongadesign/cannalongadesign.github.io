@@ -2195,5 +2195,8 @@ a.card .card-media.coral::after{background:var(--paper);}
 /* the number and its line sit on the box's vertical center, whatever the line count */
 @media (max-width:820px){ #work .card-met{align-items:center !important; padding-top:16px !important; padding-bottom:16px !important; min-height:72px; box-sizing:border-box;} }
 </style>
+<style>/* v55: on phones the call is a plain text link under "See the work ↓"; one arrow in the pair is enough */
+@media (max-width:600px){ .hero-d .hero-actions .btn-line > span[aria-hidden="true"]{display:none;} }
+</style>
 </body>
 </html>
