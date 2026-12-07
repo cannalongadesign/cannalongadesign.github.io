@@ -953,7 +953,47 @@
 .article-hero{padding-bottom:32px !important;}
 .article-body{padding-top:0 !important;}
 </style>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"></script>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('notrack');
+    if (q === '1') localStorage.setItem('umami.disabled', '1');
+    if (q === '0') localStorage.removeItem('umami.disabled');
+  } catch (e) {}
+})();
+</script>
+<script defer src="https://cloud.umami.is/script.js"
+  data-website-id="c3e64fd0-ec7d-4fdf-a35f-7e8f77208d02"
+  data-domains="cannalongadesign.com"
+  data-auto-track="false"
+  data-exclude-search="true"></script>
+<script>
+(function () {
+  var sent = false;
+  var events = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart', 'wheel'];
+  function isBot() {
+    var ua = navigator.userAgent || '';
+    if (navigator.webdriver) return true;
+    if (/HeadlessChrome|Lighthouse|PhantomJS|bot|crawl|spider|preview/i.test(ua)) return true;
+    if (!navigator.languages || !navigator.languages.length) return true;
+    return false;
+  }
+  function cleanup() {
+    events.forEach(function (e) { removeEventListener(e, onInteract, true); });
+  }
+  function send() {
+    if (sent || isBot()) return;
+    if (!window.umami) { setTimeout(send, 300); return; }
+    sent = true;
+    cleanup();
+    window.umami.track();
+  }
+  function onInteract() { send(); }
+  events.forEach(function (e) {
+    addEventListener(e, onInteract, { capture: true, passive: true });
+  });
+})();
+</script>
 <style>
 /* v37: the product inside the cover, so every case opens on a high-fidelity screen */
 .hero-banner{display:grid !important; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); align-items:center; column-gap:clamp(20px,3vw,44px);}
