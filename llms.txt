@@ -1,6 +1,6 @@
 # Guilherme Cannalonga
 
-> Guilherme Cannalonga is a Senior Product Designer based in Greater Boston, Massachusetts. He designs products where the wrong screen is expensive: consumer trust, AI clinical documentation, consumer healthcare, enterprise logistics and design systems. 10+ years in technology, 8 of them in UX, UI and product design: he started in enterprise support in December 2015, was doing UI and UX work from late 2018 before the designer title caught up, and grew from there.
+> Guilherme Cannalonga is a Senior Product Designer based in Greater Boston, Massachusetts. He designs products where the wrong screen is expensive: consumer trust, AI clinical documentation, consumer healthcare, enterprise logistics and design systems. 10+ years in tech, 8 of them in UX, UI and product design: he started in enterprise support in December 2015, was doing UI and UX work from late 2018 before the designer title caught up, and grew from there.
 
 Key facts:
 - Name: Guilherme Cannalonga (also "Gui Cannalonga"; portfolio brand "cannalonga")
@@ -16,7 +16,7 @@ Key facts:
 
 Selected outcomes (each explained, with how it was measured, on the case pages):
 - Safe Site Detector (Reclame AQUI): decision rate from 45.1% to 72.4%, comprehension test 74% vs 29% read the verdict correctly (n=55, directional); the in-house rebuild also runs 99.9% below the partner’s projected monthly cost
-- Genial App: daily active families from 8.59% to 62.3% in 13 months
+- Genial App: daily active families from 8.59% to 62.3% over 13 months
 - LIAM (AI clinical documentation): from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, self-reported by ~80 therapists
 - Pick & Pack: fulfillment platform running Fast Shop’s 2-hour delivery promise across 80+ stores, rolled out in 3 months
 - Compass design system: design-ticket cycle time from 4.2 to 2.5 days
@@ -24,7 +24,7 @@ Selected outcomes (each explained, with how it was measured, on the case pages):
 ## Case studies
 
 - [Safe Site Detector](https://cannalongadesign.com/safe-site-detector/): Reclame AQUI’s in-house, AI-powered site detector, redesigned around a verdict built on protection shields, worded to state only what was verified, and tested for comprehension; decision rate from 45.1% to 72.4%
-- [Genial App](https://cannalongadesign.com/genial/): How the Genial Care family app went from 8.59% to 62.3% daily active families in 13 months by fixing a scheduling bottleneck instead of redesigning content.
+- [Genial App](https://cannalongadesign.com/genial/): How the Genial Care family app went from 8.59% to 62.3% daily active families over 13 months by fixing a scheduling bottleneck instead of redesigning content.
 - [LIAM](https://cannalongadesign.com/liam/): A human-in-the-loop AI assistant that drafts clinical records from a therapist’s narration; documentation went from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, as reported by the clinical team.
 - [Pick & Pack](https://cannalongadesign.com/pick-and-pack/): The fulfillment platform behind Fast Shop’s 2-hour delivery, designed for store, distribution center and driver at once, with the exception states designed first; rolled out to 80+ stores in 3 months.
 - [Compass](https://cannalongadesign.com/compass/): A design system built from scratch at Kruzer: semantic token scale and governance; design-ticket cycle time dropped from 4.2 to 2.5 days, measured in Jira.

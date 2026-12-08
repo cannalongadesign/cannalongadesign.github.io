@@ -1,6 +1,6 @@
 # Guilherme Cannalonga · Portfolio (full text)
 
-Source: https://cannalongadesign.com/ · Last updated: 2026-12-05
+Source: https://cannalongadesign.com/ · Last updated: 2026-12-08
 
 [Image: Portrait of Guilherme Cannalonga]
 
@@ -10,9 +10,9 @@ Source: https://cannalongadesign.com/ · Last updated: 2026-12-05
 
 Results
 
-29% to 74%: Read the verdict correctly, in testing Safe Site Detector
+29% to 74%: Read the verdict correctly in testing Safe Site Detector
 
-8.59% to 62.3%: Daily active families in 13 months Genial App
+8.59% to 62.3%: Daily active families over 13 months Genial App
 
 About 25 minutes: Per clinical note, down from up to 2h LIAM
 
@@ -24,49 +24,49 @@ Selected work
 
 ## Five products where a confusing screen had a real cost.
 
-Consumer trust, healthcare, logistics and design systems. In all of them I started from the same question: what does the person need to decide on this screen, and which number shows whether they could?
+Consumer trust, healthcare, logistics and design systems. In all of them I started from the same question: what does the person need to decide on this screen, and which number proves they did?
 
 [Image: Safe Site Detector home page on a desktop monitor: paste a link and check whether a site is trustworthy]
 
-Consumer trust 29% → 74% Read the verdict correctly, in testing comprehension test · in-product survey
+Safe Site Detector · Consumer trust 29% → 74% Read the verdict correctly in testing comprehension test · in-product survey
 
-### Safe Site Detector
+### Rebuilding an AI scam verdict shoppers kept misreading
 
-An in-house AI detector rebuilt around one question: does the shopper read the verdict correctly?
+An in-house AI detector at Reclame AQUI rebuilt around comprehension, not just accuracy.
 
 [Image: Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note]
 
-Consumer healthcare 8.59% → 62.3% Daily active families in 13 months measured · Metabase · few hundred families
+Genial App · Consumer healthcare 8.59% → 62.3% Daily active families over 13 months measured · Metabase · few hundred families
 
-### Genial App
+### Turning a scheduling bottleneck into a daily habit for autism care
 
-Started from the scheduling bottleneck: a one-month MVP, then small releases that took daily use up over 13 months.
+Started with a one-month MVP, then small releases that scaled daily family use over 13 months.
 
 [Image: LIAM running on a tablet held in one hand: the intervention screen a therapist works in during a session]
 
-Clinical AI ~25 min Per clinical note, down from up to 2h self-reported · ~80 therapists
+LIAM · Clinical AI ~25 min Per clinical note, down from up to 2h self-reported · ~80 therapists
 
-### LIAM
+### Cutting clinical documentation from hours of typing to a draft review
 
-Drafts the clinical record from the therapist’s narration, for the therapist to review and sign.
+An AI assistant that drafts the clinical record from the therapist’s narration, ready to review and sign.
 
 [Image: Pick & Pack operations dashboard on a laptop: orders, delays and delivery metrics across stores]
 
-Enterprise logistics 80+ stores Off phone calls and spreadsheets staged rollout · ~2,500 orders/day
+Pick & Pack · Enterprise logistics 80+ stores Off phone calls and spreadsheets staged rollout · ~2,500 orders/day
 
-### Pick & Pack
+### Keeping a 2-hour delivery promise without phone calls or spreadsheets
 
-One order across store, distribution center and driver, with the exceptions designed first.
+One fulfillment platform across store, distribution center and driver, with exceptions designed first.
 
 Also shipped
 
 [Image: Compass design system documentation on a desktop monitor: the color palette page with primitive and semantic tokens]
 
-Design system 4.2d → 2.5d Design-ticket cycle time, 3 products before/after delta · engineering’s Jira
+Compass · Design system 4.2d → 2.5d Design-ticket cycle time, 3 products before/after delta · engineering’s Jira
 
-### Compass
+### Replacing 20 hardcoded blues with one governed token layer
 
-Took twenty blues in production down to one semantic token layer, with governance.
+Built from scratch across three logistics products, measured in engineering’s own Jira.
 
 How I decide
 
@@ -74,7 +74,7 @@ How I decide
 
 For each product I pick the simplest evidence that could prove me wrong, and it is a different one every time.
 
-- Safe Site Detector Reclame AQUI’s tool that tells people whether an online store is safe to buy from. I needed to know whether people understood the screen, so I tested comprehension: each person saw one version and judged a safe site. The refined version was read correctly by 74% of people, against 29%, and became V2.
+- Safe Site Detector Reclame AQUI’s tool that tells people whether an online store is safe to buy from. I needed to know whether people understood the screen, so I tested comprehension: each person saw one version and judged a safe site. The refined version was read correctly by 74% of people vs. 29%, and became V2.
 
 - Genial App The app families use to follow their child’s autism therapy. With a few hundred families, an A/B test would have been slow to teach us anything, so I tracked weekly usage and marked each release on the curve.
 
@@ -134,9 +134,9 @@ Based in Greater Boston, MA
 
 About
 
-10+ years in technology, 8 of them in UX, UI and product design. I started in enterprise support, moved into front-end development, and found in design the work I wanted to do for life. I began with interface, then went deeper into usability to understand the people using it. From there I moved into product, to understand how those screens earn their place in the business at the end of the month and which number they move. Today the work is as much metrics, strategy and business as it is screens.
+10+ years in tech, 8 of them in UX, UI and product design. I started in enterprise support, moved into front-end development, and found in design the work I wanted to do for life. I started in UI, then went deeper into usability to understand the people using it. From there I moved into product, to understand how those screens earn their keep in the business and which number they move. Today the work is as much metrics, strategy and business as it is screens.
 
-I have been the first or only designer more often than not: first Senior Product Designer at Genial Care, later leading design across two teams; sole designer for four products at Kruzer; now at Reclame AQUI, a consumer-trust platform more than 30 million people visit every month. Being the only designer never meant working alone: each time I worked inside a squad with a product manager and engineering, and at Reclame AQUI alongside a Head of Product.
+I have been the first or only designer more often than not: first Senior Product Designer at Genial Care, later leading design across two teams; sole designer for four products at Kruzer; now at Reclame AQUI, a consumer-trust platform more than 30 million people visit every month. Being the only designer never meant working alone: I’ve always worked embedded in cross-functional squads with a product manager and engineering, and at Reclame AQUI alongside a Head of Product.
 
 In 2026, an AI skill I built for my team’s design QA was one of four champions out of 353 prototypes in the company’s AI challenge.
 
@@ -178,7 +178,7 @@ Healthcare · Product Growth
 
 # Turning a content app into the tool 62% of families open every day
 
-The Genial Care family app went from an 8% daily-active rate to 62% in 13 months by fixing a scheduling bottleneck that was overloading operations, then letting usage decide what came next.
+The Genial Care family app went from an 8% daily-active rate to 62% over 13 months by fixing a scheduling bottleneck that was overloading operations, then letting usage decide what came next.
 
 [Image: Genial App on two phones: upcoming sessions on the home screen and the details of one session]
 
@@ -204,7 +204,7 @@ I joined Genial Care, an ABA therapy platform for autism care, as its first Seni
 
 Problem:
 
-A content app families liked but rarely opened, on top of an operations team building every family’s weekly schedule by hand.
+A content app families liked but rarely opened, on top of an operations team building every family’s weekly schedule manually.
 
 What I did:
 
@@ -212,9 +212,9 @@ Found the real bottleneck in scheduling, shipped a one-month MVP that let famili
 
 Outcome:
 
-Daily active families went from **8.59% to 62.3%** in 13 months, in a staircase that tracks releases rather than one redesign spike.
+Daily active families went from **8.59% to 62.3%** over 13 months, in a staircase that tracks releases rather than one redesign spike.
 
-8.59% → 62.3% Families opening the app daily, in 13 months
+8.59% → 62.3% Families opening the app daily, over 13 months
 
 1 month Discovery, prototype and build for the first release
 
@@ -238,7 +238,7 @@ In this case 5 min read
 
 ## The real bottleneck was scheduling
 
-**A handover, and a new problem.** When I joined, the family app was the work of Genial Care’s first designer, from the founding team and later head of design: a parent-training content app made when the company served fewer than ten families. It did that job well, but families had little reason to open it every day. I took the baton from there. As Genial grew, the pain moved: every family’s weekly therapy schedule was built by hand, and every reschedule was a phone call.
+**A handover, and a new problem.** When I joined, the family app was the work of Genial Care’s first designer, from the founding team and later head of design: a parent-training content app made when the company served fewer than ten families. It did that job well, but families had little reason to open it every day. I took over from there. As Genial grew, the pain moved: every family’s weekly therapy schedule was put together manually, and every reschedule was a phone call.
 
 **Growth was capped by operations.** Every hour spent rescheduling by phone was an hour not spent onboarding the next family. Daily use was the metric everyone watched; operations capacity was the real ceiling.
 
@@ -292,7 +292,7 @@ Interviews kept returning to rescheduling: calendars fell out of sync, and a the
 
 Result
 
-The funnel showed which releases moved daily use; the interviews explained why. Families came back for the schedule, and every release after the MVP was chosen against that.
+The funnel showed which releases moved daily use; the interviews explained why. Families came back for the schedule, and every release after the MVP was chosen with that in mind.
 
 **04** · What shipped What shipped
 
@@ -314,7 +314,7 @@ Once sessions worked, the app stopped being something to read and became where a
 
 1/5 The next session, on the home screen Session details, with cancel one tap away A heads-up on the cancellation policy Pick a reason, and say more if you want Back on the home: canceled by the caregiver
 
-The MVP’s second action. Canceling used to be a phone call that operations handled by hand; now a caregiver does it in the app, from the home screen to the confirmation. Screens show illustrative data.
+The MVP’s second action. Canceling used to be a phone call that operations handled manually; now a caregiver does it in the app, from the home screen to the confirmation. Screens show illustrative data.
 
 ### The PEI, translated
 
@@ -328,7 +328,7 @@ The PEI in plain language: concrete skills, with dates. Illustrative data.
 
 The hardest moments don’t happen during a session. They happen at 8pm on a Tuesday when a child bites someone and a parent has no idea what to do. Genial Junto opened a chat run by the therapists themselves for exactly that.
 
-The decision I’d defend: a visible response-time badge. “Up to 2 business days,” stated up front, sets the expectation once and lets the parent put the phone down, instead of checking again and again.
+The decision I’d defend: a visible response-time badge. “Up to 2 business days,” stated up front, sets the expectation once and lets the parent put the phone down, instead of checking over and over.
 
 [Image: Genial Junto support request flow and a conversation with a Genial advisor about a challenging behavior situation]
 
@@ -464,7 +464,7 @@ If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical re
 
 Decision
 
-LIAM drafts every required field as a suggestion the therapist copies in by hand, with the recording attached to check any line. Nothing reaches the record unread, and nothing submits itself.
+LIAM drafts every required field as a suggestion the therapist copies into the field, with the recording attached to check any line. Nothing reaches the record unread, and nothing submits itself.
 
 Evidence
 
@@ -504,7 +504,7 @@ A single mic control sits in the corner of the intervention screen where the the
 
 LIAM turns the audio into a first draft of every required field (health check-in, reinforcers, challenges, session summary, discussion points), each marked as a suggestion with a one-click copy. The therapist’s job changes from writing the report to editing it, and “Save” stays with them.
 
-The first test shaped this step. LIAM transcribed the narration literally and some passages read as fragments, so we added a step that rewrites it into cohesive sentences before it reaches the form, and therapists stopped rewriting it by hand.
+The first test shaped this step. LIAM transcribed the narration literally and some passages read as fragments, so we added a step that rewrites it into cohesive sentences before it reaches the form, and therapists stopped rewriting it themselves.
 
 ### Designed for post-launch quality monitoring
 
@@ -528,7 +528,7 @@ Therapists on the clinical team: the before-and-after covers all of them, not a 
 
 **How it was measured:** the two hours are the upper end of the therapists’ self-reported time to write a report from memory before LIAM, not the typical session. The ~25 minutes are their self-reported time to review and submit LIAM’s draft, collected by the clinical team three months after rollout; the brief narration during the session is not included. The clinical lead assessed record quality as improved.
 
-The pressure on an AI feature is to make it do more. I held that LIAM proposes and never submits, even when signing a draft unread would be tempting. It cost us the most impressive demo, and it is why the clinical side let the feature exist.
+The pressure on an AI feature is to make it do more. I kept LIAM to proposing, never submitting, even when signing a draft unread would be tempting. It cost us the most impressive demo, and it is why the clinical team agreed to the feature at all.
 
 **05** · What I’d do differently
 
@@ -618,7 +618,7 @@ Fast Shop runs 80+ stores, 22,000+ SKUs and around 2,500 orders a day. Checkout 
 
 The number worth moving was time-to-detect: how long until an operator knows an order is in trouble. Before, that was whenever someone happened to notice.
 
-Store operators described what happened when a delivery failed: cancel the ride in the courier app, request a new one, track the driver by hand. Two things couldn’t change: the carrier integrations and the fiscal documents every order carries.
+Store operators described what happened when a delivery failed: cancel the ride in the courier app, request a new one, track the driver manually. Two things couldn’t change: the carrier integrations and the fiscal documents every order carries.
 
 **02** · Decision: three roles, not one primary user Decision
 
@@ -638,9 +638,9 @@ One platform with a different home per role: no store, distribution center or dr
 
 **03** · The store board The store board
 
-## The store board, shaped by the first delivery round
+## The store board, shaped by the first rollout wave
 
-After the first delivery round, operators asked for two things: the fiscal invoice number on the card, because it was what they looked up most, and the most-late orders at the top. Lateness became the sort order and the loudest thing on the card.
+After the first rollout wave, operators asked for two things: the fiscal invoice number on the card, because it was what they looked up most, and the most-late orders at the top. Lateness became the sort order and the loudest thing on the card.
 
 [Image: Pick & Pack store board: four columns (order received, picking, ready for pickup, in transit) with order cards showing late flags, status pills with the remaining SLA, and the carrier logo]
 
@@ -676,7 +676,7 @@ The store and distribution-center homes, and the exceptions they share. The driv
 
 - **3** “Allocated to” on every card ends the back-and-forth across the floor.
 
-- **4** Someone else’s card fades back: visible, not grabbable.
+- **4** Someone else’s card dims out: visible, but locked.
 
 The distribution-center board: the store’s cards plus ownership.
 
@@ -694,17 +694,17 @@ The same queue as a sortable table, for “what has waited longest.”
 
 ### The dashboard: how the day is going
 
-The board answers which order needs a hand now; the dashboard answers how the day is going. On-time rate, average delivery time, carrier overflow and cancellations, each against the previous period and filtered by delivery strategy. Choosing Click & Collect reshapes the page around its own question: how long an order waits between ready for pickup and handed over.
+The board answers which order needs a hand now; the dashboard answers how the day is going. On-time rate, average delivery time, carrier overflow and cancellations, each vs. the previous period and filtered by delivery strategy. Choosing Click & Collect reshapes the page around its own question: how long an order waits between ready for pickup and handed over.
 
 [Image: The numbers load into the same layout, so nothing jumps]
 
-[Image: On time, average delivery and carrier overflow, against the previous period]
+[Image: On time, average delivery and carrier overflow, vs. the previous period]
 
 [Image: Filtered by delivery strategy]
 
 [Image: Click & Collect gets its own metric: from ready for pickup to handed over]
 
-1/4 The numbers load into the same layout, so nothing jumps On time, average delivery and carrier overflow, against the previous period Filtered by delivery strategy Click & Collect gets its own metric: from ready for pickup to handed over
+1/4 The numbers load into the same layout, so nothing jumps On time, average delivery and carrier overflow, vs. the previous period Filtered by delivery strategy Click & Collect gets its own metric: from ready for pickup to handed over
 
 ### When an order becomes a phone call
 
@@ -716,7 +716,7 @@ The order page, for the moment a delivery turns into a phone call.
 
 ### Designing for the exceptions
 
-In logistics, the exceptions decide whether operators trust the screen. Each of these four replaced a phone call.
+In logistics, the exceptions decide whether operators trust the screen. Each of these four states was defined with Fast Shop’s operations leads, and each replaced a phone call.
 
 [Image: Modal for an order ready for pickup, flagged late: driver name, ID and plate, and a state saying the ride has not started with a tracking link]
 
@@ -764,9 +764,9 @@ Stores hand orders to drivers from courier apps, so the platform keeps its own d
 
 ## We released it store by store
 
-The flagship store went first, alone, until a full week passed without a new corner case. Then waves of about twenty stores every two weeks: three months of rollout with daily hypercare.
+The rollout order was set with Fast Shop’s operations leads: the flagship store went first, alone, until a full week passed without a new corner case. Then waves of about twenty stores every two weeks: three months of rollout with daily hypercare.
 
-Each wave surfaced cases that became a state or a rule. The clearest is “returning to store”: when a delivery failed, operators canceled the Uber ride, requested a new one and tracked the driver by hand. Now the trip back is created automatically and followed on the panel.
+Each wave surfaced cases that became a state or a rule. The clearest is “returning to store”: when a delivery failed, operators canceled the Uber ride, requested a new one and tracked the driver manually. Now the trip back is created automatically and followed on the panel.
 
 **06** · Impact Impact
 
@@ -792,7 +792,7 @@ Adoption showed up where operators work: parallel spreadsheets fell out of use a
 
 ## I shipped the first card without asking what operators look up first
 
-Both changes that made the store board work came from operators after the first round. An afternoon at a store counter before shipping would have surfaced them. I would also have measured time-to-detect from the first release, to show a measured before-and-after.
+Both changes that made the store board work came from operators after the first rollout wave. An afternoon at a store counter before shipping would have surfaced them. I would also have measured time-to-detect from the first release, to show a measured before-and-after.
 
 ### My role
 
@@ -824,7 +824,7 @@ Design Systems · Enterprise platform
 
 # Compass: from one-off screens to a system three teams could build on
 
-Before Compass, every screen at Kruzer was rebuilt from zero and nothing quite agreed with anything else. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.
+Before Compass, every screen at Kruzer was built from scratch and nothing quite matched. Building the system, and the semantic token scale underneath it, cut the cycle time on a design ticket from 4.2 to 2.5 days, measured in Jira.
 
 [Image: Compass documentation on a desktop monitor: the color page with the primary blue scale and contrast ratings]
 
@@ -902,7 +902,7 @@ Naming tokens after what they look like (blue-500) tells you nothing about when 
 
 Decision
 
-Split three layers. Primitive: raw values like blue-500, space-4, referenced but never designed with directly. Semantic: what a value means (action-primary, status-success), the only layer a designer or engineer touches. Component: rare, purpose-built overrides.
+Split three layers. Primitive: raw values like blue-500, space-4, referenced but never designed with directly. Semantic: what a value means (action-primary, status-success), the only layer a designer or engineer touches. Component: rare, purpose-built overrides. It had a cost: engineering gave up a naming convention it liked. The audit made the case: twenty near-identical blues live in production moved the talk from taste to cost in one meeting.
 
 Result
 
@@ -940,7 +940,7 @@ A select is not one component: it is a field, a label, a tooltip, a chip, a list
 
 ### From design file to code
 
-The semantic layer is the contract between design and engineering. The token names in the design files are the names engineering consumes, which is why publishing only that layer meant engineering giving up a naming convention it liked. A spec arrives as token names and component variants, not hex values and pixel measurements, so a change to a semantic token is one edit on both sides.
+The semantic layer is the contract between design and engineering. The token names in the design files are the names engineering consumes. A spec arrives as token names and component variants, not hex values and pixel measurements, so a change to a semantic token is one edit on both sides.
 
 action-primary points to
 
@@ -980,7 +980,7 @@ The Compass documentation, page by page.
 
 A design system has no funnel, so the evidence came from three places. The audit gave the before: around twenty blues, seven paddings and four button heights live in production, counted, not estimated. Pick & Pack was the first consumer, proving it on a real product. And Jira, which the team already used, gave the after on the same class of work.
 
-Once teams built from Compass, Jira throughput on design demands rose by about 40%, and review comments moved from spacing and color to whether the flow was right. The 40% is confounded: the team also grew and the sprint cadence changed once. The shift in review comments is the softer signal, and the one I trust more.
+Once teams built from Compass, Jira throughput on design tickets rose by about 40%, and review comments moved from spacing and color to whether the flow was right. The 40% is confounded: the team also grew and the sprint cadence changed once. The shift in review comments is the softer signal, and the one I trust more.
 
 4.2d → 2.5d
 
@@ -1008,9 +1008,7 @@ I would have agreed with engineering on how to measure the system before shippin
 
 ### What I’d defend in a design review
 
-I would defend refusing to let the component layer grow. Every one-off override showed a gap in the semantic layer, and closing the gap is slower now and cheaper for everyone after.
-
-The argument I had to win was with engineering: publishing only the semantic layer meant giving up a naming convention they liked. The audit settled it: twenty near-identical blues in production is not an opinion, and it moved the talk from taste to cost in one meeting.
+I’d push back on letting the component layer grow. Every one-off override showed a gap in the semantic layer, and closing the gap is slower now and cheaper for everyone after.
 
 ## Need a system engineering will actually use?
 
@@ -1060,7 +1058,7 @@ Led data discovery and design: an AI-first experiment live in about six weeks, a
 
 Outcome:
 
-People who said the detector helped them decide went from 45.1% to 72.4%. In the comprehension test, the refined version was read correctly by 74% of people, against 29%. Across 30 companies, citations in Google AI Overviews rose 138%.
+People who said the detector helped them decide went from 45.1% to 72.4%. In the comprehension test, the refined version was read correctly by 74% of people vs. 29%. Across 30 companies, citations in Google AI Overviews rose 138%.
 
 45.1% → 72.4% People who said the detector helped them decide, experiment vs V2
 
@@ -1088,9 +1086,9 @@ In this case 6 min read
 
 ## A trust product that had to be rebuilt without losing trust
 
-Reclame AQUI is where Brazilian shoppers check a company’s reputation before buying. Its site detector tells people whether a store’s website looks safe. It ran on a partner’s engine that would soon charge per query, so the rebuild was also a business decision: the in-house version now runs 99.9% below the partner’s projected monthly cost. And calling a company’s site unreliable is a strong public statement.
+Reclame AQUI is where Brazilian shoppers check a company’s reputation before buying. Its site detector tells people whether a store’s website looks safe. It ran on a partner’s engine that would soon charge per query, so the rebuild was also a business decision: the in-house version now runs 99.9% below the partner’s projected monthly cost.
 
-I held every decision to four points:
+I checked every decision against four signals:
 
 - **Outcome** Retire the partner’s detector before its per-query price took effect.
 
@@ -1126,7 +1124,7 @@ Facing a safe site, 46% of people using the experiment chose “be careful” an
 
 Result
 
-The refined version was read correctly by 74% of people, against 29% for the experiment, and became the base for V2.
+The refined version was read correctly by 74% of people vs. 29% for the experiment, and became the base for V2.
 
 74% vs 29%
 
@@ -1148,11 +1146,11 @@ Would avoid buying from it
 
 Experiment **29%** V2 **74%**
 
-Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. In the comprehension test, the refined version behind V2 was read correctly by 74% of people, against 29%.
+Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. In the comprehension test, the refined version behind V2 was read correctly by 74% of people vs. 29%.
 
 ### What the interviews added
 
-Volunteers from the test were interviewed, without screens side by side, so we tested the interface itself, not my explanation of it. Four findings:
+We interviewed volunteers from the test without showing screens side by side, so we were testing the interface itself, not my explanation of it. Four findings:
 
 - **Reputation decides; the shields support it.** The analysis matters most where a company has no reputation yet.
 
@@ -1174,7 +1172,7 @@ Shoppers need a clear answer, but a wrong claim about a company can harm a legit
 
 Decision
 
-Every analysis ends in a verdict from 0 to 5 shields, each showing the signal behind it. The copy states as fact only what can be proven: a site is called a scam only when we confirm it is stealing people’s data. Everything else is described as what we found.
+Every analysis ends in a verdict from 0 to 5 shields, each showing the signal behind it. The copy states as fact only what can be proven: a site is called a scam only when we confirm it is stealing people’s data. Everything else is described as what we found. Because a wrong verdict is a public claim about a company, the release was part of the decision. With the PM and the Head of Product, we agreed to take V2 to 20% of users, then 50%, then 100%, checking errors and user reports before each step.
 
 Result
 
@@ -1238,7 +1236,7 @@ Across 30 companies, citations in Google AI Overviews rose 138%, measured in Sea
 
 From first conversation to full launch in three months. An illustration of the process, not the product.
 
-V2 went live in stages: 20% of users, then 50%, then 100% in September 2026. At each step we checked errors and user reports before widening, so a wrong answer about a company would reach as few people as possible.
+V2 reached 100% of users in September 2026, after the 20% and 50% stages.
 
 45.1% → 72.4%
 
@@ -1254,7 +1252,7 @@ Decision rate 45.1% (experiment) 72.4% +27.3 pp
 
 AI Overviews citations, 30 companies Before structured data With structured data +138%
 
-The loop is still running: when a corner case appears, we check whether the cause is ours or the company’s own Reclame AQUI profile, and fix it at the right end.
+The loop is still running: when a corner case appears, we check whether the cause is ours or the company’s own Reclame AQUI profile, and fix it on the right side.
 
 **How it was measured:** the 99.9% compares the partner’s per-query price applied to our volume, not an invoice we paid, with V2’s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overviews citations in Search Console for the 30 companies in the experiment.
 
@@ -1320,9 +1318,9 @@ At the same time, Reclame AQUI challenged its 500+ employees to each build one A
 
 ## What I built
 
-qa-design is a Claude skill that does the design QA I used to do by hand, and the work that comes after it. On day one it compared two links and wrote a report; over the next three days it grew into the full loop: writing the fixes, then opening the ticket.
+qa-design is a Claude skill that does the design QA I used to do manually, and the work that comes after it. On day one it compared two links and wrote a report; over the next three days it grew into the full loop: writing the fixes, then opening the ticket.
 
-**What it knows.** Our design practices, the rules of our experimentation method, the design system and tokens, the heuristics I used to check by hand, and references such as Marty Cagan and Teresa Torres’s Continuous Discovery Habits. That lets it judge whether something will work, not just whether it matches.
+**What it knows.** Our design practices, the rules of our experimentation method, the design system and tokens, the heuristics I used to check manually, and references such as Marty Cagan and Teresa Torres’s Continuous Discovery Habits. That lets it judge whether something will work, not just whether it matches.
 
 **What it receives.** Two links: the Figma file and the staging build.
 
@@ -1382,7 +1380,7 @@ The comparison was the easy part; tools can diff pixels. The work was writing my
 
 ## Thinking about AI in design QA?
 
-If your team still reviews design by hand before every release, I’d like to hear how it works today.
+If your team still reviews design manually before every release, I’d like to hear how it works today.
 
 Get in touch
 
@@ -1424,13 +1422,13 @@ Get in touch
 
 ## Summary
 
-Senior Product Designer with 10+ years in technology, 8 of them in UX, UI and product design, focused on complex B2B platforms, healthcare and AI-powered products. First or only designer on most of my teams, owning research, interaction design and design systems from discovery through launch, inside squads with Product and Engineering. I design for operational teams under pressure and for consumers deciding whom to trust. Case studies at cannalongadesign.com.
+Senior Product Designer with 10+ years in tech, 8 of them in UX, UI and product design, focused on complex B2B platforms, healthcare and AI-powered products. First or only designer on most of my teams, owning research, interaction design and design systems from discovery through launch, inside squads with Product and Engineering. I design for operational teams under pressure and for consumers deciding whom to trust. Case studies at cannalongadesign.com.
 
 ## Selected outcomes
 
 - 45.1% to 72.4% People who said the Safe Site Detector helped them decide, Reclame AQUI, 30M+ monthly visitors Case study
 
-- 8.59% to 62.3% Daily active families in 13 months, Genial Care app Case study
+- 8.59% to 62.3% Daily active families over 13 months, Genial Care app Case study
 
 - Up to 2h to ~25min Per session, end-of-day write-up to draft review, LIAM AI assistant, ~80 therapists Case study
 
@@ -1462,7 +1460,7 @@ Enterprise commerce platform (order management, product information) for large r
 
 - Led end-to-end UX of Pick & Pack, Fast Shop’s fulfillment platform, for 3 operational roles with different goals. It now runs the chain’s 2-hour delivery promise across 80+ stores.
 
-- Evolved the store board from operator feedback after the first delivery round: invoice number on the card, most-late orders first.
+- Evolved the store board from operator feedback after the first rollout wave: invoice number on the card, most-late orders first.
 
 - Designed 15 operational statuses and the exception states first; 4 of them replaced recurring phone calls between stores and operations. Replaced a manual cancel-and-rebook loop with an automated, tracked return flow.
 
@@ -1474,7 +1472,7 @@ Genial Care May 2022 – Aug 2024 São Paulo, Brazil · Remote
 
 Healthcare platform for autism therapy (ABA). First senior designer; later led design across 2 teams.
 
-- Found through research that the real problem was a scheduling bottleneck, not content. Daily active families rose from 8.59% to 62.3% in 13 months through a 1-month MVP and small, measured iterations.
+- Found through research that the real problem was a scheduling bottleneck, not content. Daily active families rose from 8.59% to 62.3% over 13 months through a 1-month MVP and small, measured iterations.
 
 - Designed the UX of LIAM, an AI assistant that turns a therapist’s narration into a structured clinical record they review, correct and sign. Documentation went from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session.
 

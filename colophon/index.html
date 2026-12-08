@@ -1030,14 +1030,14 @@
     <section class="system" id="s02" aria-labelledby="sysTitle">
       <h2 id="sysTitle" data-i18n="sys.h2">The system behind it</h2>
       <p data-i18n="sys.p">Three colors, two typefaces and one spacing scale. The values below are read from this page&rsquo;s own stylesheet, so they always match what you see.</p>
-      <p data-i18n="sys.build.p"><strong>How it is built.</strong> By hand: static, semantic HTML, native CSS custom properties as the tokens below, and a few small scripts for the language switch and the motion. No framework and no build step, and the contrast ratios below are checked against WCAG.</p>
+      <p data-i18n="sys.build.p"><strong>How it is built:</strong> static, semantic HTML, native CSS custom properties as the tokens below, and a few small scripts for the language switch and the motion. No framework and no build step, and the contrast ratios below are checked against WCAG.</p>
 
       <h3 class="sys-k" data-i18n="sys.color">Color</h3>
       <ul class="sys-swatches">
-        <li data-token="--paper" data-on="--ink"><span class="sw" aria-hidden="true"></span><span class="nm"><b data-i18n="sys.paper">Background</b><code>--paper</code></span><span class="val"><span class="hex">#F7F6F1</span><span class="cr"><span data-i18n="sys.inkon">Ink on it</span> <b class="ratio">17.07:1</b></span></span></li>
+        <li data-token="--paper" data-on="--ink"><span class="sw" aria-hidden="true"></span><span class="nm"><b data-i18n="sys.paper">Background</b><code>--paper</code></span><span class="val"><span class="hex">#F7F6F1</span><span class="cr"><span data-i18n="sys.inkon">Text on it</span> <b class="ratio">17.07:1</b></span></span></li>
         <li data-token="--ink" data-on="--paper" data-swap><span class="sw" aria-hidden="true"></span><span class="nm"><b data-i18n="sys.ink">Text and interface</b><code>--ink</code></span><span class="val"><span class="hex">#14140F</span><span class="cr"><span data-i18n="sys.onpaper">On the background</span> <b class="ratio">17.07:1</b></span></span></li>
         <li data-token="--ink-2" data-on="--paper" data-swap><span class="sw" aria-hidden="true"></span><span class="nm"><b data-i18n="sys.ink2">Secondary text</b><code>--ink-2</code></span><span class="val"><span class="hex">#605E56</span><span class="cr"><span data-i18n="sys.onpaper">On the background</span> <b class="ratio">6.00:1</b></span></span></li>
-        <li data-token="--acid" data-on="--ink"><span class="sw" aria-hidden="true"></span><span class="nm"><b data-i18n="sys.acid">Accent, used as punctuation</b><code>--acid</code></span><span class="val"><span class="hex">#daec51</span><span class="cr"><span data-i18n="sys.inkon">Ink on it</span> <b class="ratio">14.74:1</b></span></span></li>
+        <li data-token="--acid" data-on="--ink"><span class="sw" aria-hidden="true"></span><span class="nm"><b data-i18n="sys.acid">Accent, used as punctuation</b><code>--acid</code></span><span class="val"><span class="hex">#daec51</span><span class="cr"><span data-i18n="sys.inkon">Text on it</span> <b class="ratio">14.74:1</b></span></span></li>
       </ul>
 
       <h3 class="sys-k" data-i18n="sys.type">Type</h3>
@@ -1212,12 +1212,12 @@
         'co.ix.k':`On this page`,
         'co.ix.time':`3 min read`,
         'co.ix.1':`Seven things that make it work`,
-        'sys.build.p':`<strong>How it is built.</strong> By hand: static, semantic HTML, native CSS custom properties as the tokens below, and a few small scripts for the language switch and the motion. No framework and no build step, and the contrast ratios below are checked against WCAG.`,
+        'sys.build.p':`<strong>How it is built:</strong> static, semantic HTML, native CSS custom properties as the tokens below, and a few small scripts for the language switch and the motion. No framework and no build step, and the contrast ratios below are checked against WCAG.`,
         'co.intro':`Seven things make that work:`,
         'sys.h2':`The system behind it`, 'sys.p':`Three colors, two typefaces and one spacing scale. The values below are read from this page&rsquo;s own stylesheet, so they always match what you see.`,
         'sys.color':`Color`, 'sys.type':`Type`, 'sys.space':`Spacing`, 'sys.space.aria':`Spacing scale`,
         'sys.paper':`Background`, 'sys.ink':`Text and interface`, 'sys.ink2':`Secondary text`, 'sys.acid':`Accent, used as punctuation`,
-        'sys.inkon':`Ink on it`, 'sys.onpaper':`On the background`,
+        'sys.inkon':`Text on it`, 'sys.onpaper':`On the background`,
         'sys.text':`Reading text, 18 on 32`, 'sys.mono':`Labels, sources and dates`,
         'co.outro':`It is the same principle as my product work: decide what the reader needs, then make it impossible to miss.`
       },
@@ -1234,7 +1234,7 @@
         'nav.cta':`Vamos conversar`,
         'hero.kicker':`Por trás do site`,
         'hero.h1':`Feito para ser lido por pessoas, e pelas IAs que elas consultam`,
-        'hero.dek':`A busca está migrando para respostas mediadas por IA, a mesma mudança para a qual desenhei no Safe Site Detector. Este site segue os mesmos princípios: HTML semântico, dados estruturados e resumos claros, para que pessoas e ferramentas de IA o leiam corretamente.`,
+        'hero.dek':`A busca está migrando para respostas mediadas por IA, a mesma mudança que levei em conta no Detector de Site Confiável. Este site segue os mesmos princípios: HTML semântico, dados estruturados e resumos claros, para que pessoas e ferramentas de IA o leiam corretamente.`,
         'close.cta1':`Entrar em contato`,
         'footer.portfolio':`Portfólio`,
         'footer.email':`Email`,
@@ -1247,7 +1247,7 @@
         'modal.call.title':`Agendar uma call de 30 min`,
         'modal.call.sub':`Escolha um horário (ET)`,
         'close.h2.co':`Quer saber como uso IA e dados estruturados no trabalho de produto?`,
-        'close.p.co':`Do JSON-LD e do llms.txt a telas que um assistente de IA consegue citar corretamente, como o Safe Site Detector. Topo mostrar como levo isso para o trabalho de produto.`,
+        'close.p.co':`Do JSON-LD e do llms.txt a telas que um assistente de IA consegue citar corretamente, como o Detector de Site Confiável. Topo mostrar como levo isso para o trabalho de produto.`,
         'close.cta.all':`Ver todos os cases`,
         'co.1h':`O mesmo eu, em todo lugar`,
         'co.1p':`Meu nome, cargo e localização estão escritos exatamente do mesmo jeito aqui, no currículo e no LinkedIn, e as páginas dizem aos buscadores que esses perfis são da mesma pessoa. Assim uma IA não me confunde com outra pessoa.`,
@@ -1266,12 +1266,12 @@
         'co.ix.k':`Nesta página`,
         'co.ix.time':`3 min de leitura`,
         'co.ix.1':`Sete coisas que fazem isso funcionar`,
-        'sys.build.p':`<strong>Como é construído.</strong> À mão: HTML estático e semântico, custom properties nativas do CSS como os tokens abaixo e alguns scripts pequenos para a troca de idioma e o movimento. Sem framework e sem etapa de build, e as taxas de contraste abaixo são verificadas contra a WCAG.`,
+        'sys.build.p':`<strong>Como é construído.</strong> À mão: HTML estático e semântico, custom properties nativas do CSS como os tokens abaixo e alguns scripts pequenos para a troca de idioma e o movimento. Sem framework e sem etapa de build, e as taxas de contraste abaixo são conferidas segundo a WCAG.`,
         'co.intro':`Sete coisas fazem isso funcionar:`,
         'sys.h2':`O sistema por trás`, 'sys.p':`Três cores, duas fontes e uma escala de espaçamento. Os valores abaixo são lidos da própria folha de estilo desta página, então sempre batem com o que você vê.`,
         'sys.color':`Cor`, 'sys.type':`Tipografia`, 'sys.space':`Espaçamento`, 'sys.space.aria':`Escala de espaçamento`,
         'sys.paper':`Fundo`, 'sys.ink':`Texto e interface`, 'sys.ink2':`Texto secundário`, 'sys.acid':`Destaque, usado como pontuação`,
-        'sys.inkon':`Tinta sobre ele`, 'sys.onpaper':`Sobre o fundo`,
+        'sys.inkon':`Texto sobre ele`, 'sys.onpaper':`Sobre o fundo`,
         'sys.text':`Texto de leitura, 18 em 32`, 'sys.mono':`Rótulos, fontes e datas`,
         'co.outro':`É o mesmo princípio do meu trabalho de produto: decidir do que quem lê precisa e tornar impossível não ver.`
       }
