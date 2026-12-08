@@ -1235,7 +1235,7 @@
     <div class="decision">
       <div class="decision-body">
         <div class="decision-row"><span class="dk dk-not" data-i18n="l.dk.not">Not chosen</span><p class="dv" data-i18n="l.d1.problem">If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical record with no clear author is a liability, not a convenience.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="l.dk.decision">Decision</span><p class="dv" data-i18n="l.d1.decision">LIAM drafts every required field as a suggestion the therapist copies in by hand, with the recording attached to check any line. Nothing reaches the record unread, and nothing submits itself.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="l.dk.decision">Decision</span><p class="dv" data-i18n="l.d1.decision">LIAM drafts every required field as a suggestion the therapist copies into the field, with the recording attached to check any line. Nothing reaches the record unread, and nothing submits itself.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="l.dk.evidence">Evidence</span><p class="dv" data-i18n="l.d1.evidence">Before touching the recording flow, we mapped the existing clinical panel on a wall to decide where a voice note belongs inside the workspace therapists already use.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="l.dk.result">Result</span><p class="dv" data-i18n="l.d1.result">The interaction model held through launch: LIAM proposes, the clinician decides, and record quality stayed the clinical lead&rsquo;s to veto.</p></div>
       </div>
@@ -1273,7 +1273,7 @@
   <div class="col reveal">
     <h3 class="card-h" data-i18n="l.ship2.h">The draft, a form the therapist edits instead of writing</h3>
     <p data-i18n="l.payoff.p1">LIAM turns the audio into a first draft of every required field (health check-in, reinforcers, challenges, session summary, discussion points), each marked as a suggestion with a one-click copy. The therapist&rsquo;s job changes from writing the report to editing it, and &ldquo;Save&rdquo; stays with them.</p>
-    <p data-i18n="l.payoff.p2">The first test shaped this step. LIAM transcribed the narration literally and some passages read as fragments, so we added a step that rewrites it into cohesive sentences before it reaches the form, and therapists stopped rewriting it by hand.</p>
+    <p data-i18n="l.payoff.p2">The first test shaped this step. LIAM transcribed the narration literally and some passages read as fragments, so we added a step that rewrites it into cohesive sentences before it reaches the form, and therapists stopped rewriting it themselves.</p>
   </div>
 
 
@@ -1292,7 +1292,7 @@
       <div class="m"><div class="num">~80</div><div class="label" data-i18n="l.m2">Therapists on the clinical team: the before-and-after covers all of them, not a sample</div></div>
     </div>
     <p class="note" data-i18n="l.note"><strong>How it was measured:</strong> the two hours are the upper end of the therapists&rsquo; self-reported time to write a report from memory before LIAM, not the typical session. The ~25 minutes are their self-reported time to review and submit LIAM&rsquo;s draft, collected by the clinical team three months after rollout; the brief narration during the session is not included. The clinical lead assessed record quality as improved.</p>
-    <p class="pull" data-i18n="l.arg.p">The pressure on an AI feature is to make it do more. I held that LIAM proposes and never submits, even when signing a draft unread would be tempting. It cost us the most impressive demo, and it is why the clinical side let the feature exist.</p>
+    <p class="pull" data-i18n="l.arg.p">The pressure on an AI feature is to make it do more. I kept LIAM to proposing, never submitting, even when signing a draft unread would be tempting. It cost us the most impressive demo, and it is why the clinical team agreed to the feature at all.</p>
 
     <span class="stage-label same" id="s05"><b>05</b> &middot; <span data-i18n="l.ix.6">What I&rsquo;d do differently</span></span>
     <div class="chapter flip pv1"><h2 data-i18n="l.h2.dif">What I&rsquo;d do differently</h2></div>
@@ -1405,8 +1405,8 @@
     const I18N = {
       en: {
         'footer.resume':`Résumé`, 'footer.colophon':`How this site is built`,
-        'l.d2.evidence':`In the first test, LIAM transcribed the narration literally and some passages read as fragments. We added a step that rewrites the narration into cohesive sentences before it reaches the form, and therapists stopped rewriting it by hand.`,
-        'l.arg.p':`The pressure on an AI feature is to make it do more. I held that LIAM proposes and never submits, even when signing a draft unread would be tempting. It cost us the most impressive demo, and it is why the clinical side let the feature exist.`,
+        'l.d2.evidence':`In the first test, LIAM transcribed the narration literally and some passages read as fragments. We added a step that rewrites the narration into cohesive sentences before it reaches the form, and therapists stopped rewriting it themselves.`,
+        'l.arg.p':`The pressure on an AI feature is to make it do more. I kept LIAM to proposing, never submitting, even when signing a draft unread would be tempting. It cost us the most impressive demo, and it is why the clinical team agreed to the feature at all.`,
         'l.dif.p':`I would bring the clinical lead into the interface decisions, not only the review of the output. And I under-designed the moment a therapist corrects a field: editing never asks what was wrong, so the most precise signal in the feature goes unrecorded.`,
         'close.cta3.liam':`Read the Pick &amp; Pack case`,
         'nav.back.genial':`Back to Genial App`, 'nav.back.ssd':`Back to Safe Site Detector`, 'nav.back.ai':`Back to How I work with AI`, 'nav.back.qa':`Back to qa-design`,
@@ -1448,7 +1448,7 @@
         'l.dk.not':`Not chosen`, 'l.dk.problem':'Problem', 'l.dk.decision':'Decision', 'l.dk.why':'Why', 'l.dk.evidence':`Evidence`, 'l.dk.result':'Result',
         'l.d1.title':`LIAM drafts and the clinician decides`,
         'l.d1.problem':`If LIAM drafts and submits on its own, authorship blurs, and a wrong clinical record with no clear author is a liability, not a convenience.`,
-        'l.d1.decision':`LIAM drafts every required field as a suggestion the therapist copies in by hand, with the recording attached to check any line. Nothing reaches the record unread, and nothing submits itself.`,
+        'l.d1.decision':`LIAM drafts every required field as a suggestion the therapist copies into the field, with the recording attached to check any line. Nothing reaches the record unread, and nothing submits itself.`,
         'l.d1.why':`The real design question was what happens the first time it&rsquo;s confidently wrong. That produced four interface rules: every field is a suggestion copied in by hand, never pre-submitted; the source recording stays attached so a therapist can check a line against what was actually said; nothing reaches the record without a person reading it; and an in-flow prompt asks whether the suggestions are still good, so quality drift shows up as a falling answer rate instead of a habit that quietly dies.`,
         'l.d1.evidence':`Before touching the recording flow, we mapped the existing clinical panel on a wall to decide where a voice note belongs inside the workspace therapists already use.`,
         'l.d1.result':`The interaction model held through launch: LIAM proposes, the clinician decides, and record quality stayed the clinical lead&rsquo;s to veto.`,
@@ -1465,7 +1465,7 @@
         'l.uploads.pull':'Silent failure is worse than an ugly one, especially in a tool handling clinical documentation.',
         'l.ship2.h':`The draft, a form the therapist edits instead of writing`,
         'l.payoff.p1':`LIAM turns the audio into a first draft of every required field (health check-in, reinforcers, challenges, session summary, discussion points), each marked as a suggestion with a one-click copy. The therapist&rsquo;s job changes from writing the report to editing it, and &ldquo;Save&rdquo; stays with them.`,
-        'l.payoff.p2':`The first test shaped this step. LIAM transcribed the narration literally and some passages read as fragments, so we added a step that rewrites it into cohesive sentences before it reaches the form, and therapists stopped rewriting it by hand.`,
+        'l.payoff.p2':`The first test shaped this step. LIAM transcribed the narration literally and some passages read as fragments, so we added a step that rewrites it into cohesive sentences before it reaches the form, and therapists stopped rewriting it themselves.`,
         'l.cap4':`Every field carries a suggestion the therapist reviews and copies in.`,
         'l.ship3.h':`Designed for post-launch quality monitoring`,
         'l.trustloop.p':`With ~80 therapists on staff, the real risk, a therapist quietly losing trust in a draft, never shows up in a funnel. So a yes-or-no prompt in the flow asks whether LIAM&rsquo;s suggestions are good right now, with room to say why. It works as an observability signal for the clinical team: quality drift shows up in usage instead of months later.`,
@@ -1486,8 +1486,8 @@
       pt: {
         'footer.resume':`Currículo`, 'footer.colophon':`Como este site foi feito`,
         'l.d2.evidence':`No primeiro teste, o LIAM transcrevia a narração ao pé da letra e alguns trechos viravam fragmentos. Adicionamos uma etapa que reescreve a narração em frases coesas antes de chegar ao formulário, e as terapeutas pararam de reescrever na mão.`,
-        'l.arg.p':`A pressão sobre uma feature de IA é para ela fazer mais. Eu segurei que o LIAM propõe e nunca envia, mesmo quando assinar um rascunho sem ler seria tentador. Custou a demo mais impressionante, e é por isso que o lado clínico deixou a feature existir.`,
-        'l.dif.p':`Eu traria a liderança clínica para as decisões de interface, não só para a revisão da saída. E eu subdesenhei o momento em que a terapeuta corrige um campo: editar nunca pergunta o que estava errado, então o sinal mais preciso da feature não é registrado.`,
+        'l.arg.p':`A pressão sobre uma feature de IA é para ela fazer mais. Bati o pé para o LIAM só propor, nunca enviar, mesmo quando assinar um rascunho sem ler seria tentador. Custou a demo mais impressionante, e foi isso que fez a área clínica aceitar a feature.`,
+        'l.dif.p':`Eu traria a liderança clínica para as decisões de interface, não só para a revisão da saída. E dei pouca atenção ao momento em que a terapeuta corrige um campo: editar nunca pergunta o que estava errado, então o sinal mais preciso da feature se perde.`,
         'close.cta3.liam':`Ler o case do Pick &amp; Pack`,
         'nav.back.genial':`Voltar ao Genial App`, 'nav.back.ssd':`Voltar ao Detector de Site Confiável`, 'nav.back.ai':`Voltar a Como eu trabalho com IA`, 'nav.back.qa':`Voltar à qa-design`,
         'nav.back.liam':`Voltar ao LIAM`,
@@ -1496,7 +1496,7 @@
         'a11y.skip':`Pular para o conteúdo`, 'a11y.lang':`Idioma`,
         'footer.rights':`© 2026 Guilherme Cannalonga. Todos os direitos reservados.`,
         'meta.v.out':`Até 2h → 25min por sessão`,
-        'meta.v.role':`Product Designer Sênior`,
+        'meta.v.role':`Senior Product Designer`,
         'meta.v.team':`PM · Squad de eng de IA · Clínica`,
         'meta.v.out':`Até 2h &rarr; 25min por sessão`,
         'ix.time':`5 min de leitura`,
@@ -1508,54 +1508,54 @@
         'ix.k':'Neste case', 'tl.k':'A versão curta',
         'tl.problem.k':'Problema', 'tl.did.k':'O que eu fiz', 'tl.out.k':'Resultado',
         'l.tl.problem':`Terapeutas perdiam até duas horas depois de cada sessão reconstruindo registros clínicos de memória, no fim de um dia inteiro.`,
-        'l.tl.did':`Desenhei um assistente de IA que vive dentro da tela da sessão: o terapeuta narra, o LIAM redige e o clínico revisa e assina. Nada entra no registro sem ser lido.`,
+        'l.tl.did':`Desenhei um assistente de IA que fica dentro da tela da sessão: a terapeuta narra, o LIAM redige e ela revisa e assina. Nada entra no registro sem ser lido.`,
         'l.tl.out':`A documentação passou de até 2 horas de escrita no fim do dia para uma revisão de rascunho de ~25 minutos por sessão, segundo o relato dos ~80 terapeutas da equipe clínica três meses após o lançamento.`,
-        'l.demo.1':'Design de produto de IA', 'l.demo.2':'Humano no loop', 'l.demo.3':'Saúde', 'l.demo.4':'Confiança e segurança',
+        'l.demo.1':'Design de produto de IA', 'l.demo.2':'Human-in-the-loop', 'l.demo.3':'Saúde', 'l.demo.4':'Confiança e segurança',
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
         'hero.kicker':'Saúde · Design de IA',
         'totop':`Voltar ao topo`, 'l.m0n':`Até 2h`, 'l.lx.1':`A gravação começa num só controle, na tela da sessão`, 'l.lx.2':`A terapeuta narra; só a voz dela é gravada`, 'l.lx.3':`Se o envio falha, a tela avisa e oferece tentar de novo`, 'l.lx.4':`O rascunho: cada campo é uma sugestão para revisar e copiar`, 'l.lx.5':`Uma pergunta no fluxo mantém a confiança visível`, 'l.lx.cap':`Da narração da terapeuta a um rascunho que ela revisa e assina, dentro do painel clínico. As telas mostram dados ilustrativos.`, 'l.vx.pause':`Pausar ou continuar a animação`, 'l.sv.n':`Até 2h &rarr; ~25min`, 'l.sv.l':`Pior caso da escrita no fim do dia vs. revisão do rascunho após a sessão, relatado por ~80 terapeutas`, 'hero.h1':`LIAM: transformando até 2 horas de papelada clínica em uma revisão de 25 minutos`,
-        'hero.dek':`Terapeutas na Genial Care perdiam até duas horas depois de cada sessão reconstruindo tudo de memória para relatórios clínicos obrigatórios. O LIAM deixa eles narrarem em vez disso, e devolve um rascunho que eles revisam e assinam.`,
+        'hero.dek':`Terapeutas na Genial Care perdiam até duas horas depois de cada sessão reconstruindo tudo de memória para relatórios clínicos obrigatórios. Com o LIAM, elas narram a sessão e recebem um rascunho para revisar e assinar.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.company':'Empresa', 'meta.timeline':'Período', 'meta.outcome':'Resultado',
         'l.cover':`O LIAM vive dentro da tela que o terapeuta já usa durante a sessão, no tablet que ele já tem na mão. As telas mostram dados ilustrativos.`,
-        'l.lead':`O LIAM vive dentro do painel clínico que desenhei para a Genial Care, onde analistas do comportamento, fonoaudiólogas e terapeutas ocupacionais registram cada sessão no mesmo programa de cada criança. Toda sessão na Genial Care gera um registro clínico. Terapeutas escreviam esse registro de memória, horas depois, no fim de um dia cheio de sessões. O trabalho do LIAM era levar esse registro para o momento em que a sessão acontece.`,
-        'l.ix.1':`Por que era difícil`, 'l.ix.2':`Decisão: o LIAM propõe, a clínica decide`, 'l.ix.3':`Decisão: como eu li a confiança`,
+        'l.lead':`O LIAM fica dentro do painel clínico que desenhei para a Genial Care, onde analistas do comportamento, fonoaudiólogas e terapeutas ocupacionais registram cada sessão no mesmo programa de cada criança. Toda sessão na Genial Care gera um registro clínico. Terapeutas escreviam esse registro de memória, horas depois, no fim de um dia cheio de sessões. O trabalho do LIAM era levar esse registro para o momento em que a sessão acontece.`,
+        'l.ix.1':`Por que era difícil`, 'l.ix.2':`Decisão: o LIAM propõe, a terapeuta decide`, 'l.ix.3':`Decisão: como eu li a confiança`,
         'l.ix.4':`O que foi lançado`, 'l.ix.5':`Impacto`, 'l.ix.6':`O que eu faria diferente`,
         'l.h2.hard':`Duas horas de reconstrução, e a restrição por trás disso`,
         'l.hard.1':`O registro acontecia na hora errada. A terapeuta termina a sessão, vai para a próxima criança e escreve o registro horas depois, de memória, perdendo o detalhe específico do minuto doze que é exatamente o detalhe para o qual o registro existe, em cima de um dia inteiro de sessões.`,
-        'l.hard.2':`O número que valia mover era o tempo de documentação por sessão: cada hora reconstruindo uma sessão é uma hora que não foi em sessão, e isso limita quantas sessões uma terapeuta consegue carregar. Papelada não paga à noite também é um risco de retenção.`,
+        'l.hard.2':`O número que importava mexer era o tempo de documentação por sessão: cada hora reconstruindo uma sessão é uma hora que não foi em sessão, e isso limita quantas sessões uma terapeuta consegue carregar. Papelada não paga à noite também é um risco de retenção.`,
         'l.hard.3':`Em contexto clínico, uma feature de IA falha em governança antes de falhar em usabilidade. Antes de qualquer tela, o time combinou quem assina o registro, o que ele precisa conter e por quanto tempo uma gravação fica guardada. A liderança clínica tinha veto: economia de tempo comprada com registro mais raso contava como fracasso.`,
         'l.dk.not':`Descartado`, 'l.dk.problem':'Problema', 'l.dk.decision':'Decisão', 'l.dk.why':'Por quê', 'l.dk.evidence':`Evidência`, 'l.dk.result':'Resultado',
-        'l.d1.title':`O LIAM rascunha e a clínica decide`,
-        'l.d1.problem':`Se o LIAM rascunha e envia sozinho, a autoria se embaça, e um registro clínico errado sem autor definido é um passivo, não uma conveniência.`,
+        'l.d1.title':`O LIAM rascunha e a terapeuta decide`,
+        'l.d1.problem':`Se o LIAM rascunha e envia sozinho, a autoria fica nebulosa, e um registro clínico errado sem autor definido é um passivo, não uma conveniência.`,
         'l.d1.decision':`O LIAM rascunha cada campo obrigatório como uma sugestão que a terapeuta copia à mão, com a gravação anexada para conferir qualquer trecho. Nada chega ao registro sem leitura, e nada se envia sozinho.`,
         'l.d1.why':`A pergunta de design de verdade era o que acontece na primeira vez que ele erra com confiança. Disso saíram quatro regras de interface: cada campo é sugestão copiada à mão, nunca pré-enviada; a gravação de origem fica anexada para o terapeuta conferir uma linha contra o que foi dito; nada chega ao registro sem alguém ler; e um prompt no fluxo pergunta se as sugestões continuam boas, para a degradação aparecer como queda na taxa de resposta em vez de um hábito que morre em silêncio.`,
         'l.d1.evidence':`Antes de mexer no fluxo de gravação, mapeamos o painel clínico existente numa parede para decidir onde uma nota de voz cabe dentro do espaço que as terapeutas já usam.`,
-        'l.d1.result':`O modelo de interação se manteve até o lançamento: o LIAM propõe, a clínica decide, e a qualidade do registro seguiu sendo veto da liderança clínica.`,
+        'l.d1.result':`O modelo de interação se manteve até o lançamento: o LIAM propõe, a terapeuta decide, e a qualidade do registro seguiu sendo veto da liderança clínica.`,
         'l.d2.title':`Colocar o sinal de confiança dentro do fluxo`,
         'l.d2.problem':`A população são os cerca de 80 terapeutas do time, e o risco de verdade, uma terapeuta perdendo confiança num rascunho em silêncio, nunca aparece num funil.`,
         'l.d2.decision':`Um prompt leve no fluxo pergunta se as sugestões do LIAM continuam boas, para a qualidade ser lida no uso real depois do lançamento.`,
         'l.d2.why':`O que a terapeuta precisa de uma IA aqui é guardar o que acabou de acontecer enquanto ainda está preciso. Isso fez da confiança o que estava de fato em risco, mais do que a qualidade da escrita, e um funil não enxerga a terapeuta que deixa de confiar no rascunho mas continua clicando.`,
         'l.d2.result':`O prompt foi lançado junto com o LIAM. Saí da Genial Care antes de haver um trimestre de dados para ler, então não afirmo o que ele mostrou.`,
         'l.h2.shipped':`O que foi lançado`,
-        'l.shipped.intro':`Três peças levaram a decisão acima para um produto funcionando.`,
+        'l.shipped.intro':`Três peças transformaram essa decisão em produto.`,
         'l.ship1.h':`Gravação, dentro do trabalho que já acontece`,
-        'l.recording.p':`Um único controle de microfone fica no canto da tela de intervenção, onde a terapeuta já passa a sessão. Só a terapeuta é gravada, narrando o que faz e como a criança responde; a criança nunca é a entrada. Se um upload falha, a tela diz &ldquo;sua nota de voz não foi enviada&rdquo; e oferece tentar de novo.`,
+        'l.recording.p':`Um único controle de microfone fica no canto da tela de intervenção, onde a terapeuta já passa a sessão. Só a terapeuta é gravada, narrando o que faz e como a criança responde; a criança nunca é gravada. Se um upload falha, a tela diz &ldquo;sua nota de voz não foi enviada&rdquo; e oferece tentar de novo.`,
         'l.cap1':'A tela de intervenção: a gravação começa por um único controle.',
         'l.uploads.pull':'Falha silenciosa é pior que falha feia, especialmente numa ferramenta que lida com documentação clínica.',
-        'l.ship2.h':`O rascunho, um formulário que o terapeuta edita em vez de escrever`,
+        'l.ship2.h':`O rascunho, um formulário que a terapeuta edita em vez de escrever`,
         'l.payoff.p1':`O LIAM transforma o áudio num primeiro rascunho de cada campo obrigatório (check-in de saúde, reforçadores, desafios, resumo da sessão, pontos de discussão), cada um marcado como sugestão, com cópia em um clique. O trabalho da terapeuta muda de escrever o relatório para editá-lo, e o &ldquo;Salvar&rdquo; fica com ela.`,
         'l.payoff.p2':`O primeiro teste moldou essa etapa. O LIAM transcrevia a narração ao pé da letra e alguns trechos viravam fragmentos, então adicionamos uma etapa que a reescreve em frases coesas antes de chegar ao formulário, e os terapeutas pararam de reescrever à mão.`,
         'l.cap4':'Cada campo traz uma sugestão que a terapeuta revisa e copia.',
         'l.ship3.h':`Desenhado para monitorar a qualidade depois do lançamento`,
-        'l.trustloop.p':`Com cerca de 80 terapeutas no time, o risco real, uma terapeuta perdendo a confiança num rascunho em silêncio, nunca aparece num funil. Por isso um prompt de sim ou não no fluxo pergunta se as sugestões do LIAM estão boas agora, com espaço para dizer por quê. Ele funciona como um sinal de observabilidade para a equipe clínica: a queda de qualidade aparece no uso, não meses depois.`,
+        'l.trustloop.p':`Com cerca de 80 terapeutas no time, o risco real, uma terapeuta perdendo a confiança num rascunho em silêncio, nunca aparece num funil. Por isso uma pergunta de sim ou não no fluxo pergunta se as sugestões do LIAM estão boas agora, com espaço para dizer por quê. Ele funciona como um sinal de observabilidade para a equipe clínica: a queda de qualidade aparece no uso, não meses depois.`,
         'l.cap5':'Feedback sobre as próprias sugestões, para a qualidade continuar visível.',
         'l.h2.impact':'Impacto',
         'sp.dec':`Decisão`, 'l.m0':`Escrever o registro de memória depois de um dia inteiro, por sessão, antes do LIAM`, 'l.m1':`Revisar e enviar o rascunho do LIAM, por sessão, depois`, 'l.m2':`Terapeutas no time clínico: o antes-e-depois cobre todos, não uma amostra`,
         'l.note':`<strong>Como foi medido:</strong> as duas horas são o limite superior do tempo que os terapeutas relataram para escrever um relatório de memória antes do LIAM, não a sessão típica. Os ~25 minutos são o tempo relatado por eles para revisar e enviar o rascunho do LIAM, coletado pela equipe clínica três meses após o lançamento; a narração breve durante a sessão não está incluída. A liderança clínica avaliou que a qualidade dos registros melhorou.`,
         'l.h2.dif':`O que eu faria diferente`,
         'l.h2.bigpicture':'Onde isso se encaixa no quadro geral',
-        'l.bigpicture.p':'O LIAM veio depois de o app das famílias ir de 8,59% para 62,3% de uso diário. Com as famílias engajadas, a restrição passou para as terapeutas que produzem o que elas leem.',
-        'close.h2':`Lançando IA onde uma resposta errada tem custo?`,
+        'l.bigpicture.p':'O LIAM veio depois de o app das famílias ir de 8,59% para 62,3% de uso diário. Com as famílias engajadas, o gargalo passou para as terapeutas que produzem o que elas leem.',
+        'close.h2':`Vai lançar IA onde uma resposta errada custa caro?`,
         'close.p.liam':`Desenho funcionalidades de IA que propõem e deixam as pessoas decidirem, com a governança combinada antes da primeira tela. Topo trocar ideias sobre o seu produto.`,
         'close.cta1':'Entrar em contato', 'close.cta2.liam':'Ler o case do app Genial',
         'footer.portfolio':'Portfólio', 'footer.email':'Email',
