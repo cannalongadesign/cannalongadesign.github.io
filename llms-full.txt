@@ -1,6 +1,6 @@
 # Guilherme Cannalonga · Portfolio (full text)
 
-Source: https://cannalongadesign.com/ · Last updated: 2026-12-08
+Source: https://cannalongadesign.com/ · Last updated: 2026-12-09
 
 [Image: Portrait of Guilherme Cannalonga]
 
@@ -10,7 +10,7 @@ Source: https://cannalongadesign.com/ · Last updated: 2026-12-08
 
 Results
 
-29% to 74%: Read the verdict correctly in testing Safe Site Detector
+45.1% to 72.4%: Helped users decide (in-product) Safe Site Detector
 
 8.59% to 62.3%: Daily active families over 13 months Genial App
 
@@ -28,11 +28,11 @@ Consumer trust, healthcare, logistics and design systems. In all of them I start
 
 [Image: Safe Site Detector home page on a desktop monitor: paste a link and check whether a site is trustworthy]
 
-Safe Site Detector · Consumer trust 29% → 74% Read the verdict correctly in testing comprehension test · in-product survey
+Safe Site Detector · Consumer trust 45.1% → 72.4% Helped users decide (in-product) in-product survey, experiment vs V2 · comprehension 29% → 74% (n=55, directional)
 
 ### Rebuilding an AI scam verdict shoppers kept misreading
 
-An in-house AI detector at Reclame AQUI rebuilt around comprehension, not just accuracy.
+Reclame AQUI’s in-house detector, worded to claim only what it verified.
 
 [Image: Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note]
 
@@ -40,7 +40,7 @@ Genial App · Consumer healthcare 8.59% → 62.3% Daily active families over 13 
 
 ### Turning a scheduling bottleneck into a daily habit for autism care
 
-Started with a one-month MVP, then small releases that scaled daily family use over 13 months.
+A one-month MVP, then small releases, each measured before the next.
 
 [Image: LIAM running on a tablet held in one hand: the intervention screen a therapist works in during a session]
 
@@ -48,7 +48,7 @@ LIAM · Clinical AI ~25 min Per clinical note, down from up to 2h self-reported 
 
 ### Cutting clinical documentation from hours of typing to a draft review
 
-An AI assistant that drafts the clinical record from the therapist’s narration, ready to review and sign.
+The therapist narrates, AI drafts the record, the therapist signs.
 
 [Image: Pick & Pack operations dashboard on a laptop: orders, delays and delivery metrics across stores]
 
@@ -56,7 +56,7 @@ Pick & Pack · Enterprise logistics 80+ stores Off phone calls and spreadsheets 
 
 ### Keeping a 2-hour delivery promise without phone calls or spreadsheets
 
-One fulfillment platform across store, distribution center and driver, with exceptions designed first.
+Store, distribution center and driver on one platform, exceptions designed first.
 
 Also shipped
 
@@ -66,7 +66,7 @@ Compass · Design system 4.2d → 2.5d Design-ticket cycle time, 3 products befo
 
 ### Replacing 20 hardcoded blues with one governed token layer
 
-Built from scratch across three logistics products, measured in engineering’s own Jira.
+Built from scratch for logistics, measured in engineering’s own Jira.
 
 How I decide
 
