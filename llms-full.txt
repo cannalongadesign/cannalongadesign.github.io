@@ -1,6 +1,6 @@
 # Guilherme Cannalonga · Portfolio (full text)
 
-Source: https://cannalongadesign.com/ · Last updated: 2026-12-09
+Source: https://cannalongadesign.com/ · Last updated: 2026-12-10
 
 [Image: Portrait of Guilherme Cannalonga]
 
@@ -10,7 +10,7 @@ Source: https://cannalongadesign.com/ · Last updated: 2026-12-09
 
 Results
 
-45.1% to 72.4%: Helped users decide (in-product) Safe Site Detector
+60% to 71%: Helped users decide · A/B test Safe Site Detector
 
 8.59% to 62.3%: Daily active families over 13 months Genial App
 
@@ -28,7 +28,7 @@ Consumer trust, healthcare, logistics and design systems. In all of them I start
 
 [Image: Safe Site Detector home page on a desktop monitor: paste a link and check whether a site is trustworthy]
 
-Safe Site Detector · Consumer trust 45.1% → 72.4% Helped users decide (in-product) in-product survey, experiment vs V2 · comprehension 29% → 74% (n=55, directional)
+Safe Site Detector · Consumer trust 60% → 71% Helped users decide · A/B test A/B test · 50% of traffic · comprehension 29% → 74% (n≈55, significant, small sample)
 
 ### Rebuilding an AI scam verdict shoppers kept misreading
 
@@ -1050,31 +1050,33 @@ The short version
 
 Problem:
 
-The partner behind the site detector would start charging per query, and the detector had no way to show whether it helped anyone decide. A verdict about a company is also a heavy claim to make on a public page.
+The partner engine behind the site detector charged per query, at a cost the team considered unsustainable, and the detector reached only a small share of the people who came to check whether a store was a scam. A verdict about a company is also a heavy claim to make on a public page.
 
 What I did:
 
-Led data discovery and design: an AI-first experiment live in about six weeks, a comprehension test inside the product, and a V2 whose verdict is built on shields and worded to state only what was verified. Three months from first conversation to 100% of users.
+Led data discovery and design: an AI-first experiment live in about four weeks, a comprehension test and interviews, a V2 whose verdict is built on shields and worded with the legal team to state only what was verified, and the module that took the verdict to the company page. Under three months from first conversation to 100% of users.
 
 Outcome:
 
-People who said the detector helped them decide went from 45.1% to 72.4%. In the comprehension test, the refined version was read correctly by 74% of people vs. 29%. Across 30 companies, citations in Google AI Overviews rose 138%.
+On company pages with no reputation yet, showing the detector’s verdict raised the share of people who said the page helped them decide from 60% to 71%, in an experiment with half of all traffic. In the comprehension test, the refined version was read correctly by 74% of people vs. 29%.
 
-45.1% → 72.4% People who said the detector helped them decide, experiment vs V2
+60% → 71% Helped users decide · A/B test A/B test, 50% of traffic
 
-74% vs 29% Read a safe site correctly: refined version vs the experiment
+74% vs 29% Read a safe site correctly Comprehension test, n≈55, significant, small sample
 
 AI product design Trust & safety In-product research LLM-ready content
 
 **Try the detector live** It’s public and free: paste any store’s address and see the shields.
 
-In this case 6 min read
+In this case 7 min read
 
 - Why it was hard
 
 - Decision: test comprehension
 
 - Decision: a verdict built on evidence
+
+- Decision: the verdict on the company page
 
 - Designing for AI readers
 
@@ -1086,25 +1088,19 @@ In this case 6 min read
 
 ## A trust product that had to be rebuilt without losing trust
 
-Reclame AQUI is where Brazilian shoppers check a company’s reputation before buying. Its site detector tells people whether a store’s website looks safe. It ran on a partner’s engine that would soon charge per query, so the rebuild was also a business decision: the in-house version now runs 99.9% below the partner’s projected monthly cost.
+Reclame AQUI is where Brazilian shoppers check a company’s reputation before buying. Its site detector tells people whether a store’s website looks safe. It ran on a partner’s engine priced per query, at a cost the team considered unsustainable, so the rebuild was also a business decision. And it had a reach problem: most people checking a store for scams never got to the detector, because they stopped at the company’s page on Reclame AQUI.
 
-I checked every decision against four signals:
+I checked every decision against three signals:
 
-- **Outcome** Retire the partner’s detector before its per-query price took effect.
+- **Outcome** Replace the partner’s per-query engine with one the business could sustain.
 
 - **Job to be done** “Is this site a scam, before I pay?” Everything on the screen had to serve that answer.
 
-- **Who it had to work for** A shopper with low digital literacy, on a budget phone, with no prior idea of what phishing or a security certificate is. If the verdict was clear for her, it worked for everyone.
+- **Who it had to work for** A shopper with low digital literacy, on a budget phone, who has never heard of phishing. If the verdict was clear for her, it worked for everyone.
 
-- **Opportunity** Use the forced rebuild to clear accessibility, design system and technical debt.
+### Live in about four weeks, measured from the start
 
-### Live in about six weeks, measured from the start
-
-Engineering built the first version AI-first: a crawler gathers public signals (site security, phishing alerts, company data and domain age) and a model writes the analysis. It replaced the partner’s detector for about a month with Reclame AQUI’s decision question attached, which gave the detector its first baseline: a **45.1% decision rate**.
-
-### More data, harder decisions
-
-The experiment showed far more data but never said what it concluded, so a tool built to help people decide handed the decision back to them.
+Engineering built the first version AI-first: a crawler gathers public signals and a model writes the analysis. It replaced the partner’s detector with Reclame AQUI’s decision question attached, so it was measured from day one. It showed far more data but never said what it concluded: a tool built to help people decide handed the decision back to them.
 
 **02** · Decision: test comprehension Decision
 
@@ -1124,21 +1120,17 @@ Facing a safe site, 46% of people using the experiment chose “be careful” an
 
 Result
 
-The refined version was read correctly by 74% of people vs. 29% for the experiment, and became the base for V2.
+The refined version was read correctly far more often, and became the base for V2.
 
 74% vs 29%
 
-Read a safe site correctly as safe: refined version vs the experiment (n=55, directional)
-
-52% vs 21%
-
-Would buy from that safe site
+Read a safe site correctly as safe: refined version vs the experiment (n≈55, significant, small sample)
 
 6% vs 21%
 
 Would avoid buying from it
 
-**How to read it:** 55 answers from 450 visits, so the gap is large and directional, not a population number.
+**How to read it:** About 55 complete answers out of 443 sessions. The gap is statistically significant (Fisher’s exact test), but the sample is small: read it as a strong direction, not a population number.
 
 [Image: The experiment: a long page of signals and data that never states a conclusion]
 
@@ -1146,21 +1138,19 @@ Would avoid buying from it
 
 Experiment **29%** V2 **74%**
 
-Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. In the comprehension test, the refined version behind V2 was read correctly by 74% of people vs. 29%.
+Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it.
 
 ### What the interviews added
 
-We interviewed volunteers from the test without showing screens side by side, so we were testing the interface itself, not my explanation of it. Four findings:
+We interviewed volunteers from the test without the internal name “detector” and with three versions that varied site safety and company reputation, to see whether people kept the two apart. Three findings:
 
-- **Reputation decides; the shields support it.** The analysis matters most where a company has no reputation yet.
+- **Reputation decides; the analysis reinforces it.** It matters most where a company has no reputation yet.
 
-- **The verification seal didn’t explain itself.** People described it through outside references, like a social network’s verified badge.
+- **“Verified” read as reputation.** Some people suspected companies pay for the seal to look good.
 
-- **Trust and reputation only separated on a closer read.** At first glance, a mixed result looked contradictory.
+- **Safety and reputation only separated on a closer read.** At first glance, a good analysis next to a bad reputation looked like a contradiction. We reduced it; it isn’t solved.
 
-- **Shield colors confused people.** They expected a traffic light.
-
-A MaxDiff then ranked which questions about a company deserve space. Each finding became a V2 direction: the verdict before the detail, the site at the top, a seal that explains itself and traffic-light colors.
+Each finding became a V2 direction: the verdict before the detail, site safety and reputation in separate blocks, and negative details behind “learn more”.
 
 **03** · Decision: a verdict built on evidence Decision
 
@@ -1172,7 +1162,11 @@ Shoppers need a clear answer, but a wrong claim about a company can harm a legit
 
 Decision
 
-Every analysis ends in a verdict from 0 to 5 shields, each showing the signal behind it. The copy states as fact only what can be proven: a site is called a scam only when we confirm it is stealing people’s data. Everything else is described as what we found. Because a wrong verdict is a public claim about a company, the release was part of the decision. With the PM and the Head of Product, we agreed to take V2 to 20% of users, then 50%, then 100%, checking errors and user reports before each step.
+Every analysis ends in a verdict from 0 to 5 shields, each showing the signal behind it. The copy states as fact only what can be proven: a site is called a scam only when we confirm it is stealing people’s data. Everything else is described as what we found. I partnered with the PM and Legal on the wording: no jargon like “phishing”, negative details behind “learn more”, a note on the limits of an AI analysis, and a neutral “not yet” for what a new company simply hasn’t done, so a new business isn’t treated as suspicious. Shields are colored from red to green by condition, so the result reads at a glance.
+
+Release
+
+Because a wrong verdict is a public claim about a company, the release was part of the decision. V2 went to 10% of users first. When cost and an incident in the URL lookup showed up, we took it down, fixed it, and came back at 50% and then 100% by the end of August. The staged rollout did its job.
 
 Result
 
@@ -1206,15 +1200,31 @@ Each level has its own report: what was checked, which shield the site didn’t 
 
 - **Reputation and seal** the company’s reputation on Reclame AQUI and its verification seal.
 
-**04** · Designing for AI readers Designing for AI readers
+**04** · Decision: the verdict on the company page Decision
+
+## Take the verdict to the page people already open
+
+Problem
+
+The detector page reached a fraction of the people checking for scams; the company page reached all of them. Companies with no reputation yet were where doubt was highest.
+
+Decision
+
+Bring the verdict into the company page for businesses with no reputation: a seal in the header that opens a drawer with the detail. I also replaced the floating feedback banner, which more than 90% of people ignored, with a fixed module on the page.
+
+Result
+
+In an experiment with half of all traffic, the share of people who said the page helped them decide went from 60% to 71%, and the fixed-module version won. It is now rolling out to every company without a reputation.
+
+**05** · Designing for AI readers Designing for AI readers
 
 ## A second reader: the AI answering for the shopper
 
 More people now ask an AI assistant whether a store is trustworthy before they open any website. Engineering structured the data with JSON-LD, and I reshaped the page so it opens with the question people ask and answers four short ones first: is it trustworthy, does the company exist, what is its reputation, does it have the seal.
 
-Across 30 companies, citations in Google AI Overviews rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.
+Words matter to that second reader too. We changed the verdict from “trustworthy” to “safe”, because “trustworthy” was being confused with reputation. The screen read better, but Search Console showed organic visits dropping: people, and AI answers, search for “trustworthy”. In under a month we went back, with the H1 as the question people ask and the answer right below it. Right for the screen, wrong for discovery.
 
-**05** · Impact Impact
+**06** · Impact Impact
 
 ## Live, and easier to decide with
 
@@ -1226,43 +1236,41 @@ Across 30 companies, citations in Google AI Overviews rose 138%, measured in Sea
 
 - 04 Interviews
 
-- 05 V2
+- 05 V2 at 10%
 
-- 06 Rollout 20%
+- 06 Pause and fix
 
 - 07 50%
 
 - 08 100%
 
-From first conversation to full launch in three months. An illustration of the process, not the product.
+- 09 Company page
 
-V2 reached 100% of users in September 2026, after the 20% and 50% stages.
+From first conversation to 100% of users in under three months. An illustration of the process, not the product.
 
-45.1% → 72.4%
+V2 reached 100% of users by the end of August 2026, after a 10% stage, a pause to fix it, and a 50% stage.
 
-People who said the detector helped them decide, experiment vs V2
+Metric Before After
 
-74% vs 29%
+Said the company page helped them decide (no reputation yet) A/B test, 50% of traffic 60% 71%
 
-Read a safe site correctly: refined version vs the experiment
+Read a safe site correctly Comprehension test, n≈55 29% 74%
 
-Metric Before V2 Change
+Would avoid buying from a legitimate store Comprehension test, n≈55 21% 6%
 
-Decision rate 45.1% (experiment) 72.4% +27.3 pp
-
-AI Overviews citations, 30 companies Before structured data With structured data +138%
+The detector became the best-performing surface for my team’s decision-rate goal, at 74.9%, in a quarter where the team beat its 70% target.
 
 The loop is still running: when a corner case appears, we check whether the cause is ours or the company’s own Reclame AQUI profile, and fix it on the right side.
 
-**How it was measured:** the 99.9% compares the partner’s per-query price applied to our volume, not an invoice we paid, with V2’s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overviews citations in Search Console for the 30 companies in the experiment.
+**How it was measured:** the 60% → 71% comes from a controlled experiment on company pages with no reputation, split across half of all traffic. The comprehension numbers are explained in section 02.
 
-**06** · What I’d do differently What I’d do differently
+**07** · What I’d do differently What I’d do differently
 
 ## Hold the screen to its job, and align earlier
 
 - **Hold every version to the job from day one.** The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered “is this a scam?”
 
-- **Bring every decision level, and the neighboring teams, in at the start.** A direction approved at one level could meet new context at the next and come back for rework.
+- **Govern the vocabulary.** The verdict’s key word changed four times, from “trustworthy” to “trust analysis” to “safe” and back. Each change cost rework. One owner for the vocabulary, and testing words against search as well as the screen, would have saved it.
 
 - **Ask the three-sided question first.** Is it good for Reclame AQUI, for the company analyzed and for the shopper? If one is left unprotected, the idea needs rethinking.
 
@@ -1270,7 +1278,7 @@ I would also look at the data companies send about themselves earlier: a detecto
 
 ### The team, and what was mine
 
-A PM and the Head of Product owned scope and priorities, and engineering built the experiment, the analysis pipeline and the structured data. Mine: data discovery, the design critique, the research plan and comprehension test, the refined version, the shield structure and how each level is explained, and the interface changes for AI readers.
+A PM and the Head of Product owned scope and priorities, working with Research, the head of design and the legal team; engineering built the experiment, the analysis pipeline and the structured data. Mine: data discovery, the design critique, the research plan and comprehension test, the refined version, the shield structure and how each level is explained, the interface changes for AI readers, the company-page module and the fixed feedback module.
 
 ## Designing a verdict people have to trust?
 
@@ -1426,7 +1434,7 @@ Senior Product Designer with 10+ years in tech, 8 of them in UX, UI and product 
 
 ## Selected outcomes
 
-- 45.1% to 72.4% People who said the Safe Site Detector helped them decide, Reclame AQUI, 30M+ monthly visitors Case study
+- 60% to 71% Said a company page helped them decide, Safe Site Detector A/B test, Reclame AQUI, 30M+ monthly visitors Case study
 
 - 8.59% to 62.3% Daily active families over 13 months, Genial Care app Case study
 
@@ -1444,9 +1452,9 @@ Reclame AQUI Feb 2026 – Present Remote (Boston, MA)
 
 Consumer-complaint and reputation platform: consumers file complaints, companies respond and resolve them in public. 30M+ monthly visitors, 750K+ registered companies.
 
-- Lead UX for the Safe Site Detector, a fraud-prevention feature that tells consumers whether a website is safe to buy from. Users who said it helped them decide rose from 45.1% to 72.4%.
+- Lead UX for the Safe Site Detector, a fraud-prevention feature that tells consumers whether a website is safe to buy from. Bringing its verdict to company pages raised the share of users who said the page helped them decide from 60% to 71% (A/B test, 50% of traffic).
 
-- Design how the verdict is explained: the interface states only what was actually verified, so users can trust it or question it. The experiment shipped in about six weeks; V2 now reaches 100% of users.
+- Design how the verdict is explained: the interface states only what was actually verified, so users can trust it or question it. The experiment shipped in about four weeks; V2 reached 100% of users in under three months.
 
 - Translate complex reputation signals (response rate, resolution index, would-buy-again) into interfaces people read in seconds, running discovery, research, prototyping and validation with Product, Data and Engineering.
 

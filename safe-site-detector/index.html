@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Safe Site Detector: Reclame AQUI case study · Guilherme Cannalonga</title>
 <meta name="author" content="Guilherme Cannalonga">
-<meta name="description" content="Case study by Guilherme Cannalonga, Senior Product Designer: the in-house, AI-powered Safe Site Detector at Reclame AQUI. Decision rate from 45.1% to 72.4%, a comprehension test where the refined version was read correctly by 74% vs. 29% (n=55, directional), and +138% citations in Google AI Overviews.">
+<meta name="description" content="Case study by Guilherme Cannalonga, Senior Product Designer: the in-house, AI-powered Safe Site Detector at Reclame AQUI. An A/B test on company pages raised the share of people who said the page helped them decide from 60% to 71%, and in a comprehension test the refined version was read correctly by 74% vs. 29% (n&asymp;55, significant, small sample).">
 
 <!-- Favicon -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -802,6 +802,7 @@
   .data-table tbody th{font-weight:700; color:var(--ink);}
   .data-table td{color:var(--ink-2);}
   .data-table td:last-child{font-weight:900; color:var(--ink); white-space:nowrap;}
+  .data-table .tsrc{display:block; margin-top:4px; font-size:13px; font-weight:400; color:var(--ink-2);}
   @media (max-width:640px){ .data-table{font-size:13.5px;} .data-table th,.data-table td{padding-right:8px;} }
   /* six levels */
   .levels{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:var(--sp-4) 0 var(--sp-4);}
@@ -880,7 +881,7 @@
    "@type": "Article",
    "@id": "https://cannalongadesign.com/safe-site-detector/#article",
    "headline": "Safe Site Detector: from more data to a decision people can act on",
-   "description": "The in-house, AI-powered Safe Site Detector at Reclame AQUI, with a verdict built on protection shields, worded to state only what was verified, and tested for comprehension. Decision rate from 45.1% to 72.4%, a comprehension test where the refined version was read correctly by 74% vs 29% (n=55, directional), +138% citations in Google AI Overviews across 30 companies, and a staged rollout to 100% of users in September 2026.",
+   "description": "The in-house, AI-powered Safe Site Detector at Reclame AQUI, with a verdict built on protection shields, worded with the legal team to state only what was verified, tested for comprehension and brought to the company page. An A/B test with 50% of traffic raised the share of people who said the page helped them decide from 60% to 71%; in a comprehension test the refined version was read correctly by 74% vs 29% (n≈55, significant, small sample). Staged rollout: 10%, a pause to fix it, then 50% and 100% by the end of August 2026.",
    "url": "https://cannalongadesign.com/safe-site-detector/",
    "mainEntityOfPage": "https://cannalongadesign.com/safe-site-detector/",
    "author": {
@@ -902,7 +903,7 @@
     "@id": "https://cannalongadesign.com/#website"
    },
    "inLanguage": "en",
-   "dateModified": "2026-12-05",
+   "dateModified": "2026-12-10",
    "image": "https://cannalongadesign.com/assets/card-ssd.webp",
    "about": {
     "@type": "SoftwareApplication",
@@ -1200,6 +1201,7 @@
 .tldr .sv-stat{display:flex; flex-direction:column; gap:6px; padding-bottom:20px; border-bottom:1px solid rgba(20,20,15,.12);}
 .tldr .sv-num{font-size:clamp(28px,2.6vw,38px); font-weight:900; letter-spacing:-.035em; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums;}
 .tldr .sv-lab{font-size:14.5px; line-height:1.45; color:var(--ink-2); max-width:34ch;}
+.tldr .sv-src{font-size:12.5px; line-height:1.4; color:var(--ink-2); max-width:34ch;}
 .tldr .sv-side .demo-tags{margin-top:2px;}
 .tldr .sv-side .tl-live{margin-top:0; padding-top:0; border-top:0;}
 @media (min-width:1100px){
@@ -1292,14 +1294,14 @@
       <span class="k" data-i18n="tl.k">The short version</span>
       <div class="sv-main">
         <dl>
-          <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="s.tl.problem">The partner behind the site detector would start charging per query, and the detector had no way to show whether it helped anyone decide. A verdict about a company is also a heavy claim to make on a public page.</dd></div>
-          <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="s.tl.did">Led data discovery and design: an AI-first experiment live in about six weeks, a comprehension test inside the product, and a V2 whose verdict is built on shields and worded to state only what was verified. Three months from first conversation to 100% of users.</dd></div>
-          <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="s.tl.out">People who said the detector helped them decide went from 45.1% to 72.4%. In the comprehension test, the refined version was read correctly by 74% of people vs. 29%. Across 30 companies, citations in Google AI Overviews rose 138%.</dd></div>
+          <div><dt data-i18n="tl.problem.k">Problem</dt><dd data-i18n="s.tl.problem">The partner engine behind the site detector charged per query, at a cost the team considered unsustainable, and the detector reached only a small share of the people who came to check whether a store was a scam. A verdict about a company is also a heavy claim to make on a public page.</dd></div>
+          <div><dt data-i18n="tl.did.k">What I did</dt><dd data-i18n="s.tl.did">Led data discovery and design: an AI-first experiment live in about four weeks, a comprehension test and interviews, a V2 whose verdict is built on shields and worded with the legal team to state only what was verified, and the module that took the verdict to the company page. Under three months from first conversation to 100% of users.</dd></div>
+          <div><dt data-i18n="tl.out.k">Outcome</dt><dd data-i18n="s.tl.out">On company pages with no reputation yet, showing the detector&rsquo;s verdict raised the share of people who said the page helped them decide from 60% to 71%, in an experiment with half of all traffic. In the comprehension test, the refined version was read correctly by 74% of people vs. 29%.</dd></div>
         </dl>
       </div>
       <div class="sv-side">
-        <div class="sv-stat"><span class="sv-num"><span data-i18n="s.m.n1">45.1% &rarr; 72.4%</span></span><span class="sv-lab"><span data-i18n="s.m1">People who said the detector helped them decide, experiment vs V2</span></span></div>
-        <div class="sv-stat"><span class="sv-num"><span data-i18n="s.m.n0">74% vs 29%</span></span><span class="sv-lab"><span data-i18n="s.m0">Read a safe site correctly: refined version vs the experiment</span></span></div>
+        <div class="sv-stat"><span class="sv-num"><span data-i18n="s.m.n1">60% &rarr; 71%</span></span><span class="sv-lab"><span data-i18n="s.m1">Helped users decide · A/B test</span></span><span class="sv-src" data-i18n="s.m1.src">A/B test, 50% of traffic</span></div>
+        <div class="sv-stat"><span class="sv-num"><span data-i18n="s.m.n0">74% vs 29%</span></span><span class="sv-lab"><span data-i18n="s.m0">Read a safe site correctly</span></span><span class="sv-src" data-i18n="s.m0.src">Comprehension test, n&asymp;55, significant, small sample</span></div>
         <div class="demo-tags"><span data-i18n="s.demo.1">AI product design</span><span data-i18n="s.demo.2">Trust &amp; safety</span><span data-i18n="s.demo.3">In-product research</span><span data-i18n="s.demo.4">LLM-ready content</span></div>
         <a class="tl-live" href="https://www.reclameaqui.com.br/detector-site-confiavel/" target="_blank" rel="noopener"><b data-i18n="s.live.h">Try the detector live</b> <span data-i18n="s.live.p">It&rsquo;s public and free: paste any store&rsquo;s address and see the shields.</span></a>
       </div>
@@ -1308,11 +1310,12 @@
   </div>
 
       <div class="index reveal">
-    <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">6 min read</span></span>
+    <span class="k"><span data-i18n="ix.k">In this case</span><span class="rt" data-i18n="ix.time">7 min read</span></span>
     <ol>
       <li><a href="#s01" data-i18n="s.ix.1">Why it was hard</a></li>
       <li><a href="#s03" data-i18n="s.ix.3">Decision: test comprehension</a></li>
       <li><a href="#s04" data-i18n="s.ix.4">Decision: a verdict built on evidence</a></li>
+      <li><a href="#s08" data-i18n="s.ix.8">Decision: the verdict on the company page</a></li>
       <li><a href="#s05" data-i18n="s.ix.5">Designing for AI readers</a></li>
       <li><a href="#s06" data-i18n="s.ix.6">Impact</a></li>
       <li><a href="#s07" data-i18n="s.ix.7">What I&rsquo;d do differently</a></li>
@@ -1322,18 +1325,15 @@
   <div class="col reveal">
     <span class="stage-label" id="s01"><b>01</b> &middot; <span data-i18n="s.ix.1">Why it was hard</span></span>
     <div class="chapter pv1"><div class="ck" data-i18n="s.ix.1">Why it was hard</div><h2 data-i18n="s.h2.ctx">A trust product that had to be rebuilt without losing trust</h2></div>
-    <p data-i18n="s.ctx.1">Reclame AQUI is where Brazilian shoppers check a company&rsquo;s reputation before buying. Its site detector tells people whether a store&rsquo;s website looks safe. It ran on a partner&rsquo;s engine that would soon charge per query, so the rebuild was also a business decision: the in-house version now runs 99.9% below the partner&rsquo;s projected monthly cost.</p>
-    <p data-i18n="s.ctx.3">I checked every decision against four signals:</p>
+    <p data-i18n="s.ctx.1">Reclame AQUI is where Brazilian shoppers check a company&rsquo;s reputation before buying. Its site detector tells people whether a store&rsquo;s website looks safe. It ran on a partner&rsquo;s engine priced per query, at a cost the team considered unsustainable, so the rebuild was also a business decision. And it had a reach problem: most people checking a store for scams never got to the detector, because they stopped at the company&rsquo;s page on Reclame AQUI.</p>
+    <p data-i18n="s.ctx.3">I checked every decision against three signals:</p>
     <ul class="receipts framing">
-      <li><b data-i18n="s.fr.1.k">Outcome</b><span data-i18n="s.fr.1.v">Retire the partner&rsquo;s detector before its per-query price took effect.</span></li>
+      <li><b data-i18n="s.fr.1.k">Outcome</b><span data-i18n="s.fr.1.v">Replace the partner&rsquo;s per-query engine with one the business could sustain.</span></li>
       <li><b data-i18n="s.fr.2.k">Job to be done</b><span data-i18n="s.fr.2.v">&ldquo;Is this site a scam, before I pay?&rdquo; Everything on the screen had to serve that answer.</span></li>
-      <li><b data-i18n="s.fr.3.k">Who it had to work for</b><span data-i18n="s.fr.3.v">A shopper with low digital literacy, on a budget phone, with no prior idea of what phishing or a security certificate is. If the verdict was clear for her, it worked for everyone.</span></li>
-      <li><b data-i18n="s.fr.4.k">Opportunity</b><span data-i18n="s.fr.4.v">Use the forced rebuild to clear accessibility, design system and technical debt.</span></li>
+      <li><b data-i18n="s.fr.3.k">Who it had to work for</b><span data-i18n="s.fr.3.v">A shopper with low digital literacy, on a budget phone, who has never heard of phishing. If the verdict was clear for her, it worked for everyone.</span></li>
     </ul>
-    <h3 class="card-h" data-i18n="s.h2.exp">Live in about six weeks, measured from the start</h3>
-    <p data-i18n="s.exp.1">Engineering built the first version AI-first: a crawler gathers public signals (site security, phishing alerts, company data and domain age) and a model writes the analysis. It replaced the partner&rsquo;s detector for about a month with Reclame AQUI&rsquo;s decision question attached, which gave the detector its first baseline: a <strong>45.1% decision rate</strong>.</p>
-    <h3 class="card-h" data-i18n="s.h3.problem">More data, harder decisions</h3>
-    <p data-i18n="s.exp.3">The experiment showed far more data but never said what it concluded, so a tool built to help people decide handed the decision back to them.</p>
+    <h3 class="card-h" data-i18n="s.h2.exp">Live in about four weeks, measured from the start</h3>
+    <p data-i18n="s.exp.1">Engineering built the first version AI-first: a crawler gathers public signals and a model writes the analysis. It replaced the partner&rsquo;s detector with Reclame AQUI&rsquo;s decision question attached, so it was measured from day one. It showed far more data but never said what it concluded: a tool built to help people decide handed the decision back to them.</p>
 
     <span class="stage-label" id="s03"><b>02</b> &middot; <span data-i18n="s.ix.3">Decision: test comprehension</span></span>
     <div class="chapter flip pv3"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d1.title">Test whether people read the result correctly</h2></div><div class="decision">
@@ -1342,15 +1342,14 @@
         <div class="decision-row"><span class="dk dk-not" data-i18n="s.dk.not">Not chosen</span><p class="dv" data-i18n="s.d1.problem">A preference test would have picked the nicest screen and said nothing about whether people understood it.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="s.dk.decision">Decision</span><p class="dv" data-i18n="s.d1.decision">Test performance instead: does the person read the verdict correctly and act on it? In Useberry, each person saw one version, the experiment or a refined version I designed from the critique.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="s.dk.ev">Evidence</span><p class="dv" data-i18n="s.d1.caught">Facing a safe site, 46% of people using the experiment chose &ldquo;be careful&rdquo; and 25% &ldquo;I don&rsquo;t know.&rdquo; The extra data was making a safe site look doubtful.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="s.dk.result">Result</span><p class="dv" data-i18n="s.d1.result">The refined version was read correctly by 74% of people vs. 29% for the experiment, and became the base for V2.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="s.dk.result">Result</span><p class="dv" data-i18n="s.d1.result">The refined version was read correctly far more often, and became the base for V2.</p></div>
       </div>
     </div>
     <div class="metrics-strip">
-      <div class="m"><div class="num" data-i18n="s.q.n1">74% vs 29%</div><div class="label" data-i18n="s.q.l1">Read a safe site correctly as safe: refined version vs the experiment (n=55, directional)</div></div>
-      <div class="m"><div class="num" data-i18n="s.q.n2">52% vs 21%</div><div class="label" data-i18n="s.q.l2">Would buy from that safe site</div></div>
+      <div class="m"><div class="num" data-i18n="s.q.n1">74% vs 29%</div><div class="label" data-i18n="s.q.l1">Read a safe site correctly as safe: refined version vs the experiment (n&asymp;55, significant, small sample)</div></div>
       <div class="m"><div class="num" data-i18n="s.q.n3">6% vs 21%</div><div class="label" data-i18n="s.q.l3">Would avoid buying from it</div></div>
     </div>
-    <p class="note" data-i18n="s.q.note"><strong>How to read it:</strong> 55 answers from 450 visits, so the gap is large and directional, not a population number.</p>
+    <p class="note" data-i18n="s.q.note"><strong>How to read it:</strong> About 55 complete answers out of 443 sessions. The gap is statistically significant (Fisher&rsquo;s exact test), but the sample is small: read it as a strong direction, not a population number.</p>
   <figure class="ba" aria-label="The experiment and V2 on the same screen">
     <div class="ba-stage">
       <div class="ba-mon">
@@ -1365,26 +1364,26 @@
     <figcaption class="ba-cap">
       <span class="ba-pill on" data-s="exp" data-i18n="s.ba.exp">Experiment <b>29%</b></span>
       <span class="ba-pill" data-s="v2" data-i18n="s.ba.v2">V2 <b>74%</b></span>
-      <p class="ba-note" data-i18n="s.ba.note">Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. In the comprehension test, the refined version behind V2 was read correctly by 74% of people vs. 29%.</p>
+      <p class="ba-note" data-i18n="s.ba.note">Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it.</p>
     </figcaption>
   </figure>
 
     <h3 class="card-h" data-i18n="s.h3.qual">What the interviews added</h3>
-    <p data-i18n="s.qual.p">We interviewed volunteers from the test without showing screens side by side, so we were testing the interface itself, not my explanation of it. Four findings:</p>
+    <p data-i18n="s.qual.p">We interviewed volunteers from the test without the internal name &ldquo;detector&rdquo; and with three versions that varied site safety and company reputation, to see whether people kept the two apart. Three findings:</p>
     <ul>
-      <li><span data-i18n="s.qi.1"><strong>Reputation decides; the shields support it.</strong> The analysis matters most where a company has no reputation yet.</span></li>
-      <li><span data-i18n="s.qi.2"><strong>The verification seal didn&rsquo;t explain itself.</strong> People described it through outside references, like a social network&rsquo;s verified badge.</span></li>
-      <li><span data-i18n="s.qi.3"><strong>Trust and reputation only separated on a closer read.</strong> At first glance, a mixed result looked contradictory.</span></li>
-      <li><span data-i18n="s.qi.4"><strong>Shield colors confused people.</strong> They expected a traffic light.</span></li>
+      <li><span data-i18n="s.qi.1"><strong>Reputation decides; the analysis reinforces it.</strong> It matters most where a company has no reputation yet.</span></li>
+      <li><span data-i18n="s.qi.2"><strong>&ldquo;Verified&rdquo; read as reputation.</strong> Some people suspected companies pay for the seal to look good.</span></li>
+      <li><span data-i18n="s.qi.3"><strong>Safety and reputation only separated on a closer read.</strong> At first glance, a good analysis next to a bad reputation looked like a contradiction. We reduced it; it isn&rsquo;t solved.</span></li>
     </ul>
-    <p data-i18n="s.qual.dir">A MaxDiff then ranked which questions about a company deserve space. Each finding became a V2 direction: the verdict before the detail, the site at the top, a seal that explains itself and traffic-light colors.</p>
+    <p data-i18n="s.qual.dir">Each finding became a V2 direction: the verdict before the detail, site safety and reputation in separate blocks, and negative details behind &ldquo;learn more&rdquo;.</p>
 
     <span class="stage-label" id="s04"><b>03</b> &middot; <span data-i18n="s.ix.4">Decision: a verdict built on evidence</span></span>
     <div class="chapter pv2"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d2.title">A clear verdict, worded to state only what was verified</h2></div><div class="decision">
       
       <div class="decision-body">
         <div class="decision-row"><span class="dk" data-i18n="s.dk.problem">Problem</span><p class="dv" data-i18n="s.d2.problem">Shoppers need a clear answer, but a wrong claim about a company can harm a legitimate business and give it grounds to sue.</p></div>
-        <div class="decision-row"><span class="dk" data-i18n="s.dk.decision">Decision</span><p class="dv" data-i18n="s.d2.decision">Every analysis ends in a verdict from 0 to 5 shields, each showing the signal behind it. The copy states as fact only what can be proven: a site is called a scam only when we confirm it is stealing people&rsquo;s data. Everything else is described as what we found. Because a wrong verdict is a public claim about a company, the release was part of the decision. With the PM and the Head of Product, we agreed to take V2 to 20% of users, then 50%, then 100%, checking errors and user reports before each step.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="s.dk.decision">Decision</span><p class="dv" data-i18n="s.d2.decision">Every analysis ends in a verdict from 0 to 5 shields, each showing the signal behind it. The copy states as fact only what can be proven: a site is called a scam only when we confirm it is stealing people&rsquo;s data. Everything else is described as what we found. I partnered with the PM and Legal on the wording: no jargon like &ldquo;phishing&rdquo;, negative details behind &ldquo;learn more&rdquo;, a note on the limits of an AI analysis, and a neutral &ldquo;not yet&rdquo; for what a new company simply hasn&rsquo;t done, so a new business isn&rsquo;t treated as suspicious. Shields are colored from red to green by condition, so the result reads at a glance.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="s.dk.release">Release</span><p class="dv" data-i18n="s.d2.release">Because a wrong verdict is a public claim about a company, the release was part of the decision. V2 went to 10% of users first. When cost and an incident in the URL lookup showed up, we took it down, fixed it, and came back at 50% and then 100% by the end of August. The staged rollout did its job.</p></div>
         <div class="decision-row"><span class="dk" data-i18n="s.dk.result">Result</span><p class="dv" data-i18n="s.d2.result">A verdict people can act on in seconds, and that the company can check signal by signal.</p></div>
       </div>
     </div>
@@ -1409,12 +1408,21 @@
       <li><svg class="shield-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V5.5z"/><path class="tick" d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg><b data-i18n="s.sh.5.k">Reputation and seal</b><span data-i18n="s.sh.5.v">the company&rsquo;s reputation on Reclame AQUI and its verification seal.</span></li>
     </ul>
 
-    <span class="stage-label" id="s05"><b>04</b> &middot; <span data-i18n="s.ix.5">Designing for AI readers</span></span>
+    <span class="stage-label" id="s08"><b>04</b> &middot; <span data-i18n="s.ix.8">Decision: the verdict on the company page</span></span>
+    <div class="chapter flip pv1"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d3.title">Take the verdict to the page people already open</h2></div><div class="decision">
+      <div class="decision-body">
+        <div class="decision-row"><span class="dk" data-i18n="s.dk.problem">Problem</span><p class="dv" data-i18n="s.d3.problem">The detector page reached a fraction of the people checking for scams; the company page reached all of them. Companies with no reputation yet were where doubt was highest.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="s.dk.decision">Decision</span><p class="dv" data-i18n="s.d3.decision">Bring the verdict into the company page for businesses with no reputation: a seal in the header that opens a drawer with the detail. I also replaced the floating feedback banner, which more than 90% of people ignored, with a fixed module on the page.</p></div>
+        <div class="decision-row"><span class="dk" data-i18n="s.dk.result">Result</span><p class="dv" data-i18n="s.d3.result">In an experiment with half of all traffic, the share of people who said the page helped them decide went from 60% to 71%, and the fixed-module version won. It is now rolling out to every company without a reputation.</p></div>
+      </div>
+    </div>
+
+    <span class="stage-label" id="s05"><b>05</b> &middot; <span data-i18n="s.ix.5">Designing for AI readers</span></span>
     <div class="chapter flip pv5"><div class="ck" data-i18n="s.ix.5">Designing for AI readers</div><h2 data-i18n="s.h2.ai">A second reader: the AI answering for the shopper</h2></div>
     <p data-i18n="s.ai.1">More people now ask an AI assistant whether a store is trustworthy before they open any website. Engineering structured the data with JSON-LD, and I reshaped the page so it opens with the question people ask and answers four short ones first: is it trustworthy, does the company exist, what is its reputation, does it have the seal.</p>
-    <p class="takeaway" data-i18n="s.takeaway">Across 30 companies, citations in Google AI Overviews rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.</p>
+    <p data-i18n="s.ai.2">Words matter to that second reader too. We changed the verdict from &ldquo;trustworthy&rdquo; to &ldquo;safe&rdquo;, because &ldquo;trustworthy&rdquo; was being confused with reputation. The screen read better, but Search Console showed organic visits dropping: people, and AI answers, search for &ldquo;trustworthy&rdquo;. In under a month we went back, with the H1 as the question people ask and the answer right below it. Right for the screen, wrong for discovery.</p>
 
-    <span class="stage-label" id="s06"><b>05</b> &middot; <span data-i18n="s.ix.6">Impact</span></span>
+    <span class="stage-label" id="s06"><b>06</b> &middot; <span data-i18n="s.ix.6">Impact</span></span>
     <div class="chapter pv4"><div class="ck" data-i18n="s.ix.6">Impact</div><h2 data-i18n="s.h2.impact">Live, and easier to decide with</h2></div>
   </div>
 
@@ -1425,40 +1433,40 @@
         <li><span class="fn">02</span><span data-i18n="s.fl.2">Critique</span></li>
         <li><span class="fn">03</span><span data-i18n="s.fl.3">Comprehension test</span></li>
         <li><span class="fn">04</span><span data-i18n="s.fl.4">Interviews</span></li>
-        <li><span class="fn">05</span><span data-i18n="s.fl.5">V2</span></li>
-        <li class="ro"><span class="fn">06</span><span data-i18n="s.fl.6">Rollout 20%</span></li>
+        <li class="ro"><span class="fn">05</span><span data-i18n="s.fl.5">V2 at 10%</span></li>
+        <li class="ro"><span class="fn">06</span><span data-i18n="s.fl.6">Pause and fix</span></li>
         <li class="ro"><span class="fn">07</span><span data-i18n="s.fl.7">50%</span></li>
         <li class="ro"><span class="fn">08</span><span data-i18n="s.fl.8">100%</span></li>
+        <li><span class="fn">09</span><span data-i18n="s.fl.9">Company page</span></li>
       </ol>
     </div>
-    <figcaption class="caption" data-i18n="s.flow.cap">From first conversation to full launch in three months. An illustration of the process, not the product.</figcaption>
+    <figcaption class="caption" data-i18n="s.flow.cap">From first conversation to 100% of users in under three months. An illustration of the process, not the product.</figcaption>
   </figure>
   <div class="col reveal">
-    <p data-i18n="s.imp.1">V2 reached 100% of users in September 2026, after the 20% and 50% stages.</p>
-    <div class="metrics-strip">
-      <div class="m"><div class="num" data-i18n="s.m.n1">45.1% &rarr; 72.4%</div><div class="label" data-i18n="s.m1">People who said the detector helped them decide, experiment vs V2</div></div>
-      <div class="m"><div class="num" data-i18n="s.m.n0">74% vs 29%</div><div class="label" data-i18n="s.m0">Read a safe site correctly: refined version vs the experiment</div></div>
-    </div>
+    <p data-i18n="s.imp.1">V2 reached 100% of users by the end of August 2026, after a 10% stage, a pause to fix it, and a 50% stage.</p>
     <table class="data-table">
-      <thead><tr><th scope="col" data-i18n="s.tbl.metric">Metric</th><th scope="col" data-i18n="s.tbl.before">Before</th><th scope="col" data-i18n="s.tbl.after">V2</th><th scope="col" data-i18n="s.tbl.change">Change</th></tr></thead>
+      <thead><tr><th scope="col" data-i18n="s.tbl.metric">Metric</th><th scope="col" data-i18n="s.tbl.before">Before</th><th scope="col" data-i18n="s.tbl.after">After</th></tr></thead>
       <tbody>
-        <tr><th scope="row" data-i18n="s.tbl.r3.m">Decision rate</th><td data-i18n="s.tbl.r3.b">45.1% (experiment)</td><td data-i18n="s.tbl.r3.a">72.4%</td><td data-i18n="s.tbl.r3.c">+27.3 pp</td></tr>
-      <tr><th scope="row" data-i18n="s.tbl.r4.m">AI Overviews citations, 30 companies</th><td data-i18n="s.tbl.r4.b">Before structured data</td><td data-i18n="s.tbl.r4.a">With structured data</td><td data-i18n="s.tbl.r4.c">+138%</td></tr></tbody>
+        <tr><th scope="row"><span data-i18n="s.tbl.a.m">Said the company page helped them decide (no reputation yet)</span><span class="tsrc" data-i18n="s.tbl.a.s">A/B test, 50% of traffic</span></th><td>60%</td><td>71%</td></tr>
+        <tr><th scope="row"><span data-i18n="s.tbl.b.m">Read a safe site correctly</span><span class="tsrc" data-i18n="s.tbl.b.s">Comprehension test, n&asymp;55</span></th><td>29%</td><td>74%</td></tr>
+        <tr><th scope="row"><span data-i18n="s.tbl.c.m">Would avoid buying from a legitimate store</span><span class="tsrc" data-i18n="s.tbl.b.s">Comprehension test, n&asymp;55</span></th><td>21%</td><td>6%</td></tr>
+      </tbody>
     </table>
+    <p data-i18n="s.imp.okr">The detector became the best-performing surface for my team&rsquo;s decision-rate goal, at 74.9%, in a quarter where the team beat its 70% target.</p>
     <p data-i18n="s.imp.2">The loop is still running: when a corner case appears, we check whether the cause is ours or the company&rsquo;s own Reclame AQUI profile, and fix it on the right side.</p>
-    <p class="note" data-i18n="s.imp.note"><strong>How it was measured:</strong> the 99.9% compares the partner&rsquo;s per-query price applied to our volume, not an invoice we paid, with V2&rsquo;s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overviews citations in Search Console for the 30 companies in the experiment.</p>
+    <p class="note" data-i18n="s.imp.note"><strong>How it was measured:</strong> the 60% &rarr; 71% comes from a controlled experiment on company pages with no reputation, split across half of all traffic. The comprehension numbers are explained in section 02.</p>
 
-    <span class="stage-label" id="s07"><b>06</b> &middot; <span data-i18n="s.ix.7">What I&rsquo;d do differently</span></span>
+    <span class="stage-label" id="s07"><b>07</b> &middot; <span data-i18n="s.ix.7">What I&rsquo;d do differently</span></span>
     <div class="chapter flip pv1"><div class="ck" data-i18n="s.ix.7">What I&rsquo;d do differently</div><h2 data-i18n="s.h2.dif">Hold the screen to its job, and align earlier</h2></div>
     <ul>
       <li><span data-i18n="s.dif.1"><strong>Hold every version to the job from day one.</strong> The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered &ldquo;is this a scam?&rdquo;</span></li>
-      <li><span data-i18n="s.dif.2"><strong>Bring every decision level, and the neighboring teams, in at the start.</strong> A direction approved at one level could meet new context at the next and come back for rework.</span></li>
+      <li><span data-i18n="s.dif.2"><strong>Govern the vocabulary.</strong> The verdict&rsquo;s key word changed four times, from &ldquo;trustworthy&rdquo; to &ldquo;trust analysis&rdquo; to &ldquo;safe&rdquo; and back. Each change cost rework. One owner for the vocabulary, and testing words against search as well as the screen, would have saved it.</span></li>
       <li><span data-i18n="s.dif.4"><strong>Ask the three-sided question first.</strong> Is it good for Reclame AQUI, for the company analyzed and for the shopper? If one is left unprotected, the idea needs rethinking.</span></li>
     </ul>
     <p data-i18n="s.dif.close">I would also look at the data companies send about themselves earlier: a detector is only as good as what goes into it.</p>
     <div class="callout team-box">
       <h3 data-i18n="s.team.h">The team, and what was mine</h3>
-      <p data-i18n="s.team.p">A PM and the Head of Product owned scope and priorities, and engineering built the experiment, the analysis pipeline and the structured data. Mine: data discovery, the design critique, the research plan and comprehension test, the refined version, the shield structure and how each level is explained, and the interface changes for AI readers.</p>
+      <p data-i18n="s.team.p">A PM and the Head of Product owned scope and priorities, working with Research, the head of design and the legal team; engineering built the experiment, the analysis pipeline and the structured data. Mine: data discovery, the design critique, the research plan and comprehension test, the refined version, the shield structure and how each level is explained, the interface changes for AI readers, the company-page module and the fixed feedback module.</p>
     </div>
   </div>
 </article>
@@ -1574,10 +1582,9 @@
         'a11y.skip':`Skip to content`,
         'a11y.lang':`Language`,
         'footer.rights':`© 2026 Guilherme Cannalonga. All rights reserved.`,
-        'meta.v.out':`Decision rate <span class="nw">45.1% &rarr; 72.4%</span> · <span class="nw">99.9% lower</span> monthly cost`,
         'meta.v.role':`Senior Product Designer`,
         'meta.v.team':`PM · Head of Product · Engineering`,
-        'ix.time':`6 min read`,
+        'ix.time':`7 min read`,
         'ix.k':`In this case`,
         'tl.k':`The short version`,
         'tl.problem.k':`Problem`,
@@ -1610,51 +1617,44 @@
         'close.cta.live':`Try the detector live`,
         'close.cta.all':`See all cases`,
         's.q.n1':`74% vs 29%`,
-        's.q.l1':`Read a safe site correctly as safe: refined version vs the experiment (n=55, directional)`,
-        's.q.n2':`52% vs 21%`,
-        's.q.l2':`Would buy from that safe site`,
+        's.q.l1':`Read a safe site correctly as safe: refined version vs the experiment (n&asymp;55, significant, small sample)`,
         's.q.n3':`6% vs 21%`,
         's.q.l3':`Would avoid buying from it`,
-        's.m0':`Read a safe site correctly: refined version vs the experiment`,
-        's.m.n1':`45.1% &rarr; 72.4%`,
-        's.m1':`People who said the detector helped them decide, experiment vs V2`,
-        's.m2':`Citations in Google AI Overviews across 30 companies, after structuring the data for LLMs`,
+        's.m0':`Read a safe site correctly`,
+        's.m0.src':`Comprehension test, n&asymp;55, significant, small sample`,
+        's.m1.src':`A/B test, 50% of traffic`,
+        's.m.n1':`60% &rarr; 71%`,
+        's.m1':`Helped users decide · A/B test`,
         's.tbl.metric':`Metric`,
         's.tbl.before':`Before`,
-        's.tbl.after':`V2`,
-        's.tbl.change':`Change`,
-        's.tbl.r1.m':`Monthly cost`,
-        's.tbl.r1.b':`Partner&rsquo;s projection`,
-        's.tbl.r1.a':`In-house V2`,
-        's.tbl.r1.c':`-99.9%`,
-        's.tbl.r4.m':`AI Overviews citations, 30 companies`, 's.tbl.r4.b':`Before structured data`, 's.tbl.r4.a':`With structured data`, 's.tbl.r4.c':`+138%`,
-        's.tbl.r3.m':`Decision rate`,
-        's.tbl.r3.b':`45.1% (experiment)`,
-        's.tbl.r3.a':`72.4%`,
-        's.tbl.r3.c':`+27.3 pp`,
+        's.tbl.after':`After`,
+        's.tbl.a.m':`Said the company page helped them decide (no reputation yet)`,
+        's.tbl.a.s':`A/B test, 50% of traffic`,
+        's.tbl.b.m':`Read a safe site correctly`,
+        's.tbl.b.s':`Comprehension test, n&asymp;55`,
+        's.tbl.c.m':`Would avoid buying from a legitimate store`,
         's.fr.1.k':`Outcome`,
-        's.fr.1.v':`Retire the partner&rsquo;s detector before its per-query price took effect.`,
+        's.fr.1.v':`Replace the partner&rsquo;s per-query engine with one the business could sustain.`,
         's.fr.2.k':`Job to be done`,
         's.fr.2.v':`&ldquo;Is this site a scam, before I pay?&rdquo; Everything on the screen had to serve that answer.`,
         's.fr.3.k':`Who it had to work for`,
-        's.fr.3.v':`A shopper with low digital literacy, on a budget phone, with no prior idea of what phishing or a security certificate is. If the verdict was clear for her, it worked for everyone.`,
-        's.fr.4.k':`Opportunity`,
-        's.fr.4.v':`Use the forced rebuild to clear accessibility, design system and technical debt.`,
+        's.fr.3.v':`A shopper with low digital literacy, on a budget phone, who has never heard of phishing. If the verdict was clear for her, it worked for everyone.`,
         's.dk.not':`Not chosen`, 's.dk.problem':`Problem`,
         's.dk.decision':`Decision`,
         's.dk.why':`Why`,
         's.dk.caught':`What it caught`,
         's.dk.result':`Result`,
+        's.dk.release':`Release`,
         's.ix.1':`Why it was hard`,
-        's.ix.2':`An experiment in six weeks`,
         's.ix.3':`Decision: test comprehension`,
         's.ix.4':`Decision: a verdict built on evidence`,
         's.ix.5':`Designing for AI readers`,
         's.ix.6':`Impact`,
         's.ix.7':`What I&rsquo;d do differently`,
-        's.tl.problem':`The partner behind the site detector would start charging per query, and the detector had no way to show whether it helped anyone decide. A verdict about a company is also a heavy claim to make on a public page.`,
-        's.tl.did':`Led data discovery and design: an AI-first experiment live in about six weeks, a comprehension test inside the product, and a V2 whose verdict is built on shields and worded to state only what was verified. Three months from first conversation to 100% of users.`,
-        's.tl.out':`People who said the detector helped them decide went from 45.1% to 72.4%. In the comprehension test, the refined version was read correctly by 74% of people vs. 29%. Across 30 companies, citations in Google AI Overviews rose 138%.`,
+        's.ix.8':`Decision: the verdict on the company page`,
+        's.tl.problem':`The partner engine behind the site detector charged per query, at a cost the team considered unsustainable, and the detector reached only a small share of the people who came to check whether a store was a scam. A verdict about a company is also a heavy claim to make on a public page.`,
+        's.tl.did':`Led data discovery and design: an AI-first experiment live in about four weeks, a comprehension test and interviews, a V2 whose verdict is built on shields and worded with the legal team to state only what was verified, and the module that took the verdict to the company page. Under three months from first conversation to 100% of users.`,
+        's.tl.out':`On company pages with no reputation yet, showing the detector&rsquo;s verdict raised the share of people who said the page helped them decide from 60% to 71%, in an experiment with half of all traffic. In the comprehension test, the refined version was read correctly by 74% of people vs. 29%.`,
         's.demo.1':`AI product design`,
         's.demo.2':`Trust &amp; safety`,
         's.demo.3':`In-product research`,
@@ -1663,18 +1663,19 @@
         's.fl.2':`Critique`,
         's.fl.3':`Comprehension test`,
         's.fl.4':`Interviews`,
-        's.fl.5':`V2`,
-        's.fl.6':`Rollout 20%`,
+        's.fl.5':`V2 at 10%`,
+        's.fl.6':`Pause and fix`,
         's.fl.7':`50%`,
         's.fl.8':`100%`,
+        's.fl.9':`Company page`,
         's.cover':`The detector&rsquo;s public home page. Everything below is told through the process and illustrations, not internal screens.`,
         's.live.h':`Try the detector live`,
         's.live.p':`It&rsquo;s public and free: paste any store&rsquo;s address and see the shields.`,
         's.live.go':`Open the detector &rarr;`,
         's.h2.ctx':`A trust product that had to be rebuilt without losing trust`,
-        's.ctx.1':`Reclame AQUI is where Brazilian shoppers check a company&rsquo;s reputation before buying. Its site detector tells people whether a store&rsquo;s website looks safe. It ran on a partner&rsquo;s engine that would soon charge per query, so the rebuild was also a business decision: the in-house version now runs 99.9% below the partner&rsquo;s projected monthly cost.`,
+        's.ctx.1':`Reclame AQUI is where Brazilian shoppers check a company&rsquo;s reputation before buying. Its site detector tells people whether a store&rsquo;s website looks safe. It ran on a partner&rsquo;s engine priced per query, at a cost the team considered unsustainable, so the rebuild was also a business decision. And it had a reach problem: most people checking a store for scams never got to the detector, because they stopped at the company&rsquo;s page on Reclame AQUI.`,
         's.ctx.2':`Speed was one constraint. The other was the nature of the answer. A detector that labels a company&rsquo;s site as unreliable is making a strong public statement about that company, and the old product had no measure of whether its answers helped anyone decide.`,
-        's.ctx.3':`I checked every decision against four signals:`,
+        's.ctx.3':`I checked every decision against three signals:`,
         's.sig.1.k':`Site security`,
         's.sig.1.v':`the technical security of the site itself.`,
         's.sig.2.k':`Phishing alerts`,
@@ -1683,26 +1684,22 @@
         's.sig.3.v':`public information about who runs it.`,
         's.sig.4.k':`Domain`,
         's.sig.4.v':`domain data, such as how long it has existed.`,
-        's.h2.exp':`Live in about six weeks, measured from the start`,
-        's.exp.1':`Engineering built the first version AI-first: a crawler gathers public signals (site security, phishing alerts, company data and domain age) and a model writes the analysis. It replaced the partner&rsquo;s detector for about a month with Reclame AQUI&rsquo;s decision question attached, which gave the detector its first baseline: a <strong>45.1% decision rate</strong>.`,
-        's.exp.2':`Before launch, I ran a short design critique to cut cognitive load and scroll. The experiment then replaced the partner&rsquo;s detector for about a month, with the decision question Reclame AQUI uses across its products: a question inside the product that asks whether the information helped the person decide whether to buy. For the first time the detector had a success metric, and a baseline: a <strong>45.1% decision rate</strong>.`,
-        's.h3.problem':`More data, harder decisions`,
-        's.exp.3':`The experiment showed far more data but never said what it concluded, so a tool built to help people decide handed the decision back to them.`,
+        's.h2.exp':`Live in about four weeks, measured from the start`,
+        's.exp.1':`Engineering built the first version AI-first: a crawler gathers public signals and a model writes the analysis. It replaced the partner&rsquo;s detector with Reclame AQUI&rsquo;s decision question attached, so it was measured from day one. It showed far more data but never said what it concluded: a tool built to help people decide handed the decision back to them.`,
         's.d1.title':`Test whether people read the result correctly`,
         's.d1.problem':`A preference test would have picked the nicest screen and said nothing about whether people understood it.`,
         's.d1.decision':`Test performance instead: does the person read the verdict correctly and act on it? In Useberry, each person saw one version, the experiment or a refined version I designed from the critique.`,
         's.d1.why':`A heatmap of the previous page showed attention almost entirely on the link field and the analyze button, and a benchmark of public tools like ScamAdviser and ScamDoc showed how others structure a safety result. Both showed where people look. Neither showed whether they understood what they saw, which is what a trust product depends on.`,
         's.d1.caught':`Facing a safe site, 46% of people using the experiment chose &ldquo;be careful&rdquo; and 25% &ldquo;I don&rsquo;t know.&rdquo; The extra data was making a safe site look doubtful.`,
-        's.d1.result':`The refined version was read correctly by 74% of people vs. 29% for the experiment, and became the base for V2.`,
-        's.vx.pause':`Pause or play the animation`, 's.ba.exp':`Experiment <b>29%</b>`, 's.ba.v2':`V2 <b>74%</b>`, 's.ba.note':`Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. In the comprehension test, the refined version behind V2 was read correctly by 74% of people vs. 29%.`,
-        's.q.note':`<strong>How to read it:</strong> 55 answers from 450 visits, so the gap is large and directional, not a population number.`,
+        's.d1.result':`The refined version was read correctly far more often, and became the base for V2.`,
+        's.vx.pause':`Pause or play the animation`, 's.ba.exp':`Experiment <b>29%</b>`, 's.ba.v2':`V2 <b>74%</b>`, 's.ba.note':`Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it.`,
+        's.q.note':`<strong>How to read it:</strong> About 55 complete answers out of 443 sessions. The gap is statistically significant (Fisher&rsquo;s exact test), but the sample is small: read it as a strong direction, not a population number.`,
         's.h3.qual':`What the interviews added`,
-        's.qual.p':`We interviewed volunteers from the test without showing screens side by side, so we were testing the interface itself, not my explanation of it. Four findings:`,
-        's.qi.1':`<strong>Reputation decides; the shields support it.</strong> The analysis matters most where a company has no reputation yet.`,
-        's.qi.2':`<strong>The verification seal didn&rsquo;t explain itself.</strong> People described it through outside references, like a social network&rsquo;s verified badge.`,
-        's.qi.3':`<strong>Trust and reputation only separated on a closer read.</strong> At first glance, a mixed result looked contradictory.`,
-        's.qi.4':`<strong>Shield colors confused people.</strong> They expected a traffic light.`,
-        's.qual.dir':`A MaxDiff then ranked which questions about a company deserve space. Each finding became a V2 direction: the verdict before the detail, the site at the top, a seal that explains itself and traffic-light colors.`,
+        's.qual.p':`We interviewed volunteers from the test without the internal name &ldquo;detector&rdquo; and with three versions that varied site safety and company reputation, to see whether people kept the two apart. Three findings:`,
+        's.qi.1':`<strong>Reputation decides; the analysis reinforces it.</strong> It matters most where a company has no reputation yet.`,
+        's.qi.2':`<strong>&ldquo;Verified&rdquo; read as reputation.</strong> Some people suspected companies pay for the seal to look good.`,
+        's.qi.3':`<strong>Safety and reputation only separated on a closer read.</strong> At first glance, a good analysis next to a bad reputation looked like a contradiction. We reduced it; it isn&rsquo;t solved.`,
+        's.qual.dir':`Each finding became a V2 direction: the verdict before the detail, site safety and reputation in separate blocks, and negative details behind &ldquo;learn more&rdquo;.`,
         's.sh.1.k':`Brand imitation`,
         's.sh.1.v':`whether the address tries to pass as a known brand, or shows signs of data theft.`,
         's.sh.2.k':`Site security`,
@@ -1723,33 +1720,39 @@
         's.wf.after':`After: the verdict first, evidence below`,
         's.d2.title':`A clear verdict, worded to state only what was verified`,
         's.d2.problem':`Shoppers need a clear answer, but a wrong claim about a company can harm a legitimate business and give it grounds to sue.`,
-        's.d2.decision':`Every analysis ends in a verdict from 0 to 5 shields, each showing the signal behind it. The copy states as fact only what can be proven: a site is called a scam only when we confirm it is stealing people&rsquo;s data. Everything else is described as what we found. Because a wrong verdict is a public claim about a company, the release was part of the decision. With the PM and the Head of Product, we agreed to take V2 to 20% of users, then 50%, then 100%, checking errors and user reports before each step.`,
+        's.d2.decision':`Every analysis ends in a verdict from 0 to 5 shields, each showing the signal behind it. The copy states as fact only what can be proven: a site is called a scam only when we confirm it is stealing people&rsquo;s data. Everything else is described as what we found. I partnered with the PM and Legal on the wording: no jargon like &ldquo;phishing&rdquo;, negative details behind &ldquo;learn more&rdquo;, a note on the limits of an AI analysis, and a neutral &ldquo;not yet&rdquo; for what a new company simply hasn&rsquo;t done, so a new business isn&rsquo;t treated as suspicious. Shields are colored from red to green by condition, so the result reads at a glance.`,
         's.d2.why':`The shields make the verdict easy to read and easy to check: people see the conclusion and the reason for it in seconds, and the company can see exactly which signal shaped the result. Every word was reviewed with that legal weight in mind.`,
         's.d2.result':`A verdict people can act on in seconds, and that the company can check signal by signal.`,
+        's.d2.release':`Because a wrong verdict is a public claim about a company, the release was part of the decision. V2 went to 10% of users first. When cost and an incident in the URL lookup showed up, we took it down, fixed it, and came back at 50% and then 100% by the end of August. The staged rollout did its job.`,
+        's.d3.title':`Take the verdict to the page people already open`,
+        's.d3.problem':`The detector page reached a fraction of the people checking for scams; the company page reached all of them. Companies with no reputation yet were where doubt was highest.`,
+        's.d3.decision':`Bring the verdict into the company page for businesses with no reputation: a seal in the header that opens a drawer with the detail. I also replaced the floating feedback banner, which more than 90% of people ignored, with a fixed module on the page.`,
+        's.d3.result':`In an experiment with half of all traffic, the share of people who said the page helped them decide went from 60% to 71%, and the fixed-module version won. It is now rolling out to every company without a reputation.`,
         's.wf.cap':`Abstract wireframes of the idea, not the product screens.`,
         's.h3.shields':`Five shields`,
         's.h3.levels':`Six levels, one report each`,
         's.lv.p':`Each level has its own report: what was checked, which shield the site didn&rsquo;t pass and what to do next. While the analysis runs, the screen shows each source being checked.`,
         's.h2.ai':`A second reader: the AI answering for the shopper`,
         's.ai.1':`More people now ask an AI assistant whether a store is trustworthy before they open any website. Engineering structured the data with JSON-LD, and I reshaped the page so it opens with the question people ask and answers four short ones first: is it trustworthy, does the company exist, what is its reputation, does it have the seal.`,
-        's.takeaway':`Across 30 companies, citations in Google AI Overviews rose 138%, measured in Search Console. The page now serves two readers: the person deciding on a purchase, and the assistant answering for them.`,
+        's.ai.2':`Words matter to that second reader too. We changed the verdict from &ldquo;trustworthy&rdquo; to &ldquo;safe&rdquo;, because &ldquo;trustworthy&rdquo; was being confused with reputation. The screen read better, but Search Console showed organic visits dropping: people, and AI answers, search for &ldquo;trustworthy&rdquo;. In under a month we went back, with the H1 as the question people ask and the answer right below it. Right for the screen, wrong for discovery.`,
         's.h2.impact':`Live, and easier to decide with`,
-        's.flow.cap':`From first conversation to full launch in three months. An illustration of the process, not the product.`,
-        's.imp.1':`V2 reached 100% of users in September 2026, after the 20% and 50% stages.`,
+        's.flow.cap':`From first conversation to 100% of users in under three months. An illustration of the process, not the product.`,
+        's.imp.1':`V2 reached 100% of users by the end of August 2026, after a 10% stage, a pause to fix it, and a 50% stage.`,
+        's.imp.okr':`The detector became the best-performing surface for my team&rsquo;s decision-rate goal, at 74.9%, in a quarter where the team beat its 70% target.`,
         's.imp.why':`Three things changed:`,
         's.imp.l1':`<strong>It answers the question people came with.</strong> The verdict comes first, and the shields explain it.`,
         's.imp.l2':`<strong>It is fair to the company being analyzed.</strong> The verdict states only what the analysis can prove, and each shield shows the signal behind it.`,
         's.imp.l3':`<strong>It can be measured.</strong> The decision metric gives the team a running read on whether the detector helps people decide, which the old product never had.`,
         's.imp.2':`The loop is still running: when a corner case appears, we check whether the cause is ours or the company&rsquo;s own Reclame AQUI profile, and fix it on the right side.`,
-        's.imp.note':`<strong>How it was measured:</strong> the 99.9% compares the partner&rsquo;s per-query price applied to our volume, not an invoice we paid, with V2&rsquo;s actual monthly cost. Both decision rates come from the same in-product decision question, read during the experiment and after V2: a before-and-after, not a controlled test. The +138% compares Google AI Overviews citations in Search Console for the 30 companies in the experiment.`,
+        's.imp.note':`<strong>How it was measured:</strong> the 60% &rarr; 71% comes from a controlled experiment on company pages with no reputation, split across half of all traffic. The comprehension numbers are explained in section 02.`,
         's.h2.dif':`Hold the screen to its job, and align earlier`,
         's.dif.p':`Most of what I would change is about focus and alignment, not the screen itself.`,
         's.dif.1':`<strong>Hold every version to the job from day one.</strong> The crawler gathered far more than the screen needed, and it took several rounds to cut back to what answered &ldquo;is this a scam?&rdquo;`,
-        's.dif.2':`<strong>Bring every decision level, and the neighboring teams, in at the start.</strong> A direction approved at one level could meet new context at the next and come back for rework.`,
+        's.dif.2':`<strong>Govern the vocabulary.</strong> The verdict&rsquo;s key word changed four times, from &ldquo;trustworthy&rdquo; to &ldquo;trust analysis&rdquo; to &ldquo;safe&rdquo; and back. Each change cost rework. One owner for the vocabulary, and testing words against search as well as the screen, would have saved it.`,
         's.dif.4':`<strong>Ask the three-sided question first.</strong> Is it good for Reclame AQUI, for the company analyzed and for the shopper? If one is left unprotected, the idea needs rethinking.`,
         's.dif.close':`I would also look at the data companies send about themselves earlier: a detector is only as good as what goes into it.`,
         's.team.h':`The team, and what was mine`,
-        's.team.p':`A PM and the Head of Product owned scope and priorities, and engineering built the experiment, the analysis pipeline and the structured data. Mine: data discovery, the design critique, the research plan and comprehension test, the refined version, the shield structure and how each level is explained, and the interface changes for AI readers.`
+        's.team.p':`A PM and the Head of Product owned scope and priorities, working with Research, the head of design and the legal team; engineering built the experiment, the analysis pipeline and the structured data. Mine: data discovery, the design critique, the research plan and comprehension test, the refined version, the shield structure and how each level is explained, the interface changes for AI readers, the company-page module and the fixed feedback module.`
       },
       pt: {
         'footer.resume':`Currículo`, 'footer.colophon':`Como este site foi feito`,
@@ -1760,10 +1763,9 @@
         'a11y.skip':`Pular para o conteúdo`,
         'a11y.lang':`Idioma`,
         'footer.rights':`© 2026 Guilherme Cannalonga. Todos os direitos reservados.`,
-        'meta.v.out':`Taxa de decisão <span class="nw">45,1% &rarr; 72,4%</span> · custo mensal <span class="nw">99,9% menor</span>`,
         'meta.v.role':`Senior Product Designer`,
         'meta.v.team':`PM · Head of Product · Engenharia`,
-        'ix.time':`6 min de leitura`,
+        'ix.time':`7 min de leitura`,
         'ix.k':`Neste case`,
         'tl.k':`A versão curta`,
         'tl.problem.k':`Problema`,
@@ -1796,51 +1798,44 @@
         'close.cta.live':`Testar o detector ao vivo`,
         'close.cta.all':`Ver todos os cases`,
         's.q.n1':`74% vs 29%`,
-        's.q.l1':`Leram um site seguro corretamente como seguro: versão refinada vs o experimento (n=55, direcional)`,
-        's.q.n2':`52% vs 21%`,
-        's.q.l2':`Comprariam desse site seguro`,
+        's.q.l1':`Leram um site seguro corretamente como seguro: versão refinada vs o experimento (n&asymp;55, significativo, amostra pequena)`,
         's.q.n3':`6% vs 21%`,
         's.q.l3':`Evitariam comprar dele`,
-        's.m0':`Leram um site seguro corretamente: versão refinada vs o experimento`,
-        's.m.n1':`45,1% &rarr; 72,4%`,
-        's.m1':`Pessoas que disseram que o detector ajudou a decidir, experimento vs V2`,
-        's.m2':`Citações no Google AI Overviews em 30 empresas, depois de estruturar os dados para LLMs`,
+        's.m0':`Leram um site seguro corretamente`,
+        's.m0.src':`Teste de entendimento, n&asymp;55, significativo, amostra pequena`,
+        's.m1.src':`Teste A/B, 50% do tráfego`,
+        's.m.n1':`60% &rarr; 71%`,
+        's.m1':`Ajudou a decidir · Teste A/B`,
         's.tbl.metric':`Métrica`,
         's.tbl.before':`Antes`,
-        's.tbl.after':`V2`,
-        's.tbl.change':`Variação`,
-        's.tbl.r1.m':`Custo mensal`,
-        's.tbl.r1.b':`Projetado pelo parceiro`,
-        's.tbl.r1.a':`V2 própria`,
-        's.tbl.r1.c':`-99,9%`,
-        's.tbl.r4.m':`Citações no AI Overviews, 30 empresas`, 's.tbl.r4.b':`Antes dos dados estruturados`, 's.tbl.r4.a':`Com dados estruturados`, 's.tbl.r4.c':`+138%`,
-        's.tbl.r3.m':`Taxa de decisão`,
-        's.tbl.r3.b':`45,1% (experimento)`,
-        's.tbl.r3.a':`72,4%`,
-        's.tbl.r3.c':`+27,3 p.p.`,
+        's.tbl.after':`Depois`,
+        's.tbl.a.m':`Disseram que a página da empresa ajudou a decidir (ainda sem reputação)`,
+        's.tbl.a.s':`Teste A/B, 50% do tráfego`,
+        's.tbl.b.m':`Leram um site seguro corretamente`,
+        's.tbl.b.s':`Teste de entendimento, n&asymp;55`,
+        's.tbl.c.m':`Evitariam comprar de uma loja legítima`,
         's.fr.1.k':`Outcome`,
-        's.fr.1.v':`Tirar o detector do parceiro do ar antes de o preço por consulta começar a valer.`,
+        's.fr.1.v':`Trocar o motor do parceiro, cobrado por consulta, por um que o negócio conseguisse sustentar.`,
         's.fr.2.k':`Job to be done`,
         's.fr.2.v':`&ldquo;Esse site é golpe, antes de eu pagar?&rdquo; Tudo na tela precisava servir a essa resposta.`,
         's.fr.3.k':`Para quem precisava funcionar`,
-        's.fr.3.v':`Uma consumidora com pouca familiaridade digital, num celular de entrada, sem nenhuma noção do que é phishing ou certificado de segurança. Se o veredito ficasse claro para ela, funcionava para todo mundo.`,
-        's.fr.4.k':`Oportunidade`,
-        's.fr.4.v':`Aproveitar a reconstrução forçada para quitar débitos de acessibilidade, de design system e técnicos.`,
+        's.fr.3.v':`Uma consumidora com pouca familiaridade digital, num celular de entrada, que nunca ouviu falar em phishing. Se o veredito ficasse claro para ela, funcionava para todo mundo.`,
         's.dk.not':`Descartado`, 's.dk.problem':`Problema`,
         's.dk.decision':`Decisão`,
         's.dk.why':`Por quê`,
         's.dk.caught':`O que a rodada pegou`,
         's.dk.result':`Resultado`,
+        's.dk.release':`Lançamento`,
         's.ix.1':`Por que era difícil`,
-        's.ix.2':`Um experimento em seis semanas`,
         's.ix.3':`Decisão: testar entendimento`,
         's.ix.4':`Decisão: um veredito baseado em evidência`,
         's.ix.5':`Desenhando para leitores de IA`,
         's.ix.6':`Impacto`,
         's.ix.7':`O que eu faria diferente`,
-        's.tl.problem':`O parceiro por trás do detector de sites passaria a cobrar por consulta, e o detector não tinha como mostrar se ajudava alguém a decidir. Um veredito sobre uma empresa também é uma afirmação pesada numa página pública.`,
-        's.tl.did':`Liderei a descoberta de dados e o design: um experimento com IA no centro, no ar em cerca de seis semanas, um teste de entendimento dentro do produto e uma V2 com um veredito construído sobre escudos e escrito para afirmar só o que foi verificado. Três meses entre a primeira conversa e 100% dos usuários.`,
-        's.tl.out':`Quem disse que o detector ajudou a decidir passou de 45,1% para 72,4%. No teste de compreensão, a versão refinada foi lida corretamente por 74% das pessoas, contra 29%. Em 30 empresas, as citações nas AI Overviews do Google subiram 138%.`,
+        's.ix.8':`Decisão: o veredito na página da empresa`,
+        's.tl.problem':`O motor parceiro por trás do detector de sites cobrava por consulta, a um custo que o time considerava insustentável, e o detector alcançava só uma pequena parte de quem chegava para checar se uma loja era golpe. Um veredito sobre uma empresa também é uma afirmação pesada numa página pública.`,
+        's.tl.did':`Liderei a descoberta de dados e o design: um experimento com IA no centro, no ar em cerca de quatro semanas, um teste de entendimento e entrevistas, uma V2 com um veredito construído sobre escudos e escrito com o jurídico para afirmar só o que foi verificado, e o módulo que levou o veredito para a página da empresa. Menos de três meses entre a primeira conversa e 100% dos usuários.`,
+        's.tl.out':`Nas páginas de empresas ainda sem reputação, mostrar o veredito do detector fez a parcela de pessoas que disseram que a página ajudou a decidir passar de 60% para 71%, num experimento com metade de todo o tráfego. No teste de entendimento, a versão refinada foi lida corretamente por 74% das pessoas, contra 29%.`,
         's.demo.1':`Design de produto com IA`,
         's.demo.2':`Confiança e segurança`,
         's.demo.3':`Pesquisa no produto`,
@@ -1849,18 +1844,19 @@
         's.fl.2':`Critique`,
         's.fl.3':`Teste de entendimento`,
         's.fl.4':`Entrevistas`,
-        's.fl.5':`V2`,
-        's.fl.6':`Rollout 20%`,
+        's.fl.5':`V2 em 10%`,
+        's.fl.6':`Pausa e correção`,
         's.fl.7':`50%`,
         's.fl.8':`100%`,
+        's.fl.9':`Página da empresa`,
         's.cover':`A página inicial pública do detector. Todo o resto é contado pelo processo e por ilustrações, não por telas internas.`,
         's.live.h':`Teste o detector ao vivo`,
         's.live.p':`É público e gratuito: cole o endereço de qualquer loja e veja os escudos.`,
         's.live.go':`Abrir o detector &rarr;`,
         's.h2.ctx':`Um produto de confiança que precisava ser refeito sem perder a confiança`,
-        's.ctx.1':`O Reclame AQUI é onde o consumidor brasileiro confere a reputação de uma empresa antes de comprar. O detector de sites diz se o site de uma loja parece seguro. Ele rodava no motor de um parceiro que passaria a cobrar por consulta, então a reconstrução também era uma decisão de negócio: a versão interna hoje custa 99,9% menos por mês do que a projeção do parceiro.`,
+        's.ctx.1':`O Reclame AQUI é onde o consumidor brasileiro confere a reputação de uma empresa antes de comprar. O detector de sites diz se o site de uma loja parece seguro. Ele rodava no motor de um parceiro cobrado por consulta, a um custo que o time considerava insustentável, então a reconstrução também era uma decisão de negócio. E havia um problema de alcance: a maioria de quem checava se uma loja era golpe nunca chegava ao detector, porque parava na página da empresa no Reclame AQUI.`,
         's.ctx.2':`A velocidade era uma restrição. A outra era a natureza da resposta. Um detector que rotula o site de uma empresa como não confiável faz uma afirmação pública forte sobre ela, e o produto antigo não tinha como medir se as respostas ajudavam alguém a decidir.`,
-        's.ctx.3':`Toda decisão passou por quatro sinais:`,
+        's.ctx.3':`Toda decisão passou por três sinais:`,
         's.sig.1.k':`Segurança do site`,
         's.sig.1.v':`a segurança técnica do próprio site.`,
         's.sig.2.k':`Alertas de phishing`,
@@ -1869,26 +1865,22 @@
         's.sig.3.v':`informações públicas sobre quem está por trás.`,
         's.sig.4.k':`Domínio`,
         's.sig.4.v':`dados do domínio, como há quanto tempo existe.`,
-        's.h2.exp':`No ar em cerca de seis semanas, medido desde o início`,
-        's.exp.1':`A engenharia construiu a primeira versão com IA no centro: um crawler junta sinais públicos (segurança do site, alertas de phishing, dados da empresa e idade do domínio) e um modelo escreve a análise. Ela substituiu o detector do parceiro por cerca de um mês, com a pergunta de decisão do Reclame AQUI, e deu ao detector sua primeira linha de base: <strong>45,1% de taxa de decisão</strong>.`,
-        's.exp.2':`Antes de ir ao ar, fiz uma design critique curta para reduzir a carga cognitiva e o scroll. Depois o experimento substituiu o detector do parceiro por cerca de um mês, com a métrica de decisão que o Reclame AQUI usa nos seus produtos, uma pergunta no próprio produto: a informação ajudou a decidir se compra? Pela primeira vez o detector tinha uma métrica de sucesso, e uma linha de base: <strong>45,1% de taxa de decisão</strong>.`,
-        's.h3.problem':`Mais dados, decisões mais difíceis`,
-        's.exp.3':`O experimento mostrava muito mais dados, mas nunca dizia o que concluía, então uma ferramenta feita para ajudar a decidir devolvia a decisão para a pessoa.`,
+        's.h2.exp':`No ar em cerca de quatro semanas, medido desde o início`,
+        's.exp.1':`A engenharia construiu a primeira versão com IA no centro: um crawler junta sinais públicos e um modelo escreve a análise. Ela substituiu o detector do parceiro já com a pergunta de decisão do Reclame AQUI, então foi medida desde o primeiro dia. Mostrava muito mais dados, mas nunca dizia o que concluía: uma ferramenta feita para ajudar a decidir devolvia a decisão para a pessoa.`,
         's.d1.title':`Testar se as pessoas leem o resultado corretamente`,
         's.d1.problem':`Um teste de preferência escolheria a tela mais bonita e não diria nada sobre se as pessoas entendiam.`,
         's.d1.decision':`Testar desempenho: a pessoa lê o veredito corretamente e age de acordo? No Useberry, cada pessoa viu uma versão, o experimento ou uma versão refinada que desenhei a partir da critique.`,
         's.d1.why':`Um mapa de calor da página anterior mostrou a atenção quase toda no campo do link e no botão de analisar, e um benchmark de ferramentas públicas como ScamAdviser e ScamDoc mostrou como outros estruturam um resultado de segurança. Os dois mostravam para onde as pessoas olham. Nenhum mostrava se elas entendiam o que viam, que é do que um produto de confiança depende.`,
         's.d1.caught':`Diante de um site seguro, 46% das pessoas no experimento escolheram &ldquo;cautela&rdquo; e 25% &ldquo;não sei&rdquo;. O excesso de dados fazia um site seguro parecer duvidoso.`,
-        's.d1.result':`A versão refinada foi lida corretamente por 74% das pessoas, contra 29% no experimento, e virou a base da V2.`,
-        's.vx.pause':`Pausar ou continuar a animação`, 's.ba.exp':`Experimento <b>29%</b>`, 's.ba.v2':`V2 <b>74%</b>`, 's.ba.note':`Dois sites com sinais sérios de alerta. O experimento listava todos os sinais e deixava a conclusão para quem lia; a V2 abre com o veredito, Alto risco, e explica cada escudo logo abaixo. No teste de entendimento, a versão refinada que deu origem à V2 foi lida corretamente por 74% das pessoas, contra 29%.`,
-        's.q.note':`<strong>Como ler:</strong> 55 respostas de 450 acessos, então a diferença é grande e direcional, não um número populacional.`,
+        's.d1.result':`A versão refinada foi lida corretamente com muito mais frequência e virou a base da V2.`,
+        's.vx.pause':`Pausar ou continuar a animação`, 's.ba.exp':`Experimento <b>29%</b>`, 's.ba.v2':`V2 <b>74%</b>`, 's.ba.note':`Dois sites com sinais sérios de alerta. O experimento listava todos os sinais e deixava a conclusão para quem lia; a V2 abre com o veredito, Alto risco, e explica cada escudo logo abaixo.`,
+        's.q.note':`<strong>Como ler:</strong> cerca de 55 respostas completas em 443 sessões. A diferença é estatisticamente significativa (teste exato de Fisher), mas a amostra é pequena: leia como uma direção forte, não como um número populacional.`,
         's.h3.qual':`O que as entrevistas acrescentaram`,
-        's.qual.p':`Voluntários do teste foram entrevistados, sem telas lado a lado, para medir a tela e não a minha explicação. Quatro achados:`,
-        's.qi.1':`<strong>A reputação decide; os escudos apoiam.</strong> A análise importa mais onde a empresa ainda não tem reputação.`,
-        's.qi.2':`<strong>O selo de verificação não se explicava sozinho.</strong> As pessoas o descreviam com referências de fora, como o selo de verificado de uma rede social.`,
-        's.qi.3':`<strong>Confiança e reputação só se separavam numa leitura atenta.</strong> No primeiro olhar, um resultado misto parecia contraditório.`,
-        's.qi.4':`<strong>As cores dos escudos confundiam.</strong> As pessoas esperavam um semáforo.`,
-        's.qual.dir':`Depois, um MaxDiff ordenou quais perguntas sobre uma empresa merecem espaço. Cada achado virou uma direção da V2: o veredito antes do detalhe, o site no topo, um selo que se explica e cores de semáforo.`,
+        's.qual.p':`Entrevistamos voluntários do teste sem usar o nome interno &ldquo;detector&rdquo; e com três versões que variavam a segurança do site e a reputação da empresa, para ver se as pessoas separavam as duas coisas. Três achados:`,
+        's.qi.1':`<strong>A reputação decide; a análise reforça.</strong> Ela pesa mais onde a empresa ainda não tem reputação.`,
+        's.qi.2':`<strong>&ldquo;Verificada&rdquo; era lido como reputação.</strong> Algumas pessoas desconfiavam que as empresas pagam pelo selo para parecer boas.`,
+        's.qi.3':`<strong>Segurança e reputação só se separavam numa leitura atenta.</strong> No primeiro olhar, uma boa análise ao lado de uma reputação ruim parecia contradição. Reduzimos isso; não está resolvido.`,
+        's.qual.dir':`Cada achado virou uma direção da V2: o veredito antes do detalhe, segurança do site e reputação em blocos separados, e os detalhes negativos atrás de &ldquo;saiba mais&rdquo;.`,
         's.sh.1.k':`Imitação de marca`,
         's.sh.1.v':`se o endereço tenta se passar por uma marca conhecida, ou mostra indícios de roubo de dados.`,
         's.sh.2.k':`Segurança do site`,
@@ -1909,33 +1901,39 @@
         's.wf.after':`Depois: o veredito primeiro, a evidência abaixo`,
         's.d2.title':`Um veredito claro, escrito para afirmar só o que foi verificado`,
         's.d2.problem':`O consumidor precisa de uma resposta clara, mas uma afirmação errada sobre uma empresa pode prejudicar um negócio legítimo e dar a ela base para processar.`,
-        's.d2.decision':`Toda análise termina num veredito de 0 a 5 escudos, e cada escudo mostra o sinal por trás dele. O texto só afirma como fato o que dá para provar: um site só é chamado de golpe quando confirmamos que ele está roubando dados das pessoas. Todo o resto é descrito como o que encontramos. Como um veredito errado é uma afirmação pública sobre uma empresa, a forma de lançar fazia parte da decisão. Com o PM e o Head of Product, combinamos levar a V2 para 20% dos usuários, depois 50%, depois 100%, checando erros e relatos de usuários antes de cada etapa.`,
+        's.d2.decision':`Toda análise termina num veredito de 0 a 5 escudos, e cada escudo mostra o sinal por trás dele. O texto só afirma como fato o que dá para provar: um site só é chamado de golpe quando confirmamos que ele está roubando dados das pessoas. Todo o resto é descrito como o que encontramos. Escrevi o texto junto com o PM e o jurídico: nada de jargão como &ldquo;phishing&rdquo;, detalhes negativos atrás de &ldquo;saiba mais&rdquo;, um aviso sobre os limites de uma análise feita por IA e um &ldquo;ainda não&rdquo; neutro para o que uma empresa nova simplesmente ainda não fez, para que um negócio novo não seja tratado como suspeito. Os escudos vão do vermelho ao verde conforme a condição, então o resultado se lê num relance.`,
         's.d2.why':`Os escudos deixam o veredito fácil de ler e fácil de checar: as pessoas veem a conclusão e o motivo dela em segundos, e a empresa consegue ver exatamente qual sinal pesou no resultado. Cada palavra foi revisada pensando nesse peso jurídico.`,
         's.d2.result':`Um veredito que permite agir em segundos, e que a empresa consegue conferir sinal por sinal.`,
+        's.d2.release':`Como um veredito errado é uma afirmação pública sobre uma empresa, a forma de lançar fazia parte da decisão. A V2 foi primeiro para 10% dos usuários. Quando apareceram o custo e um incidente na consulta de URLs, tiramos do ar, corrigimos e voltamos com 50% e depois 100% até o fim de agosto. O lançamento em etapas cumpriu seu papel.`,
+        's.d3.title':`Levar o veredito à página que as pessoas já abrem`,
+        's.d3.problem':`A página do detector alcançava uma fração de quem checava golpes; a página da empresa alcançava todo mundo. As empresas ainda sem reputação eram onde a dúvida era maior.`,
+        's.d3.decision':`Levar o veredito para a página das empresas sem reputação: um selo no cabeçalho que abre uma gaveta com o detalhe. Também troquei o banner flutuante de feedback, ignorado por mais de 90% das pessoas, por um módulo fixo na página.`,
+        's.d3.result':`Num experimento com metade de todo o tráfego, a parcela de pessoas que disseram que a página ajudou a decidir foi de 60% para 71%, e a versão com o módulo fixo venceu. Agora está sendo liberado para todas as empresas sem reputação.`,
         's.wf.cap':`Wireframes abstratos da ideia, não as telas do produto.`,
         's.h3.shields':`Cinco escudos`,
         's.h3.levels':`Seis níveis, um relatório para cada`,
         's.lv.p':`Cada nível tem o próprio relatório: o que foi checado, qual escudo o site não passou e o que fazer a seguir. Enquanto a análise roda, a tela mostra cada fonte sendo checada.`,
         's.h2.ai':`Um segundo leitor: a IA que responde pelo consumidor`,
         's.ai.1':`Cada vez mais gente pergunta a um assistente de IA se uma loja é confiável antes de abrir qualquer site. A engenharia estruturou os dados com JSON-LD, e eu reorganizei a página para abrir com a pergunta que as pessoas fazem e responder primeiro a quatro perguntas curtas: é confiável, a empresa existe, qual é a reputação, tem o selo.`,
-        's.takeaway':`Em 30 empresas, as citações no Google AI Overviews subiram 138%, medidas no Search Console. A página agora serve dois leitores: a pessoa decidindo uma compra, e o assistente respondendo por ela.`,
+        's.ai.2':`As palavras também importam para esse segundo leitor. Mudamos o veredito de &ldquo;confiável&rdquo; para &ldquo;seguro&rdquo;, porque &ldquo;confiável&rdquo; estava sendo confundido com reputação. A tela ficou mais clara, mas o Search Console mostrou as visitas orgânicas caindo: as pessoas, e as respostas de IA, buscam por &ldquo;confiável&rdquo;. Em menos de um mês voltamos atrás, com o H1 sendo a pergunta que as pessoas fazem e a resposta logo abaixo. Certo para a tela, errado para a descoberta.`,
         's.h2.impact':`No ar, e mais fácil de decidir`,
-        's.flow.cap':`Da primeira conversa ao lançamento completo em três meses. Uma ilustração do processo, não do produto.`,
-        's.imp.1':`A V2 chegou a 100% dos usuários em setembro de 2026, depois das etapas de 20% e 50%.`,
+        's.flow.cap':`Da primeira conversa a 100% dos usuários em menos de três meses. Uma ilustração do processo, não do produto.`,
+        's.imp.1':`A V2 chegou a 100% dos usuários no fim de agosto de 2026, depois de uma etapa de 10%, uma pausa para correção e uma etapa de 50%.`,
+        's.imp.okr':`O detector virou a superfície com melhor desempenho na meta de taxa de decisão do meu time, com 74,9%, num trimestre em que o time superou a meta de 70%.`,
         's.imp.why':`Três coisas mudaram:`,
         's.imp.l1':`<strong>Responde à pergunta com que a pessoa chegou.</strong> O veredito vem primeiro, e os escudos explicam.`,
         's.imp.l2':`<strong>É justa com a empresa analisada.</strong> O veredito afirma só o que a análise consegue provar, e cada escudo mostra o sinal por trás dele.`,
         's.imp.l3':`<strong>Pode ser medida.</strong> A métrica de decisão dá ao time uma leitura contínua de se o detector ajuda a decidir, coisa que o produto antigo nunca teve.`,
         's.imp.2':`O ciclo continua: quando aparece um caso de borda, checamos se a causa é nossa ou do próprio perfil da empresa no Reclame AQUI, e corrigimos na ponta certa.`,
-        's.imp.note':`<strong>Como foi medido:</strong> os 99,9% comparam o preço por consulta do parceiro aplicado ao nosso volume, não uma fatura que pagamos, com o custo mensal real da V2. As duas taxas de decisão vêm da mesma pergunta de decisão dentro do produto, lidas durante o experimento e depois da V2: um antes e depois, não um teste controlado. O +138% compara as citações no Google AI Overviews no Search Console das 30 empresas do experimento.`,
+        's.imp.note':`<strong>Como foi medido:</strong> os 60% &rarr; 71% vêm de um experimento controlado em páginas de empresas sem reputação, dividido em metade de todo o tráfego. Os números de entendimento estão explicados na seção 02.`,
         's.h2.dif':`Tela focada no que importa, e alinhamento mais cedo`,
         's.dif.p':`Quase tudo o que eu mudaria é sobre foco e alinhamento, não sobre a tela em si.`,
         's.dif.1':`<strong>Avaliar cada versão pelo job desde o primeiro dia.</strong> O crawler trazia muito mais do que a tela precisava, e foram várias rodadas até voltar ao que respondia &ldquo;é golpe?&rdquo;.`,
-        's.dif.2':`<strong>Trazer todos os níveis de decisão, e os times vizinhos, no começo.</strong> Uma direção aprovada num nível podia encontrar um contexto novo no seguinte e voltar para retrabalho.`,
+        's.dif.2':`<strong>Dar um dono ao vocabulário.</strong> A palavra-chave do veredito mudou quatro vezes, de &ldquo;confiável&rdquo; para &ldquo;análise de confiança&rdquo;, depois para &ldquo;seguro&rdquo; e de volta. Cada mudança custou retrabalho. Uma pessoa responsável pelo vocabulário, e testar as palavras na busca além da tela, teria evitado isso.`,
         's.dif.4':`<strong>Fazer a pergunta dos três lados primeiro.</strong> É bom para o Reclame AQUI, para a empresa analisada e para o consumidor? Se um dos três fica desprotegido, a ideia precisa ser repensada.`,
         's.dif.close':`Eu também olharia antes os dados que as empresas enviam sobre si mesmas: um detector nunca é melhor do que os dados que recebe.`,
         's.team.h':`O time e a minha parte`,
-        's.team.p':`Um PM e o Head of Product eram donos do escopo e das prioridades, e a engenharia construiu o experimento, o pipeline de análise e os dados estruturados. Minha parte: a descoberta de dados, a design critique, o plano de pesquisa e o teste de entendimento, a versão refinada, a estrutura de escudos e a explicação de cada nível, e as mudanças de interface para leitores de IA.`
+        's.team.p':`Um PM e o Head of Product eram donos do escopo e das prioridades, junto com o time de Pesquisa, a liderança de design e o jurídico; a engenharia construiu o experimento, o pipeline de análise e os dados estruturados. Minha parte: a descoberta de dados, a design critique, o plano de pesquisa e o teste de entendimento, a versão refinada, a estrutura de escudos e a explicação de cada nível, as mudanças de interface para leitores de IA, o módulo na página da empresa e o módulo fixo de feedback.`
       }
     };
 
