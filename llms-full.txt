@@ -1328,7 +1328,7 @@ At the same time, Reclame AQUI challenged its 500+ employees to each build one A
 
 qa-design is a Claude skill that does the design QA I used to do manually, and the work that comes after it. On day one it compared two links and wrote a report; over the next three days it grew into the full loop: writing the fixes, then opening the ticket.
 
-**What it knows.** Our design practices, the rules of our experimentation method, the design system and tokens, the heuristics I used to check manually, and references such as Marty Cagan and Teresa Torres’s Continuous Discovery Habits. That lets it judge whether something will work, not just whether it matches.
+**What it knows.** Our design practices, the rules of our experimentation method, the design system and tokens, and the usability and accessibility heuristics I used to check by hand. That lets it judge whether something will work, not just whether it matches.
 
 **What it receives.** Two links: the Figma file and the staging build.
 
@@ -1360,17 +1360,17 @@ The qa-design loop, from two links to a closed task.
 
 ## Getting it right
 
-On the first real run, on an experiment built from my Figma file, it found more than 30 inconsistencies: rebuilt components, tokens off the design system, drifted spacing and type. The fix file resolved all of them except one, which was a design decision for me to make.
+On the first real delivery, it found 12 visual issues and 3 accessibility issues in about 15 minutes. With the prototype frozen, the developer fixed them all in one go.
 
-On three or four more experiments with two developers, it caught at least ten issues on each first pass. The design-decisions section came from those rounds.
+On the next three pages, each built by a different developer, it caught issues on every first pass. The design-decisions section came from those rounds.
 
 The developer still reviews each fix before applying it, and I take a last look before production. So far, no fix has broken anything.
 
 ## What changed
 
-The review stayed, without the queue. Developers no longer send me a build and wait: the skill produces the report and the fix file, which removes two delays at once, the build waiting for design and the developer working out what to fix. Every review is logged in Jira.
+The review stayed, and the queue got shorter. I still run every audit, but it takes minutes, not rounds: on a real page, the audit went out before noon, the developer applied 18 of the 20 fixes straight from the file, and the fixes were ready to deploy that afternoon. Before, a review like that took about three rounds and a meeting. Every review is logged in Jira.
 
-The bigger change was autonomy: any developer runs it on their own build, without asking me. That is what the team reacted to when the result was shared.
+Developer autonomy is the next step, not a result yet. Today I run every audit. The goal is for each developer to run the check on their own build before asking for review, which takes the last bottleneck off me.
 
 The project went to a jury with full documentation. The challenge received 353 prototypes; the jury approved 115, highlighted 15 and picked four champions. qa-design was one of them, the only one built by a product designer.
 
