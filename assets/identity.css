@@ -63,6 +63,7 @@ a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
 :root{--ease-out:cubic-bezier(.2,.7,.2,1); --t-micro:160ms; --t-base:280ms; --t-max:480ms;}
 @keyframes v27-mk{from{background-size:0% .38em;} to{background-size:100% .38em;}}
 @keyframes v27-after{from{opacity:.35; transform:translateX(4px);} to{opacity:1; transform:none;}}
+@keyframes v61-stat{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
 @keyframes v27-read{from{transform:scaleX(0);} to{transform:scaleX(1);}}
 
 @media (prefers-reduced-motion:no-preference){
@@ -73,9 +74,14 @@ a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
   /* v50: the marker under "the wrong screen" draws first (0.35s → 1.35s), then the results arrive left to right
      (top to bottom on phones): Detector, Genial, LIAM. Counted among the results only, so the "Results" label
      added before them on phones and tablets can't shift the order again. */
-  .js .hero-d .after-in{display:inline-block; animation:v27-after 600ms var(--ease-out) 1500ms both;}
-  .js .hero-d a.stat:nth-of-type(2) .after-in{animation-delay:1750ms;}
-  .js .hero-d a.stat:nth-of-type(3) .after-in{animation-delay:2000ms;}
+  /* v61: each result enters whole, one after the other, so the order holds whatever a result shows
+     (LIAM lost its before → after in v54 and with it the only animated part, so it showed first).
+     Inside the Detector and Genial results, the arrow and the after value land a beat later. */
+  .js .hero-d a.stat{animation:v61-stat 600ms var(--ease-out) 1500ms both;}
+  .js .hero-d a.stat:nth-of-type(2){animation-delay:1800ms;}
+  .js .hero-d a.stat:nth-of-type(3){animation-delay:2100ms;}
+  .js .hero-d .after-in{display:inline-block; animation:v27-after 600ms var(--ease-out) 1750ms both;}
+  .js .hero-d a.stat:nth-of-type(2) .after-in{animation-delay:2050ms;}
   /* then, as the page scrolls, each block comes in once: a short rise and fade */
   .js .reveal{opacity:0; transform:translateY(24px); transition:opacity 800ms var(--ease-out), transform 800ms var(--ease-out);}
   .js .reveal.in{opacity:1; transform:none;}
@@ -89,7 +95,7 @@ a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
 }
 @media (prefers-reduced-motion:reduce){
   *{view-transition-name:none !important;}
-  .js .hero-d .after-in{animation:none !important;}
+  .js .hero-d .after-in,.js .hero-d a.stat{animation:none !important;}
 }
 @media (hover:hover) and (min-width:821px){
   a.card .card-met .ev{opacity:.7; transition:opacity var(--t-base) var(--ease-out);}
