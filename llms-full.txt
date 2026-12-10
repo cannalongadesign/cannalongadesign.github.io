@@ -14,7 +14,7 @@ Results
 
 8.59% to 62.3%: Daily active families over 13 months Genial App
 
-About 25 minutes: Per clinical note, down from up to 2h LIAM
+About 25 minutes: Per session, down from up to 2h LIAM
 
 See the work
 
@@ -44,7 +44,7 @@ A one-month MVP, then small releases, each measured before the next.
 
 [Image: LIAM running on a tablet held in one hand: the intervention screen a therapist works in during a session]
 
-LIAM · Clinical AI ~25 min Per clinical note, down from up to 2h self-reported · ~80 therapists
+LIAM · Clinical AI ~25 min Per session, down from up to 2h self-reported · ~80 therapists
 
 ### Cutting clinical documentation from hours of typing to a draft review
 
@@ -154,7 +154,7 @@ Product Design Consultant (contract) · Shock Tecnologia · white-label banking 
 
 2022 – 24:
 
-Senior Product Designer · Genial Care · first designer, then leading design across two teams
+Senior Product Designer · Genial Care · first Senior Product Designer, then leading design across two teams
 
 2015 – 21:
 
@@ -1478,7 +1478,7 @@ Enterprise commerce platform (order management, product information) for large r
 
 Genial Care May 2022 – Aug 2024 São Paulo, Brazil · Remote
 
-Healthcare platform for autism therapy (ABA). First senior designer; later led design across 2 teams.
+Healthcare platform for autism therapy (ABA). First Senior Product Designer; later led design across 2 teams.
 
 - Found through research that the real problem was a scheduling bottleneck, not content. Daily active families rose from 8.59% to 62.3% over 13 months through a 1-month MVP and small, measured iterations.
 
