@@ -74,7 +74,7 @@ How I decide
 
 For each product I pick the simplest evidence that could prove me wrong, and it is a different one every time.
 
-- Safe Site Detector Reclame AQUI’s tool that tells people whether an online store is safe to buy from. I needed to know whether people understood the screen, so I tested comprehension: each person saw one version and judged a safe site. The refined version was read correctly by 74% of people vs. 29%, and became V2.
+- Safe Site Detector Reclame AQUI’s tool that tells people whether an online store is safe to buy from. I needed to know whether people understood the screen, so I tested comprehension: each person saw one version and judged a safe site. Correct readings went from 29% with the experiment to 74% with the refined version, which became V2.
 
 - Genial App The app families use to follow their child’s autism therapy. With a few hundred families, an A/B test would have been slow to teach us anything, so I tracked weekly usage and marked each release on the curve.
 
@@ -1058,11 +1058,11 @@ Led data discovery and design: an AI-first experiment live in about four weeks, 
 
 Outcome:
 
-On company pages with no reputation yet, showing the detector’s verdict raised the share of people who said the page helped them decide from 60% to 71%, in an experiment with half of all traffic. In the comprehension test, the refined version was read correctly by 74% of people vs. 29%.
+On company pages with no reputation yet, showing the detector’s verdict raised the share of people who said the page helped them decide from 60% to 71%, in an experiment with half of all traffic. In the comprehension test, the share who read a safe site correctly went from 29% with the experiment to 74% with the refined version.
 
 60% → 71% Helped users decide · A/B test A/B test, 50% of traffic
 
-74% vs 29% Read a safe site correctly Comprehension test, n≈55, significant, small sample
+29% → 74% Read a safe site correctly Comprehension test, n≈55, significant, small sample
 
 AI product design Trust & safety In-product research LLM-ready content
 
@@ -1122,11 +1122,11 @@ Result
 
 The refined version was read correctly far more often, and became the base for V2.
 
-74% vs 29%
+29% → 74%
 
-Read a safe site correctly as safe: refined version vs the experiment (n≈55, significant, small sample)
+Read a safe site correctly as safe: experiment → refined version (n≈55, significant, small sample)
 
-6% vs 21%
+21% → 6%
 
 Would avoid buying from it
 
