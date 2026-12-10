@@ -1120,7 +1120,7 @@
 
     <div id="s02" class="chapter flip"><h2 data-i18n="n.h.3">What I built</h2></div>
     <p data-i18n="n.3.1"><code>qa-design</code> is a Claude skill that does the design QA I used to do manually, and the work that comes after it. On day one it compared two links and wrote a report; over the next three days it grew into the full loop: writing the fixes, then opening the ticket.</p>
-    <p data-i18n="n.3.2"><strong>What it knows.</strong> Our design practices, the rules of our experimentation method, the design system and tokens, the heuristics I used to check manually, and references such as Marty Cagan and Teresa Torres&rsquo;s <em>Continuous Discovery Habits</em>. That lets it judge whether something will work, not just whether it matches.</p>
+    <p data-i18n="n.3.2"><strong>What it knows.</strong> Our design practices, the rules of our experimentation method, the design system and tokens, and the usability and accessibility heuristics I used to check by hand. That lets it judge whether something will work, not just whether it matches.</p>
     <p data-i18n="n.3.3"><strong>What it receives.</strong> Two links: the Figma file and the staging build.</p>
     <p data-i18n="n.3.4"><strong>What it does.</strong></p>
     <ol class="steps">
@@ -1147,13 +1147,13 @@
       <figcaption data-i18n="qa.shot.cap">A qa-design report: the staging build next to the original design, each problem marked with the fix to apply.</figcaption>
     </figure>
     <div id="s03" class="chapter"><h2 data-i18n="n.h.4">Getting it right</h2></div>
-    <p data-i18n="n.4.1">On the first real run, on an experiment built from my Figma file, it found more than 30 inconsistencies: rebuilt components, tokens off the design system, drifted spacing and type. The fix file resolved all of them except one, which was a design decision for me to make.</p>
-    <p data-i18n="n.4.2">On three or four more experiments with two developers, it caught at least ten issues on each first pass. The design-decisions section came from those rounds.</p>
+    <p data-i18n="n.4.1">On the first real delivery, it found 12 visual issues and 3 accessibility issues in about 15 minutes. With the prototype frozen, the developer fixed them all in one go.</p>
+    <p data-i18n="n.4.2">On the next three pages, each built by a different developer, it caught issues on every first pass. The design-decisions section came from those rounds.</p>
     <p data-i18n="n.4.3">The developer still reviews each fix before applying it, and I take a last look before production. So far, no fix has broken anything.</p>
 
     <div id="s04" class="chapter flip"><h2 data-i18n="n.h.5">What changed</h2></div>
-    <p data-i18n="n.5.1">The review stayed, without the queue. Developers no longer send me a build and wait: the skill produces the report and the fix file, which removes two delays at once, the build waiting for design and the developer working out what to fix. Every review is logged in Jira.</p>
-    <p data-i18n="n.5.2">The bigger change was autonomy: any developer runs it on their own build, without asking me. That is what the team reacted to when the result was shared.</p>
+    <p data-i18n="n.5.1">The review stayed, and the queue got shorter. I still run every audit, but it takes minutes, not rounds: on a real page, the audit went out before noon, the developer applied 18 of the 20 fixes straight from the file, and the fixes were ready to deploy that afternoon. Before, a review like that took about three rounds and a meeting. Every review is logged in Jira.</p>
+    <p data-i18n="n.5.2">Developer autonomy is the next step, not a result yet. Today I run every audit. The goal is for each developer to run the check on their own build before asking for review, which takes the last bottleneck off me.</p>
     <p data-i18n="n.5.3">The project went to a jury with full documentation. The challenge received 353 prototypes; the jury approved 115, highlighted 15 and picked four champions. <code>qa-design</code> was one of them, the only one built by a product designer.</p>
     <figure class="funnel-fig reveal">
 <svg class="funnel-svg" lang="en" viewBox="0 0 1200 760" role="img" aria-label="Funnel: 353 prototypes submitted, 115 approved by the jury, 15 highlighted, 4 champions. qa-design was the only one by a product designer." xmlns="http://www.w3.org/2000/svg">
@@ -1364,7 +1364,7 @@
         'n.2.1':`At the same time, Reclame AQUI challenged its 500+ employees to each build one AI project around a real pain in their work, with mentoring and information-security rules for projects that touched company data. Mine touched none: the pain was the design process itself.`,
         'n.h.3':`What I built`,
         'n.3.1':`<code>qa-design</code> is a Claude skill that does the design QA I used to do manually, and the work that comes after it. On day one it compared two links and wrote a report; over the next three days it grew into the full loop: writing the fixes, then opening the ticket.`,
-        'n.3.2':`<strong>What it knows.</strong> Our design practices, the rules of our experimentation method, the design system and tokens, the heuristics I used to check manually, and references such as Marty Cagan and Teresa Torres&rsquo;s <em>Continuous Discovery Habits</em>. That lets it judge whether something will work, not just whether it matches.`,
+        'n.3.2':`<strong>What it knows.</strong> Our design practices, the rules of our experimentation method, the design system and tokens, and the usability and accessibility heuristics I used to check by hand. That lets it judge whether something will work, not just whether it matches.`,
         'n.3.3':`<strong>What it receives.</strong> Two links: the Figma file and the staging build.`,
         'n.3.4':`<strong>What it does.</strong>`,
         'n.3.s1':`Opens the staging build, reads the Figma file through the Figma MCP and compares them: spacing, type, color, position and token usage.`,
@@ -1381,12 +1381,12 @@
         'fl.5':`Jira task`,
         'fl.6':`Dev reviews, runs the fix and closes`,
         'n.h.4':`Getting it right`,
-        'n.4.1':`On the first real run, on an experiment built from my Figma file, it found more than 30 inconsistencies: rebuilt components, tokens off the design system, drifted spacing and type. The fix file resolved all of them except one, which was a design decision for me to make.`,
-        'n.4.2':`On three or four more experiments with two developers, it caught at least ten issues on each first pass. The design-decisions section came from those rounds.`,
+        'n.4.1':`On the first real delivery, it found 12 visual issues and 3 accessibility issues in about 15 minutes. With the prototype frozen, the developer fixed them all in one go.`,
+        'n.4.2':`On the next three pages, each built by a different developer, it caught issues on every first pass. The design-decisions section came from those rounds.`,
         'n.4.3':`The developer still reviews each fix before applying it, and I take a last look before production. So far, no fix has broken anything.`,
         'n.h.5':`What changed`,
-        'n.5.1':`The review stayed, without the queue. Developers no longer send me a build and wait: the skill produces the report and the fix file, which removes two delays at once, the build waiting for design and the developer working out what to fix. Every review is logged in Jira.`,
-        'n.5.2':`The bigger change was autonomy: any developer runs it on their own build, without asking me. That is what the team reacted to when the result was shared.`,
+        'n.5.1':`The review stayed, and the queue got shorter. I still run every audit, but it takes minutes, not rounds: on a real page, the audit went out before noon, the developer applied 18 of the 20 fixes straight from the file, and the fixes were ready to deploy that afternoon. Before, a review like that took about three rounds and a meeting. Every review is logged in Jira.`,
+        'n.5.2':`Developer autonomy is the next step, not a result yet. Today I run every audit. The goal is for each developer to run the check on their own build before asking for review, which takes the last bottleneck off me.`,
         'n.5.3':`The project went to a jury with full documentation. The challenge received 353 prototypes; the jury approved 115, highlighted 15 and picked four champions. <code>qa-design</code> was one of them, the only one built by a product designer.`,
         'n.h.6':`What’s next`,
         'n.6.1':`After the result reached the company&rsquo;s design channel, other designers asked how it works. The plan is to share it across the design team as part of how we run experiments.`,
@@ -1446,7 +1446,7 @@
         'n.2.1':`Na mesma época, o Reclame AQUI desafiou seus mais de 500 funcionários a criar, cada um, um projeto de IA em cima de uma dor real do trabalho, com mentoria e regras da segurança da informação para projetos que mexessem com dados da empresa. O meu não mexia em nenhum: a dor era o próprio processo de design.`,
         'n.h.3':`O que eu construí`,
         'n.3.1':`A <code>qa-design</code> é uma skill no Claude que faz o design QA que eu fazia na mão, e o trabalho que vem depois. No primeiro dia ela comparava dois links e gerava um relatório; nos três dias seguintes virou o ciclo completo: escrever as correções e depois abrir o ticket.`,
-        'n.3.2':`<strong>O que ela sabe.</strong> Nossas práticas de design, as regras do método de experimentação, o design system e os tokens, as heurísticas que eu checava na mão, e referências como Marty Cagan e o <em>Continuous Discovery Habits</em>, da Teresa Torres. É isso que permite julgar se algo vai funcionar, e não só se está igual.`,
+        'n.3.2':`<strong>O que ela sabe.</strong> Nossas práticas de design, as regras do método de experimentação, o design system, os tokens e as heurísticas de usabilidade e acessibilidade que eu checava na mão. É isso que permite julgar se algo vai funcionar, e não só se está igual.`,
         'n.3.3':`<strong>O que ela recebe.</strong> Dois links: o arquivo do Figma e o build de staging.`,
         'n.3.4':`<strong>O que ela faz.</strong>`,
         'n.3.s1':`Abre o staging, lê o Figma pelo MCP do Figma e compara os dois: espaçamento, tipografia, cor, posição e uso de tokens.`,
@@ -1463,12 +1463,12 @@
         'fl.5':`Task no Jira`,
         'fl.6':`O dev revisa, roda a correção e fecha`,
         'n.h.4':`Chegando no modelo certo`,
-        'n.4.1':`No primeiro teste real, num experimento feito a partir do meu Figma, ela encontrou mais de 30 inconsistências: componentes refeitos, tokens fora do design system, espaçamentos e tipografia fora do padrão. O arquivo de correção resolveu todas, menos uma, que era uma decisão de design minha.`,
-        'n.4.2':`Em mais três ou quatro experimentos, com dois devs, ela pegou pelo menos dez problemas em cada primeira passada. A seção de decisões de design nasceu desses testes.`,
+        'n.4.1':`Na primeira entrega real, ela encontrou 12 problemas visuais e 3 de acessibilidade em cerca de 15 minutos. Com o protótipo congelado, o dev corrigiu tudo de uma vez.`,
+        'n.4.2':`Nas três páginas seguintes, cada uma feita por um dev diferente, ela achou problemas em toda primeira passada. A seção de decisões de design nasceu desses testes.`,
         'n.4.3':`O dev continua revisando cada correção antes de aplicar, e eu dou uma última olhada antes de produção. Até agora, nenhuma correção quebrou nada.`,
         'n.h.5':`O que mudou`,
-        'n.5.1':`A revisão continuou, sem a fila. O dev não precisa mais me mandar o build e esperar: a skill gera o relatório e o arquivo de correção, o que tira duas esperas de uma vez, o build parado esperando o design e o dev tentando entender o que corrigir. Cada revisão fica registrada no Jira.`,
-        'n.5.2':`A maior mudança foi autonomia: qualquer dev roda no próprio build, sem me pedir. Foi a isso que o time reagiu quando o resultado foi compartilhado.`,
+        'n.5.1':`A revisão continuou, e a fila encolheu. Eu ainda rodo cada auditoria, mas ela leva minutos, não rodadas: numa página real, a auditoria saiu antes do meio-dia, o dev aplicou 18 das 20 correções direto do arquivo e elas estavam prontas para o deploy na mesma tarde. Antes, uma revisão assim levava umas três rodadas e uma reunião. Cada revisão fica registrada no Jira.`,
+        'n.5.2':`A autonomia do dev é o próximo passo, não um resultado ainda. Hoje sou eu quem roda cada auditoria. O objetivo é cada dev rodar a checagem no próprio build antes de pedir revisão, o que tira de mim o último gargalo.`,
         'n.5.3':`O projeto foi para uma banca com a documentação completa. O desafio recebeu 353 protótipos; a banca aprovou 115, destacou 15 e escolheu quatro projetos campeões. A <code>qa-design</code> foi um deles, o único feito por um product designer.`,
         'n.h.6':`Próximos passos`,
         'n.6.1':`Depois que o resultado chegou ao canal de design da empresa, outros designers perguntaram como funciona. O plano é compartilhar com o time de design como parte de como rodamos experimentos.`,
