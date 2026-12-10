@@ -1060,7 +1060,7 @@ Outcome:
 
 On company pages with no reputation yet, showing the detector’s verdict raised the share of people who said the page helped them decide from 60% to 71%, in an experiment with half of all traffic. In the comprehension test, the share who read a safe site correctly went from 29% with the experiment to 74% with the refined version.
 
-60% → 71% Helped users decide · A/B test A/B test, 50% of traffic
+60% → 71% Helped users decide · A/B test 50% of traffic
 
 29% → 74% Read a safe site correctly Comprehension test, n≈55, significant, small sample
 
@@ -1278,7 +1278,7 @@ I would also look at the data companies send about themselves earlier: a detecto
 
 ### The team, and what was mine
 
-A PM and the Head of Product owned scope and priorities, working with Research, the head of design and the legal team; engineering built the experiment, the analysis pipeline and the structured data. Mine: data discovery, the design critique, the research plan and comprehension test, the refined version, the shield structure and how each level is explained, the interface changes for AI readers, the company-page module and the fixed feedback module.
+A PM and the Head of Product owned scope and priorities, working with Research, the Head of Design and Legal; engineering built the experiment, the analysis pipeline and the structured data. Mine: data discovery, the design critique, the research plan and comprehension test, the refined version, the shield structure and how each level is explained, the interface changes for AI readers, the company-page module and the fixed feedback module.
 
 ## Designing a verdict people have to trust?
 
