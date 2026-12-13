@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <script>document.documentElement.classList.add('js')</script>
-<script>try{sessionStorage.setItem('site-trail','["/"]')}catch(e){}</script>
+<script>/* every visit to the home starts the path over, also when the browser brings the page back from memory (pageshow) */
+(()=>{const start=()=>{try{sessionStorage.setItem('site-trail','["/"]')}catch(e){}}; start();
+ addEventListener('pageshow',e=>{start(); if(e.persisted) try{sessionStorage.removeItem('home-return')}catch(err){}});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guilherme Cannalonga · Senior Product Designer · Boston</title>
 <meta name="author" content="Guilherme Cannalonga">
