@@ -52,15 +52,27 @@ mark.hl,.quote strong{
    Every clickable card carries the same ↗ in a circle. On hover it turns acid, everywhere:
    case cards on the home and the callouts inside the cases. */
 a.card .card-media::after,a.callout::after{transition:opacity .2s ease, transform .2s ease, background-color .2s ease, color .2s ease;}
-a.card:hover .card-media::after,a.callout:hover::after,
 a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
   opacity:1; background-color:var(--acid); color:var(--ink);
 }
+  @media (hover:hover) and (pointer:fine){ a.card:hover .card-media::after,a.callout:hover::after{
+  opacity:1; background-color:var(--acid); color:var(--ink);
+} }
 
 /* ================= audit v27: motion with a job =================
    One easing, three durations. Everything that moves sits inside no-preference;
    with reduced motion every element is simply in its final state. */
-:root{--ease-out:cubic-bezier(.2,.7,.2,1); --t-micro:160ms; --t-base:280ms; --t-max:480ms;}
+:root{
+  --dur-1:120ms;  /* press, hover */
+  --dur-2:200ms;  /* toggle, swap */
+  --dur-3:280ms;  /* panel, modal: nothing the reader triggers takes longer than this */
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-spring:var(--ease-out);
+  --r-outer:18px; --r-pad:8px; --r-inner:calc(var(--r-outer) - var(--r-pad));  /* a frame inside a frame: inner radius = outer radius - the padding between them */
+}
+@supports (transition-timing-function:linear(0,1)){
+  :root{--ease-spring:linear(0, .049, .166, .314, .467, .609, .732, .831, .907, .962, 1, 1.022, 1.034, 1.038, 1.037, 1.033, 1.028, 1.022, 1.016, 1.011, 1.007, 1.004, 1.002, 1, 1);}  /* a damped spring, 3.8% overshoot */
+}
 @keyframes v27-mk{from{background-size:0% .38em;} to{background-size:100% .38em;}}
 @keyframes v27-after{from{opacity:.35; transform:translateX(4px);} to{opacity:1; transform:none;}}
 @keyframes v61-stat{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
@@ -87,18 +99,19 @@ a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
   .js .reveal.in{opacity:1; transform:none;}
   /* 3. cards: the shot pans up, the arrow steps out, the source line comes forward */
   a.card .card-shot{transition:transform 600ms var(--ease-out);}
-  a.card:hover .card-shot,a.card:focus-visible .card-shot{transform:translateY(-3%);}
+  a.card:focus-visible .card-shot{transform:translateY(-3%);}
+  @media (hover:hover) and (pointer:fine){ a.card:hover .card-shot{transform:translateY(-3%);} }
   /* 4. the old top-edge reading bar stays off; a better place for it is still to be found */
   body::before{display:none !important;}
   /* 6. page to page: the card picture becomes the case picture */
-  ::view-transition-group(*){animation-duration:var(--t-base); animation-timing-function:var(--ease-out);}
+  ::view-transition-group(*){animation-duration:var(--dur-3); animation-timing-function:var(--ease-out);}
 }
 @media (prefers-reduced-motion:reduce){
   *{view-transition-name:none !important;}
   .js .hero-d .after-in,.js .hero-d a.stat{animation:none !important;}
 }
 @media (hover:hover) and (min-width:821px){
-  a.card .card-met .ev{opacity:.7; transition:opacity var(--t-base) var(--ease-out);}
+  a.card .card-met .ev{opacity:.7; transition:opacity var(--dur-3) var(--ease-out);}
   a.card:hover .card-met .ev,a.card:focus-visible .card-met .ev{opacity:1;}
 }
 
@@ -123,8 +136,9 @@ html,body{overflow-x:clip;}
 .js .card.reveal .card-shot{transform:none;}
 .card-media.ink .card-shot{scale:1 !important;}
 @media (prefers-reduced-motion:no-preference){
-  .js a.card.reveal:hover .card-shot,.js a.card.reveal:focus-visible .card-shot{transform:translateY(-3%);}
-  .js a.card.reveal:hover .card-media.coral .card-shot{transform:none;}
+  .js a.card.reveal:focus-visible .card-shot{transform:translateY(-3%);}
+  @media (hover:hover) and (pointer:fine){ .js a.card.reveal:hover .card-shot{transform:translateY(-3%);} }
+  @media (hover:hover) and (pointer:fine){ .js a.card.reveal:hover .card-media.coral .card-shot{transform:none;} }
 }
 /* case index: the section's rule lands just under the nav, so the heading is right there to read */
 .stage-label{scroll-margin-top:96px;}
@@ -151,7 +165,6 @@ html,body{overflow-x:clip;}
 
 /* ================= v44 craft: micro-interactions =================
    Fast and functional: 150–250ms on one easing, nothing that moves without a reason. */
-:root{--ease-out:cubic-bezier(.2,0,0,1);}
 
 /* case index: the section being read gets an ink underline, not only the weight (acid disappears on paper) */
 .index li a{transition:color .2s var(--ease-out), text-decoration-color .2s var(--ease-out);
@@ -161,19 +174,17 @@ html,body{overflow-x:clip;}
 /* home cards: the picture settles a little closer, the corner arrow slides 4px toward where it goes */
 @media (prefers-reduced-motion:no-preference){
   .card-shot{transition:transform .25s var(--ease-out) !important;}
-  .js a.card.reveal:hover .card-shot,.js a.card.reveal:focus-visible .card-shot,
-  .js a.card.reveal:hover .card-media.coral .card-shot,.js a.card.reveal:focus-visible .card-media.coral .card-shot{transform:scale(1.015) !important;}
+  .js a.card.reveal:focus-visible .card-shot,.js a.card.reveal:focus-visible .card-media.coral .card-shot{transform:scale(1.015) !important;}
+  @media (hover:hover) and (pointer:fine){ .js a.card.reveal:hover .card-shot,.js a.card.reveal:hover .card-media.coral .card-shot{transform:scale(1.015) !important;} }
   a.card .card-media::after{transition:opacity .2s var(--ease-out), transform .2s var(--ease-out), background-color .2s var(--ease-out), color .2s var(--ease-out) !important;}
-  a.card:hover .card-media::after,a.card:focus-visible .card-media::after{transform:translate(4px,-4px) !important;}
+  a.card:focus-visible .card-media::after{transform:translate(4px,-4px) !important;}
+  @media (hover:hover) and (pointer:fine){ a.card:hover .card-media::after{transform:translate(4px,-4px) !important;} }
 }
 
-/* copy feedback: the email button flips to ink with an acid label for 1.8s */
-.copy-btn{transition:background-color .2s var(--ease-out), color .2s var(--ease-out);}
-.copy-btn.done,.copy-btn.done:hover{background:var(--ink); color:var(--acid);}
 
 /* anything copyable (colophon hex values and tokens) */
 .copyable{cursor:copy; border-radius:4px; outline-offset:2px; position:relative; transition:background-color .2s var(--ease-out), color .2s var(--ease-out);}
-.copyable:hover{background:rgba(20,20,15,.06);}
+@media (hover:hover) and (pointer:fine){ .copyable:hover{background:rgba(20,20,15,.06);} }
 .copyable:focus-visible{outline:2px solid var(--ink);}
 .copyable.copied{background:var(--acid); color:var(--ink);}
 .copyable.copied::after{content:attr(data-copied-label); position:absolute; left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); white-space:nowrap;
@@ -184,7 +195,8 @@ html,body{overflow-x:clip;}
 .demo video{display:block; width:100%; height:auto;}
 .demo-toggle{position:absolute; right:12px; bottom:12px; width:36px; height:36px; border:0; border-radius:50%; background:rgba(20,20,15,.72); color:var(--paper);
   display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:opacity .2s var(--ease-out);}
-.demo:hover .demo-toggle,.demo-toggle:focus-visible,.demo-toggle[data-state="paused"]{opacity:1;}
+.demo-toggle:focus-visible,.demo-toggle[data-state="paused"]{opacity:1;}
+  @media (hover:hover) and (pointer:fine){ .demo:hover .demo-toggle{opacity:1;} }
 .demo-toggle::before{content:''; width:10px; height:12px; border-left:3px solid currentColor; border-right:3px solid currentColor; box-sizing:border-box;}
 .demo-toggle[data-state="paused"]::before{width:0; height:0; border:0; border-left:11px solid currentColor; border-top:7px solid transparent; border-bottom:7px solid transparent; margin-left:3px;}
 @media (hover:none){ .demo-toggle{opacity:1;} }
@@ -206,4 +218,119 @@ html,body{overflow-x:clip;}
   .hero-banner .hb-text > :nth-child(2){animation-delay:.06s;}
   .hero-banner .hb-text > :nth-child(3){animation-delay:.12s;}
   .hero-banner .hb-text > :nth-child(n+4){animation-delay:.18s;}
+}
+
+/* ================= v63 craft: one interaction system =================
+   Three durations, two curves (tokens at the top of the motion block). States move with transitions, so they can be
+   interrupted half way; only transform and opacity move. Hover exists only where there is a real pointer.
+   With reduced motion every state is simply there. */
+
+/* ---------- type ---------- */
+/* DM Sans has its own arrows, but the Latin subset Google serves leaves them out, so every arrow used to fall back to
+   whatever font the device had. These 432 bytes are DM Sans' arrows at one weight: the same arrow on every page. */
+@font-face{font-family:'DM Sans'; font-weight:400; font-display:block; src:url(data:font/woff2;base64,d09GMgABAAAAAAGwAAsAAAAAAzAAAAFmAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAABmAARBEICoF8gUABNgIkAxgLDgAEIAUGByAbIwIIHge5qelqceePRR0PfGv/u7MzO4ez34zkmiGJ7cdUsnklUzIZD8mSeuLlgA1vXn4Nv3GgD/wCo08yAC98PuBAi/xIg5sMIoWp7eumUvGgWKOkuFpGHRs2mRYm68K5ixfP9XDo7aHi6/+PiL9CCBD+FWOIgSgQ0S0K6JZMQZYExdB7QzUaDL3t4sv9ggxKQZQEAZA2+tCMEtOwApAAYWFV1dbvbtq5Yleqyh2rV+1uDm1LUxXXX7Ft9U47Vm1fn5dNaffKHdXx1q0rdoVM2tI2fPWB7XMObK/rKncd666y8zMWLzp37vxe7WHfaWOHHewqvy6oty+as31R3Z8+G729XlDl7mNdVa7rA9vneDOsI32u++GNBXX5tQtcEJBC7n/x+dqm/x4gvoPXZ4ccgbczr783ovHOvOIJsgIEnrYjCIxwBOPRXAwyN+4xorhoQmw2Lh4xJjYbJSCrBBCIskhr3DcN) format('woff2'); unicode-range:U+2190-2193,U+2197;}
+@font-face{font-family:'DM Sans'; font-weight:500; font-display:block; src:url(data:font/woff2;base64,d09GMgABAAAAAAGwAAsAAAAAAzAAAAFmAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAABmAARBEICoF8gUABNgIkAxgLDgAEIAUGByAbIwIIHge5qelqceePRR0PfGv/u7MzO4ez34zkmiGJ7cdUsnklUzIZD8mSeuLlgA1vXn4Nv3GgD/wCo08yAC98PuBAi/xIg5sMIoWp7eumUvGgWKOkuFpGHRs2mRYm68K5ixfP9XDo7aHi6/+PiL9CCBD+FWOIgSgQ0S0K6JZMQZYExdB7QzUaDL3t4sv9ggxKQZQEAZA2+tCMEtOwApAAYWFV1dbvbtq5Yleqyh2rV+1uDm1LUxXXX7Ft9U47Vm1fn5dNaffKHdXx1q0rdoVM2tI2fPWB7XMObK/rKncd666y8zMWLzp37vxe7WHfaWOHHewqvy6oty+as31R3Z8+G729XlDl7mNdVa7rA9vneDOsI32u++GNBXX5tQtcEJBC7n/x+dqm/x4gvoPXZ4ccgbczr783ovHOvOIJsgIEnrYjCIxwBOPRXAwyN+4xorhoQmw2Lh4xJjYbJSCrBBCIskhr3DcN) format('woff2'); unicode-range:U+2190-2193,U+2197;}
+@font-face{font-family:'DM Sans'; font-weight:700; font-display:block; src:url(data:font/woff2;base64,d09GMgABAAAAAAGwAAsAAAAAAzAAAAFmAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAABmAARBEICoF8gUABNgIkAxgLDgAEIAUGByAbIwIIHge5qelqceePRR0PfGv/u7MzO4ez34zkmiGJ7cdUsnklUzIZD8mSeuLlgA1vXn4Nv3GgD/wCo08yAC98PuBAi/xIg5sMIoWp7eumUvGgWKOkuFpGHRs2mRYm68K5ixfP9XDo7aHi6/+PiL9CCBD+FWOIgSgQ0S0K6JZMQZYExdB7QzUaDL3t4sv9ggxKQZQEAZA2+tCMEtOwApAAYWFV1dbvbtq5Yleqyh2rV+1uDm1LUxXXX7Ft9U47Vm1fn5dNaffKHdXx1q0rdoVM2tI2fPWB7XMObK/rKncd666y8zMWLzp37vxe7WHfaWOHHewqvy6oty+as31R3Z8+G729XlDl7mNdVa7rA9vneDOsI32u++GNBXX5tQtcEJBC7n/x+dqm/x4gvoPXZ4ccgbczr783ovHOvOIJsgIEnrYjCIxwBOPRXAwyN+4xorhoQmw2Lh4xJjYbJSCrBBCIskhr3DcN) format('woff2'); unicode-range:U+2190-2193,U+2197;}
+@font-face{font-family:'DM Sans'; font-weight:900; font-display:block; src:url(data:font/woff2;base64,d09GMgABAAAAAAGwAAsAAAAAAzAAAAFmAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAABmAARBEICoF8gUABNgIkAxgLDgAEIAUGByAbIwIIHge5qelqceePRR0PfGv/u7MzO4ez34zkmiGJ7cdUsnklUzIZD8mSeuLlgA1vXn4Nv3GgD/wCo08yAC98PuBAi/xIg5sMIoWp7eumUvGgWKOkuFpGHRs2mRYm68K5ixfP9XDo7aHi6/+PiL9CCBD+FWOIgSgQ0S0K6JZMQZYExdB7QzUaDL3t4sv9ggxKQZQEAZA2+tCMEtOwApAAYWFV1dbvbtq5Yleqyh2rV+1uDm1LUxXXX7Ft9U47Vm1fn5dNaffKHdXx1q0rdoVM2tI2fPWB7XMObK/rKncd666y8zMWLzp37vxe7WHfaWOHHewqvy6oty+as31R3Z8+G729XlDl7mNdVa7rA9vneDOsI32u++GNBXX5tQtcEJBC7n/x+dqm/x4gvoPXZ4ccgbczr783ovHOvOIJsgIEnrYjCIxwBOPRXAwyN+4xorhoQmw2Lh4xJjYbJSCrBBCIskhr3DcN) format('woff2'); unicode-range:U+2190-2193,U+2197;}
+@font-face{font-family:'DM Mono'; font-weight:400; font-display:block; src:url(data:font/woff2;base64,d09GMgABAAAAAAGwAAsAAAAAAzAAAAFmAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAABmAARBEICoF8gUABNgIkAxgLDgAEIAUGByAbIwIIHge5qelqceePRR0PfGv/u7MzO4ez34zkmiGJ7cdUsnklUzIZD8mSeuLlgA1vXn4Nv3GgD/wCo08yAC98PuBAi/xIg5sMIoWp7eumUvGgWKOkuFpGHRs2mRYm68K5ixfP9XDo7aHi6/+PiL9CCBD+FWOIgSgQ0S0K6JZMQZYExdB7QzUaDL3t4sv9ggxKQZQEAZA2+tCMEtOwApAAYWFV1dbvbtq5Yleqyh2rV+1uDm1LUxXXX7Ft9U47Vm1fn5dNaffKHdXx1q0rdoVM2tI2fPWB7XMObK/rKncd666y8zMWLzp37vxe7WHfaWOHHewqvy6oty+as31R3Z8+G729XlDl7mNdVa7rA9vneDOsI32u++GNBXX5tQtcEJBC7n/x+dqm/x4gvoPXZ4ccgbczr783ovHOvOIJsgIEnrYjCIxwBOPRXAwyN+4xorhoQmw2Lh4xJjYbJSCrBBCIskhr3DcN) format('woff2'); unicode-range:U+2190-2193,U+2197;}
+@font-face{font-family:'DM Mono'; font-weight:500; font-display:block; src:url(data:font/woff2;base64,d09GMgABAAAAAAGwAAsAAAAAAzAAAAFmAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAABmAARBEICoF8gUABNgIkAxgLDgAEIAUGByAbIwIIHge5qelqceePRR0PfGv/u7MzO4ez34zkmiGJ7cdUsnklUzIZD8mSeuLlgA1vXn4Nv3GgD/wCo08yAC98PuBAi/xIg5sMIoWp7eumUvGgWKOkuFpGHRs2mRYm68K5ixfP9XDo7aHi6/+PiL9CCBD+FWOIgSgQ0S0K6JZMQZYExdB7QzUaDL3t4sv9ggxKQZQEAZA2+tCMEtOwApAAYWFV1dbvbtq5Yleqyh2rV+1uDm1LUxXXX7Ft9U47Vm1fn5dNaffKHdXx1q0rdoVM2tI2fPWB7XMObK/rKncd666y8zMWLzp37vxe7WHfaWOHHewqvy6oty+as31R3Z8+G729XlDl7mNdVa7rA9vneDOsI32u++GNBXX5tQtcEJBC7n/x+dqm/x4gvoPXZ4ccgbczr783ovHOvOIJsgIEnrYjCIxwBOPRXAwyN+4xorhoQmw2Lh4xJjYbJSCrBBCIskhr3DcN) format('woff2'); unicode-range:U+2190-2193,U+2197;}
+/* until DM Sans arrives, the system font is stretched to its measures: the headline breaks in the same places and nothing jumps */
+@font-face{font-family:'DM Sans Arial'; font-weight:400; src:local('Arial'),local('ArialMT'),local('Liberation Sans'); size-adjust:103.18%; ascent-override:96.1%; descent-override:30.0%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Arial'; font-weight:500; src:local('Arial'),local('ArialMT'),local('Liberation Sans'); size-adjust:105.04%; ascent-override:94.4%; descent-override:29.5%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Arial'; font-weight:700; src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'); size-adjust:101.76%; ascent-override:97.5%; descent-override:30.5%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Arial'; font-weight:900; src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'); size-adjust:94.98%; ascent-override:104.4%; descent-override:32.6%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Roboto'; font-weight:400; src:local('Roboto'),local('Roboto Regular'); size-adjust:104.04%; ascent-override:95.3%; descent-override:29.8%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Roboto'; font-weight:500; src:local('Roboto'),local('Roboto Regular'); size-adjust:105.27%; ascent-override:94.2%; descent-override:29.4%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Roboto'; font-weight:700; src:local('Roboto Bold'),local('Roboto-Bold'); size-adjust:108.50%; ascent-override:91.4%; descent-override:28.6%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Roboto'; font-weight:900; src:local('Roboto Bold'),local('Roboto-Bold'); size-adjust:103.00%; ascent-override:96.3%; descent-override:30.1%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Arial S'; font-weight:900; src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'); size-adjust:99.40%; ascent-override:99.8%; descent-override:31.2%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Arial M'; font-weight:900; src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'); size-adjust:97.30%; ascent-override:102.0%; descent-override:31.9%; line-gap-override:0%;}
+@font-face{font-family:'DM Sans Roboto S'; font-weight:900; src:local('Roboto Bold'),local('Roboto-Bold'); size-adjust:107.80%; ascent-override:92.0%; descent-override:28.8%; line-gap-override:0%;}
+body{font-family:'DM Sans','DM Sans Arial','DM Sans Roboto',system-ui,-apple-system,sans-serif;}
+@media (max-width:1040px){ .article-hero h1{font-family:'DM Sans','DM Sans Arial M','DM Sans Roboto S',system-ui,sans-serif;} }   /* DM Sans is wider at small sizes */
+@media (max-width:700px){ .article-hero h1{font-family:'DM Sans','DM Sans Arial S','DM Sans Roboto S',system-ui,sans-serif;} }
+h1,h2,h3{text-wrap:balance;}
+p,li,dd,figcaption{text-wrap-style:pretty;}
+.stat .n,.met-v,.num,.sv-num,.gr-num,.ba-pill,.res-out,table{font-variant-numeric:tabular-nums;}
+::selection{background:var(--acid); color:var(--ink);}
+
+/* ---------- focus: one ring for the whole site ---------- */
+[data-demo]{scroll-margin-top:104px;}   /* a direct link to a demo stops below the top bar */
+:root{--ring:var(--ink);}
+:is(.close-panel,.ai-panel,.hero-banner,.chapter,.ba-stage,.gx-stage,.gf-stage,.px-stage){--ring:var(--acid);}   /* ink would vanish on the dark panels */
+:focus-visible{outline:2px solid var(--ring) !important; outline-offset:2px !important;}
+[tabindex="-1"]:focus-visible{outline:none !important;}   /* focused by script, not by the reader */
+
+.sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;}
+
+/* ---------- press ---------- */
+:is(.btn,.nav-cta,.back-link,.copy-btn,.copyable,.contact-option,.opt,.modal-close,.contact-modal-close,.vx-pause,.demo-toggle,.li-card,.nav-pill a,.lang button,.lang-toggle button){
+  transition:transform var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), opacity var(--dur-1) var(--ease-out);}
+:is(.btn,.nav-cta,.back-link,.copyable,.contact-option,.opt,.modal-close,.contact-modal-close,.vx-pause,.demo-toggle,.li-card,.nav-pill a,.lang button,.lang-toggle button,.to-top.on):active{transform:scale(.97);}
+.to-top{font-family:inherit;}   /* so its arrow is the site's arrow */
+/* the address and its copy button are one pill, so they press as one */
+.mail-split{transition:transform var(--dur-1) var(--ease-out);}
+.mail-split:active{transform:scale(.97);}
+.mail-split .btn:active{transform:none;}
+@media (hover:hover) and (pointer:fine){ .btn-primary:hover{background:#cddd44;} }   /* the same hover acid as the home */
+
+/* a card answers the pointer in 280ms, in and out; only its entrance keeps the longer pace (craft.js marks it .met on the first pointer) */
+.js a.card.met .card-shot{transition:transform var(--dur-3) var(--ease-out) !important;}
+.js a.card.met .card-media{transition:filter var(--dur-3) linear !important;}
+
+/* ---------- EN / PT: one thumb slides between the two ---------- */
+:is(.lang,.lang-toggle){--lp:4px; position:relative; gap:0; isolation:isolate;}
+.lang.in-pill{--lp:0px; gap:0;}
+:is(.lang,.lang-toggle)::before{content:''; position:absolute; z-index:0; left:var(--lp); top:var(--lp); bottom:var(--lp); width:calc(50% - var(--lp)); border-radius:100px; background:var(--ink);}
+html[lang="pt-BR"] :is(.lang,.lang-toggle)::before{transform:translateX(100%);}
+html.lang-live :is(.lang,.lang-toggle)::before{transition:transform var(--dur-2) var(--ease-spring);}   /* only after a click: a page never opens with the thumb moving */
+:is(.lang,.lang-toggle) button{position:relative; z-index:1; min-width:32px; text-align:center;}
+:is(.lang,.lang-toggle) button,:is(.lang,.lang-toggle) button.active{background:none;}
+:is(.lang,.lang-toggle) button[aria-pressed="true"]{color:var(--paper); opacity:1;}
+html.lang-live .hero-d h1 .w{animation:none;}   /* the headline entered once; switching language does not replay it */
+/* the text crossfades in 120ms; what the reader was looking at stays where it was (craft.js) */
+@keyframes lang-in{from{opacity:0;}}
+@keyframes lang-out{to{opacity:0;}}
+html.lang-swap{overflow-anchor:none;}
+html.lang-swap body *{view-transition-name:none !important;}
+html.lang-swap::view-transition-old(root){animation:lang-out var(--dur-1) linear both; mix-blend-mode:plus-lighter;}
+html.lang-swap::view-transition-new(root){animation:lang-in var(--dur-1) linear both; mix-blend-mode:plus-lighter;}
+
+/* ---------- home nav: one pill slides between the sections ---------- */
+.nav-pill{position:relative;}
+.nav-pill a{position:relative; z-index:1;}
+.nav-pill a.active{background:none; color:var(--ink);}
+.nav-pill.has-ind a.active{color:var(--paper);}
+.nav-ind{position:absolute; left:0; top:0; z-index:0; border-radius:100px; background:var(--ink); opacity:0; transform-origin:0 50%; pointer-events:none;
+  transition:transform var(--dur-2) var(--ease-out), opacity var(--dur-1) linear;}
+.nav-ind.on{opacity:1;}
+
+/* ---------- contact modal: it grows out of the button that opened it; on phones it is a sheet ---------- */
+:is(.modal,.contact-modal){background:none;}
+:is(.modal,.contact-modal)::before{content:''; position:fixed; inset:0; background:rgba(20,20,15,.58); opacity:0; transition:opacity 150ms linear;}
+:is(.modal,.contact-modal).show::before{opacity:1;}
+:is(.modal,.contact-modal):not(.show){pointer-events:none;}
+:is(.modal-card,.contact-modal-card){opacity:0; transform:scale(.96); transition:transform var(--dur-3) var(--ease-out), opacity 150ms linear;}
+.show > :is(.modal-card,.contact-modal-card){opacity:1; transform:none;}
+body.modal-open nav,body.modal-open .to-top{visibility:visible;}   /* they sit under the scrim now, so the button stays where the modal came from */
+@media (max-width:640px){
+  :is(.modal,.contact-modal){padding:0; align-items:flex-end;}
+  :is(.modal-card,.contact-modal-card){max-width:none; max-height:calc(100dvh - 48px); border-radius:22px 22px 0 0; padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px)); opacity:1; transform:translateY(100%);}
+}
+
+/* ---------- copy the email: the icon becomes a check, the label says so, the button keeps its width ---------- */
+.copy-ic,.copy-txt{display:inline-grid; flex:none; align-items:center; justify-items:start;}
+.copy-ic > *,.copy-txt > *{grid-area:1/1; transition:opacity var(--dur-1) linear, transform var(--dur-2) var(--ease-spring);}
+.copy-btn .i-copy,.copy-btn .i-done{display:block; animation:none;}
+.copy-btn .i-done,.copy-txt .t-done{opacity:0;}
+.copy-btn .i-done{transform:scale(.6);}
+.copy-btn.done .i-copy,.copy-btn.done .t-copy{opacity:0;}
+.copy-btn.done .i-done,.copy-btn.done .t-done{opacity:1; transform:none;}
+.copy-btn.done{background:var(--ink); color:var(--acid);}
+@media (hover:hover) and (pointer:fine){ .copy-btn.done:hover{background:var(--ink); color:var(--acid);} }
+
+@media (prefers-reduced-motion:reduce){
+  :is(.btn,.nav-cta,.back-link,.copy-btn,.copyable,.contact-option,.opt,.modal-close,.contact-modal-close,.vx-pause,.demo-toggle,.li-card,.nav-pill a,.lang button,.lang-toggle button,.mail-split,.nav-ind,.modal-card,.contact-modal-card),
+  .copy-ic > *,.copy-txt > *,:is(.modal,.contact-modal)::before,html.lang-live :is(.lang,.lang-toggle)::before{transition:none !important;}
+  :is(.btn,.nav-cta,.back-link,.copyable,.contact-option,.opt,.modal-close,.contact-modal-close,.vx-pause,.demo-toggle,.li-card,.nav-pill a,.lang button,.lang-toggle button,.mail-split):active{transform:none;}
 }

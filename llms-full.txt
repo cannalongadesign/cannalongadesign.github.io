@@ -1,6 +1,6 @@
 # Guilherme Cannalonga · Portfolio (full text)
 
-Source: https://cannalongadesign.com/ · Last updated: 2026-12-10
+Source: https://cannalongadesign.com/ · Last updated: 2026-12-12
 
 [Image: Portrait of Guilherme Cannalonga]
 
@@ -478,6 +478,10 @@ The interaction model held through launch: LIAM proposes, the clinician decides,
 
 Mapping the existing clinical panel, section by section, to find where a voice note belongs. Photo from the project.
 
+[Interactive demo: LIAM proposes, the therapist signs]
+
+LIAM proposes. The therapist reviews every field and signs. Interactive reconstruction built for this portfolio, with sample data. Not production code.
+
 **03** · What shipped What shipped
 
 ## Three pieces carried the decision above into a working product.
@@ -641,6 +645,10 @@ One platform with a different home per role: no store, distribution center or dr
 ## The store board, shaped by the first rollout wave
 
 After the first rollout wave, operators asked for two things: the fiscal invoice number on the card, because it was what they looked up most, and the most-late orders at the top. Lateness became the sort order and the loudest thing on the card.
+
+[Interactive demo: one order and its exceptions]
+
+The invoice number is on the card because operators asked for it. Interactive reconstruction built for this portfolio, with sample data. Not production code.
 
 [Image: Pick & Pack store board: four columns (order received, picking, ready for pickup, in transit) with order cards showing late flags, status pills with the remaining SLA, and the carrier logo]
 
@@ -908,6 +916,10 @@ Result
 
 Changing the meaning of “success” across three products became one edit. Adding a density mode became a token set. A new designer can read a file and understand why a color is there.
 
+[Interactive demo: one set of components, three brands]
+
+Teams design with the semantic layer only. The brand layer changes underneath. Interactive reconstruction built for this portfolio, with sample data. Not production code.
+
 **03** · Decision: governance is part of the deliverable Decision
 
 ## Ship governance together with the library
@@ -1132,13 +1144,15 @@ Would avoid buying from it
 
 **How to read it:** About 55 complete answers out of 443 sessions. The gap is statistically significant (Fisher’s exact test), but the sample is small: read it as a strong direction, not a population number.
 
-[Image: The experiment: a long page of signals and data that never states a conclusion]
+[The experiment and V2 on the same screen]
+
+**Experiment** 29% read it right **V2** 74% read it right
 
 [Image: V2 for a risky site: the page opens with the verdict, High risk, 1 of 5 shields, and below it each shield with its result and what was found]
 
-Experiment **29%** V2 **74%**
+[Image: The experiment on another risky site: a risk alert, a phishing alert, what was found on the page and a report sent to Google, one block after another]
 
-Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.
+Two sites with serious warning signs. The experiment also opened with an alert, but it stacked signals that contradicted each other; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.
 
 ### What the interviews added
 
@@ -1172,21 +1186,23 @@ Result
 
 A verdict people can act on in seconds, and that the company can check signal by signal.
 
-[Image: Signs of imitation]
+[Interactive demo of the verdict]
 
-[Image: High risk]
+The verdict comes first; each shield shows the signal behind it. Interactive reconstruction built for this portfolio, with sample data. Not production code.
 
-[Image: Low trust]
+- **0/5** Signs of imitation
 
-[Image: Partial trust]
+- **1/5** High risk
 
-[Image: Probably trustworthy]
+- **2/5** Low trust
 
-[Image: Trustworthy]
+- **3/5** Partial trust
 
-0/5 Signs of imitation High risk Low trust Partial trust Probably trustworthy Trustworthy
+- **4/5** Probably trustworthy
 
-Each level has its own report: what was checked, which shield the site didn’t pass and what to do next. While the analysis runs, the screen shows each source being checked.
+- **5/5** Trustworthy
+
+The screens as they shipped, in Portuguese. Each level has its own report: what was checked, which shield the site didn’t pass and what to do next.
 
 ### Five shields
 
