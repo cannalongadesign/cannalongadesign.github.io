@@ -646,6 +646,10 @@ One platform with a different home per role: no store, distribution center or dr
 
 After the first rollout wave, operators asked for two things: the fiscal invoice number on the card, because it was what they looked up most, and the most-late orders at the top. Lateness became the sort order and the loudest thing on the card.
 
+[Interactive demo: one order and its exceptions]
+
+The invoice number is on the card because operators asked for it. Interactive reconstruction built for this portfolio, with sample data. Not production code.
+
 [Image: Pick & Pack store board: four columns (order received, picking, ready for pickup, in transit) with order cards showing late flags, status pills with the remaining SLA, and the carrier logo]
 
 1 2 3 4 5
@@ -911,6 +915,10 @@ Split three layers. Primitive: raw values like blue-500, space-4, referenced but
 Result
 
 Changing the meaning of “success” across three products became one edit. Adding a density mode became a token set. A new designer can read a file and understand why a color is there.
+
+[Interactive demo: one set of components, three brands]
+
+Teams design with the semantic layer only. The brand layer changes underneath. Interactive reconstruction built for this portfolio, with sample data. Not production code.
 
 **03** · Decision: governance is part of the deliverable Decision
 

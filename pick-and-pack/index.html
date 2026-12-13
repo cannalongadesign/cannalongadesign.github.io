@@ -1184,6 +1184,50 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 <style>/* v41: a rule never touches the number or the label next to it (phones: first and last metric keep their padding) */
 @media (max-width:760px){ .metrics-strip .m:first-child{padding-top:20px !important;} .metrics-strip .m:last-child{padding-bottom:20px !important;} }
 </style>
+<style>
+/* v65: one order card through five steps and two exceptions (assets/demos/order.js) */
+.od{--c:#3f3e37; --b:#ebe9e1; --t:1; max-width:720px; margin:40px 0 48px;}
+.od[data-state="pick"]{--c:#2447b5; --b:#e7edff;} .od[data-state="ready"]{--c:#855100; --b:#fdf0d2;} .od[data-state="route"]{--c:#0b5f58; --b:#def2ef;}
+.od[data-state="done"]{--c:#1e6b34; --b:#e0f3e4;} .od[data-state="late"],.od[data-state="back"]{--c:#a5281b; --b:#fde7e4;}
+.od-frame{background:var(--paper-2); border-radius:var(--r-outer); padding:var(--r-pad);}
+.od-in{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); gap:8px; align-items:stretch;}
+.od-seg{border:0; margin:0; padding:10px 4px 10px 10px; min-width:0;} .od-seg legend,.od-ex{float:left; width:100%; padding:0 0 6px 4px; font-size:13.5px; line-height:1.4; color:var(--ink-2);}
+.od-ex{float:none; display:block; padding:14px 0 6px 4px;}
+.od-seg label{clear:both; position:relative; display:grid; grid-template-columns:20px minmax(0,1fr); align-items:center; gap:10px; min-height:44px; padding:0 12px 0 8px; border-radius:100px; cursor:pointer; font-size:15px; line-height:1.3; color:var(--ink-2); transition:background-color var(--dur-2) linear, color var(--dur-1) linear;}
+.od-seg input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer;}
+.od-seg i{justify-self:center; position:relative; width:12px; height:12px; border-radius:50%; box-shadow:inset 0 0 0 2px #a9a598; transition:background-color var(--dur-2) linear;}
+.od-step + .od-step i::before{content:''; position:absolute; left:5px; bottom:14px; width:2px; height:30px; background:#cbc7bc;}
+.od-seg .past i{background:var(--ink); box-shadow:none;} .od-seg .past i::before{background:var(--ink);}
+.od-seg label:has(:checked){background:var(--ink); color:var(--paper); font-weight:500;} .od-seg label:has(:checked) i{background:var(--acid); box-shadow:none;}
+.od-seg label:has(:checked) i::before{display:none;} .od-seg label:has(:checked) + label i::before{display:none;}
+.od-seg label:has(:focus-visible){outline:2px solid var(--ink); outline-offset:2px;}
+@media (hover:hover) and (pointer:fine){ .od-seg label:hover:not(:has(:checked)){background:rgba(20,20,15,.06); color:var(--ink);} }
+.od-card{display:grid; align-content:center; background:#fff; border-radius:var(--r-inner); padding:clamp(18px,3vw,28px); box-shadow:0 0 0 1px var(--line);}
+.od-s{display:grid;} .od-s > span{grid-area:1/1; opacity:0; visibility:hidden; transition:opacity var(--dur-2) linear, visibility 0s linear var(--dur-2);}
+.od-s > .on{opacity:1; visibility:visible; transition:opacity var(--dur-2) linear, visibility 0s;}
+.article-body .od-card p{margin:0; max-width:none;}
+.od-top{display:flex; align-items:baseline; justify-content:space-between; gap:12px;}
+.article-body .od-card .od-id{font-size:22px; font-weight:900; letter-spacing:-.035em; line-height:1.2; color:var(--ink);}
+.od-flag{flex:none; justify-items:end; font-size:14px; font-weight:700; line-height:1.3; color:#a5281b;}
+.article-body .od-card .od-inv{margin-top:4px; font-size:15px; line-height:1.45; color:var(--ink-2);} .od-inv b{font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums;}
+.od-pills{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px; font-size:13.5px; font-weight:700; line-height:1.3;} .od-pills > *{padding:6px 11px; border-radius:6px;} .od-st > span{display:none; transition:none;} .od-st > .on{display:block;}
+.od-st{background:var(--b); color:var(--c); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent); transition:background-color var(--dur-2) linear, color var(--dur-2) linear;}
+.od-pr{background:var(--ink); color:var(--paper);}
+.od-dl{display:grid; gap:14px; margin:0; padding-top:16px; border-top:1px solid var(--line);} .od-dl > div{display:grid; gap:2px;}
+.article-body .od-dl dt{margin:0; font-size:13.5px; font-weight:400; line-height:1.4; color:var(--ink-2);} .article-body .od-dl dd{margin:0; font-size:15.5px; line-height:1.45; color:var(--ink);}
+.od-dl .od-time{font-size:17px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums;} .od:is([data-state="late"],[data-state="back"]) .od-time{color:#a5281b;}
+.od-bar{display:block; height:4px; margin-top:8px; border-radius:4px; overflow:hidden; background:#e6e3d9;} .od-bar i{display:block; height:100%; border-radius:4px; background:var(--c); transform:scaleX(var(--t)); transform-origin:0 50%; transition:transform var(--dur-3) var(--ease-out), background-color var(--dur-2) linear;}
+.od figcaption{display:grid; gap:8px; margin-top:14px;}
+.od-cap{font-family:var(--mono); font-size:13px; line-height:1.5; color:var(--ink);} .demo-note{font-size:14px; line-height:1.5; color:var(--ink-2);}
+@media (scripting:none){ .od-seg{display:none;} .od-in{grid-template-columns:minmax(0,1fr);} }
+@media (max-width:700px){
+  .article-body > .od{margin-left:20px; margin-right:20px;}
+  .od-in{grid-template-columns:minmax(0,1fr);} .od-card{order:-1;} .od-seg{padding:8px 4px 4px;}
+}
+@media (max-width:480px){ .od-pills{flex-direction:column; align-items:flex-start;} }   /* one pill per line, so no state wraps and moves the card */
+@media (max-width:374px){ .article-body .od-card .od-id{font-size:20px;} .od-flag{font-size:13px;} }
+@media (prefers-reduced-motion:reduce){ .od *{transition:none !important;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1285,6 +1329,27 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
     <p data-i18n="k.d2.decision">After the first rollout wave, operators asked for two things: the fiscal invoice number on the card, because it was what they looked up most, and the most-late orders at the top. Lateness became the sort order and the loudest thing on the card.</p>
 
   </div>
+
+  <figure class="od" id="demo-order" data-demo="order" data-state="new" style="--t:.97" data-i18n-aria="k.od.name" aria-label="Interactive demo: one order and its exceptions">
+    <div class="od-frame"><div class="od-in">
+      <fieldset class="od-seg"><legend data-i18n="k.od.leg">Follow one order</legend>
+        <label class="od-step"><input type="radio" name="od" value="new" data-t="0.97" data-at="0" autocomplete="off" checked><i aria-hidden="true"></i><span data-i18n="k.od.new">Order received</span></label><label class="od-step"><input type="radio" name="od" value="pick" data-t="0.82" data-at="1" autocomplete="off"><i aria-hidden="true"></i><span data-i18n="k.od.pick">Picking</span></label><label class="od-step"><input type="radio" name="od" value="ready" data-t="0.6" data-at="2" autocomplete="off"><i aria-hidden="true"></i><span data-i18n="k.od.ready">Ready for pickup</span></label><label class="od-step"><input type="radio" name="od" value="route" data-t="0.34" data-at="3" autocomplete="off"><i aria-hidden="true"></i><span data-i18n="k.od.route">Out for delivery</span></label><label class="od-step"><input type="radio" name="od" value="done" data-t="1" data-at="4" autocomplete="off"><i aria-hidden="true"></i><span data-i18n="k.od.done">Delivered</span></label>
+        <span class="od-ex" data-i18n="k.od.ex">When something goes wrong</span>
+        <label><input type="radio" name="od" value="late" data-t="0.45" data-at="2" autocomplete="off"><i aria-hidden="true"></i><span data-i18n="k.od.late">Late in this status</span></label><label><input type="radio" name="od" value="back" data-t="0" data-at="4" autocomplete="off"><i aria-hidden="true"></i><span data-i18n="k.od.back">Returning to store</span></label>
+      </fieldset>
+      <div class="od-card">
+        <div class="od-top"><p class="od-id" data-i18n="k.od.id">Order #4821</p><span class="od-s od-flag"><span data-for="late" data-i18n="k.od.late">Late in this status</span><span data-for="back" data-i18n="k.od.fail">Not delivered</span></span></div>
+        <p class="od-inv"><span data-i18n="k.od.inv">Invoice</span> <b>000.318.204</b></p>
+        <div class="od-pills"><span class="od-s od-st"><span data-for="new" class="on" data-i18n="k.od.new">Order received</span><span data-for="pick late" data-i18n="k.od.pick">Picking</span><span data-for="ready" data-i18n="k.od.ready">Ready for pickup</span><span data-for="route" data-i18n="k.od.route">Out for delivery</span><span data-for="done" data-i18n="k.od.done">Delivered</span><span data-for="back" data-i18n="k.od.back">Returning to store</span></span><span class="od-pr" data-i18n="k.od.pr">2-hour delivery</span></div>
+        <dl class="od-dl">
+          <div><dt data-i18n="k.od.tl">2-hour promise</dt><dd class="od-time"><span class="od-s"><span data-for="new" class="on">1h 56min <span data-i18n="k.od.left">left</span></span><span data-for="pick">1h 38min <span data-i18n="k.od.left">left</span></span><span data-for="ready">1h 12min <span data-i18n="k.od.left">left</span></span><span data-for="route">0h 41min <span data-i18n="k.od.left">left</span></span><span data-for="late">0h 54min <span data-i18n="k.od.left">left</span></span><span data-for="done" data-i18n="k.od.t.done">Delivered in 1h 34min</span><span data-for="back" data-i18n="k.od.t.back">Missed</span></span><span class="od-bar" aria-hidden="true"><i></i></span></dd></div>
+          <div><dt data-i18n="k.od.nx">Next step</dt><dd><span class="od-s"><span data-for="new" class="on" data-i18n="k.od.n.new">Store: start picking.</span><span data-for="pick" data-i18n="k.od.n.pick">Store: pack it and request a driver.</span><span data-for="ready" data-i18n="k.od.n.ready">Driver: collect it at the counter.</span><span data-for="route" data-i18n="k.od.n.route">Driver: deliver it and get a photo or signature.</span><span data-for="done" data-i18n="k.od.n.done">Store: attach the proof to close the order.</span><span data-for="late" data-i18n="k.od.n.late">Store: handle this one first. It moved to the top of the column.</span><span data-for="back" data-i18n="k.od.n.back">Store: follow the trip back, created automatically.</span></span></dd></div>
+        </dl>
+      </div>
+    </div></div>
+    <p class="sr-only" role="status" aria-live="polite"></p>
+    <figcaption><span class="od-cap" data-i18n="k.od.cap">The invoice number is on the card because operators asked for it.</span><span class="demo-note" data-i18n="demo.note">Interactive reconstruction built for this portfolio, with sample data. Not production code.</span></figcaption>
+  </figure>
 
   <figure class="shot annot reveal">
     <div class="frame annot-frame">
@@ -1600,6 +1665,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'k.an1.4':`Columns follow the store&rsquo;s own steps: received, picking, ready for pickup, in transit.`,
         'k.an1.5':`Click &amp; Collect lives on the same board with its own pill (&ldquo;Retira&rdquo;, Portuguese for pickup), so a store never runs two tools.`,
         'k.adopt.p':`Adoption showed up where operators work: parallel spreadsheets fell out of use as stores came onto the platform, and a failed delivery stopped meaning a manual ride rebooking, because the trip back to the store is now created automatically.`,
+        'k.od.name':`Interactive demo: one order and its exceptions`, 'k.od.leg':`Follow one order`, 'k.od.ex':`When something goes wrong`, 'k.od.new':`Order received`, 'k.od.pick':`Picking`, 'k.od.ready':`Ready for pickup`, 'k.od.route':`Out for delivery`, 'k.od.done':`Delivered`, 'k.od.late':`Late in this status`, 'k.od.back':`Returning to store`, 'k.od.id':`Order #4821`, 'k.od.inv':`Invoice`, 'k.od.fail':`Not delivered`, 'k.od.pr':`2-hour delivery`, 'k.od.tl':`2-hour promise`, 'k.od.left':`left`, 'k.od.nx':`Next step`, 'k.od.t.done':`Delivered in 1h 34min`, 'k.od.t.back':`Missed`, 'k.od.n.new':`Store: start picking.`, 'k.od.n.pick':`Store: pack it and request a driver.`, 'k.od.n.ready':`Driver: collect it at the counter.`, 'k.od.n.route':`Driver: deliver it and get a photo or signature.`, 'k.od.n.done':`Store: attach the proof to close the order.`, 'k.od.n.late':`Store: handle this one first. It moved to the top of the column.`, 'k.od.n.back':`Store: follow the trip back, created automatically.`, 'k.od.cap':`The invoice number is on the card because operators asked for it.`, 'demo.note':`Interactive reconstruction built for this portfolio, with sample data. Not production code.`,
         'k.an1.c':`The store board as shipped. Screens show illustrative data.`,
         'k.h2.shipped':`What shipped: the screens`, 'k.shipped.intro':`The store and distribution-center homes, and the exceptions they share. The driver&rsquo;s side is deliberately small, one unambiguous stop at a time, and is not shown here.`,
         'k.h2.s05':`The distribution center: every store at once`,
@@ -1719,6 +1785,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'k.an1.4':`As colunas seguem as etapas da própria loja: recebido, em separação, pronto para retirada, em transporte.`,
         'k.an1.5':`O Click &amp; Collect fica no mesmo board, com a própria pill (&ldquo;Retira&rdquo;), e a loja não precisa usar duas ferramentas.`,
         'k.adopt.p':`A adoção apareceu onde os operadores trabalham: as planilhas paralelas caíram em desuso conforme as lojas entravam na plataforma, e uma entrega que falhava deixou de significar remarcar a corrida à mão, porque a volta para a loja agora é criada automaticamente.`,
+        'k.od.name':`Demo interativa: um pedido e suas exceções`, 'k.od.leg':`Acompanhe um pedido`, 'k.od.ex':`Quando algo dá errado`, 'k.od.new':`Pedido recebido`, 'k.od.pick':`Em separação`, 'k.od.ready':`Pronto para retirada`, 'k.od.route':`Saiu para entrega`, 'k.od.done':`Entregue`, 'k.od.late':`Atrasado no status`, 'k.od.back':`Retornando à loja`, 'k.od.id':`Pedido #4821`, 'k.od.inv':`Nota fiscal`, 'k.od.fail':`Não entregue`, 'k.od.pr':`Entrega em 2 horas`, 'k.od.tl':`Promessa de 2 horas`, 'k.od.left':`restantes`, 'k.od.nx':`Próximo passo`, 'k.od.t.done':`Entregue em 1h 34min`, 'k.od.t.back':`Não cumprida`, 'k.od.n.new':`Loja: começar a separação.`, 'k.od.n.pick':`Loja: embalar e solicitar um entregador.`, 'k.od.n.ready':`Entregador: retirar no balcão.`, 'k.od.n.route':`Entregador: entregar e registrar foto ou assinatura.`, 'k.od.n.done':`Loja: anexar o comprovante para fechar o pedido.`, 'k.od.n.late':`Loja: resolver este primeiro. Ele subiu para o topo da coluna.`, 'k.od.n.back':`Loja: acompanhar a volta, criada automaticamente.`, 'k.od.cap':`O número da nota fiscal está no card porque os operadores pediram.`, 'demo.note':`Reconstrução interativa feita para este portfólio, com dados de exemplo. Não é o código de produção.`,
         'k.an1.c':`O board da loja como foi entregue. As telas mostram dados ilustrativos.`,
         'k.h2.shipped':`O que foi entregue: as telas`, 'k.shipped.intro':`As telas iniciais da loja e do centro de distribuição, e as exceções que elas compartilham. O lado do motorista é propositalmente pequeno, uma parada sem ambiguidade por vez, e não aparece aqui.`,
         'k.h2.s05':`O centro de distribuição: todas as lojas de uma vez`,

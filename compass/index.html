@@ -1224,6 +1224,46 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 @media (prefers-reduced-motion:reduce){ .tk-demo *{transition:none !important;} }
 @media print{ .tk-demo{display:none;} }
 </style>
+<style>
+/* v65: the semantic layer, live (assets/demos/brand.js). The components below never name a brand value; only the .br[data-brand] blocks do */
+.br{max-width:720px; margin:40px 0 0;}
+.br,.br[data-brand="a"]{--color-action:#1D4ED8; --color-surface:#EDF3FF; --color-text:#0F172A; --color-feedback-success:#15803D; --color-feedback-error:#B91C1C; --radius-control:8px;}
+.br[data-brand="b"]{--color-action:#0F766E; --color-surface:#E9F7F4; --color-text:#0F172A; --color-feedback-success:#15803D; --color-feedback-error:#BE123C; --radius-control:2px;}
+.br[data-brand="c"]{--color-action:#92400E; --color-surface:#FBF3E2; --color-text:#1C1917; --color-feedback-success:#15803D; --color-feedback-error:#B91C1C; --radius-control:22px;}
+.br-frame{background:var(--paper-2); border-radius:var(--r-outer); padding:var(--r-pad);}
+.br-seg{border:0; margin:0 0 8px; padding:0; min-width:0;}
+.br-track{position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:4px; border-radius:100px; background:rgba(20,20,15,.08);}
+.br-thumb{position:absolute; left:4px; top:4px; bottom:4px; width:calc((100% - 8px) / 3); border-radius:100px; background:var(--ink); transition:transform var(--dur-2) var(--ease-out);}
+.br[data-brand="b"] .br-thumb{transform:translateX(100%);} .br[data-brand="c"] .br-thumb{transform:translateX(200%);}
+.br-track label{position:relative; z-index:1; display:grid; place-items:center; min-height:44px; border-radius:100px; cursor:pointer; font-size:14.5px; font-weight:500; color:var(--ink-2); transition:color var(--dur-1) linear, transform var(--dur-1) var(--ease-out);}
+.br-track input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer;}
+.br-track label:has(:checked){color:var(--paper);} .br-track label:active{transform:scale(.97);} .br-track label:has(:focus-visible){outline:2px solid var(--ink); outline-offset:2px;}
+@media (hover:hover) and (pointer:fine){ .br-track label:hover:not(:has(:checked)){color:var(--ink);} }
+.br-in{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); overflow:hidden; border-radius:var(--r-inner); background:var(--paper);}
+.br-prev{display:grid; align-content:center; gap:20px; padding:clamp(20px,3.4vw,28px); background:var(--color-surface); transition:background-color var(--dur-2) linear;}
+/* the three components: semantic variables only */
+.ui-alert{display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:var(--radius-control); background:#fff; border:1px solid var(--color-feedback-success); color:var(--color-feedback-success); font-size:15px; font-weight:700; line-height:1.35;}
+.ui-field{display:grid; gap:6px;} .ui-field label{font-size:14px; font-weight:700; line-height:1.35; color:var(--color-text);}
+.ui-field input{width:100%; min-height:46px; padding:0 14px; font:inherit; font-size:15.5px; color:var(--color-text); background:#fff; border:1.5px solid var(--color-feedback-error); border-radius:var(--radius-control); opacity:1; -webkit-text-fill-color:currentColor;}
+.ui-err{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:500; line-height:1.4; color:var(--color-feedback-error);}
+.ui-btn{justify-self:start; min-height:46px; padding:0 24px; border:0; border-radius:var(--radius-control); background:var(--color-action); color:#fff; font:inherit; font-size:15.5px; font-weight:700;}
+.ui-alert,.ui-field input,.ui-field label,.ui-err,.ui-btn{transition:background-color var(--dur-2) linear, border-color var(--dur-2) linear, color var(--dur-2) linear;}
+.br-prev svg{flex:none; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.br-panel{padding:18px clamp(14px,2.4vw,20px) 14px;}
+.br-k{display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; font-size:13.5px; line-height:1.4; color:var(--ink-2);}
+.article-body .br-rows{margin:0; padding:0;}
+.br-rows > div{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px; min-height:44px; border-top:1px solid var(--line);}
+.br-rows dt,.br-rows dd{margin:0; font-family:var(--mono); font-size:12.5px; font-weight:400; line-height:1.4; letter-spacing:0; color:var(--ink);} .br-rows dt{color:var(--ink-2);}
+.br-rows dd{display:grid; justify-items:end;} .br-rows dd > span{grid-area:1/1; display:inline-flex; align-items:center; gap:7px; padding:4px 8px; margin-right:-8px; border-radius:6px; opacity:0; visibility:hidden; transition:opacity var(--dur-2) linear, background-color var(--dur-2) linear, visibility 0s linear var(--dur-2);}
+.br-rows dd > .on{opacity:1; visibility:visible; transition:opacity var(--dur-2) linear, background-color var(--dur-2) linear, visibility 0s;} .br-rows .new dd > .on{background:var(--acid);}
+.br-rows i{flex:none; width:12px; height:12px; border-radius:50%; box-shadow:0 0 0 1px rgba(20,20,15,.18);}
+.br figcaption{display:grid; gap:8px; margin-top:14px;}
+.br-cap{font-family:var(--mono); font-size:13px; line-height:1.5; color:var(--ink);} .demo-note{font-size:14px; line-height:1.5; color:var(--ink-2);}
+@media (scripting:none){ .br-seg{display:none;} }
+@media (max-width:700px){ .article-body > .br{margin-left:20px; margin-right:20px;} .br-in{grid-template-columns:minmax(0,1fr);} .br-panel{padding:14px 16px 8px;} .br-rows > div{min-height:40px;} }
+@media (max-width:374px){ .br-rows dt,.br-rows dd{font-size:11.5px;} .br-track label{font-size:13.5px;} }
+@media (prefers-reduced-motion:reduce){ .br *{transition:none !important;} .br-track label:active{transform:none;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1321,6 +1361,32 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
       </div>
     </div>
   </div>
+
+  <figure class="br" id="demo-brand" data-demo="brand" data-brand="a" data-i18n-aria="c.br.name" aria-label="Interactive demo: one set of components, three brands">
+    <div class="br-frame">
+      <fieldset class="br-seg"><legend class="sr-only" data-i18n="c.br.leg">Choose a product</legend><div class="br-track"><i class="br-thumb" aria-hidden="true"></i><label><input type="radio" name="br" value="a" autocomplete="off" checked><span><span data-i18n="c.br.p">Product</span> A</span></label><label><input type="radio" name="br" value="b" autocomplete="off"><span><span data-i18n="c.br.p">Product</span> B</span></label><label><input type="radio" name="br" value="c" autocomplete="off"><span><span data-i18n="c.br.p">Product</span> C</span></label></div></fieldset>
+      <div class="br-in">
+        <div class="br-prev" inert>
+          <div class="ui-alert"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6 7.4-8"/></svg><span data-i18n="c.br.ok">Draft saved</span></div>
+          <div class="ui-field"><label for="brMail" data-i18n="c.br.lab">Email</label><input id="brMail" type="text" value="hello@example" readonly aria-invalid="true" aria-describedby="brErr"><span class="ui-err" id="brErr"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6.4v4.2M10 13.5v.1"/></svg><span data-i18n="c.br.err">Enter a complete email address</span></span></div>
+          <button type="button" class="ui-btn" data-i18n="c.br.btn">Continue</button>
+        </div>
+        <div class="br-panel">
+          <div class="br-k"><span data-i18n="c.br.sem">Semantic token</span><span data-i18n="c.br.val">Brand value</span></div>
+          <dl class="br-rows">
+          <div><dt>--color-action</dt><dd><span data-for="a" class="on"><i style="background:#1D4ED8"></i>blue-600</span><span data-for="b"><i style="background:#0F766E"></i>teal-700</span><span data-for="c"><i style="background:#92400E"></i>amber-800</span></dd></div>
+          <div><dt>--color-surface</dt><dd><span data-for="a" class="on"><i style="background:#EDF3FF"></i>blue-50</span><span data-for="b"><i style="background:#E9F7F4"></i>teal-50</span><span data-for="c"><i style="background:#FBF3E2"></i>amber-50</span></dd></div>
+          <div><dt>--color-text</dt><dd><span data-for="a b" class="on"><i style="background:#0F172A"></i>slate-900</span><span data-for="c"><i style="background:#1C1917"></i>stone-900</span></dd></div>
+          <div><dt>--color-feedback-success</dt><dd><span data-for="a b c" class="on"><i style="background:#15803D"></i>green-700</span></dd></div>
+          <div><dt>--color-feedback-error</dt><dd><span data-for="a c" class="on"><i style="background:#B91C1C"></i>red-700</span><span data-for="b"><i style="background:#BE123C"></i>rose-700</span></dd></div>
+          <div><dt>--radius-control</dt><dd><span data-for="a" class="on">8px</span><span data-for="b">2px</span><span data-for="c">22px</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite"></p>
+    <figcaption><span class="br-cap" data-i18n="c.br.cap">Teams design with the semantic layer only. The brand layer changes underneath.</span><span class="demo-note" data-i18n="demo.note">Interactive reconstruction built for this portfolio, with sample data. Not production code.</span></figcaption>
+  </figure>
 
   <div class="col reveal">
     <span class="stage-label" id="s03"><b>03</b> &middot; <span data-i18n="c.ix.3">Decision: governance is part of the deliverable</span></span>
@@ -1576,6 +1642,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'c.d1.problem':`Naming tokens after what they look like (<em>blue-500</em>) tells you nothing about when to use them. People guess, and the guessing is where inconsistency comes back in.`,
         'c.d1.decision':`Split three layers. Primitive: raw values like <em>blue-500</em>, <em>space-4</em>, referenced but never designed with directly. Semantic: what a value means (<em>action-primary</em>, <em>status-success</em>), the only layer a designer or engineer touches. Component: rare, purpose-built overrides. It had a cost: engineering gave up a naming convention it liked. The audit made the case: twenty near-identical blues live in production moved the talk from taste to cost in one meeting.`,
         'c.d1.why':`Asking &ldquo;what breaks if we rebrand, or add dark mode&rdquo; early is what forced the token layer to exist before the components. A system that can&rsquo;t survive a color change was never a system.`,
+        'c.br.name':`Interactive demo: one set of components, three brands`, 'c.br.leg':`Choose a product`, 'c.br.p':`Product`, 'c.br.ok':`Draft saved`, 'c.br.lab':`Email`, 'c.br.err':`Enter a complete email address`, 'c.br.btn':`Continue`, 'c.br.sem':`Semantic token`, 'c.br.val':`Brand value`, 'c.br.cap':`Teams design with the semantic layer only. The brand layer changes underneath.`, 'demo.note':`Interactive reconstruction built for this portfolio, with sample data. Not production code.`,
         'c.d1.result':`Changing the meaning of &ldquo;success&rdquo; across three products became one edit. Adding a density mode became a token set. A new designer can read a file and understand why a color is there.`,
         'c.d2.title':`Ship governance together with the library`,
         'c.d2.problem':`The part teams skip is the part that decides whether the system is alive in a year. A component nobody owns rots; a library with no rule against &ldquo;just one more variant&rdquo; drifts back into a folder.`,
@@ -1674,6 +1741,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'c.d1.problem':`Nomear tokens pelo que parecem (<em>blue-500</em>) não diz nada sobre quando usá-los. As pessoas adivinham, e é no chute que a inconsistência volta.`,
         'c.d1.decision':`Separar três camadas. Primitiva: valores brutos como <em>blue-500</em>, <em>space-4</em>, referenciados mas nunca usados diretamente no design. Semântica: o que um valor significa (<em>action-primary</em>, <em>status-success</em>), a única camada que designer ou engenheiro toca. Componente: overrides raros, com propósito. Isso teve um custo: a engenharia abriu mão de uma convenção de nomes de que gostava. A auditoria fez o argumento: vinte azuis quase idênticos em produção levaram a conversa de gosto para custo em uma reunião.`,
         'c.d1.why':`Perguntar &ldquo;o que quebra se a gente mudar a marca, ou adicionar dark mode&rdquo; cedo é o que obrigou a camada de tokens a existir antes dos componentes. Um sistema que não sobrevive a uma troca de cor nunca foi um sistema.`,
+        'c.br.name':`Demo interativa: os mesmos componentes em três marcas`, 'c.br.leg':`Escolha um produto`, 'c.br.p':`Produto`, 'c.br.ok':`Rascunho salvo`, 'c.br.lab':`E-mail`, 'c.br.err':`Digite um e-mail completo`, 'c.br.btn':`Continuar`, 'c.br.sem':`Token semântico`, 'c.br.val':`Valor da marca`, 'c.br.cap':`Os times desenham só com a camada semântica. A camada de marca muda por baixo.`, 'demo.note':`Reconstrução interativa feita para este portfólio, com dados de exemplo. Não é o código de produção.`,
         'c.d1.result':`Mudar o significado de &ldquo;sucesso&rdquo; nos três produtos virou uma edição. Adicionar um modo de densidade virou um conjunto de tokens. Um designer novo consegue ler um arquivo e entender por que aquela cor está ali.`,
         'c.d2.title':`Entregar a governança junto com a biblioteca`,
         'c.d2.problem':`A parte que os times pulam é a que decide se o sistema estará vivo daqui a um ano. Um componente sem dono apodrece; uma biblioteca sem regra contra &ldquo;só mais uma variante&rdquo; volta a ser uma pasta.`,
