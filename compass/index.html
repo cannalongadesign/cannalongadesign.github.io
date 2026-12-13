@@ -831,7 +831,7 @@
     .article-body p a[href^="http"]::after,.article-body li a[href^="http"]::after{content:" (" attr(href) ")"; font-size:8.5pt; color:#555; word-break:break-all;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=64">
+<link rel="stylesheet" href="/assets/identity.css?v=65">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1216,7 +1216,8 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 .br figcaption{display:grid; gap:8px; margin-top:14px;}
 .br-cap{font-family:var(--mono); font-size:13px; line-height:1.5; color:var(--ink);} .demo-note{font-size:14px; line-height:1.5; color:var(--ink-2);}
 @media (scripting:none){ .br-seg{display:none;} }
-@media (max-width:700px){ .article-body > .br{margin-left:20px; margin-right:20px;} .br-in{grid-template-columns:minmax(0,1fr);} .br-panel{padding:14px 16px 8px;} .br-rows > div{min-height:40px;} }
+@media (max-width:1099px){ .br-in{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);} }   /* the token names stay on one line */
+@media (max-width:700px){ .br-in{grid-template-columns:minmax(0,1fr);} .br-panel{padding:14px 16px 8px;} .br-rows > div{min-height:40px;} }
 @media (max-width:374px){ .br-rows dt,.br-rows dd{font-size:11.5px;} .br-track label{font-size:13.5px;} }
 @media (prefers-reduced-motion:reduce){ .br *{transition:none !important;} .br-track label:active{transform:none;} }
 </style>

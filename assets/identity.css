@@ -329,3 +329,6 @@ body.modal-open nav,body.modal-open .to-top{visibility:visible;}   /* they sit u
   .copy-ic > *,.copy-txt > *,:is(.modal,.contact-modal)::before,html.lang-live :is(.lang,.lang-toggle)::before{transition:none !important;}
   :is(.btn,.nav-cta,.back-link,.copyable,.contact-option,.opt,.modal-close,.contact-modal-close,.vx-pause,.demo-toggle,.li-card,.nav-pill a,.lang button,.lang-toggle button,.mail-split):active{transform:none;}
 }
+
+/* ---------- live demos: the same box as the text column, until the two-column layout takes over ---------- */
+@media (max-width:1099px){ .article-body > :is([data-demo],.lvs){width:calc(100% - 2 * var(--pad)); max-width:calc(var(--text-col) - 2 * var(--pad)); margin-left:auto; margin-right:auto;} }

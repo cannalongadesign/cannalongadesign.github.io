@@ -80,7 +80,7 @@ For each product I pick the simplest evidence that could prove me wrong, and it 
 
 - LIAM An AI assistant that drafts the clinical record from the therapist’s narration. On a clinical team of about 80 therapists, I tested the first version with therapists directly, and what it showed was that the drafts had to be readable. After launch, a question inside the flow tells us whether they still trust the suggestions.
 
-- Pick & Pack The platform store, distribution-center and delivery teams use to fulfill Fast Shop’s two-hour orders. You can’t split traffic in a warehouse, so we launched in Fast Shop’s main store first, watched it for a week, then released in waves of growing size: first across São Paulo, then beyond.
+- Pick & Pack The platform store, distribution-center and delivery teams use to fulfill Fast Shop’s two-hour orders. You can’t split traffic in a warehouse, so we launched in Fast Shop’s main store first, watched it for a week, then released in waves of about twenty stores every two weeks: first across São Paulo, then beyond.
 
 AI
 

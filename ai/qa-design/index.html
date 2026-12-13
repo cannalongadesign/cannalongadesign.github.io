@@ -915,7 +915,7 @@
     .js .funnel-fig.in .fs{opacity:1; transform:none;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=64">
+<link rel="stylesheet" href="/assets/identity.css?v=65">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1071,11 +1071,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 #s01,#s02,#s03,#s04{scroll-margin-top:112px;}
 @media (max-width:1099px){ .article-body > .index{margin:0 auto 56px !important;} }
 </style>
-<style>/* v53: the real qa-design report, on the one box surface used across the site */
-.qa-shot{margin:var(--sp-6) 0 var(--sp-7);}
-.qa-shot img{display:block; width:100%; height:auto; border-radius:18px; background:var(--paper-2);}
-.qa-shot figcaption{font-size:13.5px; font-weight:500; color:var(--ink-2); margin-top:var(--sp-2);}
-</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1152,11 +1147,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         <li><span class="n" aria-hidden="true">06</span><span class="t" data-i18n="fl.6">Dev reviews, runs the fix and closes</span></li>
     </ol>
     <figcaption data-i18n="fl.cap">The qa-design loop, from two links to a closed task.</figcaption>
-    </figure>
-    <!-- v53: slot for the real report. Save the screenshot as /assets/v53/qa-design-report.webp and it appears; until then the figure stays hidden. -->
-    <figure class="qa-shot" hidden>
-      <img src="/assets/v53/qa-design-report.webp" width="1600" height="1000" decoding="async" alt="A qa-design visual report: the staging screenshot beside the Figma design, with each mismatch marked and an instruction for the fix" onload="this.closest('figure').hidden=false">
-      <figcaption data-i18n="qa.shot.cap">A qa-design report: the staging build next to the original design, each problem marked with the fix to apply.</figcaption>
     </figure>
     <div id="s03" class="chapter"><h2 data-i18n="n.h.4">Getting it right</h2></div>
     <p data-i18n="n.4.1">On the first real delivery, it found 12 visual issues and 3 accessibility issues in about 15 minutes. With the prototype frozen, the developer fixed them all in one go.</p>
@@ -1361,7 +1351,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'n.3.s4':`Keeps a <strong>design decisions</strong> section: when something can&rsquo;t be resolved from the design alone, it asks me instead of guessing, and it flags decisions that were never made.`,
         'n.3.s5':`<strong>Logs it in Jira</strong>: closes my design task and opens an adjustment task for the right developer, with the report and the fix file attached.`,
         'fl.cap':`The qa-design loop, from two links to a closed task.`,
-        'qa.shot.cap':`A qa-design report: the staging build next to the original design, each problem marked with the fix to apply.`,
         'fl.1':`Figma + staging`,
         'fl.2':`qa-design compares`,
         'fl.3':`Side-by-side report`,
@@ -1443,7 +1432,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'n.3.s4':`Mantém uma seção de <strong>decisões de design</strong>: quando algo não dá para resolver só pelo design, ela me pergunta em vez de chutar, e aponta decisões que nunca foram tomadas.`,
         'n.3.s5':`<strong>Registra no Jira</strong>: fecha a minha tarefa de design e abre a tarefa de ajuste para o dev certo, com o relatório e o arquivo de correção anexados.`,
         'fl.cap':`O ciclo da qa-design, de dois links a uma task fechada.`,
-        'qa.shot.cap':`Um relatório da qa-design: o build de staging ao lado do design original, cada problema marcado com a correção a aplicar.`,
         'fl.1':`Figma + staging`,
         'fl.2':`A qa-design compara`,
         'fl.3':`Relatório lado a lado`,
