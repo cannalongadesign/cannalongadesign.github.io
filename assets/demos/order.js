@@ -8,6 +8,7 @@
     stacks.forEach(s=>{ for(const v of s.children) v.classList.toggle('on',v.dataset.for.split(' ').includes(i.value)); });
     if(tell) say.textContent=stacks.map(s=>s.querySelector('.on')).filter(Boolean).map(v=>v.textContent.trim().replace(/\.$/,'')).filter(Boolean).join('. ');
   };
+  const early=radios.find(r=>r.checked&&!r.defaultChecked);   /* picked while this file was still on its way */
   radios.forEach(r=>r.addEventListener('change',()=>set(r,true)));
-  set(radios[0]);
+  set(early||radios[0],!!early);
 })();
