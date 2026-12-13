@@ -158,7 +158,7 @@
   const demos=document.querySelectorAll('[data-demo]');
   if(demos.length){
     const asked=new Set(), load=f=>{ const n=f.dataset.demo; if(asked.has(n)) return; asked.add(n);
-      const s=document.createElement('script'); s.src=`/assets/demos/${n}.js?v=63`; document.head.appendChild(s); };
+      const s=document.createElement('script'); s.src=`/assets/demos/${n}.js?v=64`; document.head.appendChild(s); };
     if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.unobserve(e.target); load(e.target); } }),{rootMargin:'300px 0px'}); demos.forEach(d=>io.observe(d)); }
     else demos.forEach(load);
     /* opened from a direct link: the fonts can still move the page, so line the demo up again once, unless the reader already scrolled */
