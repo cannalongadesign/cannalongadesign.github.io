@@ -74,7 +74,7 @@ Built from scratch for logistics, measured in engineering’s own Jira.
 
 qa-design · AI design tooling 1 of 4 Champions out of 353 prototypes company-wide AI challenge, 2026
 
-### Turning my own design QA into an AI skill the team runs on every build
+### Turning my own design QA into an AI skill that checks every build
 
 Built in four days; the only product designer among the four champions.
 
