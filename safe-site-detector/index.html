@@ -872,7 +872,7 @@
   }
   .nw{white-space:nowrap;}
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=63">
+<link rel="stylesheet" href="/assets/identity.css?v=64">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1226,6 +1226,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 /* v63: the verdict, as a component the reader runs. Colors are the product's five conditions; the frame is this site's. */
 .vd{--c:#b07d0c; --off:#d3cfc4; max-width:720px; margin:32px 0 0;}
 .vd[data-level="0"],.vd[data-level="1"]{--c:#c8433b;} .vd[data-level="2"]{--c:#d8642f;} .vd[data-level="4"]{--c:#3466d6;} .vd[data-level="5"]{--c:#2f8a4a;}
+@media (max-width:1099px){ .article-body > .vd{width:calc(100% - 2 * var(--pad)); max-width:calc(var(--text-col) - 2 * var(--pad)); margin-left:auto; margin-right:auto;} }   /* same box as the text column */
 .vd-frame{background:var(--paper-2); border-radius:var(--r-outer); padding:var(--r-pad);}
 .vd-in{background:var(--paper); border-radius:var(--r-inner); padding:clamp(16px,3vw,24px);}
 /* one cell, every variant: the box is as tall as the longest text, so a swap is only a crossfade */
@@ -1276,7 +1277,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 .lvs-l li > span{display:block; margin-top:8px; font-size:14px; line-height:1.4; color:var(--ink-2);} .lvs-l b{font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; margin-right:4px;}
 .lvs figcaption{margin-top:16px; font-size:14px; line-height:1.5; color:var(--ink-2);}
 @media (max-width:700px){
-  .article-body > .vd,.article-body > .lvs{margin-left:20px; margin-right:20px;}
+  .article-body > .lvs{margin-left:20px; margin-right:20px;}
   .vd-head{grid-template-columns:1fr; gap:16px; margin:22px 0 20px;} .vd-score{grid-template-columns:auto 1fr; align-items:center; justify-items:start; gap:10px; padding:0; order:-1;} .vd-big svg{width:30px; height:30px;}
   .vd-t{font-size:min(24px,6.6vw);} .vd-p{margin-top:6px; font-size:15px;}
   .vd-bar{padding-left:16px;} .vd-addr{font-size:14.5px;} .vd-addr svg{display:none;} .vd-run{padding:0 16px; font-size:14px;}
@@ -2101,6 +2102,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
    else if(!location.hash&&history.length>1) step=-1;
    if(step){ e.preventDefault(); history.go(step); }   /* otherwise the link itself goes there */
   }catch(err){} });})();</script>
-<script defer src="/assets/craft.js?v=63"></script>
+<script defer src="/assets/craft.js?v=64"></script>
 </body>
 </html>

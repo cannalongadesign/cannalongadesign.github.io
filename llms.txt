@@ -17,7 +17,7 @@ Key facts:
 Selected outcomes (each explained, with how it was measured, on the case pages):
 - Safe Site Detector (Reclame AQUI): on company pages with no reputation yet, the share who said the page helped them decide rose from 60% to 71% (A/B test, 50% of traffic); comprehension test: correct readings of a safe site went from 29% to 74% (n≈55, significant, small sample); first version live in about four weeks, 100% of users in under three months (10%, a pause to fix it, then 50% and 100% by the end of August 2026)
 - Genial App: daily active families from 8.59% to 62.3% over 13 months
-- LIAM (AI clinical documentation): from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, self-reported by ~80 therapists
+- LIAM (AI clinical documentation): from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, self-reported by the clinical team, about 80 therapists at the time
 - Pick & Pack: fulfillment platform running Fast Shop’s 2-hour delivery promise across 80+ stores, rolled out in 3 months
 - Compass design system: design-ticket cycle time from 4.2 to 2.5 days
 

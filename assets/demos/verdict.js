@@ -5,6 +5,7 @@
   const still=matchMedia('(prefers-reduced-motion: reduce)'), STEP=350;
   const rows=[...el.querySelectorAll('.vd-rows li')], big=[...el.querySelectorAll('.vd-big svg')], radios=[...el.querySelectorAll('input[type=radio]')];
   const run=el.querySelector('.vd-run'), say=el.querySelector('[role=status]'), timers=[];
+  const early=radios.find(r=>r.checked&&!r.defaultChecked);   /* picked while this file was still on its way */
   let level=3, state='idle';
   const show=(box,key)=>{ for(const v of box.children) v.classList.toggle('on',v.dataset.for.split(' ').includes(String(key))); };
   const shown=q=>el.querySelector(q+' > .on').textContent.trim();
@@ -31,4 +32,5 @@
   el.addEventListener('keydown',e=>{ if(e.key==='Escape'&&state==='busy') finish(); });
   radios.forEach(r=>{ r.checked=false; r.addEventListener('change',()=>{ level=+r.value; finish(); }); });
   rows.forEach((li,i)=>row(li,i,false)); paint();
+  if(early){ level=+early.value; finish(); }
 })();

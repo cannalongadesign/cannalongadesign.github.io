@@ -44,7 +44,7 @@ A one-month MVP, then small releases, each measured before the next.
 
 [Image: LIAM running on a tablet held in one hand: the intervention screen a therapist works in during a session]
 
-LIAM · Clinical AI ~25 min Per session, down from up to 2h self-reported · ~80 therapists
+LIAM · Clinical AI ~25 min Per session, down from up to 2h self-reported · clinical team of ~80
 
 ### Cutting clinical documentation from hours of typing to a draft review
 
@@ -78,9 +78,9 @@ For each product I pick the simplest evidence that could prove me wrong, and it 
 
 - Genial App The app families use to follow their child’s autism therapy. With a few hundred families, an A/B test would have been slow to teach us anything, so I tracked weekly usage and marked each release on the curve.
 
-- LIAM An AI assistant that drafts the clinical record from the therapist’s narration. With about 80 therapists, I tested the first version with them directly, and what it showed was that the drafts had to be readable. After launch, a question inside the flow tells us whether they still trust the suggestions.
+- LIAM An AI assistant that drafts the clinical record from the therapist’s narration. On a clinical team of about 80 therapists, I tested the first version with therapists directly, and what it showed was that the drafts had to be readable. After launch, a question inside the flow tells us whether they still trust the suggestions.
 
-- Pick & Pack The platform store, distribution-center and delivery teams use to fulfill Fast Shop’s two-hour orders. You can’t split traffic in a warehouse, so one store went first and we compared it with the stores still on the old process.
+- Pick & Pack The platform store, distribution-center and delivery teams use to fulfill Fast Shop’s two-hour orders. You can’t split traffic in a warehouse, so we launched in Fast Shop’s main store first, watched it for a week, then released in waves of growing size: first across São Paulo, then beyond.
 
 AI
 
@@ -426,11 +426,11 @@ Designed an AI assistant that lives inside the session screen: the therapist nar
 
 Outcome:
 
-Documentation went from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, as reported by the ~80 therapists on the clinical team three months after rollout.
+Documentation went from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, as reported by the clinical team, about 80 therapists at the time, three months after rollout.
 
-Up to 2h → ~25min Worst-case end-of-day write-up vs. post-session draft review, self-reported by ~80 therapists
+Up to 2h → ~25min Worst-case end-of-day write-up vs. post-session draft review, self-reported by the clinical team
 
-~80 Therapists on the clinical team: the before-and-after covers all of them, not a sample
+~80 Therapists on the clinical team at the time
 
 AI product design Human-in-the-loop Healthcare Trust & safety
 
@@ -528,7 +528,7 @@ Reviewing and submitting LIAM’s draft, per session, after
 
 ~80
 
-Therapists on the clinical team: the before-and-after covers all of them, not a sample
+Therapists on the clinical team at the time
 
 **How it was measured:** the two hours are the upper end of the therapists’ self-reported time to write a report from memory before LIAM, not the typical session. The ~25 minutes are their self-reported time to review and submit LIAM’s draft, collected by the clinical team three months after rollout; the brief narration during the session is not included. The clinical lead assessed record quality as improved.
 
@@ -794,7 +794,7 @@ Statuses in the shipped taxonomy, four of them exceptions that replaced phone ca
 
 Adoption showed up where operators work: parallel spreadsheets fell out of use as stores came onto the platform, and a failed delivery stopped meaning a manual ride rebooking, because the trip back to the store is now created automatically.
 
-**How it was measured:** the operation had no on-time figure before the platform, so there is no baseline to compare against, and I don’t present an estimate as one. Fast Shop also changed processes in the same months; the staged rollout, with stores on the platform next to stores not yet on it, is the closest comparison available.
+**How it was measured:** the operation had no on-time figure before the platform, so there is no baseline to compare against, and I don’t present an estimate as one. Fast Shop also changed processes in the same months, so the platform was not the only change.
 
 **07** · What I’d do differently What I’d do differently
 
@@ -953,22 +953,6 @@ A select is not one component: it is a field, a label, a tooltip, a chip, a list
 ### From design file to code
 
 The semantic layer is the contract between design and engineering. The token names in the design files are the names engineering consumes. A spec arrives as token names and component variants, not hex values and pixel measurements, so a change to a semantic token is one edit on both sides.
-
-action-primary points to
-
-Density
-
---action-primary: var(--blue-600); --space-control-y: var(--sp-3); --space-card: var(--sp-4);
-
-**Order #4821** UltraFast · 1h
-
-Store 01 · 3 items · In transit
-
-Late In transit Pickup
-
-View tracking →
-
-One semantic token changes, and the button, the link, the focus ring and the active filter follow, without touching a single hardcoded value. Illustrative values.
 
 Every foundation and component got its own page in the same format, from type and its semantic tokens to the select, so a decision could be checked instead of argued again.
 
@@ -1454,7 +1438,7 @@ Senior Product Designer with 10+ years in tech, 8 of them in UX, UI and product 
 
 - 8.59% to 62.3% Daily active families over 13 months, Genial Care app Case study
 
-- Up to 2h to ~25min Per session, end-of-day write-up to draft review, LIAM AI assistant, ~80 therapists Case study
+- Up to 2h to ~25min Per session, end-of-day write-up to draft review, LIAM AI assistant, clinical team of ~80 therapists Case study
 
 - 80+ stores 2-hour delivery promise, 22,000+ SKUs, Pick & Pack rollout Case study
 
