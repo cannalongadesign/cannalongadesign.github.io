@@ -4,7 +4,7 @@
 
 Key facts:
 - Name: Guilherme Cannalonga (also "Gui Cannalonga"; portfolio brand "cannalonga")
-- Role: Senior Product Designer, currently at Reclame AQUI (consumer trust and purchase-decision platform, Brazil), designing AI products where 30M+ people check companies every month
+- Role: Senior Product Designer, currently at Reclame AQUI (consumer trust and purchase-decision platform, Brazil), a platform more than 30 million people visit every month
 - Location: Greater Boston, MA, USA
 - Previously: Senior Product Designer at Kruzer (enterprise commerce platform; sole designer for four products) and Genial Care (autism therapy platform; first Senior Product Designer); Product Design Consultant (contract) at Shock Tecnologia (white-label banking)
 - Strengths: product strategy and discovery, AI product design with human-in-the-loop, designing for AI readers (structured data, llms.txt), complex B2B workflows, design systems and tokens
