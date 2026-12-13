@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('site-lang')==='pt')document.documentElement.classList.add('pt-first')}catch(e){}</script>
 <script>/* every visit to the home starts the path over, also when the browser brings the page back from memory (pageshow) */
 (()=>{const start=()=>{try{sessionStorage.setItem('site-trail','["/"]')}catch(e){}}; start();
  addEventListener('pageshow',e=>{start(); if(e.persisted) try{sessionStorage.removeItem('home-return')}catch(err){}});})();</script>
@@ -487,11 +487,15 @@
   /* One voice leads, two confirm. Three equal cards gave the manager, the PM
      and the developer the same weight; the person who reviewed the work for
      two years gets the larger setting. */
-  .quotes{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:20px;}
-  .quote-card:first-child{grid-row:span 2; padding:var(--s5) var(--s4);}
-  .quote-card:first-child .quote{font-size:clamp(22px,2.4vw,31px); line-height:1.22; letter-spacing:-0.035em; text-wrap:pretty;}
+  .quotes,.quote-row{display:grid; gap:20px;}
+  .quote-row{grid-template-columns:repeat(3,minmax(0,1fr));}
   .quote-card{background:var(--paper-2); border-radius:18px; padding:var(--s4) var(--s3); display:flex; flex-direction:column; gap:var(--s3); justify-content:space-between;}
   .quote{font-size:17px; line-height:1.45; letter-spacing:-0.015em; font-weight:500;}
+  .quote-lead{padding:var(--s4);}
+  .quote-lead .quote{font-size:clamp(22px,2.2vw,30px); line-height:1.26; letter-spacing:-0.035em; text-wrap:pretty;}
+  .tst-note{margin-top:var(--s2); font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--ink-2);}
+  .tst-note a{display:inline-block; padding:13px 0; margin:-13px 0; color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line-control);}   /* 44px touch target */
+  @media (hover:hover) and (pointer:fine){ .tst-note a:hover{color:var(--ink); text-decoration-color:var(--ink);} }
   .quote strong{font-weight:900;}
   .quote-by .n{font-size:14.5px; font-weight:700;}
   .quote-by .r{font-size:13px; color:var(--ink-2); margin-top:4px;}
@@ -650,14 +654,17 @@
     }
   }
 
-  @media (max-width:900px){ .quotes{grid-template-columns:1fr;} .quote-card:first-child{grid-row:auto; padding:var(--s4) var(--s3);} }
-  /* phones: one row to swipe, with the next card showing at the edge */
+  @media (max-width:1040px){ .quote-row{gap:12px;} .quote-row .quote-card{padding:var(--s3) 20px;} .quote-row .quote{font-size:16px;} }
+  /* phones: the featured card whole, then one row to swipe, with the next card showing at the edge */
   @media (max-width:820px){
-    .quotes{display:flex; gap:12px; margin:0 calc(var(--pad) * -1); padding:0 var(--pad); scroll-padding:0 var(--pad);
+    .quotes{gap:12px; grid-template-columns:minmax(0,1fr);}
+    .quote-row{display:flex; gap:12px; margin:0 calc(var(--pad) * -1); padding:0 var(--pad); scroll-padding:0 var(--pad);
       overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none;}
-    .quotes::-webkit-scrollbar{display:none;}
-    .quote-card,.quote-card:first-child{flex:0 0 min(84%, 420px); scroll-snap-align:start; padding:var(--s3);}
-    .quote-card .quote,.quote-card:first-child .quote{font-size:18px; line-height:1.42; letter-spacing:-.015em;}
+    .quote-row::-webkit-scrollbar{display:none;}
+    .quote-row .quote-card{flex:0 0 min(84%, 420px); scroll-snap-align:start; padding:var(--s3);}
+    .quote-lead{padding:28px var(--s3);}
+    .quote-row .quote{font-size:17px; line-height:1.42;}
+    .quote-lead .quote{font-size:20px; line-height:1.34; letter-spacing:-.025em;}
   }
 
   @media (max-width:900px){ .about-grid{grid-template-columns:1fr; gap:var(--s4);} .about-photo{max-width:390px;} }
@@ -1110,7 +1117,7 @@
    ],
    "jobTitle": "Senior Product Designer",
    "award": "One of 4 champions out of 353 prototypes, company-wide AI challenge, Reclame AQUI, 2026",
-   "description": "Senior Product Designer based in Greater Boston, MA, with 10+ years in tech, 8 of them in UX, UI and product design. Designs products where the wrong screen is expensive: consumer trust, AI clinical documentation, consumer healthcare, enterprise logistics and design systems.",
+   "description": "Senior Product Designer based in Greater Boston, MA, with 10+ years in tech, 8 of them in UX, UI and product design. Designs products where the wrong screen is expensive: consumer trust, AI clinical documentation, consumer healthcare, enterprise logistics and design systems. Now designing AI products at Reclame AQUI, where 30M+ people check companies every month.",
    "url": "https://cannalongadesign.com/",
    "image": "https://cannalongadesign.com/assets/about-portrait.webp",
    "email": "mailto:cannalongadesign@gmail.com",
@@ -1210,7 +1217,7 @@
    "mainEntity": {
     "@id": "https://cannalongadesign.com/#person"
    },
-   "dateModified": "2026-12-05",
+   "dateModified": "2026-12-12",
    "inLanguage": "en",
    "about": {
     "@id": "https://cannalongadesign.com/#person"
@@ -1254,6 +1261,12 @@
      "position": 5,
      "url": "https://cannalongadesign.com/compass/",
      "name": "Compass: from one-off screens to a system three teams could build on"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "url": "https://cannalongadesign.com/ai/qa-design/",
+     "name": "qa-design: an AI skill for design QA, one of 4 champions out of 353 prototypes"
     }
    ]
   }
@@ -1523,6 +1536,61 @@ a.card .card-media.coral::after{background:var(--paper);}
 @media (prefers-reduced-motion:reduce){ .demo-at,.demo-chip,.demo-chip svg{transition:none;} .demo-chip:active{transform:none;} }
 @media print{ .demo-at{display:none;} }
 </style>
+<style>
+/* v66: the AI work and the award in the first screen */
+/* the line under the headline: the section subtitles' voice, one step larger because it sits under the claim */
+.hero-d .hero-lead{font-size:clamp(15.5px,1.3vw,19px); line-height:1.5; color:var(--ink-2); max-width:none; text-wrap:pretty;}   /* no ch width: it changes with the fallback font and the line would jump */
+@media (min-width:601px) and (max-width:820px){ .hero-d .hero-lead{font-size:15px;} .pt-first .hero-d .hero-lead{min-height:3em;} }
+/* Portuguese takes one more line here: its height is there from the first paint, before the words are swapped */
+@media (max-width:420px){ .pt-first .hero-d .hero-lead{min-height:4.26em;} }
+/* the award: an evidence chip that is a link. Beside the name on desktop, under the role on narrower screens */
+.award-chip{position:relative; display:inline-flex; align-items:center; gap:9px; min-height:32px; padding:6px 14px 6px 12px; border:1px solid var(--line-2); border-radius:100px; color:var(--ink);
+  font-family:var(--mono); font-size:11.5px; font-weight:500; line-height:1.4; text-decoration:none; transition:border-color var(--dur-2) linear, background-color var(--dur-2) linear;}
+.award-chip::before{content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--acid); box-shadow:0 0 0 1px rgba(20,20,15,.45);}   /* the hairline keeps lime visible on paper */
+.award-chip::after{content:''; position:absolute; inset:-7px -4px;}   /* 44px touch target */
+.hero-d .who .award-chip span{display:inline; font-size:inherit; line-height:inherit; color:inherit; white-space:nowrap;}
+.hero-d .who .award-chip{margin-left:10px;}
+@media (hover:hover) and (pointer:fine){ .award-chip:hover{border-color:var(--ink); background:var(--paper-2);} }
+@media (max-width:900px){
+  .hero-d .who{display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; row-gap:8px;}
+  .hero-d .who img{grid-row:1 / span 2;}
+  .hero-d .who .award-chip{margin-left:0; grid-column:2; justify-self:start;}
+}
+/* phones: the chip takes two short lines, and the headline uses the size iPhone Safari already had (4 lines, not 5),
+   which makes the room for the new line. Tall phones still end the first screen on both actions; with the browser bars
+   on screen it ends on "See the work" and the call link comes right after. */
+@media (max-width:600px){
+  .hero-d .who{column-gap:10px; row-gap:6px;}
+  .hero-d .who .award-chip{padding:6px 14px 6px 11px; border-radius:16px; font-size:11px; line-height:1.36; align-items:flex-start;}
+  .award-chip::before{margin-top:3.5px;}
+  .hero-d .who .award-chip :is(.a1,.a2){display:block;} .hero-d .who .award-chip .sep{display:none;}
+  .hero-d h1{font-size:min(11.8vw, clamp(36px, calc(36px + var(--x) * .088), 58px)); margin-bottom:clamp(12px, calc(12px + var(--x) * .02), 18px) !important;}
+  /* same four lines with the fallback font and with DM Sans, so no word jumps when the font arrives: the flagged phrase
+     stays together, and the English width fits "Product design for" but not "the wrong screen is" */
+  .hero-d h1 .mk{white-space:nowrap;}
+  html:not([lang="pt-BR"]) .hero-d h1{text-wrap:wrap; max-width:7.65em;}
+  .hero-d .hero-lead{order:1; font-size:14px; letter-spacing:-.01em; line-height:1.42; margin-bottom:clamp(14px, calc(14px + var(--x) * .05), 28px);}
+}
+@media (max-width:600px) and (max-height:760px){
+  .hero-d{padding-top:clamp(58px, calc(58px + var(--x) * .04), 66px);}
+  .hero-d .who{margin-bottom:12px !important;}
+  .hero-d h1{font-size:min(11.2vw, clamp(35px, calc(35px + var(--x) * .075), 54px)); margin-bottom:10px !important;}
+  .hero-d .hero-lead{margin-bottom:2px;}
+  .hero-d .stats-k{padding-bottom:8px;}
+  .hero-d a.stat{padding:clamp(6px, calc(6px + var(--x) * .03), 11px) 0 !important;}
+}
+/* enters last: 90ms after the third result, same fade and 6px rise (hero-stat, in identity.css) */
+@media (prefers-reduced-motion:no-preference){ .js .hero-d .award-chip{animation:hero-stat 240ms var(--ease-out) 390ms backwards;} }
+@media (min-width:601px){ .hero-d h1{margin-bottom:20px !important;} .hero-d .hero-lead{margin-bottom:32px;} }
+@media (min-width:1041px) and (min-height:620px){ .hero-d h1{margin-bottom:24px !important;} .hero-d .hero-lead{margin-bottom:40px;} }
+
+/* v66: qa-design card. Same frame as the others, lime horizon; the art is the case's award funnel, drawn for this size */
+.card-media.lime{--hz:#daec51; background:radial-gradient(90% 38% at 50% 108%, var(--hz) 0%, color-mix(in srgb, var(--hz) 33%, transparent) 40%, transparent 75%), #14140f;}
+#work .card-media.lime{--l:8%; --t:13%; --w:78%;}
+.award-art .fn{font-family:var(--mono); font-size:62px; font-weight:500; fill:#14140f;}
+.award-art .fl{font-family:inherit; font-size:37px; font-weight:500; letter-spacing:-.01em;}
+@media (max-width:820px){ #work .card-media.lime{--l:8%; --t:25%; --w:84%;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1560,8 +1628,10 @@ a.card .card-media.coral::after{background:var(--paper);}
       <div class="who">
         <img decoding="async" src="/assets/hero-portrait.jpg" alt="Portrait of Guilherme Cannalonga" width="240" height="240">
         <div><strong>Guilherme Cannalonga</strong><span data-i18n="hero.role">Senior Product Designer<span class="loc"> · Greater Boston, MA</span></span></div>
+        <a class="award-chip" href="/ai/qa-design/"><span class="t" data-i18n="hero.award"><span class="a1">AI challenge champion</span><span class="sep"> · </span><span class="a2">1 of 4 out of 353 prototypes <span aria-hidden="true">&rarr;</span></span></span></a>
       </div>
       <h1 data-i18n="hero.h1">Product design for systems where <mark class="mk">the wrong screen</mark> is expensive.</h1>
+      <p class="hero-lead" data-i18n="hero.lead">Now designing AI products at Reclame AQUI, where 30M+ people check companies every month.</p>
       <div class="hero-foot">
         <div class="stats">
           <span class="stats-k" data-i18n="hero.results">Results</span>
@@ -1688,6 +1758,29 @@ a.card .card-media.coral::after{background:var(--paper);}
       </a>
       <span class="demo-at"><a class="demo-chip" href="/compass/#demo-brand"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.6l10 4.3-4.2 1.6-1.7 4.2z"/></svg><span data-i18n="card.demo">Interactive</span><span class="sr-only" data-i18n="card.demo.compass">: Compass demo</span></a></span></div>
 
+      <a class="card reveal" href="/ai/qa-design/">
+        <div class="card-fig">
+          <div class="card-media lime">
+            <svg class="card-shot award-art" viewBox="0 0 960 596" role="img" aria-label="Funnel: 353 prototypes submitted, 115 approved by the jury, 15 highlighted, 4 champions" data-i18n-aria="card.qad.aria">
+              <rect x="0" y="2" width="960" height="130" rx="14" fill="#f7f6f1"/><text class="fn" x="26" y="88">353</text><text class="fl" x="166" y="80" fill="#605e56" data-i18n="card.qad.f1">prototypes submitted</text>
+              <rect x="0" y="156" width="548" height="130" rx="14" fill="#f7f6f1"/><text class="fn" x="26" y="242">115</text><text class="fl" x="166" y="234" fill="#605e56" data-i18n="card.qad.f2">approved by the jury</text>
+              <rect x="0" y="310" width="198" height="130" rx="14" fill="#f7f6f1"/><text class="fn" x="26" y="396">15</text><text class="fl" x="220" y="388" fill="#f7f6f1" data-i18n="card.qad.f3">highlighted</text>
+              <rect x="0" y="464" width="138" height="130" rx="14" fill="#daec51"/><text class="fn" x="26" y="550">4</text><text class="fl" x="160" y="542" fill="#f7f6f1" data-i18n="card.qad.f4">champions</text>
+            </svg>
+          </div>
+          <div class="card-met">
+            <span class="met-c" data-i18n="card.qad.cat">qa-design · AI design tooling</span>
+            <span class="met-v" data-i18n="card.qad.met">1 of 4</span>
+            <span class="met-n" data-i18n="card.qad.metname">Champions out of 353 prototypes</span>
+            <span class="ev" data-i18n="card.qad.ev">company-wide AI challenge, 2026</span>
+          </div>
+        </div>
+        <div class="card-cap">
+          <h3 data-i18n="card.qad.h">Turning my own design QA into an AI skill the team runs on every build</h3>
+          <p class="card-sum"><span data-i18n="card.qad.sum">Built in four days; the only product designer among the four champions.</span></p>
+        </div>
+      </a>
+
     </div>
   </div>
 </section>
@@ -1732,20 +1825,27 @@ a.card .card-media.coral::after{background:var(--paper);}
       <span class="label" data-i18n="tst.label">What people say</span>
       <h2 data-i18n="tst.h2">Words from people I’ve built with.</h2>
     </div>
-    <div class="quotes reveal" role="group" aria-label="What people say" data-i18n-aria="tst.label">
-      <figure class="quote-card">
-        <blockquote class="quote" data-i18n="tst.1.quote">As his design manager at Genial Care, I watched Guilherme’s work grow <strong>increasingly strategic</strong>, always aligned to product and business goals, with a high bar for quality.</blockquote>
-        <figcaption class="quote-by"><div class="n">Romulo Lebre</div><div class="r" data-i18n="tst.1.role">Product Design Manager · Genial Care</div></figcaption>
+    <div class="quotes reveal">
+      <figure class="quote-card quote-lead">
+        <blockquote class="quote" data-i18n="tst.1.quote">He’s very good at structuring analyses, organizing ideas and bringing relevant reflections to product challenges. <strong>He always raised points beyond the first look</strong>, questioning everything from UI and experience to business rules and process improvements. In refinements, he was a great partner to explore possibilities, discuss paths and mature solutions.</blockquote>
+        <figcaption class="quote-by"><div class="n">Felipe de Araujo Silva</div><div class="r" data-i18n="tst.1.role">Product Designer · Reclame AQUI</div></figcaption>
       </figure>
-      <figure class="quote-card">
-        <blockquote class="quote" data-i18n="tst.2.quote">Guilherme has a sharp critical and creative eye, and a real commitment to what he ships. <strong>Watching him work live in Figma was mesmerizing</strong>, the speed of his vision and execution.</blockquote>
-        <figcaption class="quote-by"><div class="n">Lívia Bomfim</div><div class="r" data-i18n="tst.2.role">Product Manager · Genial Care</div></figcaption>
-      </figure>
-      <figure class="quote-card">
-        <blockquote class="quote" data-i18n="tst.3.quote">Working with Guilherme was incredible. He has an exceptional ability to <strong>translate user pain into effective solutions</strong>, backing the team with concrete deliverables at every step.</blockquote>
-        <figcaption class="quote-by"><div class="n">Arthur Togni</div><div class="r" data-i18n="tst.3.role">Developer · Modal, client project at 7COMm</div></figcaption>
-      </figure>
+      <div class="quote-row" role="group" aria-label="What people say" data-i18n-aria="tst.label">
+        <figure class="quote-card">
+          <blockquote class="quote" data-i18n="tst.2.quote">As his design manager at Genial Care, I watched Guilherme’s work grow <strong>increasingly strategic</strong>, always aligned to product and business goals, with a high bar for quality.</blockquote>
+          <figcaption class="quote-by"><div class="n">Romulo Lebre</div><div class="r" data-i18n="tst.2.role">Product Design Manager · Genial Care</div></figcaption>
+        </figure>
+        <figure class="quote-card">
+          <blockquote class="quote" data-i18n="tst.3.quote">Guilherme always brought very relevant contributions to our exchanges on Reclame AQUI’s design team. In design critiques and product meetings, what caught my attention was his sharp eye for UI, his ability to ground his analysis in data, and <strong>the way he explores AI to find smarter ways of working</strong>.</blockquote>
+          <figcaption class="quote-by"><div class="n">Allana Miranda</div><div class="r" data-i18n="tst.3.role">Product Designer · Reclame AQUI</div></figcaption>
+        </figure>
+        <figure class="quote-card">
+          <blockquote class="quote" data-i18n="tst.4.quote">Guilherme has a sharp critical and creative eye, and a real commitment to what he ships. <strong>Watching him work live in Figma was mesmerizing</strong>, the speed of his vision and execution.</blockquote>
+          <figcaption class="quote-by"><div class="n">Lívia Bomfim</div><div class="r" data-i18n="tst.4.role">Product Manager · Genial Care</div></figcaption>
+        </figure>
+      </div>
     </div>
+    <p class="tst-note" data-i18n="tst.note">Translated from Portuguese. <a href="https://www.linkedin.com/in/guilhermecannalonga/details/recommendations/" target="_blank" rel="noopener">Originals on LinkedIn</a>.</p>
   </div>
 </section>
 
@@ -1904,7 +2004,7 @@ a.card .card-media.coral::after{background:var(--paper);}
   (function(){
     const SEL='mark.hl, .quote strong';
     /* the testimonials scroll sideways on phones: reachable by keyboard there, not an extra stop on desktop */
-    const qs=document.querySelector('.quotes'), mq=window.matchMedia('(max-width:820px)');
+    const qs=document.querySelector('.quote-row'), mq=window.matchMedia('(max-width:820px)');
     const stop=()=>{ if(qs){ mq.matches?qs.setAttribute('tabindex','0'):qs.removeAttribute('tabindex'); } }; stop(); mq.addEventListener('change',stop);
     const hosts=new Set([...document.querySelectorAll(SEL)].map(m=>m.closest('[data-i18n]')||m.parentElement));
     const light=h=>h.querySelectorAll(SEL).forEach(m=>m.classList.add('on'));
@@ -1948,6 +2048,8 @@ a.card .card-media.coral::after{background:var(--paper);}
         'nav.work':'Work', 'nav.method':'How I decide', 'nav.about':'About', 'nav.contact':'Contact',
         'hero.eyebrow':'Guilherme Cannalonga · Senior Product Designer · Greater Boston, MA',
         'hero.h1':`Product design for systems where <mark class="mk">the wrong screen</mark> is expensive.`,
+        'hero.lead':`Now designing AI products at Reclame AQUI, where 30M+ people check companies every month.`,
+        'hero.award':`<span class="a1">AI challenge champion</span><span class="sep"> · </span><span class="a2">1 of 4 out of 353 prototypes <span aria-hidden="true">&rarr;</span></span>`,
         'hero.results':'Results',
         'hero.role':`Senior Product Designer<span class="loc"> · Greater Boston, MA</span>`,
         'hero.cta1':'See the work', 'hero.cta3':'Book 30 minutes', 'hero.call':`Book a 30-min call`,
@@ -1988,6 +2090,17 @@ a.card .card-media.coral::after{background:var(--paper);}
         'card.compass.h':`Replacing 20 hardcoded blues with one governed token layer`,
         'card.compass.sum':`Built from scratch for logistics, measured in engineering’s own Jira.`,
         'card.compass.metname':`Design-ticket cycle time, 3 products`, 'card.compass.met':'4.2d &rarr; 2.5d',
+        'card.qad.cat':`qa-design · AI design tooling`,
+        'card.qad.met':`1 of 4`,
+        'card.qad.metname':`Champions out of 353 prototypes`,
+        'card.qad.ev':`company-wide AI challenge, 2026`,
+        'card.qad.h':`Turning my own design QA into an AI skill the team runs on every build`,
+        'card.qad.sum':`Built in four days; the only product designer among the four champions.`,
+        'card.qad.aria':`Funnel: 353 prototypes submitted, 115 approved by the jury, 15 highlighted, 4 champions`,
+        'card.qad.f1':`prototypes submitted`,
+        'card.qad.f2':`approved by the jury`,
+        'card.qad.f3':`highlighted`,
+        'card.qad.f4':`champions`,
         'more.label':'Also shipped',
         'card.matri.cat':`Fintech`,
         'card.matri.sum':`Redesigned the credit journey for a regulated product.`,
@@ -1999,12 +2112,15 @@ a.card .card-media.coral::after{background:var(--paper);}
         'method.2':`An AI assistant that drafts the clinical record from the therapist’s narration. On a clinical team of about 80 therapists, I tested the first version with therapists directly, and what it showed was that the drafts had to be readable. After launch, a question inside the flow tells us whether they still trust the suggestions.`,
         'method.3':`The platform store, distribution-center and delivery teams use to fulfill Fast Shop’s two-hour orders. You can’t split traffic in a warehouse, so we launched in Fast Shop’s main store first, watched it for a week, then released in waves of about twenty stores every two weeks: first across São Paulo, then beyond.`,
         'tst.label':'What people say', 'tst.h2':`Words from people I’ve built with.`,
-        'tst.1.quote':`As his design manager at Genial Care, I watched Guilherme’s work grow <strong>increasingly strategic</strong>, always aligned to product and business goals, with a high bar for quality.`,
-        'tst.1.role':'Product Design Manager · Genial Care',
-        'tst.2.quote':`Guilherme has a sharp critical and creative eye, and a real commitment to what he ships. <strong>Watching him work live in Figma was mesmerizing</strong>, the speed of his vision and execution.`,
-        'tst.2.role':'Product Manager · Genial Care',
-        'tst.3.quote':`Working with Guilherme was incredible. He has an exceptional ability to <strong>translate user pain into effective solutions</strong>, backing the team with concrete deliverables at every step.`,
-        'tst.3.role':'Developer · Modal, client project at 7COMm',
+        'tst.1.quote':`He’s very good at structuring analyses, organizing ideas and bringing relevant reflections to product challenges. <strong>He always raised points beyond the first look</strong>, questioning everything from UI and experience to business rules and process improvements. In refinements, he was a great partner to explore possibilities, discuss paths and mature solutions.`,
+        'tst.1.role':'Product Designer · Reclame AQUI',
+        'tst.2.quote':`As his design manager at Genial Care, I watched Guilherme’s work grow <strong>increasingly strategic</strong>, always aligned to product and business goals, with a high bar for quality.`,
+        'tst.2.role':'Product Design Manager · Genial Care',
+        'tst.3.quote':`Guilherme always brought very relevant contributions to our exchanges on Reclame AQUI’s design team. In design critiques and product meetings, what caught my attention was his sharp eye for UI, his ability to ground his analysis in data, and <strong>the way he explores AI to find smarter ways of working</strong>.`,
+        'tst.3.role':'Product Designer · Reclame AQUI',
+        'tst.4.quote':`Guilherme has a sharp critical and creative eye, and a real commitment to what he ships. <strong>Watching him work live in Figma was mesmerizing</strong>, the speed of his vision and execution.`,
+        'tst.4.role':'Product Manager · Genial Care',
+        'tst.note':`Translated from Portuguese. <a href="https://www.linkedin.com/in/guilhermecannalonga/details/recommendations/" target="_blank" rel="noopener">Originals on LinkedIn</a>.`,
         'about.location':'Based in Greater Boston, MA', 'about.li':'Full history and recommendations', 'about.label':'About',
         'about.p1':`10+ years in tech, 8 of them in UX, UI and product design. I started in enterprise support, moved into front-end development, and found in design the work I wanted to do for life. I started in UI, then went deeper into usability to understand the people using it. From there I moved into product, to understand how those screens earn their keep in the business and which number they move. Today the work is as much metrics, strategy and business as it is screens.`,
         'about.p2':`I have been <mark class="hl">the first or only designer</mark> more often than not: first Senior Product Designer at Genial Care, later leading design across two teams; sole designer for four products at Kruzer; now at Reclame AQUI, a consumer-trust platform more than 30 million people visit every month. Being the only designer never meant working alone: I’ve always worked embedded in cross-functional squads with a product manager and engineering, and at Reclame AQUI alongside a Head of Product.`,
@@ -2025,6 +2141,8 @@ a.card .card-media.coral::after{background:var(--paper);}
         'nav.work':'Trabalho', 'nav.method':'Como decido', 'nav.about':'Sobre', 'nav.contact':'Contato',
         'hero.eyebrow':'Guilherme Cannalonga · Senior Product Designer · Greater Boston, MA',
         'hero.h1':`Design de produto para sistemas onde <mark class="mk">a tela errada</mark> custa caro.`,
+        'hero.lead':`Hoje desenho produtos de IA no Reclame AQUI, onde mais de 30 milhões de pessoas consultam empresas todo mês.`,
+        'hero.award':`<span class="a1">Campeão do desafio de IA</span><span class="sep"> · </span><span class="a2">1 de 4 entre 353 protótipos <span aria-hidden="true">&rarr;</span></span>`,
         'hero.results':'Resultados',
         'hero.role':`Senior Product Designer<span class="loc"> · Grande Boston, MA</span>`,
         'hero.cta1':'Ver os projetos', 'hero.cta3':'Agendar 30 minutos', 'hero.call':`Agendar uma call de 30 min`,
@@ -2065,6 +2183,17 @@ a.card .card-media.coral::after{background:var(--paper);}
         'card.compass.h':`Trocando 20 azuis fixos no código por uma camada de tokens governada`,
         'card.compass.sum':`Construído do zero para logística, medido no próprio Jira da engenharia.`,
         'card.compass.metname':`Cycle time de design, 3 produtos`, 'card.compass.met':'4,2d &rarr; 2,5d',
+        'card.qad.cat':`qa-design · Ferramenta de IA para design`,
+        'card.qad.met':`1 de 4`,
+        'card.qad.metname':`Campeões entre 353 protótipos`,
+        'card.qad.ev':`desafio de IA da empresa, 2026`,
+        'card.qad.h':`Transformando o meu QA de design numa skill de IA que o time roda em cada build`,
+        'card.qad.sum':`Construída em quatro dias; o único product designer entre os quatro campeões.`,
+        'card.qad.aria':`Funil: 353 protótipos enviados, 115 aprovados pela banca, 15 destaques, 4 campeões`,
+        'card.qad.f1':`protótipos enviados`,
+        'card.qad.f2':`aprovados pela banca`,
+        'card.qad.f3':`destaques`,
+        'card.qad.f4':`campeões`,
         'more.label':'Também entreguei',
         'card.matri.cat':`Fintech`,
         'card.matri.sum':`Redesenhei a jornada de crédito de um produto regulado.`,
@@ -2076,12 +2205,15 @@ a.card .card-media.coral::after{background:var(--paper);}
         'method.2':`Um assistente de IA que rascunha o registro clínico a partir da narração do terapeuta. Em um time clínico de cerca de 80 terapeutas, testei a primeira versão direto com terapeutas, e o que apareceu foi que o rascunho precisava ser legível. Depois do lançamento, uma pergunta dentro do fluxo mostra se eles continuam confiando nas sugestões.`,
         'method.3':`A plataforma que loja, centro de distribuição e entrega usam para cumprir os pedidos de duas horas da Fast Shop. Não dá para dividir tráfego em um armazém, então lançamos primeiro na loja principal da Fast Shop, acompanhamos por uma semana e depois liberamos em ondas de cerca de vinte lojas a cada duas semanas: primeiro em São Paulo, depois em outras regiões.`,
         'tst.label':'O que dizem sobre mim', 'tst.h2':'Palavras de quem já construiu comigo.',
-        'tst.1.quote':`Como gestor de design dele na Genial Care, vi o trabalho do Guilherme ficar <strong>cada vez mais estratégico</strong>, sempre alinhado aos objetivos de produto e negócio, com uma régua de qualidade alta.`,
-        'tst.1.role':'Product Design Manager · Genial Care',
-        'tst.2.quote':`Guilherme tem um olhar crítico e criativo apurado, e um compromisso real com o que entrega. <strong>Ver ele trabalhando ao vivo no Figma era hipnotizante</strong>, pela velocidade da visão e da execução.`,
-        'tst.2.role':'Product Manager · Genial Care',
-        'tst.3.quote':`Trabalhar com o Guilherme foi incrível. Ele tem uma habilidade excepcional de <strong>traduzir a dor do usuário em soluções eficazes</strong>, sustentando o time com entregas concretas em cada etapa.`,
-        'tst.3.role':'Desenvolvedor · Modal, projeto de cliente na 7COMm',
+        'tst.1.quote':`Ele tem uma capacidade muito boa de estruturar análises, organizar ideias e trazer reflexões relevantes para os desafios do produto. <strong>Sempre levantava pontos que iam além do olhar inicial</strong>, questionando desde aspectos de UI e experiência até regras de negócio e oportunidades de melhoria nos processos. Nos refinamentos, era uma ótima parceria para explorar possibilidades, discutir caminhos e amadurecer soluções.`,
+        'tst.1.role':'Product Designer · Reclame AQUI',
+        'tst.2.quote':`Como gestor de design dele na Genial Care, vi o trabalho do Guilherme ficar <strong>cada vez mais estratégico</strong>, sempre alinhado aos objetivos de produto e negócio, com uma régua de qualidade alta.`,
+        'tst.2.role':'Product Design Manager · Genial Care',
+        'tst.3.quote':`O Gui sempre trouxe contribuições muito relevantes para as nossas trocas no time de Design do Reclame AQUI. Nas Design Critiques e nas nossas agendas de produto, chamava minha atenção seu olhar apurado para UI, a capacidade de embasar suas análises em dados e <strong>a forma como explora a IA para encontrar maneiras mais inteligentes de trabalhar</strong>.`,
+        'tst.3.role':'Product Designer · Reclame AQUI',
+        'tst.4.quote':`Guilherme tem um olhar crítico e criativo apurado, e um compromisso real com o que entrega. <strong>Ver ele trabalhando ao vivo no Figma era hipnotizante</strong>, pela velocidade da visão e da execução.`,
+        'tst.4.role':'Product Manager · Genial Care',
+        'tst.note':`<a href="https://www.linkedin.com/in/guilhermecannalonga/details/recommendations/" target="_blank" rel="noopener">Originais no LinkedIn</a>.`,
         'about.location':'Moro na Grande Boston, MA', 'about.li':'Histórico completo e recomendações', 'about.label':'Sobre',
         'about.p1':`Mais de 10 anos em tecnologia, 8 deles em UX, UI e product design. Comecei no suporte a sistemas corporativos, passei pelo front-end e encontrei no design o trabalho que eu queria para a vida. Comecei pela interface e fui para a usabilidade, para entender quem usa. Daí fui para produto, para entender como aquelas telas se pagam no negócio e qual ponteiro movem. Hoje o trabalho é tanto métricas, estratégia e negócio quanto tela.`,
         'about.p2':`Na maioria das vezes, fui <mark class="hl">o primeiro ou o único designer</mark>: primeiro Senior Product Designer da Genial Care, depois liderando design em dois times; designer único de quatro produtos na Kruzer; agora no Reclame AQUI, uma plataforma de confiança do consumidor que mais de 30 milhões de pessoas acessam todos os meses. Ser o único designer nunca significou trabalhar sozinho: sempre trabalhei em squads multidisciplinares com product manager e engenharia, e no Reclame AQUI ao lado de um Head of Product.`,
@@ -2099,6 +2231,7 @@ a.card .card-media.coral::after{background:var(--paper);}
     };
     function apply(lang){
       document.documentElement.lang = lang==='pt' ? 'pt-BR' : 'en';
+      document.documentElement.classList.toggle('pt-first', lang==='pt');
       const d=I18N[lang]||I18N.en;
       window.I18N_CURRENT=d;
       document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
