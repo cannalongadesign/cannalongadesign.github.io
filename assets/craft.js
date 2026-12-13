@@ -161,6 +161,11 @@
       const s=document.createElement('script'); s.src=`/assets/demos/${n}.js?v=63`; document.head.appendChild(s); };
     if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.unobserve(e.target); load(e.target); } }),{rootMargin:'300px 0px'}); demos.forEach(d=>io.observe(d)); }
     else demos.forEach(load);
+    /* opened from a direct link: the fonts can still move the page, so line the demo up again once, unless the reader already scrolled */
+    const goal=location.hash&&[...demos].find(d=>d.id===location.hash.slice(1));
+    if(goal){ let moved=false; ['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>{ moved=true; },{once:true,passive:true}));
+      const land=()=>{ if(!moved) goal.scrollIntoView({behavior:'instant',block:'start'}); };
+      Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}))]).then(()=>{ land(); setTimeout(land,400); }); }
   }
 
   document.querySelectorAll('a.card').forEach(a=>a.addEventListener('pointerenter',()=>a.classList.add('met'),{once:true}));

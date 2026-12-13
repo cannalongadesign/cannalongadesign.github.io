@@ -478,6 +478,10 @@ The interaction model held through launch: LIAM proposes, the clinician decides,
 
 Mapping the existing clinical panel, section by section, to find where a voice note belongs. Photo from the project.
 
+[Interactive demo: LIAM proposes, the therapist signs]
+
+LIAM proposes. The therapist reviews every field and signs. Interactive reconstruction built for this portfolio, with sample data. Not production code.
+
 **03** · What shipped What shipped
 
 ## Three pieces carried the decision above into a working product.
@@ -1132,13 +1136,15 @@ Would avoid buying from it
 
 **How to read it:** About 55 complete answers out of 443 sessions. The gap is statistically significant (Fisher’s exact test), but the sample is small: read it as a strong direction, not a population number.
 
-[Image: The experiment: a long page of signals and data that never states a conclusion]
+[The experiment and V2 on the same screen]
+
+**Experiment** 29% read it right **V2** 74% read it right
 
 [Image: V2 for a risky site: the page opens with the verdict, High risk, 1 of 5 shields, and below it each shield with its result and what was found]
 
-Experiment **29%** V2 **74%**
+[Image: The experiment on another risky site: a risk alert, a phishing alert, what was found on the page and a report sent to Google, one block after another]
 
-Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.
+Two sites with serious warning signs. The experiment also opened with an alert, but it stacked signals that contradicted each other; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.
 
 ### What the interviews added
 

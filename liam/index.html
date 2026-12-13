@@ -1160,6 +1160,59 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 <style>/* v45: the cover keeps the whole hand: the fade starts lower than on the other covers */
 .hb-shot img{-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%) !important; mask-image:linear-gradient(to bottom,#000 90%,transparent 100%) !important;}
 </style>
+<style>
+/* v64: LIAM proposes, the therapist reviews and signs (assets/demos/record.js). Each line of narration sits beside the field it fills */
+.rc{max-width:720px; margin:40px 0 0;}
+.rc-frame{background:var(--paper-2); border-radius:var(--r-outer); padding:var(--r-pad);}
+.rc-in{background:var(--paper); border-radius:var(--r-inner); padding:clamp(14px,2.6vw,20px);}
+.rc [hidden]{display:none !important;}
+.rc-s{display:grid;} .rc-s > span{grid-area:1/1; opacity:0; visibility:hidden; transition:opacity var(--dur-2) linear, visibility 0s linear var(--dur-2);}
+.rc-s > .on{opacity:1; visibility:visible; transition:opacity var(--dur-2) linear, visibility 0s;}
+.rc-bar,.rc-foot{display:flex; align-items:center; justify-content:space-between; gap:12px 16px;}
+.rc-bar > span{display:grid; gap:1px; font-size:13.5px; line-height:1.4; color:var(--ink-2);} .rc-bar b{font-size:16px; font-weight:700; letter-spacing:-.01em; color:var(--ink);}
+.rc-play,.rc-sign{flex:none; min-height:44px; padding:0 20px; border:0; background:var(--acid); color:var(--ink); font-size:14.5px; white-space:nowrap;}
+.rc-play .rc-s,.rc-sign .rc-s{justify-items:center;}
+.rc:not([data-state="idle"]) .rc-play,.rc-sign:disabled{background:var(--paper-2);}
+.rc-sign:disabled{color:var(--ink-2); cursor:default;} .rc[data-state="signed"] .rc-sign{background:var(--ink); color:var(--paper);}
+@media (hover:hover) and (pointer:fine){ .rc-play:hover,.rc-sign:not(:disabled):hover{background:#cddd44;} .rc:not([data-state="idle"]) .rc-play:hover{background:var(--paper-3);} }
+.article-body .rc-rows{list-style:none; display:grid; gap:10px; margin:18px 0; padding:0;}
+.article-body .rc-row{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); gap:8px 20px; margin:0; padding:0;}
+.article-body .rc p{margin:0; max-width:none;}
+.article-body .rc .rc-line{display:grid; grid-template-columns:34px minmax(0,1fr); align-items:baseline; padding-top:13px; font-size:15.5px; line-height:1.45; color:var(--ink); text-wrap:wrap;}
+.rc-line time{font-size:13px; font-variant-numeric:tabular-nums; color:var(--ink-2);}
+.rc-line span{opacity:0; visibility:hidden; transform:translateY(4px); transition:opacity var(--dur-3) linear, transform var(--dur-3) var(--ease-out), visibility 0s linear var(--dur-3);}
+.rc-row.on .rc-line span{opacity:1; visibility:visible; transform:none; transition:opacity var(--dur-3) linear, transform var(--dur-3) var(--ease-out), visibility 0s;}
+.rc-f{position:relative; display:grid; gap:8px; padding:12px 14px; border-radius:var(--r-inner); border:1.5px solid var(--line); transition:background-color var(--dur-2) linear, border-color var(--dur-2) linear;}
+.rc-f[data-s="sug"],.rc-f[data-s="edit"]{border-style:dashed; border-color:#9ba32f; background:#f7f9dc;}
+.rc-f[data-s="rev"]{border-color:var(--ink);}
+.rc-top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-size:13.5px; line-height:1.4; color:var(--ink-2);}
+.article-body .rc .rc-top{font-size:13.5px; line-height:1.4;} .rc-top b{font-size:14.5px; font-weight:700; color:var(--ink);}
+.rc-tag{flex:none; justify-items:end; font-size:13px;} .rc-tag > span{display:inline-flex; align-items:center; gap:6px;}
+.rc-tag > span::before{content:''; width:7px; height:7px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--ink);} .rc-tag [data-for="rev"]::before{background:var(--ink);} .rc-tag [data-for="none"]::before{display:none;}
+.rc-box{position:relative; min-height:44px;}   /* two lines, so opening the editor moves nothing */
+.article-body .rc .rc-v{font-size:15px; line-height:1.45; color:var(--ink); overflow-wrap:anywhere; transition:opacity var(--dur-2) linear;}
+.rc-box textarea{position:absolute; top:-4px; left:-8px; width:calc(100% + 16px); height:calc(100% + 8px); margin:0; padding:3px 7px; resize:none; border:1px solid var(--ink-2); border-radius:8px; background:#fff; color:var(--ink); font:inherit; font-size:15px; line-height:1.45;}
+.rc-box textarea:focus-visible{outline:2px solid var(--ink); outline-offset:-1px;}
+.rc-act{display:flex; gap:8px; margin-top:4px; transition:opacity var(--dur-2) linear;}
+.rc-act button{position:relative; min-height:34px; padding:0 14px; border:0; border-radius:100px; font:inherit; font-size:13.5px; font-weight:500; line-height:1.2; cursor:pointer; background:none; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(20,20,15,.28); transition:background-color var(--dur-2) linear, transform var(--dur-1) var(--ease-out);}
+.rc-act button::after{content:''; position:absolute; inset:-6px -2px;} .rc-act .rc-s{justify-items:center;}
+.rc-act .rc-a{background:var(--ink); color:var(--paper); box-shadow:none;} .rc-act button:active{transform:scale(.97);}
+.rc-act button:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+@media (hover:hover) and (pointer:fine){ .rc-act .rc-b:hover{background:rgba(20,20,15,.07);} .rc-act .rc-a:hover{background:#33332b;} }
+.rc-f[data-s="none"] :is(.rc-v,.rc-act),.rc-f[data-s="edit"] .rc-v{visibility:hidden; opacity:0;} .rc[data-state="signed"] .rc-act{visibility:hidden; opacity:0;}
+.rc-foot{border-top:1px solid var(--line); padding-top:16px;} .rc-n{font-size:14.5px; color:var(--ink-2); font-variant-numeric:tabular-nums;} .rc-n b{color:var(--ink);}
+.rc figcaption{display:grid; gap:8px; margin-top:14px;}
+.rc-cap{font-family:var(--mono); font-size:13px; line-height:1.5; color:var(--ink);} .demo-note{font-size:14px; line-height:1.5; color:var(--ink-2);}
+@media (scripting:none){ .rc-play,.rc-act,.rc-foot{display:none;} .article-body .rc-rows{margin-bottom:0;} }
+@media (max-width:700px){
+  .article-body > .rc{margin-left:20px; margin-right:20px;}
+  .article-body .rc-rows{gap:18px; margin:16px 0 18px;} .article-body .rc-row{grid-template-columns:minmax(0,1fr);}
+  .article-body .rc .rc-line{padding-top:0; font-size:15.5px;} .rc-act button{min-height:38px; padding:0 16px; font-size:14px;} .rc-act button::after{inset:-3px -2px;}
+  .article-body .rc .rc-v,.rc-box textarea{font-size:16px;} .rc-box{min-height:47px;}   /* smaller than this, iPhones zoom the page when the field opens */
+}
+@media (max-width:374px){ .rc-bar,.rc-foot{flex-direction:column; align-items:stretch;} }
+@media (prefers-reduced-motion:reduce){ .rc *{transition:none !important;} .rc-line span,.rc-act button:active{transform:none !important;} }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -1255,6 +1308,49 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
   <figure class="shot narrow reveal">
     <div class="frame"><img decoding="async" src="/assets/liam-ia-wall.webp" alt="A wall covered in paper notes mapping the existing clinical panel: every section of the therapist’s workspace laid out so the team could decide where a voice note belongs inside it" loading="lazy" width="1264" height="843" data-ph="#999893"></div>
     <figcaption class="caption" data-i18n="l.slot1.c">Mapping the existing clinical panel, section by section, to find where a voice note belongs. Photo from the project.</figcaption>
+  </figure>
+
+  <figure class="rc" id="demo-record" data-demo="record" data-state="done" data-i18n-aria="l.rc.name" aria-label="Interactive demo: LIAM proposes, the therapist signs">
+    <div class="rc-frame"><div class="rc-in">
+      <div class="rc-bar"><span><b data-i18n="l.rc.nar">Therapist’s narration</b><span data-i18n="l.rc.mute">Text only, no sound</span></span><button type="button" class="btn rc-play"><span class="rc-s"><span data-for="idle" data-i18n="l.rc.play">Play narration</span><span data-for="busy" data-i18n="l.rc.skip">Skip</span><span data-for="done" class="on" data-i18n="l.rc.again">Start over</span></span></button></div>
+      <ol class="rc-rows">
+        <li class="rc-row on">
+          <p class="rc-line"><time>0:02</time><span data-i18n="l.rc.1">Today we worked on requesting with picture cards.</span></p>
+          <div class="rc-f" data-s="sug" role="group" aria-labelledby="rc-f1">
+            <p class="rc-top"><b id="rc-f1" data-i18n="l.rc.f1">Session report</b><span class="rc-s rc-tag"><span data-for="none" data-i18n="l.rc.none">Empty</span><span data-for="sug edit" class="on" data-i18n="l.rc.sug">Suggested</span><span data-for="rev" data-i18n="l.rc.rev">Reviewed</span></span></p>
+            <div class="rc-box"><p class="rc-v"><span data-i18n="l.rc.s1">The session focused on making requests with picture cards.</span><span class="rc-own" hidden></span></p><textarea rows="2" aria-labelledby="rc-f1" autocomplete="off" hidden></textarea></div>
+            <div class="rc-act"><button type="button" class="rc-a"><span class="rc-s"><span data-for="sug" class="on" data-i18n="l.rc.acc">Accept</span><span data-for="edit" data-i18n="l.rc.save">Save</span></span></button><button type="button" class="rc-b"><span class="rc-s"><span data-for="sug" class="on" data-i18n="l.rc.edit">Edit</span><span data-for="edit" data-i18n="l.rc.cancel">Cancel</span></span></button></div>
+          </div>
+        </li>
+        <li class="rc-row on">
+          <p class="rc-line"><time>0:07</time><span data-i18n="l.rc.2">He asked for the ball on his own four times.</span></p>
+          <div class="rc-f" data-s="sug" role="group" aria-labelledby="rc-f2">
+            <p class="rc-top"><b id="rc-f2" data-i18n="l.rc.f2">Reinforcers used</b><span class="rc-s rc-tag"><span data-for="none" data-i18n="l.rc.none">Empty</span><span data-for="sug edit" class="on" data-i18n="l.rc.sug">Suggested</span><span data-for="rev" data-i18n="l.rc.rev">Reviewed</span></span></p>
+            <div class="rc-box"><p class="rc-v"><span data-i18n="l.rc.s2">Ball. The child asked for it independently four times.</span><span class="rc-own" hidden></span></p><textarea rows="2" aria-labelledby="rc-f2" autocomplete="off" hidden></textarea></div>
+            <div class="rc-act"><button type="button" class="rc-a"><span class="rc-s"><span data-for="sug" class="on" data-i18n="l.rc.acc">Accept</span><span data-for="edit" data-i18n="l.rc.save">Save</span></span></button><button type="button" class="rc-b"><span class="rc-s"><span data-for="sug" class="on" data-i18n="l.rc.edit">Edit</span><span data-for="edit" data-i18n="l.rc.cancel">Cancel</span></span></button></div>
+          </div>
+        </li>
+        <li class="rc-row on">
+          <p class="rc-line"><time>0:12</time><span data-i18n="l.rc.3">Two moments of frustration during transitions, both under a minute.</span></p>
+          <div class="rc-f" data-s="sug" role="group" aria-labelledby="rc-f3">
+            <p class="rc-top"><b id="rc-f3" data-i18n="l.rc.f3">Challenging behaviors</b><span class="rc-s rc-tag"><span data-for="none" data-i18n="l.rc.none">Empty</span><span data-for="sug edit" class="on" data-i18n="l.rc.sug">Suggested</span><span data-for="rev" data-i18n="l.rc.rev">Reviewed</span></span></p>
+            <div class="rc-box"><p class="rc-v"><span data-i18n="l.rc.s3">Two moments of frustration during transitions, each lasting less than a minute.</span><span class="rc-own" hidden></span></p><textarea rows="2" aria-labelledby="rc-f3" autocomplete="off" hidden></textarea></div>
+            <div class="rc-act"><button type="button" class="rc-a"><span class="rc-s"><span data-for="sug" class="on" data-i18n="l.rc.acc">Accept</span><span data-for="edit" data-i18n="l.rc.save">Save</span></span></button><button type="button" class="rc-b"><span class="rc-s"><span data-for="sug" class="on" data-i18n="l.rc.edit">Edit</span><span data-for="edit" data-i18n="l.rc.cancel">Cancel</span></span></button></div>
+          </div>
+        </li>
+        <li class="rc-row on">
+          <p class="rc-line"><time>0:19</time><span data-i18n="l.rc.4">Next session: add a second card for “help”.</span></p>
+          <div class="rc-f" data-s="sug" role="group" aria-labelledby="rc-f4">
+            <p class="rc-top"><b id="rc-f4" data-i18n="l.rc.f4">Clinical discussion</b><span class="rc-s rc-tag"><span data-for="none" data-i18n="l.rc.none">Empty</span><span data-for="sug edit" class="on" data-i18n="l.rc.sug">Suggested</span><span data-for="rev" data-i18n="l.rc.rev">Reviewed</span></span></p>
+            <div class="rc-box"><p class="rc-v"><span data-i18n="l.rc.s4">Add a second picture card, for “help”, in the next session.</span><span class="rc-own" hidden></span></p><textarea rows="2" aria-labelledby="rc-f4" autocomplete="off" hidden></textarea></div>
+            <div class="rc-act"><button type="button" class="rc-a"><span class="rc-s"><span data-for="sug" class="on" data-i18n="l.rc.acc">Accept</span><span data-for="edit" data-i18n="l.rc.save">Save</span></span></button><button type="button" class="rc-b"><span class="rc-s"><span data-for="sug" class="on" data-i18n="l.rc.edit">Edit</span><span data-for="edit" data-i18n="l.rc.cancel">Cancel</span></span></button></div>
+          </div>
+        </li>
+      </ol>
+      <div class="rc-foot"><span class="rc-n"><b>0</b> <span data-i18n="l.rc.of">of 4 fields reviewed</span></span><button type="button" class="btn rc-sign" disabled><span class="rc-s"><span data-for="open" class="on" data-i18n="l.rc.sign">Sign record</span><span data-for="signed" data-i18n="l.rc.signed">Record signed</span></span></button></div>
+    </div></div>
+    <p class="sr-only" role="status" aria-live="polite"></p>
+    <figcaption><span class="rc-cap" data-i18n="l.rc.cap">LIAM proposes. The therapist reviews every field and signs.</span><span class="demo-note" data-i18n="demo.note">Interactive reconstruction built for this portfolio, with sample data. Not production code.</span></figcaption>
   </figure>
 
   <div class="col reveal">
@@ -1419,7 +1515,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'l.demo.1':'AI product design', 'l.demo.2':'Human-in-the-loop', 'l.demo.3':'Healthcare', 'l.demo.4':'Trust &amp; safety',
         'nav.back':'Back to portfolio', 'nav.cta':`Let’s talk`,
         'hero.kicker':'Healthcare · AI Design',
-        'totop':`Back to top`, 'l.m0n':`Up to 2h`, 'l.lx.1':`Recording starts from one control, on the session screen`, 'l.lx.2':`The therapist narrates; only their voice is recorded`, 'l.lx.3':`If the upload fails, the screen says so and offers a retry`, 'l.lx.4':`The draft: every field a suggestion to review and copy in`, 'l.lx.5':`One question in the flow keeps trust visible`, 'l.lx.cap':`From the therapist&rsquo;s narration to a draft they review and sign, inside the clinical panel. Screens show illustrative data.`, 'l.vx.pause':`Pause or play the animation`, 'l.sv.n':`Up to 2h &rarr; ~25min`, 'l.sv.l':`Worst-case end-of-day write-up vs. post-session draft review, self-reported by ~80 therapists`, 'hero.h1':`LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review`,
+        'totop':`Back to top`, 'l.m0n':`Up to 2h`, 'l.lx.1':`Recording starts from one control, on the session screen`, 'l.lx.2':`The therapist narrates; only their voice is recorded`, 'l.lx.3':`If the upload fails, the screen says so and offers a retry`, 'l.lx.4':`The draft: every field a suggestion to review and copy in`, 'l.lx.5':`One question in the flow keeps trust visible`, 'l.rc.name':`Interactive demo: LIAM proposes, the therapist signs`, 'l.rc.nar':`Therapist’s narration`, 'l.rc.mute':`Text only, no sound`, 'l.rc.play':`Play narration`, 'l.rc.skip':`Skip`, 'l.rc.again':`Start over`, 'l.rc.1':`Today we worked on requesting with picture cards.`, 'l.rc.2':`He asked for the ball on his own four times.`, 'l.rc.3':`Two moments of frustration during transitions, both under a minute.`, 'l.rc.4':`Next session: add a second card for “help”.`, 'l.rc.f1':`Session report`, 'l.rc.f2':`Reinforcers used`, 'l.rc.f3':`Challenging behaviors`, 'l.rc.f4':`Clinical discussion`, 'l.rc.s1':`The session focused on making requests with picture cards.`, 'l.rc.s2':`Ball. The child asked for it independently four times.`, 'l.rc.s3':`Two moments of frustration during transitions, each lasting less than a minute.`, 'l.rc.s4':`Add a second picture card, for “help”, in the next session.`, 'l.rc.none':`Empty`, 'l.rc.sug':`Suggested`, 'l.rc.rev':`Reviewed`, 'l.rc.acc':`Accept`, 'l.rc.edit':`Edit`, 'l.rc.save':`Save`, 'l.rc.cancel':`Cancel`, 'l.rc.of':`of 4 fields reviewed`, 'l.rc.sign':`Sign record`, 'l.rc.signed':`Record signed`, 'l.rc.cap':`LIAM proposes. The therapist reviews every field and signs.`, 'demo.note':`Interactive reconstruction built for this portfolio, with sample data. Not production code.`, 'l.lx.cap':`From the therapist&rsquo;s narration to a draft they review and sign, inside the clinical panel. Screens show illustrative data.`, 'l.vx.pause':`Pause or play the animation`, 'l.sv.n':`Up to 2h &rarr; ~25min`, 'l.sv.l':`Worst-case end-of-day write-up vs. post-session draft review, self-reported by ~80 therapists`, 'hero.h1':`LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review`,
         'hero.dek':`Therapists at Genial Care were losing up to two hours after every session reconstructing it from memory for mandatory clinical reports. LIAM lets them narrate instead, and hands back a draft they review and sign.`,
         'meta.role':'Role', 'meta.team':'Team', 'meta.company':'Company', 'meta.timeline':'Timeline', 'meta.outcome':'Outcome',
         'l.cover':`LIAM lives inside the screen therapists already use during a session, on the tablet they already have in their hand. Screens show illustrative data.`,
@@ -1499,7 +1595,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'l.demo.1':'Design de produto de IA', 'l.demo.2':'Human-in-the-loop', 'l.demo.3':'Saúde', 'l.demo.4':'Confiança e segurança',
         'nav.back':'Voltar ao portfólio', 'nav.cta':'Vamos conversar',
         'hero.kicker':'Saúde · Design de IA',
-        'totop':`Voltar ao topo`, 'l.m0n':`Até 2h`, 'l.lx.1':`A gravação começa num só controle, na tela da sessão`, 'l.lx.2':`A terapeuta narra; só a voz dela é gravada`, 'l.lx.3':`Se o envio falha, a tela avisa e oferece tentar de novo`, 'l.lx.4':`O rascunho: cada campo é uma sugestão para revisar e copiar`, 'l.lx.5':`Uma pergunta no fluxo mantém a confiança visível`, 'l.lx.cap':`Da narração da terapeuta a um rascunho que ela revisa e assina, dentro do painel clínico. As telas mostram dados ilustrativos.`, 'l.vx.pause':`Pausar ou continuar a animação`, 'l.sv.n':`Até 2h &rarr; ~25min`, 'l.sv.l':`Pior caso da escrita no fim do dia vs. revisão do rascunho após a sessão, relatado por ~80 terapeutas`, 'hero.h1':`LIAM: transformando até 2 horas de papelada clínica em uma revisão de 25 minutos`,
+        'totop':`Voltar ao topo`, 'l.m0n':`Até 2h`, 'l.lx.1':`A gravação começa num só controle, na tela da sessão`, 'l.lx.2':`A terapeuta narra; só a voz dela é gravada`, 'l.lx.3':`Se o envio falha, a tela avisa e oferece tentar de novo`, 'l.lx.4':`O rascunho: cada campo é uma sugestão para revisar e copiar`, 'l.lx.5':`Uma pergunta no fluxo mantém a confiança visível`, 'l.rc.name':`Demo interativa: o LIAM propõe, a terapeuta assina`, 'l.rc.nar':`Narração da terapeuta`, 'l.rc.mute':`Só texto, sem som`, 'l.rc.play':`Ouvir narração`, 'l.rc.skip':`Pular`, 'l.rc.again':`Recomeçar`, 'l.rc.1':`Hoje trabalhamos pedidos com cartões de figuras.`, 'l.rc.2':`Ele pediu a bola sozinho quatro vezes.`, 'l.rc.3':`Dois momentos de frustração nas transições, os dois com menos de um minuto.`, 'l.rc.4':`Próxima sessão: incluir um segundo cartão, de “ajuda”.`, 'l.rc.f1':`Relato da sessão`, 'l.rc.f2':`Reforçadores utilizados`, 'l.rc.f3':`Comportamentos desafiadores`, 'l.rc.f4':`Discussão clínica`, 'l.rc.s1':`A sessão trabalhou pedidos feitos com cartões de figuras.`, 'l.rc.s2':`Bola. A criança pediu de forma independente quatro vezes.`, 'l.rc.s3':`Dois momentos de frustração durante as transições, cada um com menos de um minuto.`, 'l.rc.s4':`Incluir um segundo cartão de figura, de “ajuda”, na próxima sessão.`, 'l.rc.none':`Vazio`, 'l.rc.sug':`Sugerido`, 'l.rc.rev':`Revisado`, 'l.rc.acc':`Aceitar`, 'l.rc.edit':`Editar`, 'l.rc.save':`Salvar`, 'l.rc.cancel':`Cancelar`, 'l.rc.of':`de 4 campos revisados`, 'l.rc.sign':`Assinar registro`, 'l.rc.signed':`Registro assinado`, 'l.rc.cap':`O LIAM propõe. A terapeuta revisa cada campo e assina.`, 'demo.note':`Reconstrução interativa feita para este portfólio, com dados de exemplo. Não é o código de produção.`, 'l.lx.cap':`Da narração da terapeuta a um rascunho que ela revisa e assina, dentro do painel clínico. As telas mostram dados ilustrativos.`, 'l.vx.pause':`Pausar ou continuar a animação`, 'l.sv.n':`Até 2h &rarr; ~25min`, 'l.sv.l':`Pior caso da escrita no fim do dia vs. revisão do rascunho após a sessão, relatado por ~80 terapeutas`, 'hero.h1':`LIAM: transformando até 2 horas de papelada clínica em uma revisão de 25 minutos`,
         'hero.dek':`Terapeutas na Genial Care perdiam até duas horas depois de cada sessão reconstruindo tudo de memória para relatórios clínicos obrigatórios. Com o LIAM, elas narram a sessão e recebem um rascunho para revisar e assinar.`,
         'meta.role':'Papel', 'meta.team':'Time', 'meta.company':'Empresa', 'meta.timeline':'Período', 'meta.outcome':'Resultado',
         'l.cover':`O LIAM vive dentro da tela que o terapeuta já usa durante a sessão, no tablet que ele já tem na mão. As telas mostram dados ilustrativos.`,

@@ -1109,48 +1109,43 @@
 @media (prefers-reduced-motion:reduce){ .to-top{transition:none;} }
 </style>
 <style>
-/* v37: experiment -> V2 inside the monitor (fold, then the verdict, then the shield detail) */
+/* v64: experiment and V2 on the same crop, with a line the reader moves (assets/demos/compare.js). Phones swap the line for two buttons */
 /* lined lists sit on the same column edges as everything else (the generic ul indent was leaking into them) */
 .article-body ul.receipts, .article-body ul.shield-list{margin-left:0; margin-right:0; padding-left:0;}
-.ba{margin:28px 0; max-width:720px;}
-.ba-stage{position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#14140f url(/assets/v37/anim/bg-beams.jpg) center / cover no-repeat; isolation:isolate;}
-.ba-mon{position:absolute; left:19%; width:62%; bottom:4%;}
-.ba-frame{display:block; width:100%; height:auto; filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));}
-/* the screen covers the monitor's lime area exactly (file 2000x1536: x 44-1954, y 43-1120) */
-.ba-screen{position:absolute; left:2.15%; top:2.75%; width:95.65%; height:70.3%; overflow:hidden; background:#fff;}
-.ba-layer{position:absolute; inset:0; overflow:hidden;}
-.ba-layer img{display:block; width:100%; height:auto; max-width:none;}
-.ba-exp img{transition:transform 3.6s cubic-bezier(.55,0,.95,.55);}
-.ba.scrolled .ba-exp img{transform:translateY(-66%);}
-.ba-exp{transform-origin:50% 50%; transition:transform .55s cubic-bezier(.7,0,.3,1), opacity .35s .2s;}
-.ba.is-v2 .ba-exp{transform:scaleY(.02); opacity:0;}
-.ba-v2{opacity:0; transform:translateY(7%); transition:opacity .45s, transform .45s;}
-.ba.is-v2 .ba-v2{opacity:1; transform:none; transition:opacity .5s .45s, transform .8s .45s cubic-bezier(.2,.8,.2,1);}
-.ba-v2 img{transition:transform 1.3s cubic-bezier(.6,0,.2,1);}
-.ba.step2 .ba-v2 img{transform:translateY(-24.3%);}
-/* spotlight: first the verdict (V2 file y 110-240), then the shield list and its detail panel (y 560-795) */
-.ba-mark{position:absolute; left:9.4%; top:19.4%; width:80.6%; height:25.6%; border-radius:8px; box-shadow:0 0 0 2px #14140f, 0 0 0 1600px rgba(20,20,15,.34); opacity:0; pointer-events:none;
-  transition:opacity .3s, left 1.3s cubic-bezier(.6,0,.2,1), top 1.3s cubic-bezier(.6,0,.2,1), width 1.3s cubic-bezier(.6,0,.2,1), height 1.3s cubic-bezier(.6,0,.2,1);}
-.ba.is-v2.marked .ba-mark{opacity:1;}
-.ba.step2 .ba-mark{left:9.6%; top:9.6%; width:80.8%; height:45%;}
-.ba.noanim, .ba.noanim *{transition:none !important;}
-.ba-cap{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:14px;}
-.ba-pill{font-size:14px; font-weight:500; color:var(--ink-2); background:var(--paper-2); border-radius:999px; padding:7px 13px; transition:background .4s, color .4s;}
-.ba-pill b{font-weight:700; color:var(--ink);}
-.ba-pill.on{background:var(--acid); color:var(--ink);}
-.ba-note{flex-basis:100%; color:var(--ink-2); font-size:14px; line-height:1.5; margin:4px 0 0;}
-.article-body .ba-cap .ba-note{font-size:14px; line-height:1.5; color:var(--ink-2); margin:4px 0 0;}
-@media (max-width:600px){ .ba-stage{aspect-ratio:4/3;} .ba-mon{left:9%; width:82%; bottom:5%;} }
-@media (prefers-reduced-motion:reduce){ .ba, .ba *{transition:none !important;} }
-</style>
-<style>
-/* the round pause button of the automatic demos */
-.ba.paused *{animation-play-state:paused;}
-.vx-pause{flex:none; width:30px; height:30px; border-radius:50%; border:0; display:grid; place-items:center; cursor:pointer; color:#f7f6f1; background:rgba(247,246,241,.12); box-shadow:inset 0 0 0 1px rgba(247,246,241,.22);}
-@media (hover:hover) and (pointer:fine){ .vx-pause:hover{background:rgba(247,246,241,.2);} }
-.vx-pause:focus-visible{outline:2px solid var(--acid); outline-offset:2px;}
-.vx-pause .r{display:none;} .vx-pause[aria-pressed="true"] .p{display:none;} .vx-pause[aria-pressed="true"] .r{display:block;}
-.ba-stage .vx-pause{position:absolute; right:12px; bottom:12px; z-index:6;}
+.cmp{--p:50%; margin:32px 0; max-width:720px;}
+.cmp-frame{background:var(--paper-2); border-radius:var(--r-outer); padding:var(--r-pad);}
+.cmp-names{display:flex; justify-content:space-between; gap:12px; padding:4px 8px 12px; font-size:14px; line-height:1.4; color:var(--ink-2);}
+.cmp-names span{display:inline-flex; align-items:center; gap:8px;} .cmp-names span::before{content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--ink);}
+.cmp-names span:last-child::before{background:var(--acid); box-shadow:0 0 0 1px var(--ink);}
+.cmp em{font-style:normal;} .cmp b{font-weight:700; color:var(--ink);}
+.cmp-stage{position:relative; aspect-ratio:1320/1200; overflow:hidden; isolation:isolate; border-radius:var(--r-inner); background:#fff; box-shadow:0 0 0 1px var(--line);}
+.cmp-stage img{position:absolute; inset:0; display:block; width:100%; height:100%; max-width:none; margin:0; border-radius:0; user-select:none; -webkit-user-select:none;}
+.cmp-exp{position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--p)) 0 0);}
+.cmp-line{position:absolute; top:0; bottom:0; left:var(--p); width:2px; margin-left:-1px; background:var(--ink); pointer-events:none;}
+.cmp-knob{position:absolute; top:50%; left:clamp(26px,var(--p),calc(100% - 26px)); width:44px; height:44px; margin:-22px 0 0 -22px; display:grid; place-items:center; border-radius:50%; background:var(--acid); box-shadow:0 0 0 2px var(--ink); pointer-events:none; transition:transform var(--dur-1) var(--ease-out);}
+.cmp-knob svg{width:20px; height:20px; fill:none; stroke:var(--ink); stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+/* the input runs 22px past each side, so the middle of its thumb is exactly where the line is */
+.cmp-stage input{-webkit-appearance:none; appearance:none; position:absolute; z-index:2; top:0; left:-22px; width:calc(100% + 44px); height:100%; margin:0; padding:0; border:0; background:none; opacity:0; cursor:ew-resize; touch-action:pan-y;}
+.cmp-stage input::-webkit-slider-runnable-track{height:100%;} .cmp-stage input::-webkit-slider-thumb{-webkit-appearance:none; width:44px; height:100%;}
+.cmp-stage input::-moz-range-track{height:100%;} .cmp-stage input::-moz-range-thumb{width:44px; height:100%; border:0; border-radius:0;}
+.cmp-stage input:active ~ .cmp-knob{transform:scale(.94);}
+.cmp-stage input:focus-visible ~ .cmp-knob{outline:3px solid var(--ink); outline-offset:4px;}
+.cmp-tabs{display:none;}
+.article-body .cmp .cmp-note{font-size:14px; line-height:1.5; color:var(--ink-2); margin:14px 0 0;}
+@media (max-width:640px) and (scripting:enabled){
+  .cmp-names,.cmp-line,.cmp-knob,.cmp-stage input{display:none;}
+  .cmp-tabs{position:relative; display:grid; grid-template-columns:1fr 1fr; margin-bottom:8px; padding:4px; border-radius:16px; background:rgba(20,20,15,.08);}
+  .cmp-tabs i{position:absolute; left:4px; top:4px; bottom:4px; width:calc(50% - 4px); border-radius:12px; background:var(--ink); transition:transform var(--dur-2) var(--ease-out);}
+  .cmp[data-show="v2"] .cmp-tabs i{transform:translateX(100%);}
+  .cmp-tabs button{position:relative; display:grid; gap:1px; min-height:52px; padding:6px 8px; place-content:center; text-align:center; border:0; border-radius:12px; background:none; font:inherit; font-size:13.5px; line-height:1.35; color:var(--ink-2); cursor:pointer; transition:color var(--dur-1) linear, transform var(--dur-1) var(--ease-out);}
+  .cmp-tabs button b{font-size:14.5px; transition:color var(--dur-1) linear;} .cmp-tabs button:active{transform:scale(.97);}
+  .cmp-tabs [aria-pressed="true"]{color:rgba(247,246,241,.78);} .cmp-tabs [aria-pressed="true"] b{color:var(--paper);}
+  .cmp-tabs button:focus-visible{outline:2px solid var(--ring); outline-offset:2px;}
+  .cmp-exp{clip-path:none; transition:opacity var(--dur-2) linear;}
+  .cmp[data-show="v2"] .cmp-exp{opacity:0;}
+}
+@media (scripting:none){ .cmp-knob,.cmp-stage input{display:none;} }
+@media (prefers-reduced-motion:reduce){ .cmp *{transition:none !important;} .cmp-tabs button:active,.cmp-stage input:active ~ .cmp-knob{transform:none;} }
 </style>
 <style>
 /* v38: the opening reads in clear layers on desktop: the facts band, the short version, then the story, whose first panel lines up with the index */
@@ -1398,22 +1393,18 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
       <div class="m"><div class="num" data-i18n="s.q.n3">21% &rarr; 6%</div><div class="label" data-i18n="s.q.l3">Would avoid buying from it</div></div>
     </div>
     <p class="note" data-i18n="s.q.note"><strong>How to read it:</strong> About 55 complete answers out of 443 sessions. The gap is statistically significant (Fisher&rsquo;s exact test), but the sample is small: read it as a strong direction, not a population number.</p>
-  <figure class="ba" aria-label="The experiment and V2 on the same screen">
-    <div class="ba-stage">
-      <div class="ba-mon">
-        <img class="ba-frame" src="/assets/v37/anim/monitor-front.webp" width="2000" height="1536" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <div class="ba-screen">
-          <div class="ba-layer ba-exp"><img src="/assets/v37/anim/ssd-experiment.webp" width="1600" height="8670" alt="The experiment: a long page of signals and data that never states a conclusion" loading="lazy" decoding="async" data-ph="#ffffff"></div>
-          <div class="ba-layer ba-v2"><img src="/assets/v37/levels/level-1.webp" width="1600" height="3289" alt="V2 for a risky site: the page opens with the verdict, High risk, 1 of 5 shields, and below it each shield with its result and what was found" loading="lazy" decoding="async" data-ph="#f9fbfc"><span class="ba-mark" aria-hidden="true"></span></div>
-        </div>
+  <figure class="cmp" id="demo-compare" data-demo="compare" data-show="exp" data-i18n-aria="s.cmp.name" aria-label="The experiment and V2 on the same screen">
+    <div class="cmp-frame">
+      <div class="cmp-names"><span><b data-i18n="s.cmp.exp">Experiment</b> <em data-i18n="s.cmp.n1">29% read it right</em></span><span><b>V2</b> <em data-i18n="s.cmp.n2">74% read it right</em></span></div>
+      <div class="cmp-tabs"><i aria-hidden="true"></i><button type="button" value="exp" aria-pressed="true"><b data-i18n="s.cmp.exp">Experiment</b> <em data-i18n="s.cmp.n1">29% read it right</em></button><button type="button" value="v2" aria-pressed="false"><b>V2</b> <em data-i18n="s.cmp.n2">74% read it right</em></button></div>
+      <div class="cmp-stage">
+        <img src="/assets/v64/ssd-v2-crop.webp" width="1320" height="1200" alt="V2 for a risky site: the page opens with the verdict, High risk, 1 of 5 shields, and below it each shield with its result and what was found" loading="lazy" decoding="async" data-ph="#f9fbfc">
+        <div class="cmp-exp"><img src="/assets/v64/ssd-experiment-crop.webp" width="1320" height="1200" alt="The experiment on another risky site: a risk alert, a phishing alert, what was found on the page and a report sent to Google, one block after another" loading="lazy" decoding="async" data-ph="#ffffff"></div>
+        <input type="range" min="0" max="100" step="0.1" value="50" autocomplete="off" data-i18n-aria="s.cmp.range" aria-label="Move the line between the experiment and V2">
+        <span class="cmp-line" aria-hidden="true"></span><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
       </div>
-      <button type="button" class="vx-pause" data-i18n-aria="s.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
     </div>
-    <figcaption class="ba-cap">
-      <span class="ba-pill on" data-s="exp" data-i18n="s.ba.exp">Experiment <b>29%</b></span>
-      <span class="ba-pill" data-s="v2" data-i18n="s.ba.v2">V2 <b>74%</b></span>
-      <p class="ba-note" data-i18n="s.ba.note">Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.</p>
-    </figcaption>
+    <figcaption><p class="cmp-note" data-i18n="s.ba.note">Two sites with serious warning signs. The experiment also opened with an alert, but it stacked signals that contradicted each other; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.</p></figcaption>
   </figure>
 
     <h3 class="card-h" data-i18n="s.h3.qual">What the interviews added</h3>
@@ -1744,7 +1735,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         's.d1.why':`A heatmap of the previous page showed attention almost entirely on the link field and the analyze button, and a benchmark of public tools like ScamAdviser and ScamDoc showed how others structure a safety result. Both showed where people look. Neither showed whether they understood what they saw, which is what a trust product depends on.`,
         's.d1.caught':`Facing a safe site, 46% of people using the experiment chose &ldquo;be careful&rdquo; and 25% &ldquo;I don&rsquo;t know.&rdquo; The extra data was making a safe site look doubtful.`,
         's.d1.result':`The refined version was read correctly far more often, and became the base for V2.`,
-        's.vx.pause':`Pause or play the animation`, 's.ba.exp':`Experiment <b>29%</b>`, 's.ba.v2':`V2 <b>74%</b>`, 's.ba.note':`Two sites with serious warning signs. The experiment listed every signal and left the conclusion to the reader; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.`,
+        's.cmp.name':`The experiment and V2 on the same screen`, 's.cmp.range':`Move the line between the experiment and V2`, 's.cmp.exp':`Experiment`, 's.cmp.n1':`29% read it right`, 's.cmp.n2':`74% read it right`, 's.ba.note':`Two sites with serious warning signs. The experiment also opened with an alert, but it stacked signals that contradicted each other; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.`,
         's.q.note':`<strong>How to read it:</strong> About 55 complete answers out of 443 sessions. The gap is statistically significant (Fisher&rsquo;s exact test), but the sample is small: read it as a strong direction, not a population number.`,
         's.h3.qual':`What the interviews added`,
         's.qual.p':`We interviewed volunteers from the test without the internal name &ldquo;detector&rdquo; and with three versions that varied site safety and company reputation, to see whether people kept the two apart. Three findings:`,
@@ -1926,7 +1917,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         's.d1.why':`Um mapa de calor da página anterior mostrou a atenção quase toda no campo do link e no botão de analisar, e um benchmark de ferramentas públicas como ScamAdviser e ScamDoc mostrou como outros estruturam um resultado de segurança. Os dois mostravam para onde as pessoas olham. Nenhum mostrava se elas entendiam o que viam, que é do que um produto de confiança depende.`,
         's.d1.caught':`Diante de um site seguro, 46% das pessoas no experimento escolheram &ldquo;cautela&rdquo; e 25% &ldquo;não sei&rdquo;. O excesso de dados fazia um site seguro parecer duvidoso.`,
         's.d1.result':`A versão refinada foi lida corretamente com muito mais frequência e virou a base da V2.`,
-        's.vx.pause':`Pausar ou continuar a animação`, 's.ba.exp':`Experimento <b>29%</b>`, 's.ba.v2':`V2 <b>74%</b>`, 's.ba.note':`Dois sites com sinais sérios de alerta. O experimento listava todos os sinais e deixava a conclusão para quem lia; a V2 abre com o veredito, Alto risco, e explica cada escudo logo abaixo. As porcentagens vêm do teste de entendimento, que mediu a versão refinada que deu origem à V2.`,
+        's.cmp.name':`O experimento e a V2 na mesma tela`, 's.cmp.range':`Mover a linha entre o experimento e a V2`, 's.cmp.exp':`Experimento`, 's.cmp.n1':`29% leram certo`, 's.cmp.n2':`74% leram certo`, 's.ba.note':`Dois sites com sinais sérios de alerta. O experimento também abria com um alerta, mas empilhava sinais que se contradiziam; a V2 abre com o veredito, Alto risco, e explica cada escudo logo abaixo. As porcentagens vêm do teste de entendimento, que mediu a versão refinada que deu origem à V2.`,
         's.q.note':`<strong>Como ler:</strong> cerca de 55 respostas completas em 443 sessões. A diferença é estatisticamente significativa (teste exato de Fisher), mas a amostra é pequena: leia como uma direção forte, não como um número populacional.`,
         's.h3.qual':`O que as entrevistas acrescentaram`,
         's.qual.p':`Entrevistamos voluntários do teste sem usar o nome interno &ldquo;detector&rdquo; e com três versões que variavam a segurança do site e a reputação da empresa, para ver se as pessoas separavam as duas coisas. Três achados:`,
@@ -2093,35 +2084,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
   const u=()=>b.classList.toggle('on', scrollY>innerHeight*1.2);
   addEventListener('scroll',u,{passive:true}); u();
   b.addEventListener('click',()=>{ scrollTo({top:0, behavior: rm.matches?'auto':'smooth'}); });
-})();
-</script>
-<script>
-/* v37: experiment -> V2 animation; plays while in view, a small button pauses it */
-(function(){
-  const fig=document.querySelector('.ba'); if(!fig) return;
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, pills=[...fig.querySelectorAll('.ba-pill')], btn=fig.querySelector('.vx-pause');
-  let gen=0, visible=false, paused=RM;
-  const wait=(ms,g)=>new Promise((res,rej)=>setTimeout(()=>g===gen?res():rej('stop'),ms));
-  const mark=st=>pills.forEach(p=>p.classList.toggle('on',p.dataset.s===st));
-  const quiet=fn=>{ fig.classList.add('noanim'); fn(); void fig.offsetWidth; fig.classList.remove('noanim'); };
-  const reset=()=>{ mark('exp'); quiet(()=>fig.classList.remove('scrolled','is-v2','marked','step2')); };
-  async function loop(g){
-    try{ while(true){
-      reset(); await wait(1000,g);                                       /* hold the top of the experiment first */
-      fig.classList.add('scrolled'); await wait(3400,g);                 /* page after page of data */
-      mark('v2'); fig.classList.add('is-v2'); await wait(1250,g);
-      fig.classList.add('marked'); await wait(2800,g);                   /* the verdict */
-      fig.classList.add('step2'); await wait(4600,g);                    /* then each shield, explained */
-      quiet(()=>fig.classList.remove('scrolled'));                       /* while it is folded away, back to its top */
-      mark('exp'); fig.classList.remove('is-v2','marked'); await wait(900,g);
-      quiet(()=>fig.classList.remove('step2'));
-    } }catch(e){}
-  }
-  const go=()=>{ if(visible && !paused) loop(++gen); else gen++; };
-  window.vxPauseLabel && window.vxPauseLabel(btn, paused);
-  btn.addEventListener('click',()=>{ paused=!paused; btn.setAttribute('aria-pressed',String(paused)); fig.classList.toggle('paused',paused); go(); });
-  if(RM){ btn.hidden=true; return; }
-  new IntersectionObserver(es=>es.forEach(e=>{ const v=e.isIntersecting; if(v!==visible){ visible=v; go(); } }),{threshold:.45}).observe(fig);
 })();
 </script>
 <script>(()=>{const fs=document.querySelectorAll('footer'), f=fs[fs.length-1]; if(!f||!('IntersectionObserver' in window)) return; new IntersectionObserver(e=>document.body.classList.toggle('foot-in',e[0].isIntersecting)).observe(f);})();</script>

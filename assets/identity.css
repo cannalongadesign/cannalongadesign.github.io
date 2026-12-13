@@ -255,6 +255,7 @@ p,li,dd,figcaption{text-wrap-style:pretty;}
 ::selection{background:var(--acid); color:var(--ink);}
 
 /* ---------- focus: one ring for the whole site ---------- */
+[data-demo]{scroll-margin-top:104px;}   /* a direct link to a demo stops below the top bar */
 :root{--ring:var(--ink);}
 :is(.close-panel,.ai-panel,.hero-banner,.chapter,.ba-stage,.gx-stage,.gf-stage,.px-stage){--ring:var(--acid);}   /* ink would vanish on the dark panels */
 :focus-visible{outline:2px solid var(--ring) !important; outline-offset:2px !important;}
