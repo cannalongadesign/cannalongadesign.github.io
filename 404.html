@@ -94,16 +94,16 @@
   }
   /* On paper, exactly one action is primary and it is always the contact one. */
   .btn-primary{background:var(--acid); color:var(--ink);}
-  .btn-primary:hover{background:#cbe63d;}
+  @media (hover:hover) and (pointer:fine){ .btn-primary:hover{background:#cbe63d;} }
   .btn-ghost{border-color:var(--line-control); color:var(--ink);}
-  .btn-ghost:hover{background:var(--paper-2);}
+  @media (hover:hover) and (pointer:fine){ .btn-ghost:hover{background:var(--paper-2);} }
 
   /* ================= BODY ================= */
   main{flex:1; display:flex; align-items:center; padding:var(--s6) 0;}
   .err{display:grid; grid-template-columns:1fr 1fr; gap:var(--s5); align-items:start;}
   .err .label{margin-bottom:var(--s3);}
   .err h1{font-size:clamp(44px,8.4vw,104px); margin-bottom:var(--s3);}
-  .err p{font-size:18px; line-height:1.55; color:var(--ink-2); max-width:34ch; margin-bottom:var(--s4);}
+  .err p{font-size:18px; line-height:1.55; color:var(--ink-2); max-width:23.4em; margin-bottom:var(--s4);}
   .ctas{display:flex; gap:12px; flex-wrap:wrap;}
 
   /* the recovery list: the four cases, in field colour */
@@ -114,7 +114,7 @@
     padding:16px 0; border-bottom:1px solid var(--line);
     transition:padding-left .2s ease;
   }
-  .recover a:hover{padding-left:8px;}
+  @media (hover:hover) and (pointer:fine){ .recover a:hover{padding-left:8px;} }
   .swatch{width:22px; height:22px; border-radius:6px; flex:none;}
   .recover .n{font-size:17px; font-weight:700; letter-spacing:-0.02em;}
   .recover .t{font-size:13px; color:var(--ink-2); margin-left:auto; text-align:right;}
@@ -123,7 +123,7 @@
   footer{border-top:1px solid var(--line); padding:var(--s3) 0 var(--s4);}
   .foot{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--ink-2);}
   .foot-links{display:flex; gap:24px;}
-  .foot-links a:hover{color:var(--ink);}
+  @media (hover:hover) and (pointer:fine){ .foot-links a:hover{color:var(--ink);} }
 
   @media (max-width:900px){
     .err{grid-template-columns:1fr; gap:var(--s4);}
@@ -143,7 +143,7 @@
 
 
 </style>
-<link rel="stylesheet" href="/assets/identity.css">
+<link rel="stylesheet" href="/assets/identity.css?v=63">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants (llms.txt)">
 <script>
 (function () {
@@ -186,6 +186,12 @@
   });
 })();
 </script>
+<style>/* v41 brand: the square point of the gc. mark closes the wordmark and the closing headline */
+.pt{display:inline-block; width:.2em; height:.2em; margin-left:.06em; border-radius:max(1px,.035em); background:var(--acid); vertical-align:baseline;}
+.nav-mark .pt{width:6px; height:6px; margin-left:2px; border-radius:1.5px; background:var(--acid);}
+.close-panel h2 .pt{background:var(--acid);}
+</style>
+<style>.nav-mark .pt{background:var(--ink) !important;}</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -322,20 +328,17 @@
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');   /* 4.1.2 state, not just style */
       });
+      document.dispatchEvent(new CustomEvent('langchange',{detail:{lang}}));
     }
     /* same key as every other page, so the choice survives landing here */
+    window.currentLang=()=>localStorage.getItem('site-lang')==='pt' ? 'pt' : 'en';
+    window.applyLang=()=>apply(window.currentLang());
     document.querySelectorAll('.lang button').forEach(b=>{
       b.addEventListener('click',()=>{ localStorage.setItem('site-lang', b.dataset.lang); apply(b.dataset.lang); });
     });
-    apply(localStorage.getItem('site-lang')==='pt' ? 'pt' : 'en');
+    window.applyLang();
   })();
 </script>
-
-<style>/* v41 brand: the square point of the gc. mark closes the wordmark and the closing headline */
-.pt{display:inline-block; width:.2em; height:.2em; margin-left:.06em; border-radius:max(1px,.035em); background:var(--acid); vertical-align:baseline;}
-.nav-mark .pt{width:6px; height:6px; margin-left:2px; border-radius:1.5px; background:var(--acid);}
-.close-panel h2 .pt{background:var(--acid);}
-</style>
-<style>.nav-mark .pt{background:var(--ink) !important;}</style>
+<script defer src="/assets/craft.js?v=63"></script>
 </body>
 </html>

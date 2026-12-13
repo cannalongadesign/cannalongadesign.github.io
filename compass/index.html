@@ -126,7 +126,7 @@
     display:flex; align-items:center; gap:8px; padding:12px 4px;
     font-size:13.5px; font-weight:500; opacity:.7;
   }
-  .back-link:hover{opacity:1;}
+  @media (hover:hover) and (pointer:fine){ .back-link:hover{opacity:1;} }
   .btn{
     display:inline-flex; align-items:center; gap:8px; font-family:inherit; font-size:14px; font-weight:500;
     padding:12px 20px; border-radius:100px; border:1px solid transparent; cursor:pointer;
@@ -141,11 +141,11 @@
      is a different component on purpose: a chooser must not rank its
      options. Re-check with: two .btn-primary as siblings is a bug. */
   .btn-primary{background:var(--acid); color:var(--ink);}
-  .btn-primary:hover{background:#cbe63d;}
+  @media (hover:hover) and (pointer:fine){ .btn-primary:hover{background:#cbe63d;} }
   .btn-ghost{border-color:var(--line-control); color:var(--ink);}
-  .btn-ghost:hover{background:var(--paper-2);}
+  @media (hover:hover) and (pointer:fine){ .btn-ghost:hover{background:var(--paper-2);} }
   .nav-cta{font-size:13px; padding:8px 16px; background:var(--ink); color:var(--paper); border-radius:100px;}
-  .nav-cta:hover{background:#2c2c22;}
+  @media (hover:hover) and (pointer:fine){ .nav-cta:hover{background:#2c2c22;} }
   .lang-toggle{display:flex; gap:4px; background:rgba(20,20,15,.08); border-radius:100px; padding:4px;}
   .lang-toggle button{
     /* 1.4.3 — o idioma nao selecionado ficava em 2,7:1. Nao e um controle
@@ -226,7 +226,7 @@
   .index li{counter-increment:ix; border-top:1px solid var(--line);}
   .index li a{display:flex; gap:12px; align-items:baseline; padding:12px 0; font-size:14.5px; color:var(--ink-2); transition:color .15s;}
   .index li a::before{content:'0' counter(ix); font-weight:900; font-size:11.5px; color:var(--ink); letter-spacing:.04em;}
-  .index li a:hover{color:var(--ink);}
+  @media (hover:hover) and (pointer:fine){ .index li a:hover{color:var(--ink);} }
   
   
 
@@ -383,9 +383,9 @@
     font-size:15px; font-weight:700; line-height:1;
     opacity:.5; transition:opacity .2s ease, transform .2s ease;
   }
-  a.callout:hover{background:#e7e3d9;}
-  a.callout:hover::after{opacity:1; transform:translate(2px,-2px);}
-  a.callout:hover h4{text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px;}
+  @media (hover:hover) and (pointer:fine){ a.callout:hover{background:#e7e3d9;} }
+  @media (hover:hover) and (pointer:fine){ a.callout:hover::after{opacity:1; transform:translate(2px,-2px);} }
+  @media (hover:hover) and (pointer:fine){ a.callout:hover h4{text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px;} }
   a.callout .go{
     display:inline-block; margin-top:12px; font-size:13.5px; font-weight:700;
     letter-spacing:-0.01em; color:var(--ink);
@@ -496,7 +496,7 @@
   .foot-bottom{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--ink-2);}
   .foot-links{display:flex; gap:24px;}
   .foot-links a{font-weight:500;}
-  .foot-links a:hover{color:var(--ink);}
+  @media (hover:hover) and (pointer:fine){ .foot-links a:hover{color:var(--ink);} }
 
   /* MODAL */
   .contact-modal{position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(20,20,15,.55);}
@@ -507,7 +507,7 @@
   .contact-modal-close{position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%; background:var(--paper-2); border:none; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer;}
   .contact-modal-options{display:flex; flex-direction:column; gap:8px;}
   .contact-option{display:flex; align-items:center; gap:16px; padding:16px; border-radius:12px; border:1px solid var(--line); transition:background .15s, border-color .15s;}
-  .contact-option:hover{background:var(--acid); border-color:var(--acid);}
+  @media (hover:hover) and (pointer:fine){ .contact-option:hover{background:var(--acid); border-color:var(--acid);} }
   .contact-option .co-icon{width:38px; height:38px; border-radius:10px; background:var(--paper-2); color:var(--ink); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
   .contact-option .co-body{flex:1; display:flex; flex-direction:column; gap:4px; min-width:0;}
   .contact-option .co-title{font-size:14.5px; font-weight:700;}
@@ -689,7 +689,7 @@
   /* a third closing action is a text link, never a third button: one primary, one secondary, the rest read as links */
   .close-ctas{align-items:center;}
   .close-ctas .btn-link{display:inline-flex; align-items:center; gap:6px; padding:12px 6px; font-size:14px; font-weight:700; color:var(--ink); text-decoration:underline; text-decoration-color:var(--line-control); text-underline-offset:4px; text-decoration-thickness:1.5px; transition:text-decoration-color .15s;}
-  .close-ctas .btn-link:hover{text-decoration-color:var(--ink);}
+  @media (hover:hover) and (pointer:fine){ .close-ctas .btn-link:hover{text-decoration-color:var(--ink);} }
   /* the pull quote runs the full column, like everything around it */
   .article-body .pull{max-width:none; text-wrap:pretty;}
   /* sub-headings inside a section had no rule at all, so they sat flush against the paragraph under them */
@@ -831,7 +831,7 @@
     .article-body p a[href^="http"]::after,.article-body li a[href^="http"]::after{content:" (" attr(href) ")"; font-size:8.5pt; color:#555; word-break:break-all;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=61">
+<link rel="stylesheet" href="/assets/identity.css?v=63">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -958,8 +958,8 @@
 .hero-banner .kicker{background:transparent; color:rgba(247,246,241,.72); padding:0; border-radius:0; margin-bottom:0;
   font-size:13.5px; font-weight:500; letter-spacing:0; text-transform:none;}
 .hero-banner .kicker-row{margin-bottom:14px;}
-.article-hero .hero-banner h1{color:#f7f6f1; max-width:17ch; margin-bottom:var(--sp-4);}
-.article-hero .hero-banner .dek{color:rgba(247,246,241,.78); max-width:46ch; margin-bottom:0;}
+.article-hero .hero-banner h1{color:#f7f6f1; max-width:11.9em; margin-bottom:var(--sp-4);}
+.article-hero .hero-banner .dek{color:rgba(247,246,241,.78); max-width:31.75em; margin-bottom:0;}
 @media (max-width:700px){
   .article-hero{padding-top:92px !important;}
   /* phones: same space above and below the text; the light comes in from the right, dimmed behind the words */
@@ -1058,7 +1058,7 @@
 </style>
 <style>
 /* v38: the playground's tokens ease between values so the auto-demo reads as one system changing */
-.dsp-preview, .dsp-preview *{transition:background-color .45s ease, color .45s ease, border-color .45s ease, border-radius .45s ease, padding .45s ease, gap .45s ease;}
+.dsp-preview, .dsp-preview *{transition:background-color var(--dur-2) ease, color var(--dur-2) ease, border-color var(--dur-2) ease;}
 @media (prefers-reduced-motion:reduce){ .dsp-preview, .dsp-preview *{transition:none;} }
 </style>
 <style>
@@ -1098,7 +1098,7 @@
 .px-t.on{opacity:1; transform:translateY(-50%);}
 .px-now .vx-pause{grid-area:pause;}
 .vx-pause{flex:none; width:30px; height:30px; border-radius:50%; border:0; display:grid; place-items:center; cursor:pointer; color:#f7f6f1; background:rgba(247,246,241,.12); box-shadow:inset 0 0 0 1px rgba(247,246,241,.22);}
-.vx-pause:hover{background:rgba(247,246,241,.2);}
+@media (hover:hover) and (pointer:fine){ .vx-pause:hover{background:rgba(247,246,241,.2);} }
 .vx-pause:focus-visible{outline:2px solid #daec51; outline-offset:2px;}
 .vx-pause .r{display:none;} .vx-pause[aria-pressed="true"] .p{display:none;} .vx-pause[aria-pressed="true"] .r{display:block;}
 .article-body .px-cap{color:var(--ink-2); font-size:14px; line-height:1.5; margin-top:12px;}
@@ -1118,7 +1118,7 @@
 .tldr .tl-live{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(20,20,15,.12); text-decoration:none; color:var(--ink);}
 .tldr .tl-live b{font-weight:700; text-decoration:underline; text-decoration-color:var(--acid); text-decoration-thickness:3px; text-underline-offset:4px;}
 .tldr .tl-live span{color:var(--ink-2); font-size:15px;}
-.tldr .tl-live:hover b{text-decoration-color:var(--ink);}
+@media (hover:hover) and (pointer:fine){ .tldr .tl-live:hover b{text-decoration-color:var(--ink);} }
 .tldr .tl-live:focus-visible{outline:2px solid var(--ink); outline-offset:4px; border-radius:4px;}
 </style>
 <style>
@@ -1173,6 +1173,56 @@
 <style>/* v39 fix: a sub-heading opening a new block keeps its gap from the block above */
 .article-body .col + .col > h3.card-h:first-child, .article-body figure + .col > h3.card-h:first-child, .article-body .shot + .col > h3.card-h:first-child{margin-top:48px;}
 .article-body .col + .col > p:first-child, .article-body .col + .col > ul:first-child, .article-body .col + .col > ol:first-child{margin-top:24px;}
+</style>
+<style>/* v40: the back-to-top button steps aside when the footer is on screen, so it never covers its links */
+body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !important; pointer-events:none !important;}
+</style>
+<style>/* v41: a rule never touches the number or the label next to it (phones: first and last metric keep their padding) */
+@media (max-width:760px){ .metrics-strip .m:first-child{padding-top:20px !important;} .metrics-strip .m:last-child{padding-bottom:20px !important;} }
+</style>
+<style>/* v45: live semantic-token demo. JS only swaps custom properties on .tk-demo; every component reads them */
+.tk-demo{--blue-600:#1D4ED8; --teal-700:#0F766E; --indigo-600:#4338CA; --action-primary:var(--blue-600);
+  --space-control-y:16px; --space-card:24px; margin:32px 0 0;}
+.tk-ui{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border:1px solid rgba(20,20,15,.12); border-radius:16px; overflow:hidden; background:#fff;}
+.tk-ctrl{padding:24px; border-right:1px solid rgba(20,20,15,.12); display:flex; flex-direction:column; gap:10px; background:var(--paper);}
+.tk-k{margin:0 !important; font-size:13px !important; line-height:1.3 !important; color:var(--ink-2) !important;}
+.tk-k code{font-family:var(--mono); font-size:12.5px; color:var(--ink);}
+.tk-opts{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+.tk-opts button{display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border:1px solid rgba(20,20,15,.16); border-radius:100px; background:#fff;
+  font:500 13px/1 var(--mono); color:var(--ink); cursor:pointer; transition:background-color .2s cubic-bezier(.2,0,0,1), border-color .2s cubic-bezier(.2,0,0,1), color .2s cubic-bezier(.2,0,0,1);}
+.tk-opts[data-set="density"] button{font-family:'DM Sans',sans-serif; font-weight:700;}
+@media (hover:hover) and (pointer:fine){ .tk-opts button:hover{border-color:var(--ink);} }
+.tk-opts button[aria-checked="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+.tk-opts button:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+.tk-dot{width:14px; height:14px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);}
+.tk-code{margin:auto 0 0 !important; padding:14px 16px; border-radius:10px; background:var(--ink); color:#e9e7df; font:500 11.5px/1.75 var(--mono); white-space:pre; overflow-x:auto;}
+.tk-code .tk-c1{color:var(--acid);}
+.tk-prev{padding:28px; display:flex; flex-direction:column; justify-content:center; gap:20px; background:#fff;}
+.tk-card{border:1px solid rgba(20,20,15,.12); border-radius:12px; padding:var(--space-card); transition:padding .2s cubic-bezier(.2,0,0,1); background:#fff;}
+.tk-row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.tk-row strong{font-size:16px; letter-spacing:-.02em;}
+.tk-pill{font-size:12px; font-weight:700; padding:4px 10px; border-radius:100px; background:#14140f; color:#fff; white-space:nowrap;}
+.tk-meta{margin:6px 0 calc(var(--space-card) * .6) !important; font-size:13px !important; line-height:1.4 !important; color:var(--ink-2) !important; transition:margin .2s cubic-bezier(.2,0,0,1);}
+.tk-filters{display:flex; flex-wrap:wrap; gap:6px;}
+.tk-tag{font-size:12.5px; font-weight:700; padding:calc(var(--space-control-y) * .35) 12px; border-radius:100px; border:1px solid rgba(20,20,15,.16); color:var(--ink-2); transition:all .2s cubic-bezier(.2,0,0,1);}
+.tk-tag.on{border-color:var(--action-primary); color:var(--action-primary); background:color-mix(in srgb, var(--action-primary) 8%, #fff);}
+.tk-actions{display:flex; align-items:center; flex-wrap:wrap; gap:18px;}
+.tk-btn{border:0; border-radius:10px; padding:var(--space-control-y) 20px; background:var(--action-primary); color:#fff; font:700 15px/1 'DM Sans',sans-serif; cursor:pointer;
+  transition:background-color .2s cubic-bezier(.2,0,0,1), padding .2s cubic-bezier(.2,0,0,1);}
+.tk-btn:focus-visible,.tk-link:focus-visible{outline:3px solid var(--action-primary); outline-offset:3px;}
+.tk-btn:focus{box-shadow:0 0 0 3px #fff, 0 0 0 6px color-mix(in srgb, var(--action-primary) 45%, transparent);}
+.tk-link{font-size:15px; font-weight:700; color:var(--action-primary) !important; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; transition:color .2s cubic-bezier(.2,0,0,1);}
+.tk-demo{margin-bottom:48px !important;}
+.tk-demo .caption{margin-top:14px; font-size:14px !important; line-height:1.5 !important; color:var(--ink-2) !important; max-width:62ch;}
+.tk-demo[data-density="compact"]{--space-control-y:8px; --space-card:16px;}
+@media (max-width:760px){
+  .tk-ui{grid-template-columns:1fr;}
+  .tk-ctrl{border-right:0; border-bottom:1px solid rgba(20,20,15,.12); padding:20px;}
+  .tk-prev{padding:20px;}
+  .tk-code{font-size:11px;}
+}
+@media (prefers-reduced-motion:reduce){ .tk-demo *{transition:none !important;} }
+@media print{ .tk-demo{display:none;} }
 </style>
 </head>
 <body>
@@ -1337,7 +1387,7 @@
     <p data-i18n="c.doc.p">Every foundation and component got its own page in the same format, from type and its semantic tokens to the select, so a decision could be checked instead of argued again.</p>
     <figure class="px" style="--n:5; --ar:1600/1067" aria-label="The Compass documentation, page by page">
       <div class="px-stage">
-        <div class="px-win"><div class="px-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="px-view" role="img" aria-label="Type: two families, one scale, documented"><img class="px-shot on" src="/assets/v38/compass/tour-tipografia.webp" width="1600" height="1067" alt="Type: two families, one scale, documented" loading="lazy" decoding="async" data-hl=""><img class="px-shot" src="/assets/v38/compass/tour-tokens.webp" width="1600" height="1067" alt="Type tokens named by role, never by size" loading="lazy" decoding="async" data-hl=""><img class="px-shot" src="/assets/v38/compass/tour-espacamento.webp" width="1600" height="1067" alt="Spacing: 16 options, so nobody guesses a padding" loading="lazy" decoding="async" data-hl=""><img class="px-shot" src="/assets/v38/compass/tour-botoes.webp" width="1600" height="1067" alt="Buttons: one component, every hierarchy and state" loading="lazy" decoding="async" data-hl=""><img class="px-shot" src="/assets/v38/compass/tour-select.webp" width="1600" height="1067" alt="The select, composed from field, label, tooltip, chip and list" loading="lazy" decoding="async" data-hl=""><span class="px-box" aria-hidden="true"></span></div></div>
+        <div class="px-win"><div class="px-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="px-view" role="img" aria-label="Type: two families, one scale, documented"><img class="px-shot on" src="/assets/v38/compass/tour-tipografia.webp" width="1600" height="1067" alt="Type: two families, one scale, documented" loading="lazy" decoding="async" data-hl="" data-ph="#fefcfb"><img class="px-shot" src="/assets/v38/compass/tour-tokens.webp" width="1600" height="1067" alt="Type tokens named by role, never by size" loading="lazy" decoding="async" data-hl="" data-ph="#ffffff"><img class="px-shot" src="/assets/v38/compass/tour-espacamento.webp" width="1600" height="1067" alt="Spacing: 16 options, so nobody guesses a padding" loading="lazy" decoding="async" data-hl="" data-ph="#ffffff"><img class="px-shot" src="/assets/v38/compass/tour-botoes.webp" width="1600" height="1067" alt="Buttons: one component, every hierarchy and state" loading="lazy" decoding="async" data-hl="" data-ph="#fefcfb"><img class="px-shot" src="/assets/v38/compass/tour-select.webp" width="1600" height="1067" alt="The select, composed from field, label, tooltip, chip and list" loading="lazy" decoding="async" data-hl="" data-ph="#f9f9fb"><span class="px-box" aria-hidden="true"></span></div></div>
         <div class="px-now"><div class="px-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span class="px-n">1/5</span><span class="px-ts"><span class="px-t on" data-i18n="c.doc.1">Type: two families, one scale, documented</span><span class="px-t" data-i18n="c.doc.2">Type tokens named by role, never by size</span><span class="px-t" data-i18n="c.doc.3">Spacing: 16 options, so nobody guesses a padding</span><span class="px-t" data-i18n="c.doc.5">Buttons: one component, every hierarchy and state</span><span class="px-t" data-i18n="c.doc.6">The select, composed from field, label, tooltip, chip and list</span></span><button type="button" class="vx-pause" data-i18n-aria="c.vx.pause" aria-label="Pause or play the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
       </div>
       <figcaption class="px-cap" data-i18n="c.doc.cap">The Compass documentation, page by page.</figcaption>
@@ -1471,15 +1521,7 @@
   })();
 
   /* contact modal */
-  (function(){
-    const m=document.getElementById('contactModal'); if(!m) return;
-    const open=()=>{m.classList.add('open');document.body.style.overflow='hidden';document.body.classList.add('modal-open');const c=m.querySelector('.contact-modal-card');if(c)c.focus({preventScroll:true});};
-    const close=()=>{m.classList.remove('open');document.body.classList.remove('modal-open');document.body.style.overflow='';};
-    document.querySelectorAll('[data-contact-trigger]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();open();}));
-    document.getElementById('contactModalClose').addEventListener('click',close);
-    m.addEventListener('click',e=>{if(e.target===m)close();});
-    addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))close();});
-  })();
+  /* the contact modal lives in /assets/craft.js */
 </script>
 
 <script>
@@ -1810,61 +1852,11 @@
   });
 })();
 </script>
-<style>/* v40: the back-to-top button steps aside when the footer is on screen, so it never covers its links */
-body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !important; pointer-events:none !important;}
-</style>
 <script>(()=>{const fs=document.querySelectorAll('footer'), f=fs[fs.length-1]; if(!f||!('IntersectionObserver' in window)) return; new IntersectionObserver(e=>document.body.classList.toggle('foot-in',e[0].isIntersecting)).observe(f);})();</script>
 <script>/* v41: "back" returns to where the reader was on the previous page (same scroll, no reload jump) */
 (()=>{const l=document.querySelector('.back-link'); if(!l) return; l.addEventListener('click',e=>{ try{ const r=new URL(document.referrer), t=new URL(l.href, location.href);
  if(r.origin===location.origin && r.pathname===t.pathname && history.length>1){ e.preventDefault(); history.back(); } }catch(err){} });})();</script>
-<style>/* v41: a rule never touches the number or the label next to it (phones: first and last metric keep their padding) */
-@media (max-width:760px){ .metrics-strip .m:first-child{padding-top:20px !important;} .metrics-strip .m:last-child{padding-bottom:20px !important;} }
-</style>
-<script defer src="/assets/craft.js?v=44"></script>
-<style>/* v45: live semantic-token demo. JS only swaps custom properties on .tk-demo; every component reads them */
-.tk-demo{--blue-600:#1D4ED8; --teal-700:#0F766E; --indigo-600:#4338CA; --action-primary:var(--blue-600);
-  --space-control-y:16px; --space-card:24px; margin:32px 0 0;}
-.tk-ui{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border:1px solid rgba(20,20,15,.12); border-radius:16px; overflow:hidden; background:#fff;}
-.tk-ctrl{padding:24px; border-right:1px solid rgba(20,20,15,.12); display:flex; flex-direction:column; gap:10px; background:var(--paper);}
-.tk-k{margin:0 !important; font-size:13px !important; line-height:1.3 !important; color:var(--ink-2) !important;}
-.tk-k code{font-family:var(--mono); font-size:12.5px; color:var(--ink);}
-.tk-opts{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
-.tk-opts button{display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border:1px solid rgba(20,20,15,.16); border-radius:100px; background:#fff;
-  font:500 13px/1 var(--mono); color:var(--ink); cursor:pointer; transition:background-color .2s cubic-bezier(.2,0,0,1), border-color .2s cubic-bezier(.2,0,0,1), color .2s cubic-bezier(.2,0,0,1);}
-.tk-opts[data-set="density"] button{font-family:'DM Sans',sans-serif; font-weight:700;}
-.tk-opts button:hover{border-color:var(--ink);}
-.tk-opts button[aria-checked="true"]{background:var(--ink); border-color:var(--ink); color:var(--paper);}
-.tk-opts button:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
-.tk-dot{width:14px; height:14px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);}
-.tk-code{margin:auto 0 0 !important; padding:14px 16px; border-radius:10px; background:var(--ink); color:#e9e7df; font:500 11.5px/1.75 var(--mono); white-space:pre; overflow-x:auto;}
-.tk-code .tk-c1{color:var(--acid);}
-.tk-prev{padding:28px; display:flex; flex-direction:column; justify-content:center; gap:20px; background:#fff;}
-.tk-card{border:1px solid rgba(20,20,15,.12); border-radius:12px; padding:var(--space-card); transition:padding .2s cubic-bezier(.2,0,0,1); background:#fff;}
-.tk-row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
-.tk-row strong{font-size:16px; letter-spacing:-.02em;}
-.tk-pill{font-size:12px; font-weight:700; padding:4px 10px; border-radius:100px; background:#14140f; color:#fff; white-space:nowrap;}
-.tk-meta{margin:6px 0 calc(var(--space-card) * .6) !important; font-size:13px !important; line-height:1.4 !important; color:var(--ink-2) !important; transition:margin .2s cubic-bezier(.2,0,0,1);}
-.tk-filters{display:flex; flex-wrap:wrap; gap:6px;}
-.tk-tag{font-size:12.5px; font-weight:700; padding:calc(var(--space-control-y) * .35) 12px; border-radius:100px; border:1px solid rgba(20,20,15,.16); color:var(--ink-2); transition:all .2s cubic-bezier(.2,0,0,1);}
-.tk-tag.on{border-color:var(--action-primary); color:var(--action-primary); background:color-mix(in srgb, var(--action-primary) 8%, #fff);}
-.tk-actions{display:flex; align-items:center; flex-wrap:wrap; gap:18px;}
-.tk-btn{border:0; border-radius:10px; padding:var(--space-control-y) 20px; background:var(--action-primary); color:#fff; font:700 15px/1 'DM Sans',sans-serif; cursor:pointer;
-  transition:background-color .2s cubic-bezier(.2,0,0,1), padding .2s cubic-bezier(.2,0,0,1);}
-.tk-btn:focus-visible,.tk-link:focus-visible{outline:3px solid var(--action-primary); outline-offset:3px;}
-.tk-btn:focus{box-shadow:0 0 0 3px #fff, 0 0 0 6px color-mix(in srgb, var(--action-primary) 45%, transparent);}
-.tk-link{font-size:15px; font-weight:700; color:var(--action-primary) !important; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; transition:color .2s cubic-bezier(.2,0,0,1);}
-.tk-demo{margin-bottom:48px !important;}
-.tk-demo .caption{margin-top:14px; font-size:14px !important; line-height:1.5 !important; color:var(--ink-2) !important; max-width:62ch;}
-.tk-demo[data-density="compact"]{--space-control-y:8px; --space-card:16px;}
-@media (max-width:760px){
-  .tk-ui{grid-template-columns:1fr;}
-  .tk-ctrl{border-right:0; border-bottom:1px solid rgba(20,20,15,.12); padding:20px;}
-  .tk-prev{padding:20px;}
-  .tk-code{font-size:11px;}
-}
-@media (prefers-reduced-motion:reduce){ .tk-demo *{transition:none !important;} }
-@media print{ .tk-demo{display:none;} }
-</style>
+<script defer src="/assets/craft.js?v=63"></script>
 <script>
 /* v45: token demo. Radios move with arrows (one tab stop per group); a choice only rewrites custom properties and the readout */
 (()=>{const demo=document.querySelector('.tk-demo'); if(!demo) return;

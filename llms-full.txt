@@ -1,6 +1,6 @@
 # Guilherme Cannalonga · Portfolio (full text)
 
-Source: https://cannalongadesign.com/ · Last updated: 2026-12-10
+Source: https://cannalongadesign.com/ · Last updated: 2026-12-12
 
 [Image: Portrait of Guilherme Cannalonga]
 
@@ -1172,21 +1172,23 @@ Result
 
 A verdict people can act on in seconds, and that the company can check signal by signal.
 
-[Image: Signs of imitation]
+[Interactive demo of the verdict]
 
-[Image: High risk]
+The verdict comes first; each shield shows the signal behind it. Interactive reconstruction built for this portfolio, with sample data. Not production code.
 
-[Image: Low trust]
+- **0/5** Signs of imitation
 
-[Image: Partial trust]
+- **1/5** High risk
 
-[Image: Probably trustworthy]
+- **2/5** Low trust
 
-[Image: Trustworthy]
+- **3/5** Partial trust
 
-0/5 Signs of imitation High risk Low trust Partial trust Probably trustworthy Trustworthy
+- **4/5** Probably trustworthy
 
-Each level has its own report: what was checked, which shield the site didn’t pass and what to do next. While the analysis runs, the screen shows each source being checked.
+- **5/5** Trustworthy
+
+The screens as they shipped, in Portuguese. Each level has its own report: what was checked, which shield the site didn’t pass and what to do next.
 
 ### Five shields
 
