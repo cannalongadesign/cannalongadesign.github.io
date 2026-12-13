@@ -6,11 +6,7 @@ Source: https://cannalongadesign.com/ · Last updated: 2026-12-13
 
 **Guilherme Cannalonga** Senior Product Designer · Greater Boston, MA
 
-AI challenge champion · 1 of 4 out of 353 prototypes
-
 # Product design for systems where the wrong screen is expensive.
-
-Now designing AI products at Reclame AQUI, where 30M+ people check companies every month.
 
 Results
 
@@ -118,31 +114,31 @@ What people say
 
 ## Words from people I’ve built with.
 
-He’s very good at structuring analyses, organizing ideas and bringing relevant reflections to product challenges. **He always raised points beyond the first look**, questioning everything from UI and experience to business rules and process improvements. In refinements, he was a great partner to explore possibilities, discuss paths and mature solutions.
+He always raised points **beyond the first look**, questioning everything from UI and experience to business rules.
 
 Felipe de Araujo Silva
 
 Product Designer · Reclame AQUI
 
-As his design manager at Genial Care, I watched Guilherme’s work grow **increasingly strategic**, always aligned to product and business goals, with a high bar for quality.
+I watched Guilherme’s work grow **increasingly strategic**, always aligned to product and business goals.
 
 Romulo Lebre
 
 Product Design Manager · Genial Care
 
-Guilherme always brought very relevant contributions to our exchanges on Reclame AQUI’s design team. In design critiques and product meetings, what caught my attention was his sharp eye for UI, his ability to ground his analysis in data, and **the way he explores AI to find smarter ways of working**.
+What caught my attention was his **sharp eye for UI**, his ability to ground his analysis in data, and the way he explores AI.
 
 Allana Miranda
 
 Product Designer · Reclame AQUI
 
-Guilherme has a sharp critical and creative eye, and a real commitment to what he ships. **Watching him work live in Figma was mesmerizing**, the speed of his vision and execution.
+Watching him work live in Figma was **mesmerizing**, the speed of his vision and execution.
 
 Lívia Bomfim
 
 Product Manager · Genial Care
 
-Translated from Portuguese. Originals on LinkedIn.
+Excerpts, translated from Portuguese. Read them in full on LinkedIn
 
 [Image: Guilherme Cannalonga]
 
