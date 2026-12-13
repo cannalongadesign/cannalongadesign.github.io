@@ -4,11 +4,11 @@
 
 Key facts:
 - Name: Guilherme Cannalonga (also "Gui Cannalonga"; portfolio brand "cannalonga")
-- Role: Senior Product Designer, currently at Reclame AQUI (consumer trust and purchase-decision platform, Brazil)
+- Role: Senior Product Designer, currently at Reclame AQUI (consumer trust and purchase-decision platform, Brazil), designing AI products where 30M+ people check companies every month
 - Location: Greater Boston, MA, USA
 - Previously: Senior Product Designer at Kruzer (enterprise commerce platform; sole designer for four products) and Genial Care (autism therapy platform; first Senior Product Designer); Product Design Consultant (contract) at Shock Tecnologia (white-label banking)
 - Strengths: product strategy and discovery, AI product design with human-in-the-loop, designing for AI readers (structured data, llms.txt), complex B2B workflows, design systems and tokens
-- Award: one of 4 champions out of 353 prototypes in Reclame AQUI’s company-wide AI challenge (2026), with qa-design, an AI skill for design QA
+- Award: one of 4 champions out of 353 prototypes in Reclame AQUI’s company-wide AI challenge (2026), with qa-design, an AI skill for design QA built in four days; the only product designer among the four champions
 - Works with AI daily: LLMs and agents to think decisions through, research and data analysis, functional prototypes (some shipped to production); Claude and Claude Code most deeply, also GPT and Gemini
 - Languages: English, Portuguese
 - LinkedIn: https://www.linkedin.com/in/guilhermecannalonga
@@ -20,6 +20,7 @@ Selected outcomes (each explained, with how it was measured, on the case pages):
 - LIAM (AI clinical documentation): from up to 2 hours of end-of-day write-up to a ~25-minute draft review per session, self-reported by the clinical team, about 80 therapists at the time
 - Pick & Pack: fulfillment platform running Fast Shop’s 2-hour delivery promise across 80+ stores, rolled out in 3 months
 - Compass design system: design-ticket cycle time from 4.2 to 2.5 days
+- qa-design (AI design tooling): one of 4 champions out of 353 prototypes, company-wide AI challenge, 2026
 
 ## Case studies
 

@@ -1,12 +1,16 @@
 # Guilherme Cannalonga · Portfolio (full text)
 
-Source: https://cannalongadesign.com/ · Last updated: 2026-12-12
+Source: https://cannalongadesign.com/ · Last updated: 2026-12-13
 
 [Image: Portrait of Guilherme Cannalonga]
 
 **Guilherme Cannalonga** Senior Product Designer · Greater Boston, MA
 
+AI challenge champion · 1 of 4 out of 353 prototypes
+
 # Product design for systems where the wrong screen is expensive.
+
+Now designing AI products at Reclame AQUI, where 30M+ people check companies every month.
 
 Results
 
@@ -68,6 +72,12 @@ Compass · Design system 4.2d → 2.5d Design-ticket cycle time, 3 products befo
 
 Built from scratch for logistics, measured in engineering’s own Jira.
 
+qa-design · AI design tooling 1 of 4 Champions out of 353 prototypes company-wide AI challenge, 2026
+
+### Turning my own design QA into an AI skill that checks every build
+
+Built in four days; the only product designer among the four champions.
+
 How I decide
 
 ## I don’t ship a decision on taste alone.
@@ -108,11 +118,23 @@ What people say
 
 ## Words from people I’ve built with.
 
+He’s very good at structuring analyses, organizing ideas and bringing relevant reflections to product challenges. **He always raised points beyond the first look**, questioning everything from UI and experience to business rules and process improvements. In refinements, he was a great partner to explore possibilities, discuss paths and mature solutions.
+
+Felipe de Araujo Silva
+
+Product Designer · Reclame AQUI
+
 As his design manager at Genial Care, I watched Guilherme’s work grow **increasingly strategic**, always aligned to product and business goals, with a high bar for quality.
 
 Romulo Lebre
 
 Product Design Manager · Genial Care
+
+Guilherme always brought very relevant contributions to our exchanges on Reclame AQUI’s design team. In design critiques and product meetings, what caught my attention was his sharp eye for UI, his ability to ground his analysis in data, and **the way he explores AI to find smarter ways of working**.
+
+Allana Miranda
+
+Product Designer · Reclame AQUI
 
 Guilherme has a sharp critical and creative eye, and a real commitment to what he ships. **Watching him work live in Figma was mesmerizing**, the speed of his vision and execution.
 
@@ -120,11 +142,7 @@ Lívia Bomfim
 
 Product Manager · Genial Care
 
-Working with Guilherme was incredible. He has an exceptional ability to **translate user pain into effective solutions**, backing the team with concrete deliverables at every step.
-
-Arthur Togni
-
-Developer · Modal, client project at 7COMm
+Translated from Portuguese. Originals on LinkedIn.
 
 [Image: Guilherme Cannalonga]
 
