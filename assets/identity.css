@@ -74,26 +74,21 @@ a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
   :root{--ease-spring:linear(0, .049, .166, .314, .467, .609, .732, .831, .907, .962, 1, 1.022, 1.034, 1.038, 1.037, 1.033, 1.028, 1.022, 1.016, 1.011, 1.007, 1.004, 1.002, 1, 1);}  /* a damped spring, 3.8% overshoot */
 }
 @keyframes v27-mk{from{background-size:0% .38em;} to{background-size:100% .38em;}}
-@keyframes v27-after{from{opacity:.35; transform:translateX(4px);} to{opacity:1; transform:none;}}
-@keyframes v61-stat{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+@keyframes hero-stat{from{opacity:0; transform:translateY(6px);}}
+@keyframes hero-after{from{opacity:0;}}
+.hero-d .after-in{display:inline-block;}
 @keyframes v27-read{from{transform:scaleX(0);} to{transform:scaleX(1);}}
 
 @media (prefers-reduced-motion:no-preference){
   /* 1. the hero highlight draws once, left to right */
-  /* layered: first the highlight draws, then, after a beat, the results change one by one */
   .js .hero-d h1 .mk{animation:v27-mk 1s var(--ease-out) 350ms both !important;}
-  /* 2. before stays, the arrow and the after value arrive: the change, not a count */
-  /* v50: the marker under "the wrong screen" draws first (0.35s → 1.35s), then the results arrive left to right
-     (top to bottom on phones): Detector, Genial, LIAM. Counted among the results only, so the "Results" label
-     added before them on phones and tablets can't shift the order again. */
-  /* v61: each result enters whole, one after the other, so the order holds whatever a result shows
-     (LIAM lost its before → after in v54 and with it the only animated part, so it showed first).
-     Inside the Detector and Genial results, the arrow and the after value land a beat later. */
-  .js .hero-d a.stat{animation:v61-stat 600ms var(--ease-out) 1500ms both;}
-  .js .hero-d a.stat:nth-of-type(2){animation-delay:1800ms;}
-  .js .hero-d a.stat:nth-of-type(3){animation-delay:2100ms;}
-  .js .hero-d .after-in{display:inline-block; animation:v27-after 600ms var(--ease-out) 1750ms both;}
-  .js .hero-d a.stat:nth-of-type(2) .after-in{animation-delay:2050ms;}
+  /* 2. the results enter whole, left to right (top to bottom on phones): number and caption together; the arrow and
+     the after value fade in a beat later, already on the line. Counted among the results only (a.stat), so the
+     "Results" label never shifts the order. Fill is backwards, not both: nothing is left holding an opacity. */
+  .js .hero-d a.stat{--at:120ms; animation:hero-stat 240ms var(--ease-out) var(--at) backwards;}
+  .js .hero-d a.stat:nth-of-type(2){--at:210ms;}
+  .js .hero-d a.stat:nth-of-type(3){--at:300ms;}
+  .js .hero-d .after-in{animation:hero-after 240ms var(--ease-out) calc(var(--at) + 80ms) backwards;}
   /* then, as the page scrolls, each block comes in once: a short rise and fade */
   .js .reveal{opacity:0; transform:translateY(24px); transition:opacity 800ms var(--ease-out), transform 800ms var(--ease-out);}
   .js .reveal.in{opacity:1; transform:none;}
