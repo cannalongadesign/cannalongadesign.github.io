@@ -2014,7 +2014,9 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
   (function(){
     /* "Back" follows the path the visitor actually took, one step at a time, and always ends at the
        portfolio. The trail lives in sessionStorage: each page adds itself, and reaching a page that is
-       already on it cuts the trail back to that page, so two cases never send you back and forth. */
+       already on it cuts the trail back to that page, so two cases never send you back and forth.
+       The page that linked here decides where the trail goes on from: a page brought back from the
+       browser's memory does not run its scripts again, so the stored trail alone can be out of date. */
     const link=document.querySelector('.back-link'); if(!link) return;
     const label=link.querySelector('[data-i18n]'); if(!label) return;
     const MAP={'genial':'nav.back.genial','liam':'nav.back.liam','pick-and-pack':'nav.back.kruzer','compass':'nav.back.compass',
@@ -2024,6 +2026,8 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
     let trail=[];
     try{ trail=JSON.parse(sessionStorage.getItem('site-trail')||'[]'); }catch(e){}
     if(!Array.isArray(trail)||!trail.length) trail=['/'];
+    let from='/'; try{ const r=new URL(document.referrer); if(r.origin===location.origin) from=norm(r.pathname); }catch(e){}
+    if(from!==here) trail=trail.slice(0, Math.max(trail.lastIndexOf(from),0)+1);
     const i=trail.lastIndexOf(here);
     trail = i>=0 ? trail.slice(0,i+1) : trail.concat(here);
     try{ sessionStorage.setItem('site-trail', JSON.stringify(trail)); }catch(e){}
@@ -2087,9 +2091,16 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 })();
 </script>
 <script>(()=>{const fs=document.querySelectorAll('footer'), f=fs[fs.length-1]; if(!f||!('IntersectionObserver' in window)) return; new IntersectionObserver(e=>document.body.classList.toggle('foot-in',e[0].isIntersecting)).observe(f);})();</script>
-<script>/* v41: "back" returns to where the reader was on the previous page (same scroll, no reload jump) */
-(()=>{const l=document.querySelector('.back-link'); if(!l) return; l.addEventListener('click',e=>{ try{ const r=new URL(document.referrer), t=new URL(l.href, location.href);
- if(r.origin===location.origin && r.pathname===t.pathname && history.length>1){ e.preventDefault(); history.back(); } }catch(err){} });})();</script>
+<script>/* "back" returns to where the reader was on the previous page (same scroll, no reload jump).
+   Jumps inside this page (index, demo links) fill the history too, so it looks for the last entry that is another page. */
+(()=>{const l=document.querySelector('.back-link'); if(!l) return; const path=u=>new URL(u,location.href).pathname.replace(/index\.html$/,'').replace(/\/?$/,'/');
+ l.addEventListener('click',e=>{ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  try{ const to=path(l.href), here=path(location.href), nav=window.navigation; let step=0;
+   if(new URL(document.referrer).origin!==location.origin || path(document.referrer)!==to) return;
+   if(nav&&nav.currentEntry){ const all=nav.entries(), now=nav.currentEntry.index; let i=now-1; while(i>=0&&path(all[i].url)===here) i--; if(i>=0&&path(all[i].url)===to) step=i-now; }
+   else if(!location.hash&&history.length>1) step=-1;
+   if(step){ e.preventDefault(); history.go(step); }   /* otherwise the link itself goes there */
+  }catch(err){} });})();</script>
 <script defer src="/assets/craft.js?v=63"></script>
 </body>
 </html>
