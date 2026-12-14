@@ -915,7 +915,7 @@
     .js .funnel-fig.in .fs{opacity:1; transform:none;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=66">
+<link rel="stylesheet" href="/assets/identity.css?v=67">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1049,6 +1049,100 @@
   .chapter::after{display:block; background:linear-gradient(90deg,rgba(20,20,15,.86) 0%,rgba(20,20,15,.62) 52%,transparent 88%);}
 }
 @media (min-width:701px){ .chapter.w-match{padding-right:46%;} }   /* the Portuguese title breaks before it reaches the first wave */
+/* v71: the simulation. Dark like the cover while the skill works, paper for what it hands over (assets/demos/qa.js) */
+.qd{margin:0 0 var(--sp-7); --v:#4145bd; --v-soft:#ecebfb;}
+.qd-in{position:relative; isolation:isolate; overflow:hidden; border-radius:var(--r-outer); background:var(--ink); color:var(--paper); padding:clamp(20px,4vw,32px); --ring:var(--acid);}
+.qd-in::before{content:''; position:absolute; z-index:-1; inset:auto -10% 0 30%; height:260px; background:radial-gradient(60% 100% at 70% 100%,rgba(86,80,232,.5),rgba(65,69,189,.18) 55%,transparent); transition:opacity var(--dur-3) linear;}
+.qd[data-state="done"] .qd-in::before{opacity:.45;}
+.article-body .qd :is(p,li,ol,ul,dl,dd,pre){margin:0; padding:0; max-width:none;}
+.article-body .qd :is(ol,ul){list-style:none;}
+.qd button{font:inherit; border:0; cursor:pointer;}
+.qd-x{display:grid;} .qd-x > span{grid-area:1/1; opacity:0; visibility:hidden; transition:opacity var(--dur-2) linear, visibility 0s linear var(--dur-2);}
+.qd-x > .on{opacity:1; visibility:visible; transition:opacity var(--dur-2) linear, visibility 0s;}
+.js .qd[data-state="idle"] .qd-s:not([data-s="idle"]),.js .qd[data-state="busy"] .qd-s:not([data-s="busy"]),.js .qd[data-state="done"] .qd-s:not([data-s="done"]){display:none;}
+html:not(.js) .qd-s:not([data-s="done"]),html:not(.js) .qd-again,html:not(.js) .qd-copy{display:none;}
+.qd-s[data-s="idle"],.qd-s[data-s="busy"]{min-height:372px; display:flex; flex-direction:column;}
+.qd-spark{display:block; color:var(--acid); margin-bottom:18px;}
+.article-body .qd .qd-h{font-size:clamp(22px,3.4vw,28px); line-height:1.15; font-weight:700; letter-spacing:-.04em; color:var(--paper); text-wrap:balance;}
+.article-body .qd .qd-p{margin-top:8px; font-size:16px; line-height:1.5; color:rgba(247,246,241,.78); max-width:46ch;}
+.article-body .qd .qd-links{display:grid; gap:8px; margin:24px 0;}
+.article-body .qd .qd-link{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 10px 10px 16px; border-radius:12px; background:rgba(247,246,241,.07); box-shadow:inset 0 0 0 1px rgba(247,246,241,.16); color:inherit; transition:box-shadow var(--dur-2) linear;}
+.article-body .qd .qd-link.ok{box-shadow:inset 0 0 0 1px rgba(142,165,255,.8);}
+.qd-lt{min-width:0; font-size:15px; line-height:1.4;} .qd-lt b{display:block; font-size:13.5px; font-weight:500; color:rgba(247,246,241,.72);}
+.qd-lt .qd-x > span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;} .qd-lt [data-for="no"]{color:rgba(247,246,241,.6);}
+.qd-paste,.qd-skip{flex:none; min-height:44px; padding:0 16px; border-radius:100px; background:rgba(247,246,241,.14); color:var(--paper); font-size:14.5px !important; font-weight:500 !important; white-space:nowrap; transition:background-color var(--dur-2) linear, transform var(--dur-1) var(--ease-out);}
+.qd-paste .qd-x,.qd-copy .qd-x{justify-items:center;} .qd-paste[aria-disabled="true"]{background:none; color:#b9c6ff; cursor:default;}
+.qd-foot{display:flex; align-items:center; justify-content:space-between; gap:12px 16px; margin-top:auto;}
+.qd-hint{font-size:14px; line-height:1.4; color:rgba(247,246,241,.72);}
+.qd-go{flex:none; min-height:48px; padding:0 22px; border-radius:100px; background:var(--acid); color:var(--ink); font-size:15px !important; font-weight:700 !important; transition:background-color var(--dur-2) linear, color var(--dur-2) linear, transform var(--dur-1) var(--ease-out);}
+.qd-go:disabled{background:rgba(247,246,241,.12); color:rgba(247,246,241,.6); cursor:default;}
+.qd button:not(:disabled):not([aria-disabled="true"]):not(.qd-i):active{transform:scale(.97);}
+.qd-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px;} .qd-head .qd-h{padding-top:6px;}
+.qd-bar{height:3px; margin:22px 0 10px; border-radius:3px; background:rgba(247,246,241,.14); overflow:hidden;}
+.qd-bar span{display:block; height:100%; border-radius:3px; background:linear-gradient(90deg,#4f54d8,#a9b6ff); transform:scaleX(var(--p,0)); transform-origin:0 50%; transition:transform .5s linear;}
+.article-body .qd .qd-rows li{display:flex; align-items:center; gap:12px; padding:8px 0; font-size:15.5px; line-height:1.4; color:rgba(247,246,241,.6); transition:color var(--dur-2) linear;}
+.qd-rows li::before{content:''; flex:none; box-sizing:border-box; width:18px; height:18px; border-radius:50%; border:2px solid rgba(247,246,241,.28);}
+.article-body .qd .qd-rows li:is(.now,.ok){color:var(--paper);}
+.qd-rows li.now::before{border-color:rgba(142,165,255,.3); border-top-color:#a9b6ff; animation:qd-spin .7s linear infinite;} @keyframes qd-spin{to{rotate:360deg;}}
+.qd-rows li.ok::before{border:0; background:#a9b6ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%2314140f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9.300l2.700 2.700L13 6.500'/%3E%3C/svg%3E") center/18px no-repeat;}
+.qd-rows b{margin-left:auto; font-weight:500; white-space:nowrap; opacity:0; transition:opacity var(--dur-2) linear;} .qd-rows .ok b{opacity:1;}
+.qd-tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:28px;}
+.qd-tabs button{min-height:60px; padding:10px 14px; border-radius:12px 12px 0 0; background:rgba(247,246,241,.1); color:var(--paper); text-align:left; font-size:13.5px; line-height:1.35; transition:background-color var(--dur-2) linear, color var(--dur-2) linear;}
+.qd-tabs button:active{transform:none !important;}
+.qd-tabs b{display:block; font-size:15px; font-weight:700; letter-spacing:-.01em;} .qd-tabs button > span{display:block; font-size:13.5px; color:rgba(247,246,241,.72);}
+.qd-tabs [aria-selected="true"]{background:var(--paper); color:var(--ink);} .qd-tabs [aria-selected="true"] > span{color:var(--ink-2);}
+.qd-panels{display:grid; border-radius:0 0 12px 12px; background:var(--paper); color:var(--ink); --ring:var(--ink);}
+.qd-panel{grid-area:1/1; min-width:0; padding:clamp(18px,3.2vw,28px); opacity:0; visibility:hidden; transition:opacity var(--dur-2) linear, visibility 0s linear var(--dur-2);}
+.qd-panel.on{opacity:1; visibility:visible; transition:opacity var(--dur-2) linear, visibility 0s;}
+html:not(.js) .qd-panel{grid-area:auto; opacity:1; visibility:visible;}
+/* the two screens: one markup, the staging copy carries the five differences */
+.qd-pair{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+.article-body .qd .qd-mk{margin-bottom:6px; font-size:13.5px; line-height:1.4; font-weight:500; color:var(--ink-2);}
+.qd-scr{box-sizing:border-box; height:calc(100% - 25px); padding:20px 18px; border-radius:12px; background:#fff; box-shadow:inset 0 0 0 1px var(--line); line-height:1.4;}
+.qd-scr > *{position:relative;} .m-t{font-size:20px; line-height:1.15; font-weight:700; letter-spacing:-.035em; color:var(--ink); padding-right:26px; text-wrap:balance;}
+.m-gap{height:24px;} .m-l{font-size:13px; font-weight:500;} .m-f{height:40px; margin:5px 0 6px; border:1px solid var(--line-control); border-radius:8px;}
+.m-h{font-size:12.5px; color:var(--ink-2); padding-right:26px;} .m-b{margin-top:16px; display:flex; align-items:center;}
+.m-btn{position:relative; display:grid; place-items:center; flex:1; height:48px; border-radius:100px; background:#4145bd; color:#fff; font-size:14px; font-weight:700;}
+.is-staging .m-t{font-weight:500;} .is-staging .m-gap{height:12px;} .is-staging .m-h{color:#b5b3ab;} .is-staging .m-btn{flex:none; height:36px; padding:0 30px 0 18px; background:#7b80ee;}
+.qd-pin,.qd-no{display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--v-soft); color:var(--v); font-size:12.5px; line-height:1; font-weight:700; font-style:normal; font-variant-numeric:tabular-nums; transition:background-color var(--dur-2) linear, color var(--dur-2) linear;}
+.qd-pin{position:absolute; z-index:1; right:0; top:0; box-shadow:0 0 0 2px #fff;} .is-design .qd-pin{display:none;} .m-gap .qd-pin{top:50%; margin-top:-11px;} .m-h .qd-pin{top:-2px;} .m-btn .qd-pin{right:-8px; top:-8px;} .m-b > .qd-pin{top:7px;}
+.qd-scr :is(.m-t,.m-gap,.m-h,.m-btn)::after{content:''; position:absolute; inset:-4px -6px; border:1.5px solid var(--v); border-radius:8px; opacity:0; transition:opacity var(--dur-2) linear; pointer-events:none;}
+.m-gap::after{inset:0 -6px !important; background:rgba(65,69,189,.1);} .m-btn::after{border-radius:100px !important; inset:-4px !important;}
+.qd-panel[data-sel="1"] .m-t::after,.qd-panel[data-sel="2"] .m-gap::after,.qd-panel[data-sel="3"] .m-h::after,.qd-panel:is([data-sel="4"],[data-sel="5"]) .m-btn::after{opacity:1;}
+.qd-panel[data-sel="1"] [data-n="1"].qd-pin,.qd-panel[data-sel="2"] [data-n="2"].qd-pin,.qd-panel[data-sel="3"] [data-n="3"].qd-pin,.qd-panel[data-sel="4"] [data-n="4"].qd-pin,.qd-panel[data-sel="5"] [data-n="5"].qd-pin,.qd-i[aria-pressed="true"] .qd-no{background:var(--v); color:#fff;}
+.article-body .qd .qd-iss{display:grid; gap:4px; margin:20px -10px 0;}
+.qd .qd-i,.qd .qd-q{display:grid; grid-template-columns:22px minmax(0,1fr); gap:12px; width:100%; padding:9px 10px; border-radius:10px; background:none; color:var(--ink); text-align:left; font-size:14.5px !important; line-height:1.4; transition:background-color var(--dur-2) linear;}
+:is(.qd-i,.qd-q) b{display:block; font-size:15px; font-weight:700;} :is(.qd-i,.qd-q) > span:last-child > span{color:var(--ink-2);} .qd .qd-i[aria-pressed="true"]{background:var(--v-soft);}
+.article-body .qd :is(.qd-i,dd,.qd-todo) code{font-size:13px; padding:1px 5px;} .qd-i[aria-pressed="true"] code{background:#fff !important;}
+.qd .qd-q{box-sizing:border-box; margin-top:10px; padding:14px 12px; background:var(--paper-2);} .qd-q .qd-no{background:var(--acid); color:var(--ink);}
+.qd-file{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;} .qd-file b{font-size:15px;}
+.qd-copy{min-height:44px; padding:0 18px; border-radius:100px; background:var(--ink); color:var(--paper); font-size:14px !important; font-weight:500 !important; transition:background-color var(--dur-2) linear, transform var(--dur-1) var(--ease-out);}
+.article-body .qd .qd-md{padding:16px; border-radius:10px; background:var(--paper-2); font-family:var(--mono); font-size:13.5px; line-height:1.55; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere;}
+.article-body .qd .qd-jk{display:flex; align-items:center; gap:10px; font-size:14px; line-height:1.4; color:var(--ink-2);} .qd-st{padding:3px 10px; border-radius:100px; background:var(--v-soft); color:var(--v); font-size:13px; font-weight:700;}
+.article-body .qd .qd-jh{margin-top:6px; font-size:21px; line-height:1.25; font-weight:700; letter-spacing:-.03em; color:var(--ink);}
+.qd-people{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; padding:14px 0; border-block:1px solid var(--line);}
+.qd-who{display:flex; align-items:center; gap:12px; font-size:13.5px; line-height:1.35; color:var(--ink-2);} .qd-who img{flex:none; width:44px; height:44px; border-radius:50%; object-fit:cover;} .qd-who span{display:block; min-width:0;} .qd-who b{display:block; font-size:15px; font-weight:700; color:var(--ink);}
+.article-body .qd .qd-us{margin-top:4px; font-size:15px; line-height:1.45; color:var(--ink-2);}
+.qd-att{display:flex; flex-wrap:wrap; gap:6px;} .qd-att > span{display:inline-flex; align-items:center; gap:7px; padding:3px 10px; border-radius:8px; box-shadow:inset 0 0 0 1px var(--line-strong); font-size:14px;}
+.article-body .qd .qd-dl{margin-top:20px; border-top:1px solid var(--line);} .qd-dl > div{display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:15px; line-height:1.45;} .qd-dl dt{color:var(--ink-2);}
+.qd-next{margin-top:24px;} .article-body .qd .qd-jn{font-size:16px; line-height:1.4; font-weight:700; color:var(--ink);}
+.article-body .qd .qd-next ol{margin-top:10px; display:grid; gap:10px; counter-reset:n;} .article-body .qd .qd-next li{counter-increment:n; display:grid; grid-template-columns:22px minmax(0,1fr); gap:12px; font-size:15px; line-height:1.45; color:var(--ink-2);}
+.article-body .qd .qd-todo{margin-top:8px; display:grid; gap:7px;} .article-body .qd .qd-todo li{display:block; position:relative; padding-left:34px; color:var(--ink);} .qd .qd-todo li::before{content:''; box-sizing:border-box; position:absolute; left:2px; top:2px; width:18px; height:18px; border-radius:5px; background:none; border:1.5px solid var(--line-control);}
+.qd-next li::before{content:counter(n); display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--v-soft); color:var(--v); font-size:12.5px; font-weight:700;}
+.qd figcaption{display:grid; gap:4px; margin-top:18px;} .qd-cap{font-size:14px; line-height:1.5; font-weight:500; color:var(--ink);} .demo-note{font-size:14px; line-height:1.5; color:var(--ink-2);}
+@media (hover:hover) and (pointer:fine){ .qd-paste:not([aria-disabled="true"]):hover,.qd-skip:hover{background:rgba(247,246,241,.24);} .qd-go:not(:disabled):hover{background:#cddd44;} .qd-tabs [aria-selected="false"]:hover{background:rgba(247,246,241,.18);} .qd .qd-i[aria-pressed="false"]:hover{background:var(--paper-2);} .qd-copy:hover{background:#33332b;} }
+@media (prefers-reduced-motion:no-preference){ .js .qd.met .qd-s{animation:qd-in var(--dur-3) var(--ease-out);} @keyframes qd-in{from{opacity:0; transform:translateY(8px);}} }
+@media (max-width:600px){
+  .qd-in{padding:24px 16px 16px;}
+  .qd-link{padding-left:14px !important;} .qd-foot{flex-direction:column; align-items:stretch; text-align:center;} .qd-hint{justify-items:center;}
+  .qd-s[data-s="done"] .qd-head{flex-direction:column; gap:14px;} .qd-again{min-height:40px;}
+  .qd-tabs{gap:4px;} .qd-tabs button{display:flex; flex-direction:column; justify-content:center; padding:10px; line-height:1.25;} .qd-tabs b{font-size:14px;} .qd-tabs button > span{font-size:13px;}
+  .qd-panel{padding:20px 16px;} .js .qd-panel:not(.on){display:none;}   /* one file at a time: the report is far taller than the others here */
+  .qd-pair{grid-template-columns:minmax(0,1fr);} .qd-scr{height:auto;} .qd-people{grid-template-columns:minmax(0,1fr);}
+}
+@media (prefers-reduced-motion:reduce){ .qd *,.qd *::before,.qd *::after,.qd-in::before{transition:none !important; animation:none !important;} }
+@media print{ .js .qd .qd-s[data-s="done"]{display:block !important;} .js .qd .qd-s:not([data-s="done"]),.qd-again,.qd-copy{display:none !important;} .js .qd-panel{display:block !important; grid-area:auto; opacity:1; visibility:visible;} .qd-in{background:none; color:var(--ink);} .article-body .qd :is(.qd-h,.qd-p){color:var(--ink);} .qd-tabs{display:none;} }
+/* v71 end */
 </style>
 <script>
 (function () {
@@ -1178,6 +1272,78 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
     </ol>
     <figcaption data-i18n="fl.cap">The qa-design loop, from two links to a closed task.</figcaption>
     </figure>
+    <!-- qa-design simulation: start (_drafts/tools/v71/build.py) -->
+    <figure class="qd" id="demo-qa" data-demo="qa" data-state="idle" data-i18n-aria="qd.name" aria-label="Interactive demo: from two links to a report, a fix file and a Jira task">
+      <div class="qd-in">
+        <div class="qd-s" data-s="idle">
+          <svg class="qd-spark" width="26" height="26" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c.6 4.4 3.2 7.3 8 8-4.8.7-7.4 3.6-8 8-.6-4.4-3.2-7.3-8-8 4.8-.7 7.4-3.6 8-8z"/></svg>
+          <p class="qd-h" data-i18n="qd.h1">Welcome to qa-design</p>
+          <p class="qd-p" data-i18n="qd.p1">Give me the design and the build. I compare the two and write up the fixes.</p>
+          <ul class="qd-links"><li class="qd-link"><span class="qd-lt"><b data-i18n="qd.f1" id="qd-f1">Figma file</b><span class="qd-x"><span data-for="no" class="on" data-i18n="qd.none">No link yet</span><span data-for="yes" class="qd-url">figma.com/design/store-search</span></span></span><button type="button" class="qd-paste" aria-describedby="qd-f1"><span class="qd-x"><span data-for="no" class="on" data-i18n="qd.paste">Paste link</span><span data-for="yes" data-i18n="qd.pasted">Pasted</span></span></button></li><li class="qd-link"><span class="qd-lt"><b data-i18n="qd.f2" id="qd-f2">Staging build</b><span class="qd-x"><span data-for="no" class="on" data-i18n="qd.none">No link yet</span><span data-for="yes" class="qd-url">staging.example.com/store-search</span></span></span><button type="button" class="qd-paste" aria-describedby="qd-f2"><span class="qd-x"><span data-for="no" class="on" data-i18n="qd.paste">Paste link</span><span data-for="yes" data-i18n="qd.pasted">Pasted</span></span></button></li></ul>
+          <div class="qd-foot"><span class="qd-x qd-hint"><span data-for="no" class="on" data-i18n="qd.hint">Paste both links to start</span><span data-for="yes" data-i18n="qd.ready">Ready when you are</span></span><button type="button" class="qd-go" disabled data-i18n="qd.go">Start the analysis</button></div>
+        </div>
+        <div class="qd-s" data-s="busy">
+          <div class="qd-head"><p class="qd-h" tabindex="-1" data-i18n="qd.h2">Comparing the build with the design</p><button type="button" class="qd-skip" data-i18n="qd.skip">Skip</button></div>
+          <div class="qd-bar" aria-hidden="true"><span></span></div>
+          <ol class="qd-rows"><li><span data-i18n="qd.r1">Opening the two links</span><b data-i18n="qd.o1">Ready</b></li><li><span data-i18n="qd.r2">Spacing, type and position</span><b data-i18n="qd.o2">2 fixes</b></li><li><span data-i18n="qd.r3">Design system tokens</span><b data-i18n="qd.o3">1 fix</b></li><li><span data-i18n="qd.r4">Accessibility</span><b data-i18n="qd.o3">1 fix</b></li><li><span data-i18n="qd.r5">Responsive: 375, 768 and 1440 px</span><b data-i18n="qd.o3">1 fix</b></li><li><span data-i18n="qd.r6">Decisions missing from the design</span><b data-i18n="qd.o6">1 question</b></li><li><span data-i18n="qd.r7">Writing the files</span><b data-i18n="qd.o7">3 ready</b></li></ol>
+        </div>
+        <div class="qd-s" data-s="done">
+          <div class="qd-head"><div><p class="qd-h" tabindex="-1" data-i18n="qd.h3">All done: 5 fixes and 1 question</p><p class="qd-p" data-i18n="qd.p3">I wrote a report for the developer, a fix file for their AI agent and the task in Jira.</p></div><button type="button" class="qd-skip qd-again" data-i18n="qd.again">Start over</button></div>
+          <div class="qd-tabs" role="tablist" data-i18n-aria="qd.tabs" aria-label="Files created"><button type="button" role="tab" id="qd-t1" aria-controls="qd-p1" aria-selected="true"><b data-i18n="qd.t1">Report</b><span data-i18n="qd.t1s">Side by side</span></button><button type="button" role="tab" id="qd-t2" aria-controls="qd-p2" aria-selected="false" tabindex="-1"><b data-i18n="qd.t2">Fix file</b><span>fixes.md</span></button><button type="button" role="tab" id="qd-t3" aria-controls="qd-p3" aria-selected="false" tabindex="-1"><b data-i18n="qd.t3">Jira task</b><span>WEB-128</span></button></div>
+          <div class="qd-panels">
+            <div class="qd-panel on" role="tabpanel" id="qd-p1" aria-labelledby="qd-t1" data-sel="1">
+              <div class="qd-pair"><div class="qd-mini is-design"><p class="qd-mk"><span data-i18n="qd.ds">Design</span></p><div class="qd-scr" aria-hidden="true"><div class="m-t"><span data-i18n="qd.mt">Check a store before you buy</span><i class="qd-pin" data-n="1">1</i></div><div class="m-gap"><i class="qd-pin" data-n="2">2</i></div><div class="m-l"><span data-i18n="qd.ml">Store name</span></div><div class="m-f"></div><div class="m-h"><span data-i18n="qd.mh">Use the name shown on the site</span><i class="qd-pin" data-n="3">3</i></div><div class="m-b"><span class="m-btn"><span data-i18n="qd.mb">See reviews</span><i class="qd-pin" data-n="4">4</i></span><i class="qd-pin" data-n="5">5</i></div></div></div><div class="qd-mini is-staging"><p class="qd-mk"><span data-i18n="qd.st">Staging</span></p><div class="qd-scr" aria-hidden="true"><div class="m-t"><span data-i18n="qd.mt">Check a store before you buy</span><i class="qd-pin" data-n="1">1</i></div><div class="m-gap"><i class="qd-pin" data-n="2">2</i></div><div class="m-l"><span data-i18n="qd.ml">Store name</span></div><div class="m-f"></div><div class="m-h"><span data-i18n="qd.mh">Use the name shown on the site</span><i class="qd-pin" data-n="3">3</i></div><div class="m-b"><span class="m-btn"><span data-i18n="qd.mb">See reviews</span><i class="qd-pin" data-n="4">4</i></span><i class="qd-pin" data-n="5">5</i></div></div></div></div>
+              <ol class="qd-iss"><li><button type="button" class="qd-i" data-n="1" aria-pressed="true"><span class="qd-no" aria-hidden="true">1</span><span><b data-i18n="qd.i1">Title weight</b><span data-i18n="qd.i1d">Bold 700 in the design, Medium 500 in staging</span></span></button></li><li><button type="button" class="qd-i" data-n="2" aria-pressed="false"><span class="qd-no" aria-hidden="true">2</span><span><b data-i18n="qd.i2">Space between title and field</b><span data-i18n="qd.i2d">24 px in the design, 12 px in staging</span></span></button></li><li><button type="button" class="qd-i" data-n="3" aria-pressed="false"><span class="qd-no" aria-hidden="true">3</span><span><b data-i18n="qd.i3">Help text contrast</b><span data-i18n="qd.i3d">2.1:1 in staging; the minimum is 4.5:1</span></span></button></li><li><button type="button" class="qd-i" data-n="4" aria-pressed="false"><span class="qd-no" aria-hidden="true">4</span><span><b data-i18n="qd.i4">Button color</b><span data-i18n="qd.i4d">Fixed value in place of the <code>action-primary</code> token</span></span></button></li><li><button type="button" class="qd-i" data-n="5" aria-pressed="false"><span class="qd-no" aria-hidden="true">5</span><span><b data-i18n="qd.i5">Button on small screens</b><span data-i18n="qd.i5d">Full width at 375 px in the design, loose in staging</span></span></button></li></ol>
+              <div class="qd-q"><span class="qd-no" aria-hidden="true">?</span><span><b data-i18n="qd.q">Question for the designer</b><span data-i18n="qd.qd">The design has no state for a search with no results. What should it show?</span></span></div>
+            </div>
+            <div class="qd-panel" role="tabpanel" id="qd-p2" aria-labelledby="qd-t2">
+              <div class="qd-file"><b>fixes.md</b><button type="button" class="qd-copy"><span class="qd-x"><span data-for="no" class="on" data-i18n="qd.copy">Copy file</span><span data-for="yes" data-i18n="qd.copied">Copied</span></span></button></div>
+              <pre class="qd-md" data-i18n="qd.md"># Design QA fixes: store search
+
+Figma: figma.com/design/store-search
+Staging: staging.example.com/store-search
+
+Apply one fix at a time and show the diff before moving on. Change nothing else.
+
+## 1. Title weight
+- Now: 500
+- Expected: 700, token `heading-l`
+
+## 2. Space between title and field
+- Now: 12px
+- Expected: 24px, token `space-24`
+
+## 3. Help text contrast
+- Now: #b5b3ab, 2.1:1
+- Expected: token `text-secondary`, 6.5:1
+
+## 4. Button color
+- Now: #7b80ee, fixed value
+- Expected: token `action-primary`
+
+## 5. Button on small screens
+- Now: 36px tall, loose at 375px
+- Expected: 48px tall, full width
+
+## Question for the designer
+- There is no state for a search with no results. Do not guess: wait for the answer.</pre>
+            </div>
+            <div class="qd-panel" role="tabpanel" id="qd-p3" aria-labelledby="qd-t3">
+              <p class="qd-jk"><span>WEB-128</span><span class="qd-st" data-i18n="qd.js">To do</span></p>
+              <p class="qd-jh" data-i18n="qd.j1">Design QA adjustments: store search</p>
+              <div class="qd-people"><div class="qd-who"><img src="/assets/v71/demo-gui.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span><span data-i18n="qd.jr">Opened by</span><b>Guilherme Cannalonga</b><span data-i18n="qd.jrv">Product Designer, through qa-design</span></span></div><div class="qd-who"><img src="/assets/v71/demo-dev.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span><span data-i18n="qd.ja">Assignee</span><b>Marina Duarte</b><span data-i18n="qd.jav">Front-end Developer</span></span></div></div>
+              <div class="qd-next"><p class="qd-jn" data-i18n="qd.us">User story</p><p class="qd-us" data-i18n="qd.usv">As a shopper, I want to use the store search on any screen, so I can check a store before I buy.</p></div>
+              <div class="qd-next"><p class="qd-jn" data-i18n="qd.k">Acceptance criteria</p><ul class="qd-todo"><li data-i18n="qd.a1">The title uses <code>heading-l</code>, bold 700</li><li data-i18n="qd.a2">24 px between title and field, from <code>space-24</code></li><li data-i18n="qd.a3">Help text has at least 4.5:1 contrast</li><li data-i18n="qd.a4">The button uses the <code>action-primary</code> token</li><li data-i18n="qd.a5">At 375 px, the button is 48 px tall and full width</li></ul></div>
+              <dl class="qd-dl"><div><dt data-i18n="qd.jf">Attached</dt><dd class="qd-att"><span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M7 1H2.2A1.2 1.2 0 001 2.2v9.6A1.2 1.2 0 002.2 13h7.6a1.2 1.2 0 001.2-1.2V5zM7 1v4h4"/></svg><span data-i18n="qd.jf1">Report</span></span><span><svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M7 1H2.2A1.2 1.2 0 001 2.2v9.6A1.2 1.2 0 002.2 13h7.6a1.2 1.2 0 001.2-1.2V5zM7 1v4h4"/></svg><span>fixes.md</span></span></dd></div><div><dt data-i18n="qd.jl">Closes</dt><dd data-i18n="qd.jlv">WEB-121, design review</dd></div></dl>
+              <div class="qd-next"><p class="qd-jn" data-i18n="qd.n">Next steps</p><ol><li data-i18n="qd.n1">The developer reviews each fix and runs the file in Claude, Cursor or another AI agent.</li><li data-i18n="qd.n2">The designer answers the open question.</li><li data-i18n="qd.n3">The designer takes a last look before production.</li></ol></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" role="status"></p>
+      <figcaption><span class="qd-cap" data-i18n="qd.cap">Try it: from two links to a report, a fix file and a Jira task.</span><span class="demo-note" data-i18n="qd.note">Simulation with a made-up screen and a sped-up analysis. The first real one took about 15 minutes.</span></figcaption>
+    </figure>
+    <!-- qa-design simulation: end -->
     <div id="s03" class="chapter w-match"><h2 data-i18n="n.h.4">Getting it right</h2></div>
     <p data-i18n="n.4.1">On the first real delivery, it found 12 visual issues and 3 accessibility issues in about 15 minutes. With the prototype frozen, the developer fixed them all in one go.</p>
     <p data-i18n="n.4.2">On the next three pages, each built by a different developer, it caught issues on every first pass. The design-decisions section came from those rounds.</p>
@@ -1381,6 +1547,35 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'n.3.s3':`Writes a <strong>fix file</strong>: a Markdown file with every correction that the developer runs in their own Claude or Cursor, instead of fixing items one by one.`,
         'n.3.s4':`Keeps a <strong>design decisions</strong> section: when something can&rsquo;t be resolved from the design alone, it asks me instead of guessing, and it flags decisions that were never made.`,
         'n.3.s5':`<strong>Logs it in Jira</strong>: closes my design task and opens an adjustment task for the right developer, with the report and the fix file attached.`,
+        /* qd */'qd.name':`Interactive demo: from two links to a report, a fix file and a Jira task`, 'qd.h1':`Welcome to qa-design`, 'qd.p1':`Give me the design and the build. I compare the two and write up the fixes.`, 'qd.f1':`Figma file`, 'qd.f2':`Staging build`, 'qd.none':`No link yet`, 'qd.paste':`Paste link`, 'qd.pasted':`Pasted`, 'qd.go':`Start the analysis`, 'qd.hint':`Paste both links to start`, 'qd.ready':`Ready when you are`, 'qd.h2':`Comparing the build with the design`, 'qd.skip':`Skip`, 'qd.r1':`Opening the two links`, 'qd.r2':`Spacing, type and position`, 'qd.r3':`Design system tokens`, 'qd.r4':`Accessibility`, 'qd.r5':`Responsive: 375, 768 and 1440 px`, 'qd.r6':`Decisions missing from the design`, 'qd.r7':`Writing the files`, 'qd.o1':`Ready`, 'qd.o2':`2 fixes`, 'qd.o3':`1 fix`, 'qd.o6':`1 question`, 'qd.o7':`3 ready`, 'qd.h3':`All done: 5 fixes and 1 question`, 'qd.p3':`I wrote a report for the developer, a fix file for their AI agent and the task in Jira.`, 'qd.again':`Start over`, 'qd.tabs':`Files created`, 'qd.t1':`Report`, 'qd.t1s':`Side by side`, 'qd.t2':`Fix file`, 'qd.t3':`Jira task`, 'qd.ds':`Design`, 'qd.st':`Staging`, 'qd.mt':`Check a store before you buy`, 'qd.ml':`Store name`, 'qd.mh':`Use the name shown on the site`, 'qd.mb':`See reviews`, 'qd.i1':`Title weight`, 'qd.i1d':`Bold 700 in the design, Medium 500 in staging`, 'qd.i2':`Space between title and field`, 'qd.i2d':`24 px in the design, 12 px in staging`, 'qd.i3':`Help text contrast`, 'qd.i3d':`2.1:1 in staging; the minimum is 4.5:1`, 'qd.i4':`Button color`, 'qd.i4d':`Fixed value in place of the <code>action-primary</code> token`, 'qd.i5':`Button on small screens`, 'qd.i5d':`Full width at 375 px in the design, loose in staging`, 'qd.q':`Question for the designer`, 'qd.qd':`The design has no state for a search with no results. What should it show?`, 'qd.copy':`Copy file`, 'qd.copied':`Copied`, 'qd.j1':`Design QA adjustments: store search`, 'qd.js':`To do`, 'qd.ja':`Assignee`, 'qd.jav':`Front-end Developer`, 'qd.jr':`Opened by`, 'qd.jrv':`Product Designer, through qa-design`, 'qd.us':`User story`, 'qd.usv':`As a shopper, I want to use the store search on any screen, so I can check a store before I buy.`, 'qd.k':`Acceptance criteria`, 'qd.a1':`The title uses <code>heading-l</code>, bold 700`, 'qd.a2':`24 px between title and field, from <code>space-24</code>`, 'qd.a3':`Help text has at least 4.5:1 contrast`, 'qd.a4':`The button uses the <code>action-primary</code> token`, 'qd.a5':`At 375 px, the button is 48 px tall and full width`, 'qd.jf':`Attached`, 'qd.jf1':`Report`, 'qd.jl':`Closes`, 'qd.jlv':`WEB-121, design review`, 'qd.n':`Next steps`, 'qd.n1':`The developer reviews each fix and runs the file in Claude, Cursor or another AI agent.`, 'qd.n2':`The designer answers the open question.`, 'qd.n3':`The designer takes a last look before production.`, 'qd.cap':`Try it: from two links to a report, a fix file and a Jira task.`, 'qd.note':`Simulation with a made-up screen and a sped-up analysis. The first real one took about 15 minutes.`, 'qd.md':`# Design QA fixes: store search
+
+Figma: figma.com/design/store-search
+Staging: staging.example.com/store-search
+
+Apply one fix at a time and show the diff before moving on. Change nothing else.
+
+## 1. Title weight
+- Now: 500
+- Expected: 700, token \`heading-l\`
+
+## 2. Space between title and field
+- Now: 12px
+- Expected: 24px, token \`space-24\`
+
+## 3. Help text contrast
+- Now: #b5b3ab, 2.1:1
+- Expected: token \`text-secondary\`, 6.5:1
+
+## 4. Button color
+- Now: #7b80ee, fixed value
+- Expected: token \`action-primary\`
+
+## 5. Button on small screens
+- Now: 36px tall, loose at 375px
+- Expected: 48px tall, full width
+
+## Question for the designer
+- There is no state for a search with no results. Do not guess: wait for the answer.`,/* qd end */
         'fl.cap':`The qa-design loop, from two links to a closed task.`,
         'fl.1':`Figma + staging`,
         'fl.2':`qa-design compares`,
@@ -1463,6 +1658,35 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'n.3.s3':`Escreve um <strong>arquivo de correção</strong>: um markdown com todos os ajustes, que o dev roda no Claude ou no Cursor dele em vez de corrigir um por um.`,
         'n.3.s4':`Mantém uma seção de <strong>decisões de design</strong>: quando algo não dá para resolver só pelo design, ela me pergunta em vez de chutar, e aponta decisões que nunca foram tomadas.`,
         'n.3.s5':`<strong>Registra no Jira</strong>: fecha a minha tarefa de design e abre a tarefa de ajuste para o dev certo, com o relatório e o arquivo de correção anexados.`,
+        /* qd */'qd.name':`Demo interativa: de dois links a um relatório, um arquivo de correção e uma tarefa no Jira`, 'qd.h1':`Boas-vindas à qa-design`, 'qd.p1':`Me passe o design e o build. Eu comparo os dois e escrevo as correções.`, 'qd.f1':`Arquivo do Figma`, 'qd.f2':`Build de staging`, 'qd.none':`Nenhum link ainda`, 'qd.paste':`Colar link`, 'qd.pasted':`Colado`, 'qd.go':`Começar a análise`, 'qd.hint':`Cole os dois links para começar`, 'qd.ready':`Tudo pronto para começar`, 'qd.h2':`Comparando o build com o design`, 'qd.skip':`Pular`, 'qd.r1':`Abrindo os dois links`, 'qd.r2':`Espaçamento, tipografia e posição`, 'qd.r3':`Tokens do design system`, 'qd.r4':`Acessibilidade`, 'qd.r5':`Responsivo: 375, 768 e 1440 px`, 'qd.r6':`Decisões que faltam no design`, 'qd.r7':`Escrevendo os arquivos`, 'qd.o1':`Prontos`, 'qd.o2':`2 correções`, 'qd.o3':`1 correção`, 'qd.o6':`1 pergunta`, 'qd.o7':`3 prontos`, 'qd.h3':`Deu certo: 5 correções e 1 pergunta`, 'qd.p3':`Gerei um relatório para o dev, um arquivo de correção para o agente de IA dele e a tarefa no Jira.`, 'qd.again':`Recomeçar`, 'qd.tabs':`Arquivos gerados`, 'qd.t1':`Relatório`, 'qd.t1s':`Lado a lado`, 'qd.t2':`Arquivo de correção`, 'qd.t3':`Tarefa no Jira`, 'qd.ds':`Design`, 'qd.st':`Staging`, 'qd.mt':`Confira a loja antes de comprar`, 'qd.ml':`Nome da loja`, 'qd.mh':`Use o nome que aparece no site`, 'qd.mb':`Ver avaliações`, 'qd.i1':`Peso do título`, 'qd.i1d':`Bold 700 no design, Medium 500 em staging`, 'qd.i2':`Espaço entre título e campo`, 'qd.i2d':`24 px no design, 12 px em staging`, 'qd.i3':`Contraste do texto de ajuda`, 'qd.i3d':`2,1:1 em staging; o mínimo é 4,5:1`, 'qd.i4':`Cor do botão`, 'qd.i4d':`Valor fixo no lugar do token <code>action-primary</code>`, 'qd.i5':`Botão em telas pequenas`, 'qd.i5d':`Largura total em 375 px no design, solto em staging`, 'qd.q':`Pergunta para o designer`, 'qd.qd':`O design não tem um estado para busca sem resultado. O que deve aparecer?`, 'qd.copy':`Copiar arquivo`, 'qd.copied':`Copiado`, 'qd.j1':`Ajustes do design QA: busca de lojas`, 'qd.js':`A fazer`, 'qd.ja':`Responsável`, 'qd.jav':`Dev front-end`, 'qd.jr':`Aberta por`, 'qd.jrv':`Product Designer, pela qa-design`, 'qd.us':`História de usuário`, 'qd.usv':`Como consumidor, quero usar a busca de lojas em qualquer tela, para conferir uma loja antes de comprar.`, 'qd.k':`Critérios de aceite`, 'qd.a1':`O título usa <code>heading-l</code>, bold 700`, 'qd.a2':`24 px entre título e campo, com <code>space-24</code>`, 'qd.a3':`O texto de ajuda tem contraste de pelo menos 4,5:1`, 'qd.a4':`O botão usa o token <code>action-primary</code>`, 'qd.a5':`Em 375 px, o botão tem 48 px de altura e largura total`, 'qd.jf':`Anexos`, 'qd.jf1':`Relatório`, 'qd.jl':`Encerra`, 'qd.jlv':`WEB-121, revisão de design`, 'qd.n':`Próximos passos`, 'qd.n1':`O dev revisa cada correção e roda o arquivo no Claude, no Cursor ou em outro agente de IA.`, 'qd.n2':`O designer responde à pergunta em aberto.`, 'qd.n3':`O designer dá uma última olhada antes de produção.`, 'qd.cap':`Experimente: de dois links a um relatório, um arquivo de correção e uma tarefa no Jira.`, 'qd.note':`Simulação com uma tela inventada e análise acelerada. A primeira de verdade levou cerca de 15 minutos.`, 'qd.md':`# Correções do design QA: busca de lojas
+
+Figma: figma.com/design/store-search
+Staging: staging.example.com/store-search
+
+Aplique uma correção por vez e mostre o diff antes de seguir. Não mude mais nada.
+
+## 1. Peso do título
+- Atual: 500
+- Esperado: 700, token \`heading-l\`
+
+## 2. Espaço entre título e campo
+- Atual: 12px
+- Esperado: 24px, token \`space-24\`
+
+## 3. Contraste do texto de ajuda
+- Atual: #b5b3ab, 2,1:1
+- Esperado: token \`text-secondary\`, 6,5:1
+
+## 4. Cor do botão
+- Atual: #7b80ee, valor fixo
+- Esperado: token \`action-primary\`
+
+## 5. Botão em telas pequenas
+- Atual: 36px de altura, solto em 375px
+- Esperado: 48px de altura, largura total
+
+## Pergunta para o designer
+- Não existe um estado para busca sem resultado. Não chute: espere a resposta.`,/* qd end */
         'fl.cap':`O ciclo da qa-design, de dois links a uma task fechada.`,
         'fl.1':`Figma + staging`,
         'fl.2':`A qa-design compara`,

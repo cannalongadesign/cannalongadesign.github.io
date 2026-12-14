@@ -334,3 +334,96 @@ body.modal-open nav,body.modal-open .to-top{visibility:visible;}   /* they sit u
 
 /* ---------- live demos: the same box as the text column, until the two-column layout takes over ---------- */
 @media (max-width:1099px){ .article-body > :is([data-demo],.lvs){width:calc(100% - 2 * var(--pad)); max-width:calc(var(--text-col) - 2 * var(--pad)); margin-left:auto; margin-right:auto;} }
+
+/* ================= v71: demos on the dark stage =================
+   The tool sits on ink, in the light of its own case cover; what it hands over (a record, an order, a component) stays on paper.
+   The demos only read variables, so the stage changes the variables. Screen only: paper prints as before. */
+@media screen{
+  figure > :is(.vd-frame,.rc-frame,.od-frame,.br-frame){--paper:#14140f; --paper-2:#2b2b25; --paper-3:#3a3a33; --ink:#f7f6f1; --ink-2:#bebcb2; --line:rgba(247,246,241,.17); --ring:var(--acid);
+    position:relative; isolation:isolate; overflow:hidden; background:#14140f; color:var(--ink);}
+  figure > :is(.vd-frame,.rc-frame,.od-frame,.br-frame)::before{content:''; position:absolute; z-index:-1; right:-12%; bottom:-40px; width:86%; height:340px; background-color:var(--glow);
+    -webkit-mask:radial-gradient(58% 90% at 62% 100%,#000,rgba(0,0,0,.4) 52%,transparent); mask:radial-gradient(58% 90% at 62% 100%,#000,rgba(0,0,0,.4) 52%,transparent); transition:background-color .5s linear;}
+  figure :is(.vd-run,.rc-play,.rc-sign):is(button){color:#14140f;}   /* on lime */
+  .vd:is([data-state="busy"],[data-state="done"]) .vd-run:is(button),.rc:not([data-state="idle"]) .rc-play:is(button){color:var(--ink);} .rc .rc-sign:disabled{color:var(--ink-2);} .rc[data-state="signed"] .rc-sign:is(button){color:#14140f;}
+
+  /* Detector: green like its cover, then the color of the verdict */
+  .vd.vd{--c:#e3aa35; --off:#4b4b43; --glow:rgba(24,132,84,.62);} .vd.vd:is([data-level="0"],[data-level="1"]){--c:#ee6a60;} .vd.vd[data-level="2"]{--c:#f0864c;} .vd.vd[data-level="4"]{--c:#7da0fa;} .vd.vd[data-level="5"]{--c:#55bf77;}
+  .vd.vd[data-state="done"]{--glow:color-mix(in srgb,var(--c) 42%,transparent);}
+  .vd.vd :is(.y,.n){stroke:#14140f;} .vd.vd .miss .b{fill:#8b887d;} .vd.vd .fail .b{fill:#ee6a60;}
+
+  /* LIAM: the voice on ink, each field turns to paper when it has something to review */
+  .rc{--glow:rgba(62,98,205,.6);}
+  .rc .rc-f:not([data-s="none"]){--paper:#f7f6f1; --paper-2:#edeae1; --ink:#14140f; --ink-2:#605e56; --line:rgba(20,20,15,.14); --ring:var(--ink); color:var(--ink);}
+  .rc .rc-f[data-s="rev"]{background:var(--paper); border-color:var(--paper);}
+
+  /* Pick & Pack: the order card is the product's own, so it stays white */
+  .od{--glow:rgba(224,84,96,.55);} .od > .od-frame::before{right:auto; left:-30%; width:100%; -webkit-mask-image:radial-gradient(48% 90% at 50% 100%,#000,rgba(0,0,0,.4) 52%,transparent); mask-image:radial-gradient(48% 90% at 50% 100%,#000,rgba(0,0,0,.4) 52%,transparent);}
+  .od .od-card{--paper:#f7f6f1; --ink:#14140f; --ink-2:#605e56; --line:rgba(20,20,15,.14); box-shadow:none;}
+  .od .od-seg label:has(:checked){background:rgba(247,246,241,.14); color:var(--ink);} .od .od-step + .od-step i::before{background:rgba(247,246,241,.3);} .od .od-seg .past i::before{background:var(--ink);} .od .od-seg i{box-shadow:inset 0 0 0 2px #8f8c81;} .od .od-seg :is(.past,label:has(:checked)) i{box-shadow:none;}
+  .od .od-seg label:has(:focus-visible),.br .br-track label:has(:focus-visible){outline-color:var(--acid);}
+
+  /* Compass: the tokens on ink, the component on the brand's own surface */
+  .br{--glow:rgba(84,72,236,.62);} .br .br-rows i{box-shadow:0 0 0 1px rgba(247,246,241,.45);}
+}
+@media screen and (hover:hover) and (pointer:fine){ .od .od-seg label:hover:not(:has(:checked)){background:rgba(247,246,241,.08); color:var(--ink);} }
+
+/* one measure for every stage: the same margin on the four sides, the same gap between columns, and everything inside on that grid */
+@media screen{
+  :is(.vd,.rc,.od,.br):is(figure){--m:32px; --g:28px; margin:48px 0 56px;}
+  figure > :is(.vd-frame,.rc-frame,.od-frame,.br-frame){padding:var(--m);}
+  :is(.vd,.rc,.od,.br):is(figure) figcaption{margin-top:18px; gap:4px;}
+  :is(.vd-in,.rc-in,.br-in):is(div){padding:0; background:none; border-radius:0; overflow:visible;}
+
+  /* a small choice of states: its name on the left, the options on the right, quieter than what they change */
+  :is(.vd-seg,.br-seg):is(fieldset){display:flex; align-items:center; justify-content:space-between; gap:12px 24px; margin:0; padding:0;}
+  :is(.vd-seg,.br-seg) legend:is(legend){float:left; width:auto; margin:0; padding:0; font-size:14px; line-height:1.4; color:var(--ink-2);}
+  :is(.vd-track,.br-track):is(div){clear:none; padding:3px; background:rgba(247,246,241,.09);}
+  :is(.vd-track,.br-track):is(div) label{min-height:32px; font-size:13.5px;} .br .br-track label::after{content:''; position:absolute; inset:-6px 0;}
+  :is(.vd-thumb,.br-thumb):is(i){left:3px; top:3px; bottom:3px; background:rgba(247,246,241,.2);}
+  :is(.vd-track,.br-track):is(div) label:has(:checked){color:var(--ink);}
+
+  /* Detector */
+  .vd .vd-head{margin:36px 0 28px;}
+  .vd .vd-seg{margin-top:20px; padding-top:22px; border-top:1px solid var(--line);}
+  .vd .vd-track{flex:0 1 318px;} .vd .vd-thumb{width:calc((100% - 6px) / 6);}
+
+  /* LIAM */
+  .article-body .rc .rc-rows{gap:16px; margin:28px 0;} .rc .rc-foot{padding-top:24px;}
+  .rc .rc-f{padding:18px 20px; gap:10px;} .rc .rc-act{margin-top:8px;}
+
+  /* Pick & Pack */
+  .od .od-in{gap:var(--g);} .od .od-seg{padding:0;} .od .od-seg legend{padding:0 0 10px 12px;} .od .od-ex{padding:22px 0 10px 12px;}
+  .od .od-seg label{padding:0 12px;} .od .od-seg i{justify-self:start;} .od .od-card{padding:var(--g); border-radius:14px;} .article-body .od .od-card .od-id{flex:none; white-space:nowrap;} .od .od-flag{flex:0 1 auto; text-align:right; line-height:1.2;}
+
+  /* Compass */
+  .br .br-seg{margin-bottom:28px;} .br .br-track{flex:0 1 318px;} .br .br-thumb{width:calc((100% - 6px) / 3);}
+  .br .br-in{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:var(--g);}
+  .br .br-prev{gap:16px; padding:24px; border-radius:14px;} .br .br-panel{padding:0;} .br .br-k{padding-bottom:10px;}
+  .br .br-rows > div{min-height:42px;} .br .br-rows dd > span{padding:4px 0; margin:0;} .br .br-rows .new dd > .on{background:none; color:var(--acid);}
+  .br .ui-alert{padding:10px 12px; gap:8px; font-size:14px;} .br .ui-field label{font-size:13.5px;} .br .ui-field input{min-height:40px; padding:0 12px; font-size:14.5px;} .br .ui-err{font-size:13px;} .br .ui-btn{min-height:40px; padding:0 20px; font-size:14.5px;} .br .br-prev svg{width:16px; height:16px;}
+}
+@media screen and (min-width:701px){ .vd .vd-rows li{padding:14px 0;} .article-body .rc .rc-row{gap:8px 28px;} .article-body .rc :is(.rc-invite,.rc-line):is(p){padding-top:19px;} }
+@media screen and (max-width:1099px){ :is(.vd,.rc,.od,.br):is(figure){--m:28px; --g:24px;} .br .br-in{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);} .br .br-prev{padding:20px;} }
+@media screen and (max-width:700px){
+  :is(.vd,.rc,.od,.br):is(figure){--m:20px; --g:24px;}
+  :is(.vd-seg,.br-seg):is(fieldset){flex-direction:column; align-items:stretch; gap:10px;} :is(.vd .vd-track,.br .br-track){flex:none;} :is(.vd-track,.br-track):is(div) label{min-height:36px;}
+  .vd .vd-head{margin:26px 0 22px;} .vd .vd-seg{margin-top:12px; padding-top:20px;}
+  .article-body .rc .rc-rows{gap:24px; margin:24px 0;} .rc .rc-f{padding:16px;}
+  .od .od-in,.br .br-in{grid-template-columns:minmax(0,1fr);} .od .od-card{padding:20px;} .br .br-seg{margin-bottom:20px;} .rc[data-state="signed"] .rc-act::before{min-height:38px;}
+}
+@media screen and (max-width:480px){ .rc .rc-foot{flex-direction:column; align-items:stretch; gap:14px;} .rc .rc-sign{justify-content:center;} .rc .rc-sign .rc-s{justify-content:center;} }
+
+/* LIAM signed: green and a check, so the end of the flow reads as done and not as one more card */
+@media screen{
+  .rc[data-state="signed"]{--glow:rgba(58,160,96,.6);}
+  .rc[data-state="signed"] .rc-sign:is(button):disabled{background:#62cf88; color:#14140f; font-weight:700;}
+  .rc .rc-sign [data-for="signed"]{display:inline-flex; align-items:center; gap:8px;}
+  .rc .rc-sign [data-for="signed"]::before{content:''; width:18px; height:18px; border-radius:50%; background:#14140f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%2362cf88' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9.3l2.7 2.7L13 6.5'/%3E%3C/svg%3E") center/18px no-repeat;}
+  .rc[data-state="signed"] .rc-tag [data-for="rev"]::before{background:#2f8a4a;}
+  .rc[data-state="signed"] .rc-act:is(div){visibility:visible; opacity:1;} .rc[data-state="signed"] .rc-act button{display:none;}
+  .rc[data-state="signed"] .rc-act::before{content:'Signed'; display:flex; align-items:center; min-height:34px; padding-left:26px; font-size:14px; font-weight:700; color:#1f6b38;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='9' r='9' fill='%232f8a4a' stroke='none'/%3E%3Cpath d='M5 9.3l2.7 2.7L13 6.5'/%3E%3C/svg%3E") 0 50%/18px no-repeat;}
+  html[lang="pt-BR"] .rc[data-state="signed"] .rc-act::before{content:'Assinado';}
+}
+@media screen and (prefers-reduced-motion:no-preference){ .rc[data-state="signed"] .rc-sign [data-for="signed"]::before{animation:rc-ok .4s cubic-bezier(.34,1.5,.64,1) .08s both;} @keyframes rc-ok{from{transform:scale(.3); opacity:0;}} }
+.vd-line.vd-line,.rc-cap.rc-cap,.od-cap.od-cap,.br-cap.br-cap{font-family:inherit; font-size:14px; font-weight:500;}   /* captions like every other one */
