@@ -51,7 +51,7 @@
   let swaps=0;
   const swapLang=lang=>{
     if(lang===window.currentLang()) return;
-    try{ localStorage.setItem('site-lang',lang); }catch(e){}
+    try{ sessionStorage.setItem('site-lang',lang); }catch(e){}
     const at=anchor();
     const run=()=>{ window.applyLang(); if(at&&at.el.isConnected) scrollBy({top:at.el.getBoundingClientRect().top-at.top,behavior:'instant'}); };
     root.classList.add('lang-live');
