@@ -914,7 +914,7 @@
   @media (hover:hover) and (pointer:fine){ .ai-dec .decision-foot a:hover{text-decoration-color:var(--ink);} }
   @media (max-width:640px){ .ai-dec .decision-head .cat{margin-left:0; flex-basis:100%;} }
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=65">
+<link rel="stylesheet" href="/assets/identity.css?v=66">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1390,10 +1390,10 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
       document.dispatchEvent(new CustomEvent('langchange', {detail:{lang}}));
     }
     window.applyLang=function(){ apply(window.currentLang()); };
-    window.currentLang = function(){ return localStorage.getItem('site-lang') === 'pt' ? 'pt' : 'en'; };
+    window.currentLang = function(){ return sessionStorage.getItem('site-lang') === 'pt' ? 'pt' : 'en'; };
     document.querySelectorAll('.lang-toggle button').forEach(b=>{
       b.addEventListener('click', ()=>{
-        localStorage.setItem('site-lang', b.dataset.lang);
+        sessionStorage.setItem('site-lang', b.dataset.lang);
         apply(b.dataset.lang);
       });
     });
@@ -1464,6 +1464,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
    else if(!location.hash&&history.length>1) step=-1;
    if(step){ e.preventDefault(); history.go(step); }   /* otherwise the link itself goes there */
   }catch(err){} });})();</script>
-<script defer src="/assets/craft.js?v=64"></script>
+<script defer src="/assets/craft.js?v=65"></script>
 </body>
 </html>

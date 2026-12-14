@@ -143,7 +143,7 @@
 
 
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=65">
+<link rel="stylesheet" href="/assets/identity.css?v=66">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants (llms.txt)">
 <script>
 (function () {
@@ -331,14 +331,14 @@
       document.dispatchEvent(new CustomEvent('langchange',{detail:{lang}}));
     }
     /* same key as every other page, so the choice survives landing here */
-    window.currentLang=()=>localStorage.getItem('site-lang')==='pt' ? 'pt' : 'en';
+    window.currentLang=()=>sessionStorage.getItem('site-lang')==='pt' ? 'pt' : 'en';
     window.applyLang=()=>apply(window.currentLang());
     document.querySelectorAll('.lang button').forEach(b=>{
-      b.addEventListener('click',()=>{ localStorage.setItem('site-lang', b.dataset.lang); apply(b.dataset.lang); });
+      b.addEventListener('click',()=>{ sessionStorage.setItem('site-lang', b.dataset.lang); apply(b.dataset.lang); });
     });
     window.applyLang();
   })();
 </script>
-<script defer src="/assets/craft.js?v=64"></script>
+<script defer src="/assets/craft.js?v=65"></script>
 </body>
 </html>

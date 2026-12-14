@@ -808,7 +808,7 @@
     .article-body p a[href^="http"]::after,.article-body li a[href^="http"]::after{content:" (" attr(href) ")"; font-size:8.5pt; color:#555; word-break:break-all;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=65">
+<link rel="stylesheet" href="/assets/identity.css?v=66">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1188,12 +1188,12 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 .rc-line > *{min-height:0; overflow:hidden; opacity:0; visibility:hidden; transform:translateY(4px); transition:opacity var(--dur-3) linear, transform var(--dur-3) var(--ease-out), visibility 0s linear var(--dur-3);}
 .rc-row.on .rc-line > *{opacity:1; visibility:visible; transform:none; transition:opacity var(--dur-3) linear, transform var(--dur-3) var(--ease-out), visibility 0s;}
 .rc-f{position:relative; display:grid; gap:8px; align-content:start; padding:12px 14px; border-radius:var(--r-inner); border:1.5px solid var(--line); transition:background-color var(--dur-2) linear, border-color var(--dur-2) linear;}
-.rc-f[data-s="sug"],.rc-f[data-s="edit"]{border-style:dashed; border-color:#9ba32f; background:#f7f9dc;}
+.rc-f[data-s="sug"],.rc-f[data-s="edit"]{border-style:dashed; border-color:#5570c9; background:#e8eefc;}   /* the blue of this page's light */
 .rc-f[data-s="rev"]{border-color:var(--ink);}
 .rc-top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-size:13.5px; line-height:1.4; color:var(--ink-2);}
 .article-body .rc .rc-top{font-size:13.5px; line-height:1.4;} .rc-top b{font-size:14.5px; font-weight:700; color:var(--ink);}
 .rc-tag{flex:none; justify-items:end; font-size:13px;} .rc-tag > span{display:inline-flex; align-items:center; gap:6px;}
-.rc-tag > span::before{content:''; width:7px; height:7px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--ink);} .rc-tag [data-for="rev"]::before{background:var(--ink);}
+.rc-tag > span::before{content:''; width:7px; height:7px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--ink);} .rc-tag [data-for~="sug"]::before{box-shadow:inset 0 0 0 1.5px #3f5ab8;} .rc-tag [data-for="rev"]::before{background:var(--ink);}
 .rc-slot{display:grid; transition:grid-template-rows var(--dur-3) var(--ease-out); grid-template-rows:1fr;} .rc-slot > *{grid-area:1/1; min-width:0;}
 .rc-f[data-s="none"] .rc-slot{grid-template-rows:0fr;}
 .rc-more{display:grid; gap:8px; align-content:start; min-height:0; overflow:hidden; margin:-6px -10px; padding:6px 10px;}   /* the extra room keeps the focus rings and the editor out of the clip */
@@ -1686,10 +1686,10 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
       document.dispatchEvent(new CustomEvent('langchange', {detail:{lang}}));
     }
     window.applyLang=function(){ apply(window.currentLang()); };
-    window.currentLang = function(){ return localStorage.getItem('site-lang') === 'pt' ? 'pt' : 'en'; };
+    window.currentLang = function(){ return sessionStorage.getItem('site-lang') === 'pt' ? 'pt' : 'en'; };
     document.querySelectorAll('.lang-toggle button').forEach(b=>{
       b.addEventListener('click', ()=>{
-        localStorage.setItem('site-lang', b.dataset.lang);
+        sessionStorage.setItem('site-lang', b.dataset.lang);
         apply(b.dataset.lang);
       });
     });
@@ -1814,6 +1814,6 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
    else if(!location.hash&&history.length>1) step=-1;
    if(step){ e.preventDefault(); history.go(step); }   /* otherwise the link itself goes there */
   }catch(err){} });})();</script>
-<script defer src="/assets/craft.js?v=64"></script>
+<script defer src="/assets/craft.js?v=65"></script>
 </body>
 </html>
