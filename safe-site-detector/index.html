@@ -872,7 +872,7 @@
   }
   .nw{white-space:nowrap;}
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=67">
+<link rel="stylesheet" href="/assets/identity.css?v=74">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1288,6 +1288,98 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 }
 @media (max-width:374px){ .vd-bar{flex-direction:column; align-items:stretch; gap:10px; padding:12px 4px 4px; border-radius:26px;} .vd-addr{padding-left:14px;} }
 @media (prefers-reduced-motion:reduce){ .vd *,.vd-track label::after{transition:none !important; animation:none !important;} .vd-track label:active{transform:none;} }
+
+/* ===== v74: results showcase. Wide dark stages built from the shipped screens; they play by themselves while in view ===== */
+.vt{--g:rgba(24,132,84,.62); margin:64px 0 72px;}
+.vt-hd{max-width:640px; margin:0 0 24px;}
+.vt-k{display:block; font-size:14px; line-height:1.4; font-weight:500; color:var(--ink-2); margin-bottom:8px;}
+.article-body h3.vt-h{font-size:clamp(26px,2.6vw,34px); line-height:1.08; letter-spacing:-0.035em; font-weight:700; margin:0 0 12px; color:var(--ink);}
+.article-body p.vt-p{font-size:17px; line-height:1.55; color:var(--ink-2); margin:0;}
+.vt-stage{position:relative; isolation:isolate; overflow:hidden; border-radius:var(--r-outer,18px); background:#14140f; color:#f7f6f1;}
+.vt-stage::before{content:''; position:absolute; z-index:-1; right:-10%; bottom:-30%; width:90%; height:90%; background-color:var(--g); transition:background-color .8s linear;
+  -webkit-mask:radial-gradient(58% 70% at 62% 100%,#000,rgba(0,0,0,.4) 52%,transparent); mask:radial-gradient(58% 70% at 62% 100%,#000,rgba(0,0,0,.4) 52%,transparent);}
+.vt figcaption{margin-top:16px; font-size:14px; line-height:1.5; color:var(--ink-2); max-width:640px;}
+.vt-pause{position:absolute; z-index:5; right:12px; bottom:12px; width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:rgba(247,246,241,.7); display:grid; place-items:center; cursor:pointer;}
+.vt-pause::before{content:''; position:absolute; inset:6px; border-radius:50%; background:rgba(247,246,241,.1); transition:background .2s;}
+.vt-pause svg{position:relative;} .vt-pause .r{display:none;} .vt-pause[aria-pressed="true"] .r{display:block;} .vt-pause[aria-pressed="true"] .p{display:none;}
+.vt-pause:focus-visible{outline:2px solid var(--acid); outline-offset:-4px;}
+@media (hover:hover){ .vt-pause:hover::before{background:rgba(247,246,241,.18);} .vt-pause:hover{color:#f7f6f1;} }
+.vt :is(button):focus-visible{outline:2px solid var(--acid); outline-offset:2px;}
+
+/* A: the monitor */
+.vt-a .vt-stage{display:grid; grid-template-columns:1fr; padding:clamp(20px,3.4vw,32px) clamp(20px,3.4vw,32px) 0;}
+.a-stats{display:grid; grid-template-columns:auto auto 1fr; align-items:end; gap:4px 28px;} .a-sub{grid-column:1/-1;}
+.a-st{display:grid; gap:2px; opacity:.32; transition:opacity .6s;}
+.a-st b{font-size:clamp(44px,5vw,60px); line-height:.95; letter-spacing:-0.05em; font-weight:700; font-variant-numeric:tabular-nums;}
+.a-st span{font-size:15px; line-height:1.3; font-weight:500;}
+.vt-a[data-step="exp"] .a-st[data-s="exp"],.vt-a[data-step="scroll"] .a-st[data-s="exp"],.vt-a:is([data-step="v2"],[data-step="mark"]) .a-st[data-s="v2"]{opacity:1;}
+.a-st[data-s="v2"] b{color:var(--acid);}
+.a-sub{margin:4px 0 0; font-size:15px; line-height:1.4; color:#bebcb2;}
+.a-mon{position:relative; width:82%; margin:24px auto -3%;}
+.a-frame{display:block; width:100%; height:auto; filter:drop-shadow(0 28px 44px rgba(0,0,0,.6));}
+.a-screen{position:absolute; left:2.15%; top:2.75%; width:95.65%; height:70.3%; overflow:hidden; background:#fff;}
+.a-screen > div{position:absolute; inset:0; overflow:hidden;}
+.a-screen img{display:block; width:100%; height:auto; max-width:none; margin:0; border-radius:0;}
+.a-exp img{transform:translateY(0); transition:transform 1s ease;}
+.vt-a[data-step="scroll"] .a-exp img{transform:translateY(-64%); transition:transform 4.6s cubic-bezier(.45,0,.35,1);}
+.a-exp{transition:opacity .5s, transform .6s cubic-bezier(.7,0,.3,1);}
+.vt-a:is([data-step="v2"],[data-step="mark"]) .a-exp{opacity:0; transform:translateY(-6%);}
+.a-v2{opacity:0; transform:translateY(8%); transition:opacity .45s, transform .45s;}
+.vt-a:is([data-step="v2"],[data-step="mark"]) .a-v2{opacity:1; transform:none; transition:opacity .6s .35s, transform .9s .35s cubic-bezier(.2,.8,.2,1);}
+.a-mark{position:absolute; left:9.4%; top:19.4%; width:80.6%; height:25.6%; border-radius:8px; box-shadow:0 0 0 2px var(--acid), 0 0 0 1600px rgba(20,20,15,.42); opacity:0; transition:opacity .6s;}
+.vt-a[data-step="mark"] .a-mark{opacity:1;}
+
+/* B: six verdicts */
+.vt-b[data-level="0"],.vt-b[data-level="1"]{--g:rgba(238,106,96,.5); --c:#ee6a60;} .vt-b[data-level="2"]{--g:rgba(240,134,76,.5); --c:#f0864c;}
+.vt-b[data-level="3"]{--g:rgba(227,170,53,.5); --c:#e3aa35;} .vt-b[data-level="4"]{--g:rgba(125,160,250,.5); --c:#7da0fa;} .vt-b[data-level="5"]{--g:rgba(85,191,119,.5); --c:#55bf77;}
+.vt-b .vt-stage{padding:clamp(20px,3.4vw,32px) clamp(20px,3.4vw,32px) 72px;}
+.b-screen{position:relative; overflow:hidden; aspect-ratio:1320/440; border-radius:12px; background:#f9fbfc; box-shadow:0 30px 60px -30px rgba(0,0,0,.8);}
+.b-screen img{position:absolute; left:0; top:0; width:121.21%; max-width:none; height:auto; margin:-8.33% 0 0 -10.61%; border-radius:0; opacity:0; transform:scale(1); transform-origin:30% 40%; transition:opacity .7s ease, transform 3.4s linear;}
+.b-screen img.on{opacity:1; transform:scale(1.035);}
+.b-steps{list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px;}
+.article-body .b-steps li{margin:0;}
+.b-steps button{all:unset; box-sizing:border-box; display:block; width:100%; min-height:44px; cursor:pointer; padding:12px 0 4px; font-size:14px; line-height:1.35; color:rgba(247,246,241,.5); transition:color .4s;}
+.b-steps i{display:block; height:3px; border-radius:3px; background:rgba(247,246,241,.16); overflow:hidden; margin-bottom:12px;}
+.b-steps u{display:block; height:100%; width:0; background:var(--c); text-decoration:none;}
+.b-steps .past u{width:100%; background:rgba(247,246,241,.4);}
+.b-steps .on u{width:100%; transition:width var(--d,2.8s) linear;}
+.b-steps span{display:none;} .b-steps button{text-align:center;} .b-steps b{font-weight:700; font-variant-numeric:tabular-nums; margin-right:2px;}
+.b-steps .on button{color:#f7f6f1;} .b-steps .on b{color:var(--c);}
+.vt-b .vt-pause{bottom:14px;}
+.article-body p.b-now{display:block; margin:10px 0 0; font-size:17px; line-height:1.35; font-weight:700; color:var(--c);}
+@media (max-width:1099px){ .article-body > .vt{max-width:var(--text-col); margin-left:auto; margin-right:auto; padding:0 var(--pad);} }
+
+/* C: five shields */
+.vt-c .vt-stage{display:grid; grid-template-columns:1fr; gap:20px; padding:clamp(16px,3.4vw,32px) clamp(16px,3.4vw,32px) 64px;} .c-card{order:-1;}
+.c-list{list-style:none; margin:0; padding:0; display:grid; gap:2px; counter-reset:c;}
+.article-body .c-list li{margin:0;}
+.c-list button{all:unset; box-sizing:border-box; display:flex; align-items:baseline; justify-content:space-between; gap:2px 16px; width:100%; min-height:44px; padding:10px 14px; border-radius:10px; cursor:pointer; color:rgba(247,246,241,.48); transition:color .35s, background .35s;}
+.c-n{font-size:15px; line-height:1.35; font-weight:600;}
+.c-s{font-size:13px; line-height:1.35; font-weight:600;} .c-s.pass{color:#9fd08a;} .c-s.no{color:#e9b36a;}
+.c-found button{flex-direction:column; gap:2px;} .c-d{display:block; width:100%; font-size:14px; line-height:1.45; font-weight:400;}
+.c-list li:not(.on) .c-s{opacity:.6;}
+.c-list li.on button{color:#f7f6f1; background:rgba(247,246,241,.08);}
+.c-card{position:relative; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 30px 60px -30px rgba(0,0,0,.8);}
+.c-card img{display:block; width:100%; height:auto; margin:0; border-radius:0;}
+.c-ring{position:absolute; left:4%; width:40%; height:11.2%; top:24%; border-radius:10px; box-shadow:0 0 0 2px var(--acid), 0 0 0 1600px rgba(20,20,15,.34); transition:top .6s cubic-bezier(.3,.7,.2,1), left .6s cubic-bezier(.3,.7,.2,1), width .6s cubic-bezier(.3,.7,.2,1), height .6s cubic-bezier(.3,.7,.2,1);}
+.vt-c[data-r="1"] .c-ring{top:38.2%;} .vt-c[data-r="2"] .c-ring{top:52.4%;} .vt-c[data-r="3"] .c-ring{top:66.6%;} .vt-c[data-r="4"] .c-ring{top:80.8%;}
+.vt-c[data-r="5"] .c-ring{left:48.3%; top:25.4%; width:47.7%; height:65%; border-radius:16px;}
+
+@media (min-width:1100px){
+  .article-body > .vt{max-width:720px; margin-left:0; margin-right:0;}
+}
+@media (max-width:760px){
+  .vt{margin:48px 0 56px;}
+  .a-stats{gap:4px 18px;} .a-st b{font-size:44px;}
+  .a-mon{width:104%; margin:18px -2% -4%;}
+  .b-steps{gap:6px;}
+  .c-list button{flex-direction:column; gap:2px;}
+  .vt-b .vt-stage{padding-bottom:64px;}
+  .article-body p.b-now{display:block;}
+  .c-list button{padding:10px;}
+}
+@media (prefers-reduced-motion:reduce){ .vt *{transition:none !important;} .vt-pause{display:none;} }
+@media (scripting:none){ .vt-pause{display:none;} .vt-a .a-exp{display:none;} .vt-a .a-v2{opacity:1; transform:none;} .b-screen img[data-l="1"]{opacity:1;} }
 </style>
 </head>
 <body>
@@ -1392,18 +1484,24 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
       <div class="m"><div class="num" data-i18n="s.q.n3">21% &rarr; 6%</div><div class="label" data-i18n="s.q.l3">Would avoid buying from it</div></div>
     </div>
     <p class="note" data-i18n="s.q.note"><strong>How to read it:</strong> About 55 complete answers out of 443 sessions. The gap is statistically significant (Fisher&rsquo;s exact test), but the sample is small: read it as a strong direction, not a population number.</p>
-  <figure class="cmp" id="demo-compare" data-demo="compare" data-show="exp" data-i18n-aria="s.cmp.name" aria-label="The experiment and V2 on the same screen">
-    <div class="cmp-frame">
-      <div class="cmp-names"><span><b data-i18n="s.cmp.exp">Experiment</b> <em data-i18n="s.cmp.n1">29% read it right</em></span><span><b>V2</b> <em data-i18n="s.cmp.n2">74% read it right</em></span></div>
-      <div class="cmp-tabs"><i aria-hidden="true"></i><button type="button" value="exp" aria-pressed="true"><b data-i18n="s.cmp.exp">Experiment</b> <em data-i18n="s.cmp.n1">29% read it right</em></button><button type="button" value="v2" aria-pressed="false"><b>V2</b> <em data-i18n="s.cmp.n2">74% read it right</em></button></div>
-      <div class="cmp-stage">
-        <img src="/assets/v64/ssd-v2-crop.webp" width="1320" height="1200" alt="V2 for a risky site: the page opens with the verdict, High risk, 1 of 5 shields, and below it each shield with its result and what was found" loading="lazy" decoding="async" data-ph="#f9fbfc">
-        <div class="cmp-exp"><img src="/assets/v64/ssd-experiment-crop.webp" width="1320" height="1200" alt="The experiment on another risky site: a risk alert, a phishing alert, what was found on the page and a report sent to Google, one block after another" loading="lazy" decoding="async" data-ph="#ffffff"></div>
-        <input type="range" min="0" max="100" step="0.1" value="50" autocomplete="off" data-i18n-aria="s.cmp.range" aria-label="Move the line between the experiment and V2">
-        <span class="cmp-line" aria-hidden="true"></span><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+  <figure class="vt vt-a" data-step="exp" data-i18n-aria="s.cmp.name" aria-label="The experiment and V2 on the same screen">
+    <div class="vt-hd"><span class="vt-k" data-i18n="vt.a.k">Comprehension test</span><h3 class="vt-h" data-i18n="vt.a.h">From a page of signals to a verdict</h3><p class="vt-p" data-i18n="vt.a.p">The same kind of risky site, before and after. The test measured how many people read the result correctly.</p></div>
+    <div class="vt-stage">
+      <div class="a-stats" aria-hidden="true">
+        <div class="a-st" data-s="exp"><b>29%</b><span data-i18n="s.cmp.exp">Experiment</span></div>
+        <div class="a-st" data-s="v2"><b>74%</b><span>V2</span></div>
+        <p class="a-sub" data-i18n="vt.a.sub">read the result correctly</p>
       </div>
+      <div class="a-mon">
+        <img class="a-frame" src="/assets/v37/anim/monitor-front.webp" width="2000" height="1536" alt="" loading="lazy" decoding="async">
+        <div class="a-screen">
+          <div class="a-exp"><img src="/assets/v37/anim/ssd-experiment.webp" width="1600" height="8670" alt="The experiment: a long page of signals that never states a conclusion" loading="lazy" decoding="async"></div>
+          <div class="a-v2"><img src="/assets/v37/levels/level-1.webp" width="1600" height="3289" alt="V2 for a risky site: the page opens with the verdict, High risk, 1 of 5 shields" loading="lazy" decoding="async"><span class="a-mark" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <button type="button" class="vt-pause" data-i18n-aria="vt.pause" aria-label="Pause the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
     </div>
-    <figcaption><p class="cmp-note" data-i18n="s.ba.note">Two sites with serious warning signs. The experiment also opened with an alert, but it stacked signals that contradicted each other; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.</p></figcaption>
+    <figcaption data-i18n="s.ba.note">Two sites with serious warning signs. The experiment also opened with an alert, but it stacked signals that contradicted each other; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.</figcaption>
   </figure>
 
     <h3 class="card-h" data-i18n="s.h3.qual">What the interviews added</h3>
@@ -1452,27 +1550,28 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
     <figcaption><span class="vd-line" data-i18n="s.vd.line">The verdict comes first; each shield shows the signal behind it.</span><span class="demo-note" data-i18n="demo.note">Interactive reconstruction built for this portfolio, with sample data. Not production code.</span></figcaption>
   </figure>
 
-  <figure class="lvs">
-    <ul class="lvs-l" data-i18n-aria="s.vd.gal" aria-label="The six verdicts in the product">
-      <li><img src="/assets/v37/levels/level-0-top.webp" width="1600" height="560" loading="lazy" decoding="async" data-ph="#f9fbfc" alt=""><span><b>0/5</b> <span data-i18n="s.lv.0">Signs of imitation</span></span></li>
-      <li><img src="/assets/v37/levels/level-1-top.webp" width="1600" height="560" loading="lazy" decoding="async" data-ph="#f9fbfc" alt=""><span><b>1/5</b> <span data-i18n="s.lv.1">High risk</span></span></li>
-      <li><img src="/assets/v37/levels/level-2-top.webp" width="1600" height="560" loading="lazy" decoding="async" data-ph="#fafbfc" alt=""><span><b>2/5</b> <span data-i18n="s.lv.2">Low trust</span></span></li>
-      <li><img src="/assets/v37/levels/level-3-top.webp" width="1600" height="560" loading="lazy" decoding="async" data-ph="#f9fbfc" alt=""><span><b>3/5</b> <span data-i18n="s.lv.3">Partial trust</span></span></li>
-      <li><img src="/assets/v37/levels/level-4-top.webp" width="1600" height="560" loading="lazy" decoding="async" data-ph="#f9fbfc" alt=""><span><b>4/5</b> <span data-i18n="s.lv.4">Probably trustworthy</span></span></li>
-      <li><img src="/assets/v37/levels/level-5-top.webp" width="1600" height="560" loading="lazy" decoding="async" data-ph="#f9fbfc" alt=""><span><b>5/5</b> <span data-i18n="s.lv.5">Trustworthy</span></span></li>
-    </ul>
-    <figcaption data-i18n="s.lv.p">The screens as they shipped, in Portuguese. Each level has its own report: what was checked, which shield the site didn&rsquo;t pass and what to do next.</figcaption>
+  <figure class="vt vt-b" data-level="0" data-i18n-aria="s.vd.gal" aria-label="The six verdicts in the product">
+    <div class="vt-hd"><span class="vt-k" data-i18n="vt.b.k">The verdict</span><h3 class="vt-h" data-i18n="vt.b.h">Six verdicts, one scale</h3><p class="vt-p" data-i18n="vt.b.p">Each level has its own screen, from signs of imitation to trustworthy. The color, the shields and the wording change with it.</p></div>
+    <div class="vt-stage">
+      <div class="b-screen"><img src="/assets/v37/levels/level-0-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async" data-l="0"><img src="/assets/v37/levels/level-1-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async" data-l="1"><img src="/assets/v37/levels/level-2-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async" data-l="2"><img src="/assets/v37/levels/level-3-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async" data-l="3"><img src="/assets/v37/levels/level-4-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async" data-l="4"><img src="/assets/v37/levels/level-5-top.webp" width="1600" height="560" alt="" loading="lazy" decoding="async" data-l="5"></div>
+      <ol class="b-steps"><li><button type="button" data-l="0"><i aria-hidden="true"><u></u></i><b>0/5</b> <span data-i18n="s.lv.0">Signs of imitation</span></button></li><li><button type="button" data-l="1"><i aria-hidden="true"><u></u></i><b>1/5</b> <span data-i18n="s.lv.1">High risk</span></button></li><li><button type="button" data-l="2"><i aria-hidden="true"><u></u></i><b>2/5</b> <span data-i18n="s.lv.2">Low trust</span></button></li><li><button type="button" data-l="3"><i aria-hidden="true"><u></u></i><b>3/5</b> <span data-i18n="s.lv.3">Partial trust</span></button></li><li><button type="button" data-l="4"><i aria-hidden="true"><u></u></i><b>4/5</b> <span data-i18n="s.lv.4">Probably trustworthy</span></button></li><li><button type="button" data-l="5"><i aria-hidden="true"><u></u></i><b>5/5</b> <span data-i18n="s.lv.5">Trustworthy</span></button></li></ol><p class="b-now" aria-hidden="true"></p>
+      <button type="button" class="vt-pause" data-i18n-aria="vt.pause" aria-label="Pause the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+    </div>
+    <figcaption data-i18n="vt.b.cap">The screens as they shipped, in Portuguese.</figcaption>
+  </figure>
+
+  <figure class="vt vt-c" data-r="0" data-i18n-aria="vt.c.name" aria-label="The five shields on the shipped screen">
+    <div class="vt-hd"><span class="vt-k" data-i18n="vt.c.k">The shields</span><h3 class="vt-h" data-i18n="vt.c.h">Five shields, each one a separate check</h3><p class="vt-p" data-i18n="vt.c.p">The verdict counts the shields a site earns. Each one passes or not yet, and the screen says what was found. This site earned 1 of 5.</p></div>
+    <div class="vt-stage">
+      <ol class="c-list"><li><button type="button" data-r="0"><span class="c-n" data-i18n="vt.c.0">Company legitimacy and alerts</span><span class="c-s pass" data-i18n="vt.c.pass">Passed</span></button></li><li><button type="button" data-r="1"><span class="c-n" data-i18n="vt.c.1">Site security</span><span class="c-s no" data-i18n="vt.c.no">Not yet</span></button></li><li><button type="button" data-r="2"><span class="c-n" data-i18n="vt.c.2">Public company information</span><span class="c-s no" data-i18n="vt.c.no">Not yet</span></button></li><li><button type="button" data-r="3"><span class="c-n" data-i18n="vt.c.3">Earned reputation</span><span class="c-s no" data-i18n="vt.c.no">Not yet</span></button></li><li><button type="button" data-r="4"><span class="c-n" data-i18n="vt.c.4">Audited by Reclame AQUI</span><span class="c-s no" data-i18n="vt.c.no">Not yet</span></button></li><li class="c-found"><button type="button" data-r="5"><span class="c-n" data-i18n="vt.c.5">What was found</span><span class="c-d" data-i18n="vt.c.5d">The domain is under a year old, isn&rsquo;t registered in Brazil, has no active security certificate and is offline.</span></button></li></ol>
+      <div class="c-card"><img src="/assets/v74/ssd-shields-panel.jpg" width="1310" height="500" alt="The shipped shields panel for a high-risk site: company legitimacy passed; site security, public company information, earned reputation and the Reclame AQUI audit not yet; on the right, what was found for site security" loading="lazy" decoding="async"><span class="c-ring" aria-hidden="true"></span></div>
+      <button type="button" class="vt-pause" data-i18n-aria="vt.pause" aria-label="Pause the animation" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p" d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="r" d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+    </div>
+    <figcaption data-i18n="vt.c.cap">Shipped screen for a high-risk site, in Portuguese. The outline is added here to follow each shield.</figcaption>
   </figure>
 
   <div class="col reveal">
-    <h3 class="card-h" data-i18n="s.h3.shields">Five shields</h3>
-    <ul class="shield-list">
-      <li><svg class="shield-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V5.5z"/><path class="tick" d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg><b data-i18n="s.sh.1.k">Brand imitation</b><span data-i18n="s.sh.1.v">whether the address tries to pass as a known brand, or shows signs of data theft.</span></li>
-      <li><svg class="shield-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V5.5z"/><path class="tick" d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg><b data-i18n="s.sh.2.k">Site security</b><span data-i18n="s.sh.2.v">the site&rsquo;s certificate and technical structure.</span></li>
-      <li><svg class="shield-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V5.5z"/><path class="tick" d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg><b data-i18n="s.sh.3.k">Company identity</b><span data-i18n="s.sh.3.v">whether the company exists and its tax registration is active.</span></li>
-      <li><svg class="shield-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V5.5z"/><path class="tick" d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg><b data-i18n="s.sh.4.k">Consumer behavior</b><span data-i18n="s.sh.4.v">unrealistic offers, false urgency and suspicious contacts.</span></li>
-      <li><svg class="shield-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 3v6.2c0 4.6-3.1 8.1-7.5 9.8-4.4-1.7-7.5-5.2-7.5-9.8V5.5z"/><path class="tick" d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg><b data-i18n="s.sh.5.k">Reputation and seal</b><span data-i18n="s.sh.5.v">the company&rsquo;s reputation on Reclame AQUI and its verification seal.</span></li>
-    </ul>
+    
 
     <span class="stage-label" id="s08"><b>04</b> &middot; <span data-i18n="s.ix.8">Decision: the verdict on the company page</span></span>
     <div class="chapter flip pv1"><div class="ck" data-i18n="sp.dec">Decision</div><h2 data-i18n="s.d3.title">Take the verdict to the page people already open</h2></div><div class="decision">
@@ -1734,7 +1833,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         's.d1.why':`A heatmap of the previous page showed attention almost entirely on the link field and the analyze button, and a benchmark of public tools like ScamAdviser and ScamDoc showed how others structure a safety result. Both showed where people look. Neither showed whether they understood what they saw, which is what a trust product depends on.`,
         's.d1.caught':`Facing a safe site, 46% of people using the experiment chose &ldquo;be careful&rdquo; and 25% &ldquo;I don&rsquo;t know.&rdquo; The extra data was making a safe site look doubtful.`,
         's.d1.result':`The refined version was read correctly far more often, and became the base for V2.`,
-        's.cmp.name':`The experiment and V2 on the same screen`, 's.cmp.range':`Move the line between the experiment and V2`, 's.cmp.exp':`Experiment`, 's.cmp.n1':`29% read it right`, 's.cmp.n2':`74% read it right`, 's.ba.note':`Two sites with serious warning signs. The experiment also opened with an alert, but it stacked signals that contradicted each other; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.`,
+        's.cmp.name':`The experiment and V2 on the same screen`, 's.cmp.range':`Move the line between the experiment and V2`, 's.cmp.exp':`Experiment`, 's.cmp.n1':`29% read it right`, 's.cmp.n2':`74% read it right`, 'vt.pause':`Pause the animation`, 'vt.play':`Play the animation`, 'vt.a.k':`Comprehension test`, 'vt.a.h':`From a page of signals to a verdict`, 'vt.a.p':`The same kind of risky site, before and after. The test measured how many people read the result correctly.`, 'vt.a.sub':`read the result correctly`, 'vt.b.k':`The verdict`, 'vt.b.h':`Six verdicts, one scale`, 'vt.b.p':`Each level has its own screen, from signs of imitation to trustworthy. The color, the shields and the wording change with it.`, 'vt.b.cap':`The screens as they shipped, in Portuguese.`, 'vt.c.k':`The shields`, 'vt.c.h':`Five shields, each one a separate check`, 'vt.c.p':`The verdict counts the shields a site earns. Each one passes or not yet, and the screen says what was found. This site earned 1 of 5.`, 'vt.c.name':`The five shields on the shipped screen`, 'vt.c.cap':`Shipped screen for a high-risk site, in Portuguese. The outline is added here to follow each shield.`, 'vt.c.pass':`Passed`, 'vt.c.no':`Not yet`, 'vt.c.5':`What was found`, 'vt.c.5d':`The domain is under a year old, isn&rsquo;t registered in Brazil, has no active security certificate and is offline.`, 'vt.c.0':`Company legitimacy and alerts`, 'vt.c.1':`Site security`, 'vt.c.2':`Public company information`, 'vt.c.3':`Earned reputation`, 'vt.c.4':`Audited by Reclame AQUI`, 's.ba.note':`Two sites with serious warning signs. The experiment also opened with an alert, but it stacked signals that contradicted each other; V2 opens with the verdict, High risk, and explains each shield right below it. The percentages come from the comprehension test, where the refined version behind V2 was measured.`,
         's.q.note':`<strong>How to read it:</strong> About 55 complete answers out of 443 sessions. The gap is statistically significant (Fisher&rsquo;s exact test), but the sample is small: read it as a strong direction, not a population number.`,
         's.h3.qual':`What the interviews added`,
         's.qual.p':`We interviewed volunteers from the test without the internal name &ldquo;detector&rdquo; and with three versions that varied site safety and company reputation, to see whether people kept the two apart. Three findings:`,
@@ -1916,7 +2015,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         's.d1.why':`Um mapa de calor da página anterior mostrou a atenção quase toda no campo do link e no botão de analisar, e um benchmark de ferramentas públicas como ScamAdviser e ScamDoc mostrou como outros estruturam um resultado de segurança. Os dois mostravam para onde as pessoas olham. Nenhum mostrava se elas entendiam o que viam, que é do que um produto de confiança depende.`,
         's.d1.caught':`Diante de um site seguro, 46% das pessoas no experimento escolheram &ldquo;cautela&rdquo; e 25% &ldquo;não sei&rdquo;. O excesso de dados fazia um site seguro parecer duvidoso.`,
         's.d1.result':`A versão refinada foi lida corretamente com muito mais frequência e virou a base da V2.`,
-        's.cmp.name':`O experimento e a V2 na mesma tela`, 's.cmp.range':`Mover a linha entre o experimento e a V2`, 's.cmp.exp':`Experimento`, 's.cmp.n1':`29% leram certo`, 's.cmp.n2':`74% leram certo`, 's.ba.note':`Dois sites com sinais sérios de alerta. O experimento também abria com um alerta, mas empilhava sinais que se contradiziam; a V2 abre com o veredito, Alto risco, e explica cada escudo logo abaixo. As porcentagens vêm do teste de entendimento, que mediu a versão refinada que deu origem à V2.`,
+        's.cmp.name':`O experimento e a V2 na mesma tela`, 's.cmp.range':`Mover a linha entre o experimento e a V2`, 's.cmp.exp':`Experimento`, 's.cmp.n1':`29% leram certo`, 's.cmp.n2':`74% leram certo`, 'vt.pause':`Pausar a animação`, 'vt.play':`Tocar a animação`, 'vt.a.k':`Teste de compreensão`, 'vt.a.h':`De uma página de sinais para um veredito`, 'vt.a.p':`O mesmo tipo de site arriscado, antes e depois. O teste mediu quantas pessoas leram o resultado certo.`, 'vt.a.sub':`leram o resultado certo`, 'vt.b.k':`O veredito`, 'vt.b.h':`Seis vereditos, uma escala`, 'vt.b.p':`Cada nível tem a própria tela, de indícios de imitação a confiável. A cor, os escudos e o texto mudam junto.`, 'vt.b.cap':`As telas como foram ao ar.`, 'vt.c.k':`Os escudos`, 'vt.c.h':`Cinco escudos, cada um uma checagem`, 'vt.c.p':`O veredito soma os escudos que o site conquista. Cada um passa ou ainda não, e a tela diz o que foi encontrado. Este site conquistou 1 de 5.`, 'vt.c.name':`Os cinco escudos na tela que foi ao ar`, 'vt.c.cap':`Tela que foi ao ar, de um site de alto risco. O contorno foi adicionado aqui para acompanhar cada escudo.`, 'vt.c.pass':`Passou`, 'vt.c.no':`Ainda não`, 'vt.c.5':`O que foi encontrado`, 'vt.c.5d':`Domínio com menos de 1 ano, fora do registro nacional, sem certificado de segurança ativo e fora do ar.`, 'vt.c.0':`Legitimidade da empresa e alertas`, 'vt.c.1':`Segurança do site`, 'vt.c.2':`Informações públicas da empresa`, 'vt.c.3':`Reputação conquistada`, 'vt.c.4':`Auditada pelo Reclame AQUI`, 's.ba.note':`Dois sites com sinais sérios de alerta. O experimento também abria com um alerta, mas empilhava sinais que se contradiziam; a V2 abre com o veredito, Alto risco, e explica cada escudo logo abaixo. As porcentagens vêm do teste de entendimento, que mediu a versão refinada que deu origem à V2.`,
         's.q.note':`<strong>Como ler:</strong> cerca de 55 respostas completas em 443 sessões. A diferença é estatisticamente significativa (teste exato de Fisher), mas a amostra é pequena: leia como uma direção forte, não como um número populacional.`,
         's.h3.qual':`O que as entrevistas acrescentaram`,
         's.qual.p':`Entrevistamos voluntários do teste sem usar o nome interno &ldquo;detector&rdquo; e com três versões que variavam a segurança do site e a reputação da empresa, para ver se as pessoas separavam as duas coisas. Três achados:`,
@@ -2101,5 +2200,35 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
    if(step){ e.preventDefault(); history.go(step); }   /* otherwise the link itself goes there */
   }catch(err){} });})();</script>
 <script defer src="/assets/craft.js?v=65"></script>
+<script>/* v74 results showcase: each block plays while in view, pauses with its button, follows reduced motion */
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, T=(k,f)=>document.documentElement.lang==='pt-BR'?({'vt.play':'Tocar a animação','vt.pause':'Pausar a animação'})[k]:f;
+ const blocks=[...document.querySelectorAll('.vt')]; if(!blocks.length) return;
+ const make=(fig,steps)=>{ let i=0, t=0, playing=false, seen=false, paused=false; const btn=fig.querySelector('.vt-pause');
+   const go=(n,auto)=>{ clearTimeout(t); i=n; const st=steps[i]; st.run(); if(playing&&!paused&&!RM) t=setTimeout(()=>go((i+1)%steps.length,true),st.ms); };
+   const start=()=>{ if(playing||paused||RM) return; playing=true; go(seen?i:0); seen=true; }, stop=()=>{ playing=false; clearTimeout(t); };
+   btn&&btn.addEventListener('click',()=>{ paused=!paused; btn.setAttribute('aria-pressed',paused); const k=paused?'vt.play':'vt.pause'; btn.setAttribute('data-i18n-aria',k); btn.setAttribute('aria-label',T(k,paused?'Play the animation':'Pause the animation')); if(paused){ stop(); fig.classList.add('vt-paused'); } else { fig.classList.remove('vt-paused'); start(); } });
+   new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():stop()),{threshold:.45}).observe(fig);
+   return {go:n=>{ go(n); }, stop, get playing(){return playing&&!paused}}; };
+
+ /* A */
+ const a=document.querySelector('.vt-a'); if(a){ const set=v=>()=>{a.dataset.step=v;};
+   if(RM){ a.dataset.step='mark'; } else make(a,[{run:set('exp'),ms:1200},{run:set('scroll'),ms:5200},{run:set('v2'),ms:1500},{run:set('mark'),ms:4200}]); }
+
+ /* B */
+ const b=document.querySelector('.vt-b'); if(b){ const imgs=[...b.querySelectorAll('.b-screen img')], lis=[...b.querySelectorAll('.b-steps li')], now=b.querySelector('.b-now'), D=2800;
+   const show=n=>()=>{ b.dataset.level=n; imgs.forEach(x=>x.classList.toggle('on',x.dataset.l==n)); lis.forEach((l,k)=>{ l.classList.remove('on'); l.classList.toggle('past',k<n); }); void b.offsetWidth; lis[n].classList.add('on'); if(now) now.textContent=lis[n].querySelector('span').textContent; };
+   const steps=[0,1,2,3,4,5].map(n=>({run:show(n),ms:D})); b.style.setProperty('--d',D+'ms');
+   const ctl=RM?null:make(b,steps); show(RM?1:0)();
+   lis.forEach((l,k)=>l.querySelector('button').addEventListener('click',()=>{ ctl&&ctl.playing?ctl.go(k):show(k)(); })); }
+
+ /* C */
+ const c=document.querySelector('.vt-c'); if(c){ const lis=[...c.querySelectorAll('.c-list li')];
+   const show=n=>()=>{ c.dataset.r=n; lis.forEach((l,k)=>l.classList.toggle('on',k==n)); };
+   const steps=[0,1,2,3,4,5].map(n=>({run:show(n),ms:n==5?4200:2200}));
+   const ctl=RM?null:make(c,steps); show(RM?5:0)();
+   lis.forEach((l,k)=>l.querySelector('button').addEventListener('click',()=>{ ctl&&ctl.playing?ctl.go(k):show(k)(); })); }
+
+
+})();</script>
 </body>
 </html>
