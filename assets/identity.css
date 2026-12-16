@@ -81,16 +81,16 @@ a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
 
 @media (prefers-reduced-motion:no-preference){
   /* 1. the hero highlight draws once, left to right */
-  .js .hero-d h1 .mk{animation:v27-mk 700ms var(--ease-out) 200ms both !important;}
+  .js .hero-d h1 .mk{animation:v27-mk 850ms var(--ease-out) 280ms both !important;}
   /* 2. first the highlight, then the results, one after the other: Detector, Genial, LIAM (left to right, top to
      bottom on phones). Each enters whole, number and caption together; the arrow and the after value follow a beat
      later, already on the line. Counted among the results only (a.stat), so the "Results" label never shifts the
      order. Fill is backwards, not both: nothing is left holding an opacity. */
-  .js .hero-d .stats-k{animation:hero-after 400ms var(--ease-out) 750ms backwards;}
-  .js .hero-d a.stat{--at:800ms; animation:hero-stat 400ms var(--ease-out) var(--at) backwards;}
-  .js .hero-d a.stat:nth-of-type(2){--at:1100ms;}
-  .js .hero-d a.stat:nth-of-type(3){--at:1400ms;}
-  .js .hero-d .after-in{animation:hero-after 350ms var(--ease-out) calc(var(--at) + 150ms) backwards;}
+  .js .hero-d .stats-k{animation:hero-after 450ms var(--ease-out) 950ms backwards;}
+  .js .hero-d a.stat{--at:1050ms; animation:hero-stat 450ms var(--ease-out) var(--at) backwards;}
+  .js .hero-d a.stat:nth-of-type(2){--at:1400ms;}
+  .js .hero-d a.stat:nth-of-type(3){--at:1750ms;}
+  .js .hero-d .after-in{animation:hero-after 400ms var(--ease-out) calc(var(--at) + 180ms) backwards;}
   /* then, as the page scrolls, each block comes in once: a short rise and fade */
   .js .reveal{opacity:0; transform:translateY(24px); transition:opacity 600ms var(--ease-out), transform 600ms var(--ease-out);}
   .js .reveal.in{opacity:1; transform:none;}
