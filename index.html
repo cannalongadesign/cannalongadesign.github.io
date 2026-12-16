@@ -1102,7 +1102,7 @@
   @media (hover:hover) and (pointer:fine){ .card-static .card-call:hover{text-decoration-color:var(--ink);} }
 
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=67">
+<link rel="stylesheet" href="/assets/identity.css?v=73">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1918,7 +1918,20 @@ a.card .card-media.coral::after{background:var(--paper);}
     /* no counting animation: the final number is in the HTML and shows as is */
   })();
 
-  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -4% 0px'});
+  /* The hero plays first: highlight, then the three results (identity.css; about 3.6s on desktop). A block already
+     on screen at load waits for that sequence instead of arriving before it; once the reader scrolls, or the hero
+     is done, every block comes in as it reaches the screen. */
+  window.heroGate=window.heroGate||(()=>{ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t0=performance.now(), q=[]; let back=false; try{ back=!!sessionStorage.getItem('home-return'); }catch(e){}
+    let open=reduce||back||!!location.hash||(window.scrollY||document.documentElement.scrollTop)>40;   /* coming back to a card, or to an anchor: nothing waits */
+    const flush=()=>{ if(open) return; open=true; q.splice(0).forEach(f=>f()); };
+    if(!open){ setTimeout(flush,5000);   /* safety net */
+      /* open when the hero's own animations have all finished, whatever their timing at this screen size */
+      requestAnimationFrame(()=>{ const hero=document.querySelector('.hero-d'); const an=hero&&document.getAnimations?document.getAnimations().filter(x=>x.effect&&x.effect.target&&hero.contains(x.effect.target)&&x.playState!=='finished'&&x.effect.getComputedTiming().iterations!==Infinity&&!x.timeline?.axis):[];
+        an.length?Promise.all(an.map(x=>x.finished.catch(()=>{}))).then(()=>setTimeout(flush,150)):flush(); });
+      const sc=()=>{ if(performance.now()-t0>150){ removeEventListener('scroll',sc); flush(); } }; addEventListener('scroll',sc,{passive:true}); addEventListener('pageshow',e=>{ if(e.persisted) flush(); }); }
+    return f=>open?f():q.push(f); })();
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const t=e.target; io.unobserve(t); heroGate(()=>t.classList.add('in'));}});},{threshold:0,rootMargin:'0px 0px -4% 0px'});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   /* Anchors land on the content, not on the section's top padding: the first thing in the section
@@ -1964,7 +1977,7 @@ a.card .card-media.coral::after{background:var(--paper);}
     const light=h=>h.querySelectorAll(SEL).forEach(m=>m.classList.add('on'));
     const seen=new Set();
     if(!('IntersectionObserver' in window)){ hosts.forEach(light); document.addEventListener('langchange',()=>hosts.forEach(light)); return; }
-    const ho=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ seen.add(e.target); light(e.target); ho.unobserve(e.target); } }),{threshold:0, rootMargin:'0px 0px -18% 0px'});
+    const ho=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const t=e.target; ho.unobserve(t); (window.heroGate||(f=>f()))(()=>{ seen.add(t); light(t); }); } }),{threshold:0, rootMargin:'0px 0px -18% 0px'});
     hosts.forEach(h=>ho.observe(h));
     document.addEventListener('langchange',()=>seen.forEach(light));
   })();
