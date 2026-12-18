@@ -1,0 +1,22 @@
+name: IndexNow
+
+# Envia todas as URLs do sitemap ao IndexNow (Bing, Copilot, ChatGPT) depois de cada publicacao do GitHub Pages.
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the site to be live
+        run: sleep 30
+      - name: Ping IndexNow
+        run: python3 -I .github/indexnow.py
