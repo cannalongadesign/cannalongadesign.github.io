@@ -192,7 +192,7 @@
      headline gets the full column instead, capped at a measure that still
      reads as a line of type rather than a paragraph. */
   .hero-grid{padding-bottom:var(--s5); border-bottom:1px solid var(--line);}
-  .hero-copy h1{font-size:clamp(40px,5vw,72px); line-height:.94; text-wrap:balance;}
+  .hero-copy .hero-title{font-size:clamp(40px,5vw,72px); line-height:.94; text-wrap:balance;}
   /* The headline runs the full column in two lines. Under it the page splits:
      the claim on the left, the three numbers that back it on the right, at a
      size that reads as evidence rather than as a footnote. Still no picture:
@@ -209,7 +209,7 @@
      fit there. Above 320px the type grows slower than the column does
      (padding is fixed), so the line only gets safer as the screen widens,
      while reading much larger on a phone than the old 44px floor did. */
-  .hero h1{margin-bottom:var(--s4);}
+  .hero .hero-title{margin-bottom:var(--s4);}
   /* the pill nests into the rag of the last line: the short line is the point */
   .hero-pill{
     display:inline-flex; align-items:center; gap:8px; vertical-align:middle;
@@ -783,6 +783,7 @@
   /* ===== HERO D: who, the claim, the proof. Three rows, one job each. ===== */
   .hero-d{padding:156px 0 var(--s6);}
   .hero-d .who{display:flex; align-items:center; gap:14px; margin-bottom:var(--s4);}
+  .hero-d .who-name{margin:0; font-size:inherit; font-weight:inherit; letter-spacing:inherit; line-height:inherit; text-wrap:inherit;}   /* v74.2: the name line is the h1, it keeps the look of the old div */
   .hero-d .who img{width:56px; height:56px; border-radius:50%; object-fit:cover;}
   .hero-d .who strong{display:block; font-size:15px; font-weight:700; letter-spacing:-0.02em; line-height:1.3;}
   .hero-d .who span{display:block; font-size:13.5px; color:var(--ink-2); line-height:1.3;}
@@ -790,7 +791,7 @@
   /* availability lives with the portrait in About: it is a fact about the person, not part of the claim */
   .about-grid .avail{margin:16px 0 0;}
   .about-grid .about-loc{margin:14px 0 0; font-size:13.5px; line-height:1.4; color:var(--ink-2);}   /* caption: the phone hero leaves the city out */
-  .hero-d h1{font-size:clamp(44px,7.3vw,104px); line-height:.92; letter-spacing:-0.055em; margin-bottom:var(--s5); text-wrap:balance;}
+  .hero-d .hero-title{font-size:clamp(44px,7.3vw,104px); line-height:.92; letter-spacing:-0.055em; margin-bottom:var(--s5); text-wrap:balance;}
   .hero-d .hero-foot{display:flex; align-items:center; justify-content:space-between; gap:var(--s4); flex-wrap:wrap; padding-top:var(--s3); border-top:1px solid var(--line);}
   .hero-d .stats{display:flex; gap:var(--s4); border-top:none;}
   .hero-d .stat{display:block; padding:0; border-bottom:none;}
@@ -812,15 +813,15 @@
      Arrows move in the direction they send you. Everything is gated on
      no-preference and renders complete without it. */
   @media (prefers-reduced-motion:no-preference){
-    .js .hero-d h1{animation:none;}
-    .js .hero-d h1 .w{display:inline-block; animation:rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(.14s + var(--i) * 45ms);}
+    .js .hero-d .hero-title{animation:none;}
+    .js .hero-d .hero-title .w{display:inline-block; animation:rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(.14s + var(--i) * 45ms);}
 
     /* Order of arrival, everywhere: the words first, the marker after them.
        The headline marker waits for the last word; the marker under each
        number waits for the count to land; a marker in a section heading
        waits for the heading to settle. */
     @keyframes mk-draw{from{background-size:0% .38em;} to{background-size:100% .38em;}}
-    .js .hero-d h1 .mk{background-size:0% .38em; transition:none; animation:mk-draw .8s cubic-bezier(.2,.7,.2,1) 1.4s both;}
+    .js .hero-d .hero-title .mk{background-size:0% .38em; transition:none; animation:mk-draw .8s cubic-bezier(.2,.7,.2,1) 1.4s both;}
     .js .stat .morph{background-size:0% .36em; transition:background-size .7s cubic-bezier(.2,.7,.2,1) .12s;}
     .js .stat .morph.done{background-size:100% .36em;}
     .js .stat .after{animation:mk-draw-s .7s cubic-bezier(.2,.7,.2,1) 1.9s both;}
@@ -908,7 +909,7 @@
   /* hero: same claim, same type, less height */
   .hero-d{padding:128px 0 32px;}
   .hero-d .who{margin-bottom:24px;}
-  .hero-d h1{font-size:clamp(44px,6.2vw,88px); margin-bottom:32px;}
+  .hero-d .hero-title{font-size:clamp(44px,6.2vw,88px); margin-bottom:32px;}
   .hero-d .hero-foot{padding-top:22px; align-items:flex-end;}
   #work{padding-top:32px;}
   #work > .wrap > .sec-head{margin-bottom:var(--s4);}
@@ -967,7 +968,7 @@
   @media (max-width:640px){
     .hero-d{padding:124px 0 var(--s3);}
     .hero-d .who{margin-bottom:20px;}
-    .hero-d h1{margin-bottom:var(--s3);}
+    .hero-d .hero-title{margin-bottom:var(--s3);}
     .hero-d .hero-foot{gap:var(--s3); padding-top:var(--s2);}
     .hero-d a.stat{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:var(--s2); align-items:baseline; min-width:0;}
     .hero-d .stat .n{grid-column:1; grid-row:1;}
@@ -1051,9 +1052,9 @@
     .hero-d > .wrap{flex:1; display:flex; flex-direction:column; width:100%;}
     .hero-d .hero-copy{flex:1; display:flex; flex-direction:column; justify-content:center;}
     .hero-d .who{margin-bottom:var(--s4);}
-    .hero-d h1{font-size:clamp(64px,7.2vw,104px); line-height:.98; margin-bottom:var(--s5);}
+    .hero-d .hero-title{font-size:clamp(64px,7.2vw,104px); line-height:.98; margin-bottom:var(--s5);}
     /* in Portuguese the flagged phrase starts with "a": keep it with its words, not alone at a line end */
-    html[lang="pt-BR"] .hero-d h1 .mk{white-space:nowrap;}
+    html[lang="pt-BR"] .hero-d .hero-title .mk{white-space:nowrap;}
   }
   /* Phone hero (D1). One bar on top: wordmark and language; the section menu joins once the page
      scrolls. Then the claim, the person signing it, the numbers, and near the bottom one button with
@@ -1072,7 +1073,7 @@
     html:not(.js) .hero-d{padding-top:128px;}
     .hero-d > .wrap{flex:1; display:flex; flex-direction:column; width:100%;}
     .hero-d .hero-copy{flex:1; display:flex; flex-direction:column;}
-    .hero-d h1{font-size:min(13.4vw, clamp(38px, calc(38px + var(--x) * .15), 60px)); line-height:.95; margin-bottom:clamp(14px, calc(14px + var(--x) * .045), 24px);}
+    .hero-d .hero-title{font-size:min(13.4vw, clamp(38px, calc(38px + var(--x) * .15), 60px)); line-height:.95; margin-bottom:clamp(14px, calc(14px + var(--x) * .045), 24px);}
     .hero-d .who{order:1; gap:10px; margin-bottom:clamp(12px, calc(12px + var(--x) * .073), 28px);}
     .hero-d .who img{width:36px; height:36px;}
     .hero-d .who strong{font-size:14.5px;}
@@ -1102,7 +1103,7 @@
   @media (hover:hover) and (pointer:fine){ .card-static .card-call:hover{text-decoration-color:var(--ink);} }
 
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=74">
+<link rel="stylesheet" href="/assets/identity.css?v=74.2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1403,7 +1404,7 @@ a.card .card-media.coral::after{background:var(--paper);}
 @media (max-width:600px){
   .hero-d .hero-copy{justify-content:flex-start;}
   .hero-d .who{order:0 !important; margin:0 0 clamp(16px, calc(16px + var(--x) * .05), 24px) !important;}
-  .hero-d h1{order:1 !important; margin-bottom:clamp(20px, calc(20px + var(--x) * .06), 30px) !important;}
+  .hero-d .hero-title{order:1 !important; margin-bottom:clamp(20px, calc(20px + var(--x) * .06), 30px) !important;}
   .hero-d .hero-foot{order:2 !important;}
   .hero-d .stats-k{display:block; font-size:12.5px; line-height:1.3; color:var(--ink-2); padding-bottom:6px; border-bottom:1px solid var(--line);}
   .hero-d a.stat{display:block !important; padding:clamp(8px, calc(8px + var(--x) * .03), 13px) 0 !important; border-bottom:1px solid var(--line) !important;}
@@ -1420,9 +1421,9 @@ a.card .card-media.coral::after{background:var(--paper);}
    less paper above the name, so the title, the label and each result breathe and the screen still ends on both actions. */
 @media (max-width:600px) and (max-height:760px){
   .hero-d{padding-top:clamp(60px, calc(60px + var(--x) * .12), 78px);}
-  .hero-d h1{font-size:min(11.9vw, clamp(36px, calc(36px + var(--x) * .088), 58px));}
+  .hero-d .hero-title{font-size:min(11.9vw, clamp(36px, calc(36px + var(--x) * .088), 58px));}
   .hero-d .who{margin-bottom:clamp(10px, calc(10px + var(--x) * .04), 16px) !important;}
-  .hero-d h1{margin-bottom:clamp(16px, calc(16px + var(--x) * .12), 30px) !important;}
+  .hero-d .hero-title{margin-bottom:clamp(16px, calc(16px + var(--x) * .12), 30px) !important;}
   .hero-d .stats-k{display:block; font-size:12px; padding-bottom:10px;}
   .hero-d a.stat{padding:clamp(7px, calc(7px + var(--x) * .05), 13px) 0 !important;}
   .hero-d a.stat .n{font-size:15px;}
@@ -1431,7 +1432,7 @@ a.card .card-media.coral::after{background:var(--paper);}
 /* taller of those phones (Pro Max class): the spare paper above the buttons goes to the headline and the gaps */
 @media (max-width:600px) and (min-height:700px) and (max-height:760px){
   .hero-d .who{margin-bottom:22px !important;}
-  .hero-d h1{margin-bottom:40px !important;}
+  .hero-d .hero-title{margin-bottom:40px !important;}
   .hero-d .stats-k{padding-bottom:12px;}
   .hero-d a.stat{padding:16px 0 !important;}
 }
@@ -1446,7 +1447,7 @@ a.card .card-media.coral::after{background:var(--paper);}
 }
 /* wide phones and narrow windows (480–600px): the headline has the width for more size */
 @media (min-width:480px) and (max-width:600px){
-  .hero-d h1{font-size:min(11.9vw, clamp(36px, calc(36px + var(--x) * .12), 64px));}
+  .hero-d .hero-title{font-size:min(11.9vw, clamp(36px, calc(36px + var(--x) * .12), 64px));}
 }
 </style>
 <style>/* v43: one case under "Also shipped": a wide card, picture left and text right, so the row has no empty half */
@@ -1583,9 +1584,9 @@ a.card .card-media.coral::after{background:var(--paper);}
     <div class="hero-copy">
       <div class="who">
         <img decoding="async" src="/assets/hero-portrait.jpg" alt="Portrait of Guilherme Cannalonga" width="240" height="240">
-        <div><strong>Guilherme Cannalonga</strong><span data-i18n="hero.role">Senior Product Designer<span class="loc"> · Greater Boston, MA</span></span></div>
+        <h1 class="who-name"><strong>Guilherme Cannalonga</strong> <span data-i18n="hero.role">Senior Product Designer<span class="loc"> · Greater Boston, MA</span></span></h1>
       </div>
-      <h1 data-i18n="hero.h1">Product design for systems where <mark class="mk">the wrong screen</mark> is expensive.</h1>
+      <h2 class="hero-title" data-i18n="hero.h1">Product design for systems where <mark class="mk">the wrong screen</mark> is expensive.</h2>
       <div class="hero-foot">
         <div class="stats">
           <span class="stats-k" data-i18n="hero.results">Results</span>
@@ -2236,7 +2237,7 @@ a.card .card-media.coral::after{background:var(--paper);}
   (function(){
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     function split(){
-      const h=document.querySelector('.hero-d h1'); if(!h) return;
+      const h=document.querySelector('.hero-d .hero-title'); if(!h) return;
       let i=0;
       const walk=n=>{ [...n.childNodes].forEach(c=>{
         if(c.nodeType===3){
