@@ -19,7 +19,7 @@
    still draws in; hover and focus stay. */
 /* blocks come in as they reach the screen (see the layered motion below); without JS or with reduced motion they are simply there */
 .reveal{opacity:1; transform:none;}
-.js .article-hero .col > *,.js .hero-copy > *,.js .stats,.js .hero-d h1 .w{animation:none !important;}
+.js .article-hero .col > *,.js .hero-copy > *,.js .stats,.js .hero-d .hero-title .w{animation:none !important;}
 .js .shot.reveal .frame > img,.js .shot.reveal .stage img,.js .shot.reveal .phone-row img{transform:none !important; transition:none !important;}
 .js .meta-item:last-child .v{animation:none !important;}
 /* scroll-driven decoration (heading growing, hero receding, shots drifting) is gone too */
@@ -81,7 +81,7 @@ a.card:focus-visible .card-media::after,a.callout:focus-visible::after{
 
 @media (prefers-reduced-motion:no-preference){
   /* 1. the hero highlight draws once, left to right */
-  .js .hero-d h1 .mk{animation:v27-mk 850ms var(--ease-out) 280ms both !important;}
+  .js .hero-d .hero-title .mk{animation:v27-mk 850ms var(--ease-out) 280ms both !important;}
   /* 2. first the highlight, then the results, one after the other: Detector, Genial, LIAM (left to right, top to
      bottom on phones). Each enters whole, number and caption together; the arrow and the after value follow a beat
      later, already on the line. Counted among the results only (a.stat), so the "Results" label never shifts the
@@ -284,7 +284,7 @@ html.lang-live :is(.lang,.lang-toggle)::before{transition:transform var(--dur-2)
 :is(.lang,.lang-toggle) button{position:relative; z-index:1; min-width:32px; text-align:center;}
 :is(.lang,.lang-toggle) button,:is(.lang,.lang-toggle) button.active{background:none;}
 :is(.lang,.lang-toggle) button[aria-pressed="true"]{color:var(--paper); opacity:1;}
-html.lang-live .hero-d h1 .w{animation:none;}   /* the headline entered once; switching language does not replay it */
+html.lang-live .hero-d .hero-title .w{animation:none;}   /* the headline entered once; switching language does not replay it */
 /* the text crossfades in 120ms; what the reader was looking at stays where it was (craft.js) */
 @keyframes lang-in{from{opacity:0;}}
 @keyframes lang-out{to{opacity:0;}}

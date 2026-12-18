@@ -461,6 +461,8 @@
   .foot-bottom{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--ink-2);}
   .foot-links{display:flex; gap:24px;}
   .foot-links a{font-weight:500;}
+  .foot-name{color:inherit; text-decoration:none;}   /* v74.2: the name links home */
+  @media (hover:hover) and (pointer:fine){ .foot-name:hover{color:var(--ink);} }
   @media (hover:hover) and (pointer:fine){ .foot-links a:hover{color:var(--ink);} }
 
   /* MODAL */
@@ -779,7 +781,7 @@
     .article-body p a[href^="http"]::after,.article-body li a[href^="http"]::after{content:" (" attr(href) ")"; font-size:8.5pt; color:#555; word-break:break-all;}
   }
 </style>
-<link rel="stylesheet" href="/assets/identity.css?v=74">
+<link rel="stylesheet" href="/assets/identity.css?v=74.2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1464,7 +1466,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
 <footer>
   <div class="wrap">
     <div class="foot-bottom">
-      <span><span data-i18n="footer.rights">© 2026 Guilherme Cannalonga. All rights reserved.</span></span>
+      <span><span data-i18n="footer.rights">© 2026 <a class="foot-name" href="/">Guilherme Cannalonga</a>. All rights reserved.</span></span>
       <div class="foot-links">
         <a href="/" data-i18n="footer.portfolio">Portfolio</a>
         <a href="https://www.linkedin.com/in/guilhermecannalonga" target="_blank" rel="noopener">LinkedIn</a>
@@ -1581,7 +1583,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'nav.back.kruzer':`Back to Pick &amp; Pack`,
         'nav.back.compass':`Back to Compass`,
         'a11y.skip':`Skip to content`, 'a11y.lang':`Language`,
-        'footer.rights':`© 2026 Guilherme Cannalonga. All rights reserved.`,
+        'footer.rights':`© 2026 <a class="foot-name" href="/">Guilherme Cannalonga</a>. All rights reserved.`,
         'meta.v.out':`8% → 62% DAU`,
         'meta.v.role':`Senior Product Designer`,
         'meta.v.team':`PM · Ops lead · Eng squad · Clinical`,
@@ -1734,7 +1736,7 @@ body.foot-in .to-top{opacity:0 !important; transform:translateY(8px) scale(.9) !
         'nav.back.kruzer':`Voltar ao Pick &amp; Pack`,
         'nav.back.compass':`Voltar ao Compass`,
         'a11y.skip':`Pular para o conteúdo`, 'a11y.lang':`Idioma`,
-        'footer.rights':`© 2026 Guilherme Cannalonga. Todos os direitos reservados.`,
+        'footer.rights':`© 2026 <a class="foot-name" href="/">Guilherme Cannalonga</a>. Todos os direitos reservados.`,
         'meta.v.out':`8% → 62% de DAU`,
         'meta.v.role':`Senior Product Designer`,
         'meta.v.team':`PM · Líder de operações · Squad de eng · Clínica`,
