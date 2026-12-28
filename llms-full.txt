@@ -114,11 +114,11 @@ What people say
 
 ## Words from people I’ve built with.
 
-He always raised points **beyond the first look**, questioning everything from UI and experience to business rules.
+In less than a month he had already **earned the trust of the devs and PMs** on the team.
 
-Felipe de Araujo Silva
+Bruno Nobre
 
-Product Designer · Reclame AQUI
+Research Lead · Reclame AQUI
 
 I watched Guilherme’s work grow **increasingly strategic**, always aligned to product and business goals.
 
@@ -126,17 +126,17 @@ Romulo Lebre
 
 Product Design Manager · Genial Care
 
-What caught my attention was his **sharp eye for UI**, his ability to ground his analysis in data, and the way he explores AI.
-
-Allana Miranda
-
-Product Designer · Reclame AQUI
-
 Watching him work live in Figma was **mesmerizing**, the speed of his vision and execution.
 
 Lívia Bomfim
 
 Product Manager · Genial Care
+
+He builds research from scratch, recruits users, writes the scripts, and comes back with **a clear read on what’s actually driving people**.
+
+Lucas Gonsalez
+
+Product Manager · Reclame AQUI
 
 His ability to **connect design, technology and business** really sets him apart.
 
@@ -144,7 +144,7 @@ Mateus Alexandre
 
 Tech Lead · Reclame AQUI
 
-Excerpts, translated from Portuguese. Read them in full on LinkedIn
+Excerpts, most translated from Portuguese. Read them in full on LinkedIn
 
 [Image: Guilherme Cannalonga]
 
