@@ -1074,7 +1074,7 @@ Led data discovery and design: an AI-first experiment live in about four weeks, 
 
 Outcome:
 
-On company pages with no reputation yet, showing the detector’s verdict raised the share of people who said the page helped them decide from 60% to 71%, in an experiment with half of all traffic. In the comprehension test, the share who read a safe site correctly went from 29% with the experiment to 74% with the refined version.
+On company pages with no reputation yet, a new version of the page, with the detector’s verdict and a fixed feedback module, raised the share of people who said it helped them decide from 60% to 71%, in an experiment with half of all traffic. In the comprehension test, the share who read a safe site correctly went from 29% with the experiment to 74% with the refined version.
 
 60% → 71% Helped users decide · A/B test 50% of traffic
 
@@ -1282,7 +1282,7 @@ The detector became the best-performing surface for my team’s decision-rate go
 
 The loop is still running: when a corner case appears, we check whether the cause is ours or the company’s own Reclame AQUI profile, and fix it on the right side.
 
-**How it was measured:** the 60% → 71% comes from a controlled experiment on company pages with no reputation, split across half of all traffic. The comprehension numbers are explained in section 02.
+**How it was measured:** the 60% → 71% comes from a controlled experiment on company pages with no reputation, split across half of all traffic. The result belongs to the new version as a whole, not to the verdict alone. The comprehension numbers are explained in section 02.
 
 **07** · What I’d do differently What I’d do differently
 
@@ -1472,7 +1472,7 @@ Reclame AQUI Feb 2026 – Present Remote (Boston, MA)
 
 Consumer-complaint and reputation platform: consumers file complaints, companies respond and resolve them in public. 30M+ monthly visitors, 750K+ registered companies.
 
-- Lead UX for the Safe Site Detector, a fraud-prevention feature that tells consumers whether a website is safe to buy from. Bringing its verdict to company pages raised the share of users who said the page helped them decide from 60% to 71% (A/B test, 50% of traffic).
+- Lead UX for the Safe Site Detector, a fraud-prevention feature that tells consumers whether a website is safe to buy from. A new version of company pages, built around its verdict, raised the share of users who said the page helped them decide from 60% to 71% (A/B test, 50% of traffic).
 
 - Design how the verdict is explained: the interface states only what was actually verified, so users can trust it or question it. The experiment shipped in about four weeks; V2 reached 100% of users in under three months.
 
