@@ -36,7 +36,7 @@ Reclame AQUI’s in-house detector, worded to claim only what it verified.
 
 [Image: Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note]
 
-Genial App · Consumer healthcare 8.59% → 62.3% Daily active families over 13 months measured · Metabase · few hundred families
+Genial App · Consumer healthcare 8.59% → 62.3% Daily active families over 13 months measured · Metabase · ~30 to ~500 families
 
 ### Turning a scheduling bottleneck into a daily habit for autism care
 
@@ -54,7 +54,7 @@ The therapist narrates, AI drafts the record, the therapist signs.
 
 Pick & Pack · Enterprise logistics 80+ stores Off phone calls and spreadsheets staged rollout · ~2,500 orders/day
 
-### Keeping a 2-hour delivery promise without phone calls or spreadsheets
+### Running 2-hour delivery without phone calls or spreadsheets
 
 Store, distribution center and driver on one platform.
 
