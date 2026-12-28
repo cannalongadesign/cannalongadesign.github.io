@@ -1,6 +1,6 @@
 # Guilherme Cannalonga · Portfolio (full text)
 
-Source: https://cannalongadesign.com/ · Last updated: 2026-12-13
+Source: https://cannalongadesign.com/ · Last updated: 2026-12-28
 
 [Image: Portrait of Guilherme Cannalonga]
 
@@ -36,11 +36,11 @@ Reclame AQUI’s in-house detector, worded to claim only what it verified.
 
 [Image: Genial Care family app on two iPhones: home with upcoming sessions, and a session detail with the child’s evolution note]
 
-Genial App · Consumer healthcare 8.59% → 62.3% Daily active families over 13 months measured · Metabase · few hundred families
+Genial App · Consumer healthcare 8.59% → 62.3% Daily active families over 13 months measured · Metabase · ~30 to ~500 families
 
 ### Turning a scheduling bottleneck into a daily habit for autism care
 
-A one-month MVP, then small releases, each measured before the next.
+A one-month MVP, then small releases, from ~30 to ~500 families.
 
 [Image: LIAM running on a tablet held in one hand: the intervention screen a therapist works in during a session]
 
@@ -54,7 +54,7 @@ The therapist narrates, AI drafts the record, the therapist signs.
 
 Pick & Pack · Enterprise logistics 80+ stores Off phone calls and spreadsheets staged rollout · ~2,500 orders/day
 
-### Keeping a 2-hour delivery promise without phone calls or spreadsheets
+### Running 2-hour delivery without phone calls or spreadsheets
 
 Store, distribution center and driver on one platform.
 
@@ -196,7 +196,7 @@ URL: https://cannalongadesign.com/genial/
 
 Healthcare · Product Growth
 
-# Turning a content app into the tool 62% of families open every day
+# Turning a content app into the tool 62% of families open on an average day
 
 The Genial Care family app went from an 8% daily-active rate to 62% over 13 months by fixing a scheduling bottleneck that was overloading operations, then letting usage decide what came next.
 
@@ -388,7 +388,7 @@ Different project, different instrument. How I chose the instrument on each proj
 
 ## What came next
 
-With families opening the app daily, the constraint moved to the therapists: up to two hours after every session reconstructing it from memory for clinical reports. That became LIAM.
+With more families using the app, the constraint moved to the therapists: rebuilding a session from memory for the clinical report could take up to two hours. That became LIAM.
 
 ### LIAM: AI clinical documentation
 
@@ -412,7 +412,7 @@ Healthcare · AI Design
 
 # LIAM: turning up to 2 hours of clinical paperwork into a 25-minute review
 
-Therapists at Genial Care were losing up to two hours after every session reconstructing it from memory for mandatory clinical reports. LIAM lets them narrate instead, and hands back a draft they review and sign.
+Therapists at Genial Care could spend up to two hours reconstructing a session from memory for mandatory clinical reports. LIAM lets them narrate instead, and hands back a draft they review and sign.
 
 [Image: The clinical panel on a tablet, with a LIAM suggestion beside the session details]
 
@@ -438,7 +438,7 @@ LIAM lives inside the clinical panel I designed for Genial Care, where behavior 
 
 Problem:
 
-Therapists were losing up to two hours after every session reconstructing clinical records from memory, at the end of a full day.
+Therapists reconstructed clinical records from memory at the end of a full day, and a single session could take up to two hours.
 
 What I did:
 
@@ -468,7 +468,7 @@ In this case 5 min read
 
 **01** · Why it was hard Why it was hard
 
-## Two hours of reconstruction, and the constraint underneath it
+## Up to two hours of reconstruction, and the constraint underneath it
 
 The number worth moving was documentation time per session: every hour spent reconstructing a session is an hour not spent in one, which caps how many sessions a therapist can carry. Unpaid evening paperwork is also a retention risk.
 
@@ -610,7 +610,7 @@ Designed Pick & Pack for three roles at once instead of one primary user, treate
 
 Outcome:
 
-The two-hour promise held across 80+ stores on more volume than the operation had ever handled; operators stopped keeping parallel spreadsheets; a class of failed deliveries that had no name got a status and a next step.
+The platform runs the two-hour promise in 80+ stores, on more volume than the operation had ever handled; operators stopped keeping parallel spreadsheets; a class of failed deliveries that had no name got a status and a next step.
 
 80+ stores Live on the two-hour promise, rolled out in waves
 
@@ -798,7 +798,7 @@ Each wave surfaced cases that became a state or a rule. The clearest is “retur
 
 **06** · Impact Impact
 
-## The operation didn’t slow down as the load went up
+## Spreadsheets fell out of use, and failed deliveries got a next step
 
 80+ stores
 
